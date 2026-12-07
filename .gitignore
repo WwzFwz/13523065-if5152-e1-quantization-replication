@@ -1,0 +1,19 @@
+# data & model artefacts (spec)
+data/
+*.pt
+*.pth
+*.onnx
+*.zip
+checkpoints/
+checkpoints_smoke/
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# LaTeX build artefacts
+report/*.aux
+report/*.log
+report/*.blg
+report/*.out
+report/*.synctex.gz
+report/numbers_filled_smoke.tex

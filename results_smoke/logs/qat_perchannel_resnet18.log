@@ -1,0 +1,13 @@
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\qat.py --arch resnet18 --seed 42 --act relu --smoke --scheme perchannel
+
+================================================================================
+[qat] resnet18 scheme=perchannel
+  arch=resnet18  seed=42  device=cuda  smoke=True  results_dir=C:\Users\ASUS\comvis\final-project-2\results_smoke  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke
+================================================================================
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\observer.py:229: UserWarning: Please use quant_min and quant_max to specify the range for observers.                     reduce_range will be deprecated in a future release of PyTorch.
+  warnings.warn(
+ep 1/2 loss 2.3063 val(fq) 17.29% val(int8) 18.07% bn_frozen=False obs_frozen=False 24.6s
+ep 2/2 loss 2.1494 val(fq) 18.55% val(int8) 19.04% bn_frozen=True obs_frozen=True 5.2s
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\_utils.py:431: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  device=storage.device,
+[qat] resnet18/perchannel: INT8 test 21.00% (FP32 8.90%, fake-quant 20.40%, QAT weights in float 23.00%) train 0.6 min

@@ -1,0 +1,46 @@
+{
+  "arch": "resnet18",
+  "params": 11173962,
+  "epochs": 1,
+  "best_epoch": 1,
+  "best_val_acc": 9.9609375,
+  "test_acc_fp32_cpu": 8.900000154972076,
+  "train_time_s": 18.123299800005043,
+  "mean_epoch_time_s": 17.65326510000159,
+  "mean_step_time_ms": 551.6645343750497,
+  "steps_per_epoch": 32,
+  "peak_gpu_mem_allocated_mb": 521.21484375,
+  "peak_gpu_mem_reserved_mb": 864.0,
+  "max_memory_allocated_gb": 0.5089988708496094,
+  "epoch_time_note": "epoch_time_s = wall time of the training loop incl. data loading, excl. validation",
+  "n_train": 4096,
+  "n_val": 1024,
+  "n_test": 1000,
+  "hparams": {
+    "batch_size": 128,
+    "lr": 0.1,
+    "momentum": 0.9,
+    "wd": 0.0005,
+    "warmup_epochs": 1.0,
+    "label_smoothing": 0.0,
+    "seed": 42,
+    "num_workers": 2
+  },
+  "amp": true,
+  "channels_last": false,
+  "device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "checkpoint": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\resnet18_fp32.pth",
+  "log": [
+    {
+      "epoch": 1,
+      "lr": 0.1,
+      "train_loss": 3.0375259816646576,
+      "train_acc": 16.50390625,
+      "val_acc": 9.9609375,
+      "epoch_time_s": 17.65326510000159,
+      "step_time_ms": 551.6645343750497,
+      "steps": 32
+    }
+  ],
+  "smoke": true
+}

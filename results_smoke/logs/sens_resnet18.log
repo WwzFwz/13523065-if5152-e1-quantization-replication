@@ -1,0 +1,25 @@
+================================================================================
+[sensitivity] resnet18
+  arch=resnet18  seed=42  device=cuda  smoke=True  results_dir=C:\Users\ASUS\comvis\final-project-2\results_smoke  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke
+================================================================================
+21 quantizable layers; FP32 acc on val subset (256 img) = 8.98%
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\observer.py:229: UserWarning: Please use quant_min and quant_max to specify the range for observers.                     reduce_range will be deprecated in a future release of PyTorch.
+  warnings.warn(
+[pertensor] all-INT8 acc 9.38% (FP32 8.98%)
+   0 conv1                        conv      actSQNR  39.10 dB  wSQNR pt/pc  41.32/ 45.97  keep-FP32 acc 8.98% (-0.39)
+   1 layer1.0.conv1               conv      actSQNR  35.43 dB  wSQNR pt/pc  36.84/ 42.49  keep-FP32 acc 9.38% (+0.00)
+   2 layer1.0.conv2               conv      actSQNR  28.13 dB  wSQNR pt/pc  38.83/ 42.17  keep-FP32 acc 8.98% (-0.39)
+   3 layer1.1.conv1               conv      actSQNR  31.13 dB  wSQNR pt/pc  38.33/ 42.69  keep-FP32 acc 8.98% (-0.39)
+   4 layer1.1.conv2               conv      actSQNR  26.51 dB  wSQNR pt/pc  39.24/ 42.52  keep-FP32 acc 8.98% (-0.39)
+   5 layer2.0.conv1               conv      actSQNR  31.07 dB  wSQNR pt/pc  38.24/ 42.53  keep-FP32 acc 8.98% (-0.39)
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\observer.py:229: UserWarning: Please use quant_min and quant_max to specify the range for observers.                     reduce_range will be deprecated in a future release of PyTorch.
+  warnings.warn(
+[perchannel] all-INT8 acc 8.98% (FP32 8.98%)
+   0 conv1                        conv      actSQNR  39.74 dB  wSQNR pt/pc  41.32/ 45.97  keep-FP32 acc 8.98% (+0.00)
+   1 layer1.0.conv1               conv      actSQNR  37.71 dB  wSQNR pt/pc  36.84/ 42.49  keep-FP32 acc 8.98% (+0.00)
+   2 layer1.0.conv2               conv      actSQNR  30.04 dB  wSQNR pt/pc  38.83/ 42.17  keep-FP32 acc 8.59% (-0.39)
+   3 layer1.1.conv1               conv      actSQNR  33.22 dB  wSQNR pt/pc  38.33/ 42.69  keep-FP32 acc 8.98% (+0.00)
+   4 layer1.1.conv2               conv      actSQNR  28.50 dB  wSQNR pt/pc  39.24/ 42.52  keep-FP32 acc 8.98% (+0.00)
+   5 layer2.0.conv1               conv      actSQNR  32.96 dB  wSQNR pt/pc  38.24/ 42.53  keep-FP32 acc 8.98% (+0.00)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\sensitivity_resnet18.png
+[sensitivity] wrote sensitivity_resnet18.json / csv

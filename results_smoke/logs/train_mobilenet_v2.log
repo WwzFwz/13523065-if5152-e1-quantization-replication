@@ -1,0 +1,11 @@
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\train_fp32.py --arch mobilenet_v2 --seed 42 --act relu --smoke
+
+================================================================================
+[train_fp32] mobilenet_v2
+  arch=mobilenet_v2  seed=42  device=cuda  smoke=True  results_dir=C:\Users\ASUS\comvis\final-project-2\results_smoke  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke
+================================================================================
+train=4096 val=1024 test=1000 amp=True
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\optim\lr_scheduler.py:227: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  warnings.warn(
+ep   1/1 loss 2.6846 train 13.57% val 12.50% (best 12.50%) 16.6s
+[train_fp32] best val 12.50% @ep1  test(CPU) 11.40%  total 0.3 min

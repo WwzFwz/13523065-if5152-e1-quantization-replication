@@ -1,0 +1,63 @@
+{
+  "arch": "mobilenet_v2",
+  "scheme": "pertensor",
+  "engine": "x86",
+  "epochs": 2,
+  "best_epoch": 2,
+  "best_val_int8": 20.21484375,
+  "test_top1_int8": 20.70000022649765,
+  "test_top1_fakequant": 20.399999618530273,
+  "test_top1_qat_weights_float": 22.499999403953552,
+  "fp32_test_top1": 11.400000005960464,
+  "drop_vs_fp32": -9.300000220537186,
+  "train_time_s": 32.60323859998607,
+  "mean_epoch_time_s": 13.64630134998879,
+  "mean_step_time_ms": 426.44691718714967,
+  "peak_gpu_mem_allocated_mb": 3470.1484375,
+  "max_memory_allocated_gb": 3.3888168334960938,
+  "train_time_note": "train_time_s includes per-epoch CPU INT8 conversion + val evaluation",
+  "state_dict_mb_int8": 2.35661,
+  "hparams": {
+    "batch_size": 128,
+    "lr": 0.001,
+    "wd": 0.0005,
+    "freeze_bn_epoch": 1,
+    "freeze_observer_epoch": 1,
+    "seed": 42
+  },
+  "qconfig": "QConfig(activation=functools.partial(<class 'torch.ao.quantization.fake_quantize.FusedMovingAvgObsFakeQuantize'>, observer=<class 'torch.ao.quantization.observer.MovingAverageMinMaxObserver'>, quant_min=0, quant_max=255, dtype=torch.quint8, reduce_range=True){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x000001DD19545C60>}, weight=functools.partial(<class 'torch.ao.quantization.fake_quantize.FusedMovingAvgObsFakeQuantize'>, observer=<class 'torch.ao.quantization.observer.MovingAverageMinMaxObserver'>, quant_min=-128, quant_max=127, dtype=torch.qint8, qscheme=torch.per_tensor_affine){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x000001DD19545C60>})",
+  "n_train": 4096,
+  "n_val": 1024,
+  "n_test": 1000,
+  "checkpoints": {
+    "fq": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\mobilenet_v2_qat_pertensor_fq.pth",
+    "int8": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\mobilenet_v2_qat_pertensor_int8.pth"
+  },
+  "log": [
+    {
+      "epoch": 1,
+      "lr": 0.0005,
+      "train_loss": 2.6916408762335777,
+      "train_acc": 24.853515625,
+      "val_acc_fakequant": 15.4296875,
+      "val_acc_int8": 16.6015625,
+      "bn_frozen": false,
+      "observers_frozen": false,
+      "epoch_time_s": 21.566370299988193,
+      "step_time_ms": 673.949071874631
+    },
+    {
+      "epoch": 2,
+      "lr": 0.0,
+      "train_loss": 2.2795086577534676,
+      "train_acc": 20.068359375,
+      "val_acc_fakequant": 21.09375,
+      "val_acc_int8": 20.21484375,
+      "bn_frozen": true,
+      "observers_frozen": true,
+      "epoch_time_s": 5.726232399989385,
+      "step_time_ms": 178.9447624996683
+    }
+  ],
+  "smoke": true
+}

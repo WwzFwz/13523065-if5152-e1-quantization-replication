@@ -1,0 +1,48 @@
+{
+  "arch": "mobilenet_v2",
+  "engine": "x86",
+  "calib_batches": 2,
+  "val_top1_note": "val_top1 uses the full val split, which contains the calibration images (val[0:calib_images]); test_top1 is the headline number",
+  "calib_batch_size": 32,
+  "calib_images": 64,
+  "n_val": 1024,
+  "n_test": 1000,
+  "fp32": {
+    "val_top1": 12.5,
+    "test_top1": 11.400000005960464,
+    "state_dict_mb": 9.188222
+  },
+  "schemes": {
+    "perchannel": {
+      "test_top1": 10.80000028014183,
+      "val_top1": 12.109375,
+      "drop_vs_fp32": 0.599999725818634,
+      "calib_time_s": 1.1801363000122365,
+      "test_eval_time_s": 1.232804400002351,
+      "state_dict_mb": 2.657006,
+      "checkpoint": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\mobilenet_v2_ptq_perchannel_int8.pth",
+      "qconfig": null
+    },
+    "pertensor": {
+      "test_top1": 11.299999803304672,
+      "val_top1": 12.40234375,
+      "drop_vs_fp32": 0.10000020265579224,
+      "calib_time_s": 0.3592132999910973,
+      "test_eval_time_s": 1.2459858999936841,
+      "state_dict_mb": 2.35661,
+      "checkpoint": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\mobilenet_v2_ptq_pertensor_int8.pth",
+      "qconfig": null
+    },
+    "pertensor_hist": {
+      "test_top1": 10.899999737739563,
+      "val_top1": 12.01171875,
+      "drop_vs_fp32": 0.5000002682209015,
+      "calib_time_s": 1.08694840001408,
+      "test_eval_time_s": 1.157674300018698,
+      "state_dict_mb": 2.35661,
+      "checkpoint": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\mobilenet_v2_ptq_pertensor_hist_int8.pth",
+      "qconfig": null
+    }
+  },
+  "smoke": true
+}

@@ -1,0 +1,440 @@
+{
+  "resnet18": {
+    "arch": "resnet18",
+    "engine": "x86",
+    "n_images": 8,
+    "schemes": {
+      "pertensor": {
+        "layer1.0.conv1": {
+          "type": "ConvReLU2d",
+          "fused_relu": true,
+          "weight_granularity": "per-tensor",
+          "in_channels": 64,
+          "out_channels": 64,
+          "kernel": [
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1
+          ],
+          "groups": 1,
+          "n_outputs": 524288,
+          "S1": 0.04396660625934601,
+          "Z1": 0,
+          "S3": 0.09782683849334717,
+          "Z3": 0,
+          "S2_example": 0.002322504064068198,
+          "Z2_example": 10,
+          "M_example": 0.001043809891981347,
+          "M0_example": 1147681113,
+          "n_shift_example": 9,
+          "M_range": [
+            0.001043809891981347,
+            0.001043809891981347
+          ],
+          "eq7_expanded_equals_direct": true,
+          "acc_fits_int32": true,
+          "acc_abs_max": 88002,
+          "acc_abs_max_frac_of_int32": 4.097912462473806e-05,
+          "intonly_vs_pytorch_exact_frac": 0.9996662139892578,
+          "intonly_vs_pytorch_max_lsb": 1,
+          "intonly_vs_pytorch_hist_lsb": {
+            "0": 524113,
+            "1": 175
+          },
+          "floatreq_vs_pytorch_exact_frac": 1.0,
+          "floatreq_vs_pytorch_max_lsb": 0,
+          "intonly_vs_floatreq_exact_frac": 0.9996662139892578,
+          "y_pytorch_saturated_frac": 0.5533714294433594
+        },
+        "fc": {
+          "type": "Linear",
+          "fused_relu": false,
+          "weight_granularity": "per-tensor",
+          "in_features": 512,
+          "out_features": 10,
+          "n_outputs": 80,
+          "S1": 55.602325439453125,
+          "Z1": 0,
+          "S3": 146.8125,
+          "Z3": 69,
+          "S2_example": 0.0012024356983602047,
+          "Z2_example": 2,
+          "M_example": 0.00045539869575301963,
+          "M0_example": 2002864645,
+          "n_shift_example": 11,
+          "M_range": [
+            0.00045539869575301963,
+            0.00045539869575301963
+          ],
+          "eq7_expanded_equals_direct": true,
+          "acc_fits_int32": true,
+          "acc_abs_max": 103472,
+          "acc_abs_max_frac_of_int32": 4.818290474274331e-05,
+          "intonly_vs_pytorch_exact_frac": 1.0,
+          "intonly_vs_pytorch_max_lsb": 0,
+          "intonly_vs_pytorch_hist_lsb": {
+            "0": 80
+          },
+          "floatreq_vs_pytorch_exact_frac": 1.0,
+          "floatreq_vs_pytorch_max_lsb": 0,
+          "intonly_vs_floatreq_exact_frac": 1.0,
+          "y_pytorch_saturated_frac": 0.0
+        }
+      },
+      "perchannel": {
+        "layer1.0.conv1": {
+          "type": "ConvReLU2d",
+          "fused_relu": true,
+          "weight_granularity": "per-channel",
+          "in_channels": 64,
+          "out_channels": 64,
+          "kernel": [
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1
+          ],
+          "groups": 1,
+          "n_outputs": 524288,
+          "S1": 0.04209888353943825,
+          "Z1": 0,
+          "S3": 0.0757107064127922,
+          "Z3": 0,
+          "S2_example": 0.0010778657160699368,
+          "Z2_example": 0,
+          "M_example": 0.0005993464518026808,
+          "M0_example": 1317976786,
+          "n_shift_example": 10,
+          "M_range": [
+            0.0003273902925012247,
+            0.0013927220473365488
+          ],
+          "eq7_expanded_equals_direct": true,
+          "acc_fits_int32": true,
+          "acc_abs_max": 211494,
+          "acc_abs_max_frac_of_int32": 9.848456834372346e-05,
+          "intonly_vs_pytorch_exact_frac": 0.9997901916503906,
+          "intonly_vs_pytorch_max_lsb": 1,
+          "intonly_vs_pytorch_hist_lsb": {
+            "0": 524178,
+            "1": 110
+          },
+          "floatreq_vs_pytorch_exact_frac": 1.0,
+          "floatreq_vs_pytorch_max_lsb": 0,
+          "intonly_vs_floatreq_exact_frac": 0.9997901916503906,
+          "y_pytorch_saturated_frac": 0.5498905181884766
+        },
+        "fc": {
+          "type": "Linear",
+          "fused_relu": false,
+          "weight_granularity": "per-channel",
+          "in_features": 512,
+          "out_features": 10,
+          "n_outputs": 80,
+          "S1": 46.751564025878906,
+          "Z1": 0,
+          "S3": 146.74081420898438,
+          "Z3": 69,
+          "S2_example": 0.0009442075388506055,
+          "Z2_example": 0,
+          "M_example": 0.00030082413978856684,
+          "M0_example": 1323038558,
+          "n_shift_example": 11,
+          "M_range": [
+            0.000247456706354889,
+            0.0003915582493797472
+          ],
+          "eq7_expanded_equals_direct": true,
+          "acc_fits_int32": true,
+          "acc_abs_max": 145026,
+          "acc_abs_max_frac_of_int32": 6.75329938845397e-05,
+          "intonly_vs_pytorch_exact_frac": 1.0,
+          "intonly_vs_pytorch_max_lsb": 0,
+          "intonly_vs_pytorch_hist_lsb": {
+            "0": 80
+          },
+          "floatreq_vs_pytorch_exact_frac": 1.0,
+          "floatreq_vs_pytorch_max_lsb": 0,
+          "intonly_vs_floatreq_exact_frac": 1.0,
+          "y_pytorch_saturated_frac": 0.0
+        }
+      }
+    },
+    "smoke": true
+  },
+  "headline": {
+    "arch": "resnet18",
+    "scheme": "pertensor",
+    "layer": "layer1.0.conv1",
+    "type": "ConvReLU2d",
+    "M_real": 0.001043809891981347,
+    "M0": 1147681113,
+    "n_shift": 9,
+    "exact_match_frac": 0.9996662139892578,
+    "float_requant_exact_frac": 1.0,
+    "max_lsb_diff": 1,
+    "num_outputs": 524288,
+    "eq7_expanded_equals_direct": true
+  },
+  "mobilenet_v2": {
+    "arch": "mobilenet_v2",
+    "engine": "x86",
+    "n_images": 8,
+    "schemes": {
+      "pertensor": {
+        "features.1.conv.0.0": {
+          "type": "ConvReLU2d",
+          "fused_relu": true,
+          "weight_granularity": "per-tensor",
+          "in_channels": 32,
+          "out_channels": 32,
+          "kernel": [
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1
+          ],
+          "groups": 32,
+          "n_outputs": 262144,
+          "S1": 0.038281623274087906,
+          "Z1": 0,
+          "S3": 0.10192824900150299,
+          "Z3": 0,
+          "S2_example": 0.010162858292460442,
+          "Z2_example": -25,
+          "M_example": 0.00381690764190577,
+          "M0_example": 2098367167,
+          "n_shift_example": 8,
+          "M_range": [
+            0.00381690764190577,
+            0.00381690764190577
+          ],
+          "eq7_expanded_equals_direct": true,
+          "acc_fits_int32": true,
+          "acc_abs_max": 34105,
+          "acc_abs_max_frac_of_int32": 1.588137821102579e-05,
+          "intonly_vs_pytorch_exact_frac": 0.9994850158691406,
+          "intonly_vs_pytorch_max_lsb": 1,
+          "intonly_vs_pytorch_hist_lsb": {
+            "0": 262009,
+            "1": 135
+          },
+          "floatreq_vs_pytorch_exact_frac": 1.0,
+          "floatreq_vs_pytorch_max_lsb": 0,
+          "intonly_vs_floatreq_exact_frac": 0.9994850158691406,
+          "y_pytorch_saturated_frac": 0.5559921264648438
+        },
+        "features.2.conv.1.0": {
+          "type": "ConvReLU2d",
+          "fused_relu": true,
+          "weight_granularity": "per-tensor",
+          "in_channels": 96,
+          "out_channels": 96,
+          "kernel": [
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1
+          ],
+          "groups": 96,
+          "n_outputs": 786432,
+          "S1": 0.107338547706604,
+          "Z1": 0,
+          "S3": 0.2389698624610901,
+          "Z3": 0,
+          "S2_example": 0.013562357984483242,
+          "Z2_example": -28,
+          "M_example": 0.006091830135143208,
+          "M0_example": 1674509517,
+          "n_shift_example": 7,
+          "M_range": [
+            0.006091830135143208,
+            0.006091830135143208
+          ],
+          "eq7_expanded_equals_direct": true,
+          "acc_fits_int32": true,
+          "acc_abs_max": 20793,
+          "acc_abs_max_frac_of_int32": 9.682495151498586e-06,
+          "intonly_vs_pytorch_exact_frac": 0.9988695780436198,
+          "intonly_vs_pytorch_max_lsb": 1,
+          "intonly_vs_pytorch_hist_lsb": {
+            "0": 785543,
+            "1": 889
+          },
+          "floatreq_vs_pytorch_exact_frac": 1.0,
+          "floatreq_vs_pytorch_max_lsb": 0,
+          "intonly_vs_floatreq_exact_frac": 0.9988695780436198,
+          "y_pytorch_saturated_frac": 0.557745615641276
+        },
+        "classifier.1": {
+          "type": "Linear",
+          "fused_relu": false,
+          "weight_granularity": "per-tensor",
+          "in_features": 1280,
+          "out_features": 10,
+          "n_outputs": 80,
+          "S1": 0.8518996834754944,
+          "Z1": 0,
+          "S3": 1.1867116689682007,
+          "Z3": 86,
+          "S2_example": 0.0008174405083991587,
+          "Z2_example": 0,
+          "M_example": 0.0005868125582440453,
+          "M0_example": 1290414462,
+          "n_shift_example": 10,
+          "M_range": [
+            0.0005868125582440453,
+            0.0005868125582440453
+          ],
+          "eq7_expanded_equals_direct": true,
+          "acc_fits_int32": true,
+          "acc_abs_max": 126075,
+          "acc_abs_max_frac_of_int32": 5.8708246824661385e-05,
+          "intonly_vs_pytorch_exact_frac": 1.0,
+          "intonly_vs_pytorch_max_lsb": 0,
+          "intonly_vs_pytorch_hist_lsb": {
+            "0": 80
+          },
+          "floatreq_vs_pytorch_exact_frac": 1.0,
+          "floatreq_vs_pytorch_max_lsb": 0,
+          "intonly_vs_floatreq_exact_frac": 1.0,
+          "y_pytorch_saturated_frac": 0.0
+        }
+      },
+      "perchannel": {
+        "features.1.conv.0.0": {
+          "type": "ConvReLU2d",
+          "fused_relu": true,
+          "weight_granularity": "per-channel",
+          "in_channels": 32,
+          "out_channels": 32,
+          "kernel": [
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1
+          ],
+          "groups": 32,
+          "n_outputs": 262144,
+          "S1": 0.035047873854637146,
+          "Z1": 0,
+          "S3": 0.0804775282740593,
+          "Z3": 0,
+          "S2_example": 0.004408564418554306,
+          "Z2_example": 0,
+          "M_example": 0.0019199248900309141,
+          "M0_example": 2110979741,
+          "n_shift_example": 9,
+          "M_range": [
+            0.001139203895990043,
+            0.005268751261384253
+          ],
+          "eq7_expanded_equals_direct": true,
+          "acc_fits_int32": true,
+          "acc_abs_max": 52743,
+          "acc_abs_max_frac_of_int32": 2.4560373287908907e-05,
+          "intonly_vs_pytorch_exact_frac": 0.9994010925292969,
+          "intonly_vs_pytorch_max_lsb": 1,
+          "intonly_vs_pytorch_hist_lsb": {
+            "0": 261987,
+            "1": 157
+          },
+          "floatreq_vs_pytorch_exact_frac": 1.0,
+          "floatreq_vs_pytorch_max_lsb": 0,
+          "intonly_vs_floatreq_exact_frac": 0.9994010925292969,
+          "y_pytorch_saturated_frac": 0.5539588928222656
+        },
+        "features.2.conv.1.0": {
+          "type": "ConvReLU2d",
+          "fused_relu": true,
+          "weight_granularity": "per-channel",
+          "in_channels": 96,
+          "out_channels": 96,
+          "kernel": [
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1
+          ],
+          "groups": 96,
+          "n_outputs": 786432,
+          "S1": 0.09617491811513901,
+          "Z1": 0,
+          "S3": 0.2016308307647705,
+          "Z3": 0,
+          "S2_example": 0.004479803144931793,
+          "Z2_example": 0,
+          "M_example": 0.0021367997096554928,
+          "M0_example": 1174718063,
+          "n_shift_example": 8,
+          "M_range": [
+            0.0011652565699783182,
+            0.007845297863093306
+          ],
+          "eq7_expanded_equals_direct": true,
+          "acc_fits_int32": true,
+          "acc_abs_max": 74029,
+          "acc_abs_max_frac_of_int32": 3.447243945415711e-05,
+          "intonly_vs_pytorch_exact_frac": 0.9992713928222656,
+          "intonly_vs_pytorch_max_lsb": 1,
+          "intonly_vs_pytorch_hist_lsb": {
+            "0": 785859,
+            "1": 573
+          },
+          "floatreq_vs_pytorch_exact_frac": 0.9999987284342448,
+          "floatreq_vs_pytorch_max_lsb": 1,
+          "intonly_vs_floatreq_exact_frac": 0.9992701212565104,
+          "y_pytorch_saturated_frac": 0.5539957682291666
+        },
+        "classifier.1": {
+          "type": "Linear",
+          "fused_relu": false,
+          "weight_granularity": "per-channel",
+          "in_features": 1280,
+          "out_features": 10,
+          "n_outputs": 80,
+          "S1": 0.5619709491729736,
+          "Z1": 0,
+          "S3": 1.185552716255188,
+          "Z3": 86,
+          "S2_example": 0.0007555878255516291,
+          "Z2_example": 0,
+          "M_example": 0.0003581607141435572,
+          "M0_example": 1575207479,
+          "n_shift_example": 11,
+          "M_range": [
+            0.00024266534114543155,
+            0.0003881598917957018
+          ],
+          "eq7_expanded_equals_direct": true,
+          "acc_fits_int32": true,
+          "acc_abs_max": 184579,
+          "acc_abs_max_frac_of_int32": 8.59512947899994e-05,
+          "intonly_vs_pytorch_exact_frac": 1.0,
+          "intonly_vs_pytorch_max_lsb": 0,
+          "intonly_vs_pytorch_hist_lsb": {
+            "0": 80
+          },
+          "floatreq_vs_pytorch_exact_frac": 1.0,
+          "floatreq_vs_pytorch_max_lsb": 0,
+          "intonly_vs_floatreq_exact_frac": 1.0,
+          "y_pytorch_saturated_frac": 0.0
+        }
+      }
+    },
+    "smoke": true
+  }
+}

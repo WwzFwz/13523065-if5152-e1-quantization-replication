@@ -1,0 +1,40 @@
+{
+  "arch": "resnet18",
+  "engine": "x86",
+  "eval_split": "val",
+  "eval_desc": "val[64:1024] (960 images; disjoint from every calibration set, which are val[0:k*32])",
+  "n_eval": 960,
+  "calib_batch_size": 32,
+  "fp32_top1": 9.583333134651184,
+  "results": {
+    "perchannel": [
+      {
+        "calib_batches": 1,
+        "calib_images": 32,
+        "top1": 9.583333134651184,
+        "calib_time_s": 0.34636119997594506
+      },
+      {
+        "calib_batches": 2,
+        "calib_images": 64,
+        "top1": 9.687499701976776,
+        "calib_time_s": 0.5778938999865204
+      }
+    ],
+    "pertensor": [
+      {
+        "calib_batches": 1,
+        "calib_images": 32,
+        "top1": 9.687499701976776,
+        "calib_time_s": 0.21640340000158176
+      },
+      {
+        "calib_batches": 2,
+        "calib_images": 64,
+        "top1": 9.791667014360428,
+        "calib_time_s": 0.3724772999994457
+      }
+    ]
+  },
+  "smoke": true
+}

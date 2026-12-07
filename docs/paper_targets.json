@@ -1,0 +1,143 @@
+{
+  "_meta": {
+    "paper": "Jacob et al., Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference, CVPR 2018, arXiv:1712.05877v1",
+    "source": "ar5iv HTML rendering, read 2026-12-06",
+    "units": "accuracy/precision/recall in percent; latency in ms; null = cell empty ('-') in paper",
+    "note": "All numbers copied from paper tables. Figures 1.1, 4.1, 4.2, 4.3 are plots without readable numeric values. 'derived_*' fields are computed by us, not reported by the paper."
+  },
+  "table_4_1_resnet_imagenet": {
+    "caption": "ResNet on ImageNet: Floating-point vs quantized network accuracy for various network depths.",
+    "metric": "accuracy (top-1 not stated explicitly)",
+    "rows": [
+      {"depth": 50, "float_acc": 76.4, "int8_acc": 74.9, "derived_drop_pp": 1.5},
+      {"depth": 100, "float_acc": 78.0, "int8_acc": 76.6, "derived_drop_pp": 1.4},
+      {"depth": 150, "float_acc": 78.8, "int8_acc": 76.7, "derived_drop_pp": 2.1}
+    ],
+    "text_claim": "within 2% of their floating-point counterparts",
+    "setup_appendix_D1": {
+      "input": "resize shorter side 256, center crop 224x224, per-channel mean subtraction",
+      "optimizer": "momentum", "momentum": 0.9, "batch_size": 32,
+      "lr_init": 1e-5, "lr_schedule": "staircase x0.1 every 30 epochs",
+      "quant_delay_steps": 500000, "async_workers": 50, "epochs": "until validation plateau, normally ~100",
+      "unreported": ["weight_decay", "from_scratch_vs_finetune", "resnet_variant", "num_runs", "training_hardware", "latency"]
+    }
+  },
+  "table_4_2_resnet_schemes": {
+    "metric": "accuracy",
+    "rows": [
+      {"scheme": "BWN", "weight_bits": 1, "act_bits": "float32", "acc": 68.7},
+      {"scheme": "TWN", "weight_bits": 2, "act_bits": "float32", "acc": 72.5},
+      {"scheme": "INQ", "weight_bits": 5, "act_bits": "float32", "acc": 74.8},
+      {"scheme": "FGQ", "weight_bits": 2, "act_bits": 8, "acc": 70.8},
+      {"scheme": "Ours", "weight_bits": 8, "act_bits": 8, "acc": 74.9}
+    ],
+    "note": "No post-training quantization baseline in this table or anywhere in the paper."
+  },
+  "table_4_3_inception_v3_imagenet": {
+    "caption": "Inception v3 on ImageNet: Accuracy and recall 5 comparison of floating point and quantized models.",
+    "rows": [
+      {"act": "ReLU6", "type": "float", "acc_mean": 78.4, "acc_std": 0.1, "recall5_mean": 94.1, "recall5_std": 0.1},
+      {"act": "ReLU6", "type": "8bit", "acc_mean": 75.4, "acc_std": 0.1, "recall5_mean": 92.5, "recall5_std": 0.1},
+      {"act": "ReLU6", "type": "7bit", "acc_mean": 75.0, "acc_std": 0.3, "recall5_mean": 92.4, "recall5_std": 0.2},
+      {"act": "ReLU", "type": "float", "acc_mean": 78.3, "acc_std": 0.1, "recall5_mean": 94.2, "recall5_std": 0.1},
+      {"act": "ReLU", "type": "8bit", "acc_mean": 74.2, "acc_std": 0.2, "recall5_mean": 92.2, "recall5_std": 0.1},
+      {"act": "ReLU", "type": "7bit", "acc_mean": 73.7, "acc_std": 0.3, "recall5_mean": 92.0, "recall5_std": 0.1}
+    ],
+    "setup_appendix_D2": {
+      "input": "ImageNet 2012, 299x299, random crop, horizontal flip, color distortion",
+      "optimizer": "RMSProp", "momentum": 0.9, "decay": 0.9, "epsilon": 1.0,
+      "lr_init": 0.045, "lr_schedule": "exponential stepwise x0.94 every 2 epochs",
+      "batch_size": 32, "async_workers": 50, "steps": "~10 million", "param_ema_decay": 0.9999,
+      "unreported": ["quant_delay_steps", "num_runs_for_std", "weight_decay", "init", "training_hardware"]
+    }
+  },
+  "figure_1_1c_mobilenet_imagenet_sd835_little": {"values": "[tidak terbaca] (plot)", "text_claim": "accuracy gap ~10% at 33 ms (30 fps) on Snapdragon 835 LITTLE"},
+  "figure_4_1_mobilenet_imagenet_sd835_big": {"values": "[tidak terbaca] (plot)"},
+  "figure_4_2_mobilenet_imagenet_sd821": {"values": "[tidak terbaca] (plot)", "text_claim": "smaller latency reduction because float is better optimized on Snapdragon 821"},
+  "figure_4_3_face_attributes_sd821": {"values": "[tidak terbaca] (plot)"},
+  "table_4_4_coco_ssd_mobilenet": {
+    "hardware": "Qualcomm Snapdragon 835, single thread, big and LITTLE cores",
+    "input": "320x320",
+    "rows": [
+      {"dm": 1.0, "type": "float", "mAP": 22.1, "little_ms": 778, "big_ms": 370},
+      {"dm": 1.0, "type": "8bit", "mAP": 21.7, "little_ms": 687, "big_ms": 272},
+      {"dm": 0.5, "type": "float", "mAP": 16.7, "little_ms": 270, "big_ms": 121},
+      {"dm": 0.5, "type": "8bit", "mAP": 16.6, "little_ms": 146, "big_ms": 61}
+    ],
+    "derived_speedup_float_over_int8": {"dm1.0_little": 1.13, "dm1.0_big": 1.36, "dm0.5_little": 1.85, "dm0.5_big": 1.98},
+    "text_claim": "up to a 50% reduction in running time, minimal loss in accuracy (-1.8% relative)",
+    "setup_appendix_D3": {
+      "optimizer": "RMSprop", "batch_size": 32, "lr_init": 4e-3, "lr_schedule": "staircase x0.1 every 100 epochs",
+      "quant_delay_steps": 500000, "async_workers": 20, "steps": "~6 million", "input_norm": "[-1, 1]",
+      "unreported": ["weight_decay", "backbone_init", "num_runs"]
+    }
+  },
+  "table_4_5_face_detection_accuracy": {
+    "metric": "precision/recall averaged over IoU thresholds 0.5:0.95",
+    "rows": [
+      {"dm": 1.0, "type": "float", "precision": 68, "recall": 76},
+      {"dm": 1.0, "type": "8bit", "precision": 66, "recall": 75},
+      {"dm": 0.5, "type": "float", "precision": 65, "recall": 70},
+      {"dm": 0.5, "type": "8bit", "precision": 62, "recall": 70},
+      {"dm": 0.25, "type": "float", "precision": 56, "recall": 64},
+      {"dm": 0.25, "type": "8bit", "precision": 54, "recall": 63}
+    ]
+  },
+  "table_4_6_face_detection_latency": {
+    "hardware": "Qualcomm Snapdragon 835",
+    "unit": "not stated in caption (consistent with ms)",
+    "rows": [
+      {"dm": 1.0, "type": "float", "little_1": 711, "little_2": null, "little_4": null, "big_1": 337, "big_2": null, "big_4": null},
+      {"dm": 1.0, "type": "8bit", "little_1": 372, "little_2": 238, "little_4": 167, "big_1": 154, "big_2": 100, "big_4": 69},
+      {"dm": 0.5, "type": "float", "little_1": 233, "little_2": null, "little_4": null, "big_1": 106, "big_2": null, "big_4": null},
+      {"dm": 0.5, "type": "8bit", "little_1": 134, "little_2": 96, "little_4": 74, "big_1": 56, "big_2": 40, "big_4": 30},
+      {"dm": 0.25, "type": "float", "little_1": 100, "little_2": null, "little_4": null, "big_1": 44, "big_2": null, "big_4": null},
+      {"dm": 0.25, "type": "8bit", "little_1": 67, "little_2": 52, "little_4": 43, "big_1": 28, "big_2": 22, "big_4": 18}
+    ],
+    "derived_speedup_1core_float_over_int8": {
+      "dm1.0_little": 1.91, "dm1.0_big": 2.19, "dm0.5_little": 1.74, "dm0.5_big": 1.89, "dm0.25_little": 1.49, "dm0.25_big": 1.57
+    },
+    "setup_appendix_D4": {
+      "input": "320x320, random 1:1 crop, hflip 0.5, RGB in [-1,1]", "optimizer": "RMSprop", "batch_size": 32,
+      "lr_init": 4e-3, "lr_schedule": "x0.1 every 100 epochs", "quant_delay_steps": 500000, "async_workers": 20, "steps": "~3 million",
+      "unreported": ["dataset_name", "weight_decay", "init"]
+    }
+  },
+  "table_4_7_face_attributes_relative_avg_category_precision": {
+    "rows_weight_bits_cols_act_bits": [8, 7, 6, 5, 4],
+    "values": {
+      "w8": [-0.9, -0.3, -0.4, -1.3, -3.5],
+      "w7": [-1.3, -0.5, -1.2, -1.0, -2.6],
+      "w6": [-1.1, -1.2, -1.6, -1.6, -3.1],
+      "w5": [-3.1, -3.7, -3.4, -3.4, -4.8],
+      "w4": [-11.4, -13.6, -10.8, -13.1, -14.0]
+    }
+  },
+  "table_4_8_face_attributes_age_precision_5yr": {
+    "rows_weight_bits_cols_act_bits": [8, 7, 6, 5, 4],
+    "values": {
+      "w8": [-1.3, -1.6, -3.2, -6.0, -9.8],
+      "w7": [-1.8, -1.2, -4.6, -7.0, -9.9],
+      "w6": [-2.1, -4.9, -2.6, -7.3, -9.6],
+      "w5": [-3.1, -6.1, -7.8, -4.4, -10.0],
+      "w4": [-10.6, -20.8, -17.9, -19.0, -19.5]
+    },
+    "setup_appendix_D4_face_attributes": {
+      "input": "128x128", "optimizer": "Adagrad", "batch_size": 32, "lr": 0.1, "lr_schedule": "constant",
+      "async_workers": 12, "steps": "20 million",
+      "unreported": ["quant_delay_steps", "dataset", "weight_decay"]
+    }
+  },
+  "inference_libraries": {"int8": "gemmlowp", "float32": "Eigen"},
+  "quantization_scheme": {
+    "granularity": "one (S, Z) per weights array and per activations array (per-tensor)",
+    "dtype_weights_activations": "uint8 (asymmetric affine); weights tweaked so int8 values in [-127, 127]",
+    "accumulator": "int32",
+    "bias": {"dtype": "int32", "scale": "S1*S2", "zero_point": 0},
+    "multiplier": "M = S1*S2/S3 = 2^-n * M0, M0 in [0.5, 1), stored as int32 ~ 2^31*M0",
+    "levels_8bit": 256,
+    "activation_range": "EMA of observed min/max, smoothing close to 1",
+    "weight_range": "min/max of weights",
+    "activation_quant_delay_general": "50 thousand to 2 million steps"
+  }
+}

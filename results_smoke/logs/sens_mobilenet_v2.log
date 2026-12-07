@@ -1,0 +1,29 @@
+================================================================================
+[sensitivity] mobilenet_v2
+  arch=mobilenet_v2  seed=42  device=cuda  smoke=True  results_dir=C:\Users\ASUS\comvis\final-project-2\results_smoke  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke
+================================================================================
+53 quantizable layers; FP32 acc on val subset (256 img) = 9.77%
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\observer.py:229: UserWarning: Please use quant_min and quant_max to specify the range for observers.                     reduce_range will be deprecated in a future release of PyTorch.
+  warnings.warn(
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\utils.py:408: UserWarning: must run observer before calling calculate_qparams. Returning default values.
+  warnings.warn(
+[pertensor] all-INT8 acc 10.94% (FP32 9.77%)
+   0 features.0.0                 conv      actSQNR  40.32 dB  wSQNR pt/pc  42.65/ 46.31  keep-FP32 acc 10.94% (+0.00)
+   1 features.1.conv.0.0          depthwise actSQNR  35.38 dB  wSQNR pt/pc  42.93/ 46.39  keep-FP32 acc 10.55% (-0.39)
+   2 features.1.conv.1            pointwise actSQNR  31.17 dB  wSQNR pt/pc  40.93/ 44.14  keep-FP32 acc 10.55% (-0.39)
+   3 features.2.conv.0.0          pointwise actSQNR  31.79 dB  wSQNR pt/pc  41.42/ 45.93  keep-FP32 acc 10.16% (-0.78)
+   4 features.2.conv.1.0          depthwise actSQNR  30.91 dB  wSQNR pt/pc  40.62/ 46.50  keep-FP32 acc 10.94% (+0.00)
+   5 features.2.conv.2            pointwise actSQNR  28.99 dB  wSQNR pt/pc  39.70/ 44.05  keep-FP32 acc 11.33% (+0.39)
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\observer.py:229: UserWarning: Please use quant_min and quant_max to specify the range for observers.                     reduce_range will be deprecated in a future release of PyTorch.
+  warnings.warn(
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\observer.py:1318: UserWarning: must run observer before calling calculate_qparams.                                    Returning default scale and zero point 
+  warnings.warn(
+[perchannel] all-INT8 acc 11.33% (FP32 9.77%)
+   0 features.0.0                 conv      actSQNR  41.13 dB  wSQNR pt/pc  42.65/ 46.31  keep-FP32 acc 11.72% (+0.39)
+   1 features.1.conv.0.0          depthwise actSQNR  37.36 dB  wSQNR pt/pc  42.93/ 46.39  keep-FP32 acc 10.94% (-0.39)
+   2 features.1.conv.1            pointwise actSQNR  32.15 dB  wSQNR pt/pc  40.93/ 44.14  keep-FP32 acc 12.11% (+0.78)
+   3 features.2.conv.0.0          pointwise actSQNR  32.88 dB  wSQNR pt/pc  41.42/ 45.93  keep-FP32 acc 11.33% (+0.00)
+   4 features.2.conv.1.0          depthwise actSQNR  32.04 dB  wSQNR pt/pc  40.62/ 46.50  keep-FP32 acc 11.33% (+0.00)
+   5 features.2.conv.2            pointwise actSQNR  29.79 dB  wSQNR pt/pc  39.70/ 44.05  keep-FP32 acc 10.94% (-0.39)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\sensitivity_mobilenet_v2.png
+[sensitivity] wrote sensitivity_mobilenet_v2.json / csv

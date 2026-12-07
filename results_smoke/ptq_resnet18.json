@@ -1,0 +1,48 @@
+{
+  "arch": "resnet18",
+  "engine": "x86",
+  "calib_batches": 2,
+  "val_top1_note": "val_top1 uses the full val split, which contains the calibration images (val[0:calib_images]); test_top1 is the headline number",
+  "calib_batch_size": 32,
+  "calib_images": 64,
+  "n_val": 1024,
+  "n_test": 1000,
+  "fp32": {
+    "val_top1": 9.9609375,
+    "test_top1": 8.900000154972076,
+    "state_dict_mb": 44.773438
+  },
+  "schemes": {
+    "perchannel": {
+      "test_top1": 9.099999815225601,
+      "val_top1": 9.9609375,
+      "drop_vs_fp32": -0.19999966025352478,
+      "calib_time_s": 0.7582316000189167,
+      "test_eval_time_s": 2.049799599975813,
+      "state_dict_mb": 11.30517,
+      "checkpoint": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\resnet18_ptq_perchannel_int8.pth",
+      "qconfig": null
+    },
+    "pertensor": {
+      "test_top1": 9.200000017881393,
+      "val_top1": 10.05859375,
+      "drop_vs_fp32": -0.299999862909317,
+      "calib_time_s": 0.36500119999982417,
+      "test_eval_time_s": 2.041428399999859,
+      "state_dict_mb": 11.217382,
+      "checkpoint": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\resnet18_ptq_pertensor_int8.pth",
+      "qconfig": null
+    },
+    "pertensor_hist": {
+      "test_top1": 9.000000357627869,
+      "val_top1": 9.9609375,
+      "drop_vs_fp32": -0.10000020265579224,
+      "calib_time_s": 0.5672696999972686,
+      "test_eval_time_s": 2.0637120000028517,
+      "state_dict_mb": 11.217382,
+      "checkpoint": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\resnet18_ptq_pertensor_hist_int8.pth",
+      "qconfig": null
+    }
+  },
+  "smoke": true
+}

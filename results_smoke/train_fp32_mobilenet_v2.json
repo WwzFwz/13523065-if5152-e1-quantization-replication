@@ -1,0 +1,46 @@
+{
+  "arch": "mobilenet_v2",
+  "params": 2236682,
+  "epochs": 1,
+  "best_epoch": 1,
+  "best_val_acc": 12.5,
+  "test_acc_fp32_cpu": 11.400000005960464,
+  "train_time_s": 16.972330399992643,
+  "mean_epoch_time_s": 16.615260099992156,
+  "mean_step_time_ms": 519.2268781247549,
+  "steps_per_epoch": 32,
+  "peak_gpu_mem_allocated_mb": 912.71826171875,
+  "peak_gpu_mem_reserved_mb": 1710.0,
+  "max_memory_allocated_gb": 0.8913264274597168,
+  "epoch_time_note": "epoch_time_s = wall time of the training loop incl. data loading, excl. validation",
+  "n_train": 4096,
+  "n_val": 1024,
+  "n_test": 1000,
+  "hparams": {
+    "batch_size": 128,
+    "lr": 0.1,
+    "momentum": 0.9,
+    "wd": 0.0005,
+    "warmup_epochs": 1.0,
+    "label_smoothing": 0.0,
+    "seed": 42,
+    "num_workers": 2
+  },
+  "amp": true,
+  "channels_last": false,
+  "device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "checkpoint": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\mobilenet_v2_fp32.pth",
+  "log": [
+    {
+      "epoch": 1,
+      "lr": 0.1,
+      "train_loss": 2.6845566108822823,
+      "train_acc": 13.57421875,
+      "val_acc": 12.5,
+      "epoch_time_s": 16.615260099992156,
+      "step_time_ms": 519.2268781247549,
+      "steps": 32
+    }
+  ],
+  "smoke": true
+}

@@ -1,0 +1,102 @@
+{
+  "resnet18": {
+    "train": {
+      "seconds": 35.1,
+      "returncode": 0,
+      "smoke": true,
+      "finished": "2026-12-07T20:07:21"
+    },
+    "ptq": {
+      "seconds": 52.2,
+      "returncode": 0,
+      "smoke": true,
+      "finished": "2026-12-08T05:22:09"
+    },
+    "qat_perchannel": {
+      "seconds": 74.7,
+      "returncode": 0,
+      "smoke": true,
+      "finished": "2026-12-08T05:23:24"
+    },
+    "qat_pertensor": {
+      "seconds": 66.6,
+      "returncode": 0,
+      "smoke": true,
+      "finished": "2026-12-08T05:24:31"
+    },
+    "export": {
+      "seconds": 2598.6,
+      "returncode": 0,
+      "smoke": true,
+      "finished": "2026-12-08T06:07:41"
+    },
+    "bench": {
+      "seconds": 69.1,
+      "returncode": 0,
+      "smoke": true,
+      "finished": "2026-12-08T06:08:50"
+    },
+    "sens": {
+      "seconds": 24.0,
+      "returncode": 0,
+      "smoke": true,
+      "finished": "2026-12-07T20:12:54"
+    },
+    "intarith": {
+      "seconds": 15.9,
+      "returncode": 0,
+      "smoke": true,
+      "finished": "2026-12-08T06:09:06"
+    }
+  },
+  "mobilenet_v2": {
+    "train": {
+      "seconds": 30.8,
+      "returncode": 0,
+      "smoke": true,
+      "finished": "2026-12-07T20:13:37"
+    },
+    "ptq": {
+      "seconds": 44.1,
+      "returncode": 0,
+      "smoke": true,
+      "finished": "2026-12-08T06:10:27"
+    },
+    "qat_perchannel": {
+      "seconds": 75.5,
+      "returncode": 0,
+      "smoke": true,
+      "finished": "2026-12-08T06:11:43"
+    },
+    "qat_pertensor": {
+      "seconds": 68.3,
+      "returncode": 0,
+      "smoke": true,
+      "finished": "2026-12-08T06:12:51"
+    },
+    "export": {
+      "seconds": 128.6,
+      "returncode": 0,
+      "smoke": true,
+      "finished": "2026-12-08T06:15:00"
+    },
+    "bench": {
+      "seconds": 58.0,
+      "returncode": 0,
+      "smoke": true,
+      "finished": "2026-12-08T06:15:58"
+    },
+    "sens": {
+      "seconds": 20.0,
+      "returncode": 0,
+      "smoke": true,
+      "finished": "2026-12-07T20:18:25"
+    },
+    "intarith": {
+      "seconds": 18.5,
+      "returncode": 0,
+      "smoke": true,
+      "finished": "2026-12-08T06:16:16"
+    }
+  }
+}

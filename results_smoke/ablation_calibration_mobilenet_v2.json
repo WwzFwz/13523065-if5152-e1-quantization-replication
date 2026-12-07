@@ -1,0 +1,40 @@
+{
+  "arch": "mobilenet_v2",
+  "engine": "x86",
+  "eval_split": "val",
+  "eval_desc": "val[64:1024] (960 images; disjoint from every calibration set, which are val[0:k*32])",
+  "n_eval": 960,
+  "calib_batch_size": 32,
+  "fp32_top1": 12.187500298023224,
+  "results": {
+    "perchannel": [
+      {
+        "calib_batches": 1,
+        "calib_images": 32,
+        "top1": 11.874999850988388,
+        "calib_time_s": 0.6215646000055131
+      },
+      {
+        "calib_batches": 2,
+        "calib_images": 64,
+        "top1": 11.97916641831398,
+        "calib_time_s": 1.1227731000108179
+      }
+    ],
+    "pertensor": [
+      {
+        "calib_batches": 1,
+        "calib_images": 32,
+        "top1": 11.770833283662796,
+        "calib_time_s": 0.4363319000112824
+      },
+      {
+        "calib_batches": 2,
+        "calib_images": 64,
+        "top1": 12.083332985639572,
+        "calib_time_s": 0.35541389998979867
+      }
+    ]
+  },
+  "smoke": true
+}

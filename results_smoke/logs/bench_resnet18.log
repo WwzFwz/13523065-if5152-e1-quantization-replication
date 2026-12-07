@@ -1,0 +1,49 @@
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\benchmark.py --arch resnet18 --seed 42 --act relu --smoke
+
+================================================================================
+[benchmark] resnet18
+  arch=resnet18  seed=42  device=cuda  smoke=True  results_dir=C:\Users\ASUS\comvis\final-project-2\results_smoke  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke
+================================================================================
+  ort  fp32                         t=1 b1 median 13.167 ms | b32 87 img/s
+  ort  fp32                         t=4 b1 median 4.810 ms | b32 196 img/s
+  ort  ptq_ort_perchannel           t=1 b1 median 7.772 ms | b32 197 img/s
+  ort  ptq_ort_perchannel           t=4 b1 median 2.718 ms | b32 408 img/s
+  ort  ptq_ort_pertensor            t=1 b1 median 5.786 ms | b32 167 img/s
+  ort  ptq_ort_pertensor            t=4 b1 median 2.473 ms | b32 414 img/s
+  ort  ptq_ort_perchannel_rr        t=1 b1 median 7.478 ms | b32 167 img/s
+  ort  ptq_ort_perchannel_rr        t=4 b1 median 2.881 ms | b32 418 img/s
+  ort  ptq_torch_perchannel         t=1 b1 median 6.340 ms | b32 179 img/s
+  ort  ptq_torch_perchannel         t=4 b1 median 2.668 ms | b32 407 img/s
+  ort  ptq_torch_pertensor          t=1 b1 median 6.297 ms | b32 169 img/s
+  ort  ptq_torch_pertensor          t=4 b1 median 3.004 ms | b32 316 img/s
+  ort  qat_torch_perchannel         t=1 b1 median 5.712 ms | b32 174 img/s
+  ort  qat_torch_perchannel         t=4 b1 median 2.653 ms | b32 393 img/s
+  ort  qat_fakequant_perchannel     t=1 b1 median 18.184 ms | b32 69 img/s
+  ort  qat_fakequant_perchannel     t=4 b1 median 13.885 ms | b32 120 img/s
+  ort  qat_ort_static_perchannel    t=1 b1 median 5.641 ms | b32 191 img/s
+  ort  qat_ort_static_perchannel    t=4 b1 median 2.803 ms | b32 384 img/s
+  ort  qat_torch_pertensor          t=1 b1 median 6.410 ms | b32 144 img/s
+  ort  qat_torch_pertensor          t=4 b1 median 2.605 ms | b32 309 img/s
+  ort  qat_fakequant_pertensor      t=1 b1 median 17.789 ms | b32 70 img/s
+  ort  qat_fakequant_pertensor      t=4 b1 median 14.433 ms | b32 124 img/s
+  ort  qat_ort_static_pertensor     t=1 b1 median 5.456 ms | b32 168 img/s
+  ort  qat_ort_static_pertensor     t=4 b1 median 3.066 ms | b32 434 img/s
+  torch torch_fp32                  t=1 b1 median 17.854 ms | b32 69 img/s
+  torch torch_fp32                  t=4 b1 median 16.218 ms | b32 148 img/s
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\observer.py:229: UserWarning: Please use quant_min and quant_max to specify the range for observers.                     reduce_range will be deprecated in a future release of PyTorch.
+  warnings.warn(
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\_utils.py:431: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  device=storage.device,
+  torch torch_ptq_perchannel        t=1 b1 median 13.682 ms | b32 159 img/s
+  torch torch_ptq_perchannel        t=4 b1 median 5.779 ms | b32 307 img/s
+  torch torch_qat_perchannel        t=1 b1 median 7.651 ms | b32 158 img/s
+  torch torch_qat_perchannel        t=4 b1 median 6.275 ms | b32 324 img/s
+  torch torch_ptq_pertensor         t=1 b1 median 8.388 ms | b32 161 img/s
+  torch torch_ptq_pertensor         t=4 b1 median 5.292 ms | b32 314 img/s
+  torch torch_qat_pertensor         t=1 b1 median 9.228 ms | b32 160 img/s
+  torch torch_qat_pertensor         t=4 b1 median 6.349 ms | b32 317 img/s
+  cuda fp32 b1 median 3.843 ms | b32 4339 img/s
+  cuda fp16 b1 median 7.917 ms | b32 3361 img/s
+[error-log] C:\Users\ASUS\comvis\final-project-2\results_smoke\errors\resnet18_cuda_int8_probe.txt
+  cuda INT8 probe: returncode 3221225477 crashed=True
+[benchmark] wrote C:\Users\ASUS\comvis\final-project-2\results_smoke\benchmark.json and benchmark.csv

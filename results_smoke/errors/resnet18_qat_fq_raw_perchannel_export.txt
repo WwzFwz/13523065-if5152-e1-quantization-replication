@@ -1,0 +1,29 @@
+# resnet18_qat_fq_raw_perchannel_export
+# time: 2026-12-08T06:06:38
+# python: 3.12.4  torch: 2.6.0+cu124
+
+Naive torch.onnx.export(dynamo=False) of the prepared QAT model (eval mode, CPU, observers disabled, opset 17).
+
+UnsupportedOperatorError: Exporting the operator 'aten::fused_moving_avg_obs_fake_quant' to ONNX opset version 17 is not supported. Please feel free to request support or submit a pull request on PyTorch GitHub: https://github.com/pytorch/pytorch/issues.
+
+Traceback (most recent call last):
+  File "C:\Users\ASUS\comvis\final-project-2\src\export_onnx.py", line 183, in main
+    ou.export_torch(fq_fn(), raw, args.opset)
+  File "C:\Users\ASUS\comvis\final-project-2\src\onnx_utils.py", line 24, in export_torch
+    torch.onnx.export(model, dummy, str(path), export_params=True, opset_version=opset, do_constant_folding=True,
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\onnx\__init__.py", line 383, in export
+    export(
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\onnx\utils.py", line 495, in export
+    _export(
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\onnx\utils.py", line 1428, in _export
+    graph, params_dict, torch_out = _model_to_graph(
+                                    ^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\onnx\utils.py", line 1057, in _model_to_graph
+    graph = _optimize_graph(
+            ^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\onnx\utils.py", line 632, in _optimize_graph
+    graph = _C._jit_pass_onnx(graph, operator_export_type)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\onnx\utils.py", line 1709, in _run_symbolic_function
+    raise errors.UnsupportedOperatorError(
+torch.onnx.errors.UnsupportedOperatorError: Exporting the operator 'aten::fused_moving_avg_obs_fake_quant' to ONNX opset version 17 is not supported. Please feel free to request support or submit a pull request on PyTorch GitHub: https://github.com/pytorch/pytorch/issues.

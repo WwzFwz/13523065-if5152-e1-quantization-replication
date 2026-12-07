@@ -1,0 +1,9 @@
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\train_fp32.py --arch resnet18 --seed 42 --act relu --smoke
+
+================================================================================
+[train_fp32] resnet18
+  arch=resnet18  seed=42  device=cuda  smoke=True  results_dir=C:\Users\ASUS\comvis\final-project-2\results_smoke  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke
+================================================================================
+train=4096 val=1024 test=1000 amp=True
+ep   1/1 loss 3.0375 train 16.50% val 9.96% (best 9.96%) 17.7s
+[train_fp32] best val 9.96% @ep1  test(CPU) 8.90%  total 0.3 min

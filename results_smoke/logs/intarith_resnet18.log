@@ -1,0 +1,15 @@
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\intarith_check.py --arch resnet18 --seed 42 --act relu --smoke
+
+================================================================================
+[intarith_check] resnet18
+  arch=resnet18  seed=42  device=cuda  smoke=True  results_dir=C:\Users\ASUS\comvis\final-project-2\results_smoke  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke
+================================================================================
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\observer.py:229: UserWarning: Please use quant_min and quant_max to specify the range for observers.                     reduce_range will be deprecated in a future release of PyTorch.
+  warnings.warn(
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\_utils.py:410: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  device=storage.device,
+  [pertensor] layer1.0.conv1           ConvReLU2d   eq7 ok=True int-only exact 99.97% (max 1 LSB) | float-requant exact 100.00% | M=1.044e-03 -> M0=1147681113, n=9
+  [pertensor] fc                       Linear       eq7 ok=True int-only exact 100.00% (max 0 LSB) | float-requant exact 100.00% | M=4.554e-04 -> M0=2002864645, n=11
+  [perchannel] layer1.0.conv1           ConvReLU2d   eq7 ok=True int-only exact 99.98% (max 1 LSB) | float-requant exact 100.00% | M=5.993e-04 -> M0=1317976786, n=10
+  [perchannel] fc                       Linear       eq7 ok=True int-only exact 100.00% (max 0 LSB) | float-requant exact 100.00% | M=3.008e-04 -> M0=1323038558, n=11
+[intarith_check] wrote C:\Users\ASUS\comvis\final-project-2\results_smoke\intarith_check.json

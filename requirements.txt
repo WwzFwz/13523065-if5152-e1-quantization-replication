@@ -1,0 +1,12 @@
+# Verified environment (Windows 11, Python 3.12.4). Install PyTorch with the CUDA 12.4 wheels:
+#   pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0+cu124
+torchvision==0.21.0+cu124
+onnx==1.22.0
+onnxruntime==1.27.0
+numpy==2.0.2
+pandas==3.0.1
+matplotlib==3.10.8
+Pillow==11.0.0
+nbformat==5.10.4
+nbconvert==7.17.0
