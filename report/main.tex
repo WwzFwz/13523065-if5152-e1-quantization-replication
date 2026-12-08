@@ -377,7 +377,8 @@ FP32 PyTorch \mbTFPTop\%), dan konversi ke INT8 menambah \mbFqGapMK\pp{} (QAT-pt
 yang dapat berasal dari saturasi kernel (Subbagian~\ref{sec:sat}). Epoch terbaik QAT-mk adalah epoch \mbQATbestMK,
 sebelum BN dibekukan (Gambar~\ref{fig:curves}). Dugaan kami (belum diuji; satu \emph{seed}): \emph{fine-tune} dengan
 aktivasi 8 bit penuh pada MobileNetV2 kurang stabil. Penurunan yang jauh lebih kecil daripada Tabel~4.1 kami duga
-berasal dari tugas yang lebih mudah dan akurasi yang dekat plafon, bukan dari metode yang lebih baik.
+berasal dari tugas yang lebih mudah dan akurasi yang dekat plafon (Subbagian~\ref{sec:abl}), bukan dari metode yang
+lebih baik.
 
 \subsection{Latensi}\label{sec:lat}
 Tabel~\ref{tab:lat} membandingkan rasio latensi; angka absolut ada di Tabel~\ref{tab:ablation} dan
@@ -423,16 +424,15 @@ Warna = skema, bentuk = metode; garis titik = akurasi FP32. Analog dengan Gambar
 (ResNet-18: \rnVerQMKfconv; MobileNetV2: \mbVerQMKfconv). IK95 \emph{speedup}-nya
 \rnOQMKSpLo--\rnOQMKSpHi\x{} (ResNet-18) dan \mbOQMKSpLo--\mbOQMKSpHi\x{} (MobileNetV2), sehingga
 $\mathit{Sp}\ge1{,}13$\x{} dan batas bawah IK95 $>1$ terpenuhi. ResNet-18 berada di ujung atas rentang ARM dan
-MobileNetV2 di ujung bawahnya; selisih antar-arsitektur ini bukan replikasi pola lebar model di Tabel~4.6. Semua varian
+MobileNetV2 di ujung bawahnya, kami duga (belum diprofil) karena lapisan \emph{depthwise} dan peta fitur kecilnya
+memiliki sedikit MAC per byte, sehingga biaya tetap \emph{quantize}/\emph{requantize} relatif besar. Semua varian
 INT8 ORT lebih cepat daripada FP32 (Gambar~\ref{fig:acclat}).
 
-\emph{Speedup} antarvarian INT8 berbeda walaupun histogram operatornya identik. Tiga varian tercepat adalah PTQ-pt ORT,
-PTQ-pc-rr, dan QAT-pc dengan IK95 yang saling tumpang tindih (ResNet-18: \rnOPTSpA\x, \rnOPCRRSpA\x, dan \rnOQPCSpA\x;
-MobileNetV2: \mbOPTSpA\x, \mbOPCRRSpA\x, dan \mbOQPCSpA\x). Model per-tensor yang diekspor dari PyTorch (QAT-mk,
-QAT-pt, dan PTQ-mk) serta PTQ-pc lebih lambat. Satu dugaan: bobot per-tensor hasil PyTorch memiliki \emph{zero-point}
-bukan nol di hampir semua lapisan, sehingga MLAS perlu menghitung suku koreksi
-Pers.~(7)--(8). Dugaan ini tidak menjelaskan PTQ-pc, yang bobotnya simetris dan hanya berbeda dari PTQ-pc-rr pada
-rentang bobot. Efek urutan pengukuran dan suhu juga mungkin berperan; penyebabnya belum diprofil.
+\emph{Speedup} antarvarian INT8 berbeda walaupun histogram operatornya identik. Tercepat adalah PTQ-pt ORT, PTQ-pc-rr,
+dan QAT-pc (ResNet-18: \rnOPTSpA\x, \rnOPCRRSpA\x, \rnOQPCSpA\x; MobileNetV2: \mbOPTSpA\x, \mbOPCRRSpA\x,
+\mbOQPCSpA\x; IK95 tumpang tindih). Varian per-tensor dari PyTorch lebih lambat, mungkin karena \emph{zero-point} bobotnya
+bukan nol sehingga MLAS menghitung suku koreksi Pers.~(7)--(8). Dugaan ini tidak menjelaskan PTQ-pc yang bobotnya
+simetris; penyebabnya belum diprofil.
 
 \subsection{Verifikasi Aritmetika \emph{Integer-Only}}\label{sec:intcheck}
 Makalah hanya memberi derivasi, jadi uji ini verifikasi tambahan. Pada model PTQ ketiga skema, lima lapisan
@@ -455,8 +455,7 @@ Pada tingkat jaringan, selisih akurasi model INT8 QAT-pt terhadap graf tersimula
 \mbMcFqPT), demikian pula pada QAT-pc dan QAT-mk (semua $p\ge$~\rnMcFqPC). \textbf{Vonis H4: tidak terpenuhi secara
 formal.} Kriteria mensyaratkan H4-i dan H4-ii; H4-ii terpenuhi, tetapi H4-i gagal pada 2 dari 15 uji lapisan. Semua
 selisih paling besar 1~LSB dan muat di int32, dan asalnya \emph{requantization} float fbgemm, bukan kesalahan
-derivasi; ambang 99\% pada \iaRowBN{} keluaran memang kasar. Model FP32 ONNX berselisih logit maksimum
-\rnVerFPDiff{} dari PyTorch (kecocokan top-1 \rnVerFPAgree\%).
+derivasi; ambang 99\% pada \iaRowBN{} keluaran memang kasar.
 
 % =====================================================================================================================
 \section{Studi Diagnostik dan Ablasi}
@@ -508,8 +507,12 @@ MobileNetV2 \mbTPTHTop\% ($\Delta$ \mbTPTHDlt\pp).}
 \textbf{Vonis H2a: tidak tereplikasi; H2b tidak dinilai.} H2a dinilai dari PTQ-pt di PyTorch. Penurunan PTQ-pt
 MobileNetV2 hanya \mbTPTDlt\pp, jauh dari ambang $-2{,}1$\pp, dan tidak terbedakan dari FP32 (McNemar
 $p=$~\mbMcTPT), sehingga $G$ tidak bermakna: QAT-pt memulihkan \mbGapPT\pp{} pada MobileNetV2 ($p=$~\mbMcGapPT) dan
-\rnGapPT\pp{} pada ResNet-18. Pada kedua model ini, PTQ 8-bit PyTorch dengan kalibrasi biasa sudah cukup tanpa QAT; di
-ORT hal ini berlaku selama saturasi dihindari (paragraf berikut). H2b tidak dinilai karena H2a tidak lolos.
+\rnGapPT\pp{} pada ResNet-18. Jadi PTQ 8-bit PyTorch sudah cukup tanpa QAT pada kedua model, dan di ORT hal ini
+berlaku selama saturasi dihindari (paragraf berikut). H2b tidak dinilai karena bergantung pada H2a. Kemungkinan
+penyebabnya: (1) makalah tidak menguji PTQ, dan klaim Bagian~3 hanya argumen kualitatif untuk MobileNet di ImageNet;
+(2) CIFAR-10 hanya 10 kelas dan dekat plafon, sehingga margin klasifikasi lebar dan galat kuantisasi jarang mengubah
+prediksi; (3) mekanisme makalah terlihat pada bobot (Subbagian~\ref{sec:gran}), tetapi galatnya terlalu kecil.
+Ketiganya belum diuji terpisah, misalnya pada ImageNet.
 
 Penurunan PTQ terbesar justru muncul di ORT pada PTQ-pc tanpa \emph{reduce-range}: \rnOPCDlt\pp{} pada ResNet-18
 ($p=$~\rnMcOPC) dan \mbOPCDlt\pp{} pada MobileNetV2 ($p=$~\mbMcOPC). Dengan bobot 7 bit (PTQ-pc-rr), penurunan itu
@@ -529,7 +532,7 @@ memakai rata-rata \rnLevConv{} level pada konvolusi biasa. Pada MobileNetV2 angk
 dari 8 level. Per-channel menaikkan SQNR bobot \emph{depthwise} dari \mbWsqDwPT{} dB menjadi \mbWsqDwPC{} dB, dan SQNR
 konvolusi biasa ResNet-18 dari \rnWsqConvPT{} dB menjadi \rnWsqConvPC{} dB. Jadi mekanisme makalah terlihat pada
 bobot. Namun PTQ-pt MobileNetV2 tidak turun berarti (Subbagian~\ref{sec:abl}), sehingga pada skala ini jumlah level
-bobot bukan pembeda akurasi; dugaan kami (tidak diuji), galatnya masih tertutup margin klasifikasi.
+bobot bukan pembeda akurasi (alasan kedua di Subbagian~\ref{sec:abl}).
 
 \subsection{Lapisan yang Sensitif terhadap Kuantisasi}\label{sec:sens}
 \begin{table}[t]
@@ -567,23 +570,21 @@ kumulatif) terhadap pemulihan lemah:
 $\rho=\rnSpearman$ untuk ResNet-18 dan $\rho=\mbSpearman$ untuk MobileNetV2 (Gambar~\ref{fig:sens} di lampiran).
 
 \subsection{INT8 di GPU}\label{sec:backend}
-Kernel terkuantisasi PyTorch \emph{eager} hanya ada untuk CPU; memindahkan model INT8 ke CUDA menghentikan proses
-(kode keluar \gpuIntErr, \emph{access violation}). ORT yang terpasang tidak menyediakan TensorRT, sehingga klaim
-latensi hanya diuji di CPU (\emph{throughput} GPU FP32/FP16 sebagai konteks ada di catatan Tabel~\ref{tab:torchlat}).
+Kernel INT8 PyTorch \emph{eager} hanya ada untuk CPU (model INT8 di CUDA berhenti dengan kode \gpuIntErr), dan ORT
+yang terpasang tidak menyediakan TensorRT, sehingga latensi hanya diuji di CPU (konteks GPU di Tabel~\ref{tab:torchlat}).
 
 % =====================================================================================================================
 \section{Audit Penggunaan Alat Bantu AI}
 % Sumber: docs/AI_AUDIT_LOG.md butir 3 dan 22. Jangan menambah entri lain tanpa sumber. "Pencocokan manual" diisi mahasiswa.
 \emph{Alat.} Claude Code (Claude Opus 5.5), dipakai sebagai beberapa agen dengan peran terpisah di bawah arahan
-mahasiswa: analis makalah, pengembang kode, penulis laporan, dan validator. \emph{Tugas yang dipercepat.} (1) Angka
-makalah (Tabel~4.1--4.8) diekstrak agen analis dari versi ar5iv dan dicek silang oleh agen validator, lalu dicocokkan dengan PDF arXiv v1
-(9~Des 2026; 169 angka, semuanya cocok). (2) Implementasi eksperimen, termasuk uji aritmetika integer, cek
+mahasiswa: analis makalah, pengembang kode, penulis laporan, dan validator. \emph{Tugas yang dipercepat.} (1) Ekstraksi angka
+makalah (Tabel~4.1--4.8), dicek silang antaragen lalu dicocokkan dengan PDF arXiv v1 (169 angka, semuanya cocok). (2) Implementasi eksperimen, termasuk uji aritmetika integer, cek
 saturasi, dan pemeriksaan kewajaran otomatis. (3) Kerangka laporan dan pengisian angka langsung dari berkas hasil.
 \emph{Kegagalan senyap yang ditemukan.} (a) Pada uji alur bertahap, QAT melanjutkan \emph{checkpoint} lama di atas
 bobot FP32 yang sudah dilatih ulang. Kini QAT memeriksa bahwa bobot FP32-nya cocok dan mulai dari awal bila tidak.
 (b) Asumsi awal bahwa graf \emph{fake-quant} otomatis menjadi graf INT8 saat ekspor ternyata salah: graf itu tetap
 menjalankan konvolusi float dan lebih lambat dari FP32. Kini setiap model diperiksa histogram operatornya. Keduanya
-berjalan tanpa galat, sehingga hasil yang ``berjalan'' tetap perlu diperiksa asal-usul dan grafnya.
+tidak memunculkan galat, jadi hasil yang ``berjalan'' tetap perlu diperiksa.
 
 % =====================================================================================================================
 \section{Kesimpulan dan Keterbatasan}
@@ -596,9 +597,9 @@ bersifat platform: PTQ-pc ORT tanpa \emph{reduce-range} kehilangan akurasi yang 
 bila bobot dibatasi ke 7 bit; CPU dengan VNNI tidak diuji. Saturasi kernel PyTorch pada skema makalah nyata tetapi
 dampaknya pada akurasi di batas derau.
 
-\emph{Keterbatasan:} satu \emph{seed} per konfigurasi; latensi laptop yang dipengaruhi \emph{turbo boost}, suhu, dan
-urutan pengukuran; jalur x86, bukan ARM; efek plafon CIFAR-10; QAT hanya \emph{fine-tune} \cfgQATepochs{} epoch;
-ReLU6 tidak diuji; dan lebar bit hanya diuji dengan PTQ tersimulasi (Lampiran~\ref{app:extra}).
+\emph{Keterbatasan:} satu \emph{seed}; latensi laptop dipengaruhi \emph{turbo boost}, suhu, dan urutan
+pengukuran; hanya x86; plafon CIFAR-10; QAT hanya \cfgQATepochs{} epoch; ReLU6 tidak diuji; lebar bit hanya dengan PTQ
+tersimulasi (Lampiran~\ref{app:extra}).
 
 % =====================================================================================================================
 \bibliographystyle{IEEEtran}
@@ -639,7 +640,8 @@ untuk setiap citra uji, parameter kuantisasi setiap lapisan, dan waktu setiap it
 lanjutan tidak perlu menjalankan model lagi. Bobot model terlatih dan berkas ONNX tidak disimpan di repositori karena
 ukurannya, tetapi tersedia di arsip artefak yang ditautkan di README.
 
-\textbf{Catatan ekspor.} Ekspor memakai eksportir TorchScript karena paket yang dibutuhkan eksportir baru PyTorch tidak
+\textbf{Catatan ekspor.} Model FP32 ONNX ResNet-18 berselisih logit maksimum \rnVerFPDiff{} dari PyTorch (kecocokan
+top-1 \rnVerFPAgree\%). Ekspor memakai eksportir TorchScript karena paket yang dibutuhkan eksportir baru PyTorch tidak
 terpasang. Kuantisasi statis ORT atas bobot float hasil QAT hanya dipakai sebagai kontrol, karena rentang kuantisasi
 hasil QAT dibuang. Ekspor langsung model QAT sebelum konversi (Subbagian~\ref{sec:frict}) gagal dengan pesan berikut:\par
 {\raggedright\footnotesize\texttt{\qatRawErr}\par}
