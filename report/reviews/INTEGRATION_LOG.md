@@ -129,3 +129,28 @@ results_smoke` + compile: tanpa galat, badan tetap 6 halaman.
 - Tulis ulang 10 paragraf `% REVISI-SETELAH-RUN`, vonis H1–H4 di abstrak dan Bagian VIII.
 - Isi `\TBD{siapa/kapan}` di Audit AI dan power plan di III-D.
 - Cek ulang badan ≤ 6 halaman (saat ini tanpa sisa ruang).
+
+---
+
+## Putaran 3 (8 Des 2026): eksperimen baru dari agen kode
+
+Sumber: README.md, docs/RESULTS_SCHEMA.md, docs/AI_AUDIT_LOG.md (butir 17–22), results_smoke/. Tidak ada
+`report/numbers_filled.tex` yang ditulis; uji tata letak dengan angka smoke dilakukan pada salinan di scratchpad.
+
+| # | Permintaan koordinator | Status | Catatan |
+|---|---|---|---|
+| 1 | Skema `paper` di badan + saturasi | applied | Label PTQ-mk/QAT-mk (mk = makalah) didefinisikan di III-B. Baris QAT-mk dan PTQ-mk di Tabel III (pembanding Tabel 4.1), Tabel IV (QAT-mk menggantikan QAT-pt), Tabel V, dan tabel latensi PyTorch. Subbagian baru IV-A "Saturasi Kernel INT8 pada AVX2": 64.770 > 32.767, bukti `saturation_<arch>.json` (lapisan > 1 LSB, akurasi yang hilang di kernel, PTQ-pt sebagai kontrol; `reduce_range` tidak menghilangkan saturasi sepenuhnya, AI_AUDIT_LOG #20), dua cabang `% REVISI-SETELAH-RUN`, McNemar PTQ-pt vs PTQ-mk. Abstrak menyebut skema makalah dan akurasi yang hilang di kernel. |
+| 1a | H1/H3 pada skema makalah | applied | Ini mengubah kriteria pra-registrasi. Perubahannya dicatat bertanggal di `PREREG_2026-12-07.md` dan II-D, dibuat sebelum run penuh (hanya smoke yang ada). H3 kini memakai batas bawah IK95 bootstrap (kunci `speedup_vs_fp32/t1_b1/ci95`) sebagai pengganti Sp_kons, sesuai catatan prereg. McNemar dari `stats.json` dipakai untuk "terbedakan"; batasan "menunggu prediksi per citra" dihapus dari II-D dan Keterbatasan. |
+| 2 | Lampiran "Analisis Tambahan" | applied | Lampiran B baru: (A) sweep lebar bit, dibingkai sebagai uji Tabel 4.7/4.8 dan baris 7 vs 8 bit Tabel 4.3, dengan keterbatasan "PTQ tersimulasi, bukan QAT"; tabel `tab:bitwidth`, gambar `bitwidth_<arch>`. (B) Penjumlahan residual integer-only (`headline_add`, `tab:addcheck` 6 baris). (C) Rincian cek saturasi (`tab:sat`, gambar `saturation`). (D) Ukuran kalibrasi, dipindah dari badan (eksploratif, bukan ablasi wajib). |
+| 3 | Kalimat penundaan kuantisasi | applied | III-B: FP32 lalu QAT adalah padanan penundaan kuantisasi makalah; bedanya skala, bukan metode (asumsi N5 lama dihapus). Rentang [−127,127] dan aktivasi 8 bit kini disebut terimplementasi di skema makalah; pc/pt tetap bawaan x86. Baris "Skema" dan "Hyperparameter" tabel kesenjangan diperbarui; qnnpack dipindah dari VI-E ke baris perangkat keras tabel itu. |
+| 4 | Konfigurasi dan reproduksi | applied | Prosa memakai makro `cfg*` (60/10/4/6). Lampiran A: alur bertahap (`--stages train_fp32` → `sanity.json` → `--resume`), perintah per tahap termasuk QAT `paper`, `saturation_check`, `bitwidth_sweep`, `sanity_check`, `stats`, `manifest`, `pack_artifacts`; perkiraan 4,5–5,5 jam; catatan analisis ulang dari `logits/`, `preds/`, `qparams/`, `latency_raw/`, `manifest.json`. Semua flag dicek terhadap argparse. |
+| 5 | Makro baru | applied | `placeholders.json`/`numbers.tex`: 609 placeholder + 24 nilai tetap (sebelumnya 373 + 25). Baru: varian TMK/TQMK/OMK/OQMK (akurasi, Δ, latensi, ukuran, speedup), IK95 speedup, McNemar (`Mc*`), saturasi (`Sat*`), sweep bit (`Bw*`), ADD residual (`iaAdd*`), baris uji integer skema makalah (`iaRowK–O`), `envVRAM`/`envPowerPlan`/`envACPower` dari `env.json` (perubahan koordinator dipertahankan). `fill_numbers.py --results-dir results_smoke`: 601 terisi, 8 tidak (hanya titik kalibrasi 16/64 yang lama). Makro kalibrasi skema makalah sengaja tidak ditambahkan agar daftar unresolved tetap 8. |
+| 6 | Audit AI | applied | Bug: butir 22 (`--resume` QAT dari checkpoint di atas FP32 lama, diperbaiki dengan sha256) dan butir 3 (graf fake-quant = Conv float). Butir `channels_last` dan kesalahan draf `reduce_range` dihapus demi ruang. Tugas yang dipercepat: 3. |
+| 7 | Halaman dan compile | applied | Badan s.d. Bagian VIII = 6 halaman, Referensi mulai halaman 7, total 14 halaman. Agar muat, beberapa paragraf diringkas: pendahuluan, II-C, III-F, IV-B, V-B, V-C, VI-A, VI-B, VI-D, dan audit. Baris PTQ-pt-hist pindah ke caption Tabel V. Compile: 0 galat, 0 rujukan tak terdefinisi. Dengan angka smoke (salinan scratchpad): badan tetap 6 halaman, overfull tersisa 1 pt. |
+
+**Ditolak / tidak dikerjakan:** tidak ada. Catatan: H2a dan H4(ii) tetap pada QAT-pt (kriteria prereg tidak diubah);
+angka skema makalah untuk keduanya ditampilkan sebagai pembanding (`\*GapMK`, `\*FqGapMK`).
+
+**TODO setelah run penuh:** jalankan alur bertahap, `fill_numbers.py`. Tulis ulang 13 paragraf `% REVISI-SETELAH-RUN`
+dan vonis H1–H4, termasuk cabang saturasi di IV-A dan cabang sweep bit/ADD di Lampiran B. Isi `\TBD{siapa/kapan}` di
+Audit AI. Periksa ulang badan ≤ 6 halaman, karena tidak ada sisa ruang.

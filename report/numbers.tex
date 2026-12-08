@@ -1,7 +1,7 @@
 % numbers.tex -- DIBUAT OTOMATIS dari placeholders.json. Semua angka eksperimen adalah placeholder.
 % Format: \newcommand{\makro}{\TBD[makro]{file: kunci}}. tools/fill_numbers.py menulis numbers_filled.tex
 % (dipakai main.tex bila ada) dengan angka berformat Indonesia. File relatif terhadap results/.
-% Kunci mengikuti src/*.py dan results_smoke/*.json per 7 Des 2026; lihat PLACEHOLDERS.md.
+% Kunci mengikuti docs/RESULTS_SCHEMA.md dan results_smoke/*.json per 8 Des 2026; lihat PLACEHOLDERS.md.
 
 % ---- Nilai yang sudah diketahui: lingkungan (results_smoke/env.json, mesin yang sama) dan default kode.
 %      Verifikasi terhadap results/env.json dan blok "hparams"/"config" di JSON hasil.
@@ -10,9 +10,6 @@
 \newcommand{\envPhysCores}{8} % env.json: torch_num_threads_default
 \newcommand{\envCPUcap}{AVX2} % env.json: torch_cpu_capability
 \newcommand{\envGPU}{RTX 3060 Laptop} % env.json: gpu_name
-\newcommand{\envVRAM}{\TBD[envVRAM]{env.json: gpu\_total\_mem\_gb}} % GB | env.json: gpu_total_mem_gb
-\newcommand{\envPowerPlan}{\TBD[envPowerPlan]{env.json: power\_plan}} % teks | env.json: power_plan
-\newcommand{\envACPower}{\TBD[envACPower]{env.json: ac\_power}} % teks | env.json: ac_power
 \newcommand{\envTorch}{2.6.0+cu124} % env.json: torch
 \newcommand{\envCUDA}{12.4} % env.json: cuda_version
 \newcommand{\envTV}{0.21.0+cu124} % env.json: torchvision
@@ -49,6 +46,10 @@
 \newcommand{\rnQATminPT}{\TBD[rnQATminPT]{qat\_resnet18\_pertensor.json: train\_time\_s / 60}} % menit | resnet18 waktu QAT pertensor
 \newcommand{\rnQATbestPT}{\TBD[rnQATbestPT]{qat\_resnet18\_pertensor.json: best\_epoch}} %  | resnet18 epoch QAT terbaik pertensor (val INT8)
 \newcommand{\rnQATfqPT}{\TBD[rnQATfqPT]{qat\_resnet18\_pertensor.json: test\_top1\_fakequant}} % % | resnet18 akurasi uji graf kuantisasi tersimulasi pertensor (PyTorch)
+% ---- results/qat_resnet18_paper.json
+\newcommand{\rnQATminMK}{\TBD[rnQATminMK]{qat\_resnet18\_paper.json: train\_time\_s / 60}} % menit | resnet18 waktu QAT paper
+\newcommand{\rnQATbestMK}{\TBD[rnQATbestMK]{qat\_resnet18\_paper.json: best\_epoch}} %  | resnet18 epoch QAT terbaik paper (val INT8)
+\newcommand{\rnQATfqMK}{\TBD[rnQATfqMK]{qat\_resnet18\_paper.json: test\_top1\_fakequant}} % % | resnet18 akurasi uji graf kuantisasi tersimulasi paper (PyTorch)
 % ---- results/train_fp32_mobilenet_v2.json
 \newcommand{\mbParams}{\TBD[mbParams]{train\_fp32\_mobilenet\_v2.json: params / 1e6}} % juta | mobilenet_v2 jumlah parameter
 \newcommand{\mbValTop}{\TBD[mbValTop]{train\_fp32\_mobilenet\_v2.json: best\_val\_acc}} % % | mobilenet_v2 akurasi val terbaik FP32
@@ -65,6 +66,10 @@
 \newcommand{\mbQATminPT}{\TBD[mbQATminPT]{qat\_mobilenet\_v2\_pertensor.json: train\_time\_s / 60}} % menit | mobilenet_v2 waktu QAT pertensor
 \newcommand{\mbQATbestPT}{\TBD[mbQATbestPT]{qat\_mobilenet\_v2\_pertensor.json: best\_epoch}} %  | mobilenet_v2 epoch QAT terbaik pertensor (val INT8)
 \newcommand{\mbQATfqPT}{\TBD[mbQATfqPT]{qat\_mobilenet\_v2\_pertensor.json: test\_top1\_fakequant}} % % | mobilenet_v2 akurasi uji graf kuantisasi tersimulasi pertensor (PyTorch)
+% ---- results/qat_mobilenet_v2_paper.json
+\newcommand{\mbQATminMK}{\TBD[mbQATminMK]{qat\_mobilenet\_v2\_paper.json: train\_time\_s / 60}} % menit | mobilenet_v2 waktu QAT paper
+\newcommand{\mbQATbestMK}{\TBD[mbQATbestMK]{qat\_mobilenet\_v2\_paper.json: best\_epoch}} %  | mobilenet_v2 epoch QAT terbaik paper (val INT8)
+\newcommand{\mbQATfqMK}{\TBD[mbQATfqMK]{qat\_mobilenet\_v2\_paper.json: test\_top1\_fakequant}} % % | mobilenet_v2 akurasi uji graf kuantisasi tersimulasi paper (PyTorch)
 % ---- results/train_fp32_resnet18.json
 \newcommand{\rnExtrapH}{\TBD[rnExtrapH]{train\_fp32\_resnet18.json: rnStepMs * 351 * 93 * 100 / 3600000}} % jam | ekstrapolasi jam GPU: 100 epoch ResNet-18 ImageNet 224 = langkah CIFAR x 351 langkah/epoch x 93 (rasio MAC x citra) x 100 / 3,6e6
 % ---- results/ptq_resnet18.json
@@ -185,6 +190,50 @@
 \newcommand{\rnOQPTSize}{\TBD[rnOQPTSize]{benchmark.json: resnet18/variants/qat\_torch\_pertensor/size\_mb}} % MB | resnet18 qat_torch_pertensor ukuran (ONNX: berkas; PyTorch: state_dict)
 \newcommand{\rnOQPTSpA}{\TBD[rnOQPTSpA]{benchmark.json: resnet18/variants/fp32/latency/t1\_b1/median\_ms / resnet18/variants/qat\_torch\_pertensor/latency/t1\_b1/median\_ms}} % x | resnet18 speedup qat_torch_pertensor vs fp32, b1 1 thread
 \newcommand{\rnOQPTSpT}{\TBD[rnOQPTSpT]{benchmark.json: resnet18/variants/qat\_torch\_pertensor/latency/t4\_b32/throughput\_img\_s / resnet18/variants/fp32/latency/t4\_b32/throughput\_img\_s}} % x | resnet18 rasio throughput qat_torch_pertensor vs fp32, b32 4 thread
+% ---- results/ptq_resnet18.json
+\newcommand{\rnTMKTop}{\TBD[rnTMKTop]{ptq\_resnet18.json: schemes/paper/test\_top1}} % % | resnet18 TMK akurasi uji top-1
+\newcommand{\rnTMKDlt}{\TBD[rnTMKDlt]{ptq\_resnet18.json: rnTMKTop - rnTFPTop}} % pp | resnet18 TMK Delta = INT8 - FP32 runtime sama (negatif = turun; jangan memakai drop_vs_fp32 = FP32 - INT8)
+% ---- results/benchmark.json
+\newcommand{\rnTMKLatA}{\TBD[rnTMKLatA]{benchmark.json: resnet18/variants/torch\_ptq\_paper/latency/t1\_b1/median\_ms}} % ms | resnet18 torch_ptq_paper b1 1 thread median
+\newcommand{\rnTMKLatAp}{\TBD[rnTMKLatAp]{benchmark.json: resnet18/variants/torch\_ptq\_paper/latency/t1\_b1/p90\_ms}} % ms | resnet18 torch_ptq_paper b1 1 thread p90
+\newcommand{\rnTMKLatB}{\TBD[rnTMKLatB]{benchmark.json: resnet18/variants/torch\_ptq\_paper/latency/t4\_b1/median\_ms}} % ms | resnet18 torch_ptq_paper b1 4 thread median
+\newcommand{\rnTMKThr}{\TBD[rnTMKThr]{benchmark.json: resnet18/variants/torch\_ptq\_paper/latency/t4\_b32/throughput\_img\_s}} % citra/s | resnet18 torch_ptq_paper b32 4 thread throughput
+\newcommand{\rnTMKSize}{\TBD[rnTMKSize]{benchmark.json: resnet18/variants/torch\_ptq\_paper/size\_mb}} % MB | resnet18 torch_ptq_paper ukuran (ONNX: berkas; PyTorch: state_dict)
+\newcommand{\rnTMKSpA}{\TBD[rnTMKSpA]{benchmark.json: resnet18/variants/torch\_fp32/latency/t1\_b1/median\_ms / resnet18/variants/torch\_ptq\_paper/latency/t1\_b1/median\_ms}} % x | resnet18 speedup torch_ptq_paper vs torch_fp32, b1 1 thread
+\newcommand{\rnTMKSpT}{\TBD[rnTMKSpT]{benchmark.json: resnet18/variants/torch\_ptq\_paper/latency/t4\_b32/throughput\_img\_s / resnet18/variants/torch\_fp32/latency/t4\_b32/throughput\_img\_s}} % x | resnet18 rasio throughput torch_ptq_paper vs torch_fp32, b32 4 thread
+% ---- results/qat_resnet18_paper.json
+\newcommand{\rnTQMKTop}{\TBD[rnTQMKTop]{qat\_resnet18\_paper.json: test\_top1\_int8}} % % | resnet18 TQMK akurasi uji top-1
+\newcommand{\rnTQMKDlt}{\TBD[rnTQMKDlt]{qat\_resnet18\_paper.json: rnTQMKTop - rnTFPTop}} % pp | resnet18 TQMK Delta = INT8 - FP32 runtime sama (negatif = turun; jangan memakai drop_vs_fp32 = FP32 - INT8)
+% ---- results/benchmark.json
+\newcommand{\rnTQMKLatA}{\TBD[rnTQMKLatA]{benchmark.json: resnet18/variants/torch\_qat\_paper/latency/t1\_b1/median\_ms}} % ms | resnet18 torch_qat_paper b1 1 thread median
+\newcommand{\rnTQMKLatAp}{\TBD[rnTQMKLatAp]{benchmark.json: resnet18/variants/torch\_qat\_paper/latency/t1\_b1/p90\_ms}} % ms | resnet18 torch_qat_paper b1 1 thread p90
+\newcommand{\rnTQMKLatB}{\TBD[rnTQMKLatB]{benchmark.json: resnet18/variants/torch\_qat\_paper/latency/t4\_b1/median\_ms}} % ms | resnet18 torch_qat_paper b1 4 thread median
+\newcommand{\rnTQMKThr}{\TBD[rnTQMKThr]{benchmark.json: resnet18/variants/torch\_qat\_paper/latency/t4\_b32/throughput\_img\_s}} % citra/s | resnet18 torch_qat_paper b32 4 thread throughput
+\newcommand{\rnTQMKSize}{\TBD[rnTQMKSize]{benchmark.json: resnet18/variants/torch\_qat\_paper/size\_mb}} % MB | resnet18 torch_qat_paper ukuran (ONNX: berkas; PyTorch: state_dict)
+\newcommand{\rnTQMKSpA}{\TBD[rnTQMKSpA]{benchmark.json: resnet18/variants/torch\_fp32/latency/t1\_b1/median\_ms / resnet18/variants/torch\_qat\_paper/latency/t1\_b1/median\_ms}} % x | resnet18 speedup torch_qat_paper vs torch_fp32, b1 1 thread
+\newcommand{\rnTQMKSpT}{\TBD[rnTQMKSpT]{benchmark.json: resnet18/variants/torch\_qat\_paper/latency/t4\_b32/throughput\_img\_s / resnet18/variants/torch\_fp32/latency/t4\_b32/throughput\_img\_s}} % x | resnet18 rasio throughput torch_qat_paper vs torch_fp32, b32 4 thread
+% ---- results/onnx_verification.json
+\newcommand{\rnOMKTop}{\TBD[rnOMKTop]{onnx\_verification.json: resnet18/variants/ptq\_torch\_paper/onnx\_top1}} % % | resnet18 OMK akurasi uji top-1
+\newcommand{\rnOMKDlt}{\TBD[rnOMKDlt]{onnx\_verification.json: rnOMKTop - rnOFPTop}} % pp | resnet18 OMK Delta = INT8 - FP32 runtime sama (negatif = turun; jangan memakai drop_vs_fp32 = FP32 - INT8)
+% ---- results/benchmark.json
+\newcommand{\rnOMKLatA}{\TBD[rnOMKLatA]{benchmark.json: resnet18/variants/ptq\_torch\_paper/latency/t1\_b1/median\_ms}} % ms | resnet18 ptq_torch_paper b1 1 thread median
+\newcommand{\rnOMKLatAp}{\TBD[rnOMKLatAp]{benchmark.json: resnet18/variants/ptq\_torch\_paper/latency/t1\_b1/p90\_ms}} % ms | resnet18 ptq_torch_paper b1 1 thread p90
+\newcommand{\rnOMKLatB}{\TBD[rnOMKLatB]{benchmark.json: resnet18/variants/ptq\_torch\_paper/latency/t4\_b1/median\_ms}} % ms | resnet18 ptq_torch_paper b1 4 thread median
+\newcommand{\rnOMKThr}{\TBD[rnOMKThr]{benchmark.json: resnet18/variants/ptq\_torch\_paper/latency/t4\_b32/throughput\_img\_s}} % citra/s | resnet18 ptq_torch_paper b32 4 thread throughput
+\newcommand{\rnOMKSize}{\TBD[rnOMKSize]{benchmark.json: resnet18/variants/ptq\_torch\_paper/size\_mb}} % MB | resnet18 ptq_torch_paper ukuran (ONNX: berkas; PyTorch: state_dict)
+\newcommand{\rnOMKSpA}{\TBD[rnOMKSpA]{benchmark.json: resnet18/variants/fp32/latency/t1\_b1/median\_ms / resnet18/variants/ptq\_torch\_paper/latency/t1\_b1/median\_ms}} % x | resnet18 speedup ptq_torch_paper vs fp32, b1 1 thread
+\newcommand{\rnOMKSpT}{\TBD[rnOMKSpT]{benchmark.json: resnet18/variants/ptq\_torch\_paper/latency/t4\_b32/throughput\_img\_s / resnet18/variants/fp32/latency/t4\_b32/throughput\_img\_s}} % x | resnet18 rasio throughput ptq_torch_paper vs fp32, b32 4 thread
+% ---- results/onnx_verification.json
+\newcommand{\rnOQMKTop}{\TBD[rnOQMKTop]{onnx\_verification.json: resnet18/variants/qat\_torch\_paper/onnx\_top1}} % % | resnet18 OQMK akurasi uji top-1
+\newcommand{\rnOQMKDlt}{\TBD[rnOQMKDlt]{onnx\_verification.json: rnOQMKTop - rnOFPTop}} % pp | resnet18 OQMK Delta = INT8 - FP32 runtime sama (negatif = turun; jangan memakai drop_vs_fp32 = FP32 - INT8)
+% ---- results/benchmark.json
+\newcommand{\rnOQMKLatA}{\TBD[rnOQMKLatA]{benchmark.json: resnet18/variants/qat\_torch\_paper/latency/t1\_b1/median\_ms}} % ms | resnet18 qat_torch_paper b1 1 thread median
+\newcommand{\rnOQMKLatAp}{\TBD[rnOQMKLatAp]{benchmark.json: resnet18/variants/qat\_torch\_paper/latency/t1\_b1/p90\_ms}} % ms | resnet18 qat_torch_paper b1 1 thread p90
+\newcommand{\rnOQMKLatB}{\TBD[rnOQMKLatB]{benchmark.json: resnet18/variants/qat\_torch\_paper/latency/t4\_b1/median\_ms}} % ms | resnet18 qat_torch_paper b1 4 thread median
+\newcommand{\rnOQMKThr}{\TBD[rnOQMKThr]{benchmark.json: resnet18/variants/qat\_torch\_paper/latency/t4\_b32/throughput\_img\_s}} % citra/s | resnet18 qat_torch_paper b32 4 thread throughput
+\newcommand{\rnOQMKSize}{\TBD[rnOQMKSize]{benchmark.json: resnet18/variants/qat\_torch\_paper/size\_mb}} % MB | resnet18 qat_torch_paper ukuran (ONNX: berkas; PyTorch: state_dict)
+\newcommand{\rnOQMKSpA}{\TBD[rnOQMKSpA]{benchmark.json: resnet18/variants/fp32/latency/t1\_b1/median\_ms / resnet18/variants/qat\_torch\_paper/latency/t1\_b1/median\_ms}} % x | resnet18 speedup qat_torch_paper vs fp32, b1 1 thread
+\newcommand{\rnOQMKSpT}{\TBD[rnOQMKSpT]{benchmark.json: resnet18/variants/qat\_torch\_paper/latency/t4\_b32/throughput\_img\_s / resnet18/variants/fp32/latency/t4\_b32/throughput\_img\_s}} % x | resnet18 rasio throughput qat_torch_paper vs fp32, b32 4 thread
 % ---- results/ptq_mobilenet_v2.json
 \newcommand{\mbTFPTop}{\TBD[mbTFPTop]{ptq\_mobilenet\_v2.json: fp32/test\_top1}} % % | mobilenet_v2 TFP akurasi uji top-1
 % ---- results/benchmark.json
@@ -303,6 +352,50 @@
 \newcommand{\mbOQPTSize}{\TBD[mbOQPTSize]{benchmark.json: mobilenet\_v2/variants/qat\_torch\_pertensor/size\_mb}} % MB | mobilenet_v2 qat_torch_pertensor ukuran (ONNX: berkas; PyTorch: state_dict)
 \newcommand{\mbOQPTSpA}{\TBD[mbOQPTSpA]{benchmark.json: mobilenet\_v2/variants/fp32/latency/t1\_b1/median\_ms / mobilenet\_v2/variants/qat\_torch\_pertensor/latency/t1\_b1/median\_ms}} % x | mobilenet_v2 speedup qat_torch_pertensor vs fp32, b1 1 thread
 \newcommand{\mbOQPTSpT}{\TBD[mbOQPTSpT]{benchmark.json: mobilenet\_v2/variants/qat\_torch\_pertensor/latency/t4\_b32/throughput\_img\_s / mobilenet\_v2/variants/fp32/latency/t4\_b32/throughput\_img\_s}} % x | mobilenet_v2 rasio throughput qat_torch_pertensor vs fp32, b32 4 thread
+% ---- results/ptq_mobilenet_v2.json
+\newcommand{\mbTMKTop}{\TBD[mbTMKTop]{ptq\_mobilenet\_v2.json: schemes/paper/test\_top1}} % % | mobilenet_v2 TMK akurasi uji top-1
+\newcommand{\mbTMKDlt}{\TBD[mbTMKDlt]{ptq\_mobilenet\_v2.json: mbTMKTop - mbTFPTop}} % pp | mobilenet_v2 TMK Delta = INT8 - FP32 runtime sama (negatif = turun; jangan memakai drop_vs_fp32 = FP32 - INT8)
+% ---- results/benchmark.json
+\newcommand{\mbTMKLatA}{\TBD[mbTMKLatA]{benchmark.json: mobilenet\_v2/variants/torch\_ptq\_paper/latency/t1\_b1/median\_ms}} % ms | mobilenet_v2 torch_ptq_paper b1 1 thread median
+\newcommand{\mbTMKLatAp}{\TBD[mbTMKLatAp]{benchmark.json: mobilenet\_v2/variants/torch\_ptq\_paper/latency/t1\_b1/p90\_ms}} % ms | mobilenet_v2 torch_ptq_paper b1 1 thread p90
+\newcommand{\mbTMKLatB}{\TBD[mbTMKLatB]{benchmark.json: mobilenet\_v2/variants/torch\_ptq\_paper/latency/t4\_b1/median\_ms}} % ms | mobilenet_v2 torch_ptq_paper b1 4 thread median
+\newcommand{\mbTMKThr}{\TBD[mbTMKThr]{benchmark.json: mobilenet\_v2/variants/torch\_ptq\_paper/latency/t4\_b32/throughput\_img\_s}} % citra/s | mobilenet_v2 torch_ptq_paper b32 4 thread throughput
+\newcommand{\mbTMKSize}{\TBD[mbTMKSize]{benchmark.json: mobilenet\_v2/variants/torch\_ptq\_paper/size\_mb}} % MB | mobilenet_v2 torch_ptq_paper ukuran (ONNX: berkas; PyTorch: state_dict)
+\newcommand{\mbTMKSpA}{\TBD[mbTMKSpA]{benchmark.json: mobilenet\_v2/variants/torch\_fp32/latency/t1\_b1/median\_ms / mobilenet\_v2/variants/torch\_ptq\_paper/latency/t1\_b1/median\_ms}} % x | mobilenet_v2 speedup torch_ptq_paper vs torch_fp32, b1 1 thread
+\newcommand{\mbTMKSpT}{\TBD[mbTMKSpT]{benchmark.json: mobilenet\_v2/variants/torch\_ptq\_paper/latency/t4\_b32/throughput\_img\_s / mobilenet\_v2/variants/torch\_fp32/latency/t4\_b32/throughput\_img\_s}} % x | mobilenet_v2 rasio throughput torch_ptq_paper vs torch_fp32, b32 4 thread
+% ---- results/qat_mobilenet_v2_paper.json
+\newcommand{\mbTQMKTop}{\TBD[mbTQMKTop]{qat\_mobilenet\_v2\_paper.json: test\_top1\_int8}} % % | mobilenet_v2 TQMK akurasi uji top-1
+\newcommand{\mbTQMKDlt}{\TBD[mbTQMKDlt]{qat\_mobilenet\_v2\_paper.json: mbTQMKTop - mbTFPTop}} % pp | mobilenet_v2 TQMK Delta = INT8 - FP32 runtime sama (negatif = turun; jangan memakai drop_vs_fp32 = FP32 - INT8)
+% ---- results/benchmark.json
+\newcommand{\mbTQMKLatA}{\TBD[mbTQMKLatA]{benchmark.json: mobilenet\_v2/variants/torch\_qat\_paper/latency/t1\_b1/median\_ms}} % ms | mobilenet_v2 torch_qat_paper b1 1 thread median
+\newcommand{\mbTQMKLatAp}{\TBD[mbTQMKLatAp]{benchmark.json: mobilenet\_v2/variants/torch\_qat\_paper/latency/t1\_b1/p90\_ms}} % ms | mobilenet_v2 torch_qat_paper b1 1 thread p90
+\newcommand{\mbTQMKLatB}{\TBD[mbTQMKLatB]{benchmark.json: mobilenet\_v2/variants/torch\_qat\_paper/latency/t4\_b1/median\_ms}} % ms | mobilenet_v2 torch_qat_paper b1 4 thread median
+\newcommand{\mbTQMKThr}{\TBD[mbTQMKThr]{benchmark.json: mobilenet\_v2/variants/torch\_qat\_paper/latency/t4\_b32/throughput\_img\_s}} % citra/s | mobilenet_v2 torch_qat_paper b32 4 thread throughput
+\newcommand{\mbTQMKSize}{\TBD[mbTQMKSize]{benchmark.json: mobilenet\_v2/variants/torch\_qat\_paper/size\_mb}} % MB | mobilenet_v2 torch_qat_paper ukuran (ONNX: berkas; PyTorch: state_dict)
+\newcommand{\mbTQMKSpA}{\TBD[mbTQMKSpA]{benchmark.json: mobilenet\_v2/variants/torch\_fp32/latency/t1\_b1/median\_ms / mobilenet\_v2/variants/torch\_qat\_paper/latency/t1\_b1/median\_ms}} % x | mobilenet_v2 speedup torch_qat_paper vs torch_fp32, b1 1 thread
+\newcommand{\mbTQMKSpT}{\TBD[mbTQMKSpT]{benchmark.json: mobilenet\_v2/variants/torch\_qat\_paper/latency/t4\_b32/throughput\_img\_s / mobilenet\_v2/variants/torch\_fp32/latency/t4\_b32/throughput\_img\_s}} % x | mobilenet_v2 rasio throughput torch_qat_paper vs torch_fp32, b32 4 thread
+% ---- results/onnx_verification.json
+\newcommand{\mbOMKTop}{\TBD[mbOMKTop]{onnx\_verification.json: mobilenet\_v2/variants/ptq\_torch\_paper/onnx\_top1}} % % | mobilenet_v2 OMK akurasi uji top-1
+\newcommand{\mbOMKDlt}{\TBD[mbOMKDlt]{onnx\_verification.json: mbOMKTop - mbOFPTop}} % pp | mobilenet_v2 OMK Delta = INT8 - FP32 runtime sama (negatif = turun; jangan memakai drop_vs_fp32 = FP32 - INT8)
+% ---- results/benchmark.json
+\newcommand{\mbOMKLatA}{\TBD[mbOMKLatA]{benchmark.json: mobilenet\_v2/variants/ptq\_torch\_paper/latency/t1\_b1/median\_ms}} % ms | mobilenet_v2 ptq_torch_paper b1 1 thread median
+\newcommand{\mbOMKLatAp}{\TBD[mbOMKLatAp]{benchmark.json: mobilenet\_v2/variants/ptq\_torch\_paper/latency/t1\_b1/p90\_ms}} % ms | mobilenet_v2 ptq_torch_paper b1 1 thread p90
+\newcommand{\mbOMKLatB}{\TBD[mbOMKLatB]{benchmark.json: mobilenet\_v2/variants/ptq\_torch\_paper/latency/t4\_b1/median\_ms}} % ms | mobilenet_v2 ptq_torch_paper b1 4 thread median
+\newcommand{\mbOMKThr}{\TBD[mbOMKThr]{benchmark.json: mobilenet\_v2/variants/ptq\_torch\_paper/latency/t4\_b32/throughput\_img\_s}} % citra/s | mobilenet_v2 ptq_torch_paper b32 4 thread throughput
+\newcommand{\mbOMKSize}{\TBD[mbOMKSize]{benchmark.json: mobilenet\_v2/variants/ptq\_torch\_paper/size\_mb}} % MB | mobilenet_v2 ptq_torch_paper ukuran (ONNX: berkas; PyTorch: state_dict)
+\newcommand{\mbOMKSpA}{\TBD[mbOMKSpA]{benchmark.json: mobilenet\_v2/variants/fp32/latency/t1\_b1/median\_ms / mobilenet\_v2/variants/ptq\_torch\_paper/latency/t1\_b1/median\_ms}} % x | mobilenet_v2 speedup ptq_torch_paper vs fp32, b1 1 thread
+\newcommand{\mbOMKSpT}{\TBD[mbOMKSpT]{benchmark.json: mobilenet\_v2/variants/ptq\_torch\_paper/latency/t4\_b32/throughput\_img\_s / mobilenet\_v2/variants/fp32/latency/t4\_b32/throughput\_img\_s}} % x | mobilenet_v2 rasio throughput ptq_torch_paper vs fp32, b32 4 thread
+% ---- results/onnx_verification.json
+\newcommand{\mbOQMKTop}{\TBD[mbOQMKTop]{onnx\_verification.json: mobilenet\_v2/variants/qat\_torch\_paper/onnx\_top1}} % % | mobilenet_v2 OQMK akurasi uji top-1
+\newcommand{\mbOQMKDlt}{\TBD[mbOQMKDlt]{onnx\_verification.json: mbOQMKTop - mbOFPTop}} % pp | mobilenet_v2 OQMK Delta = INT8 - FP32 runtime sama (negatif = turun; jangan memakai drop_vs_fp32 = FP32 - INT8)
+% ---- results/benchmark.json
+\newcommand{\mbOQMKLatA}{\TBD[mbOQMKLatA]{benchmark.json: mobilenet\_v2/variants/qat\_torch\_paper/latency/t1\_b1/median\_ms}} % ms | mobilenet_v2 qat_torch_paper b1 1 thread median
+\newcommand{\mbOQMKLatAp}{\TBD[mbOQMKLatAp]{benchmark.json: mobilenet\_v2/variants/qat\_torch\_paper/latency/t1\_b1/p90\_ms}} % ms | mobilenet_v2 qat_torch_paper b1 1 thread p90
+\newcommand{\mbOQMKLatB}{\TBD[mbOQMKLatB]{benchmark.json: mobilenet\_v2/variants/qat\_torch\_paper/latency/t4\_b1/median\_ms}} % ms | mobilenet_v2 qat_torch_paper b1 4 thread median
+\newcommand{\mbOQMKThr}{\TBD[mbOQMKThr]{benchmark.json: mobilenet\_v2/variants/qat\_torch\_paper/latency/t4\_b32/throughput\_img\_s}} % citra/s | mobilenet_v2 qat_torch_paper b32 4 thread throughput
+\newcommand{\mbOQMKSize}{\TBD[mbOQMKSize]{benchmark.json: mobilenet\_v2/variants/qat\_torch\_paper/size\_mb}} % MB | mobilenet_v2 qat_torch_paper ukuran (ONNX: berkas; PyTorch: state_dict)
+\newcommand{\mbOQMKSpA}{\TBD[mbOQMKSpA]{benchmark.json: mobilenet\_v2/variants/fp32/latency/t1\_b1/median\_ms / mobilenet\_v2/variants/qat\_torch\_paper/latency/t1\_b1/median\_ms}} % x | mobilenet_v2 speedup qat_torch_paper vs fp32, b1 1 thread
+\newcommand{\mbOQMKSpT}{\TBD[mbOQMKSpT]{benchmark.json: mobilenet\_v2/variants/qat\_torch\_paper/latency/t4\_b32/throughput\_img\_s / mobilenet\_v2/variants/fp32/latency/t4\_b32/throughput\_img\_s}} % x | mobilenet_v2 rasio throughput qat_torch_paper vs fp32, b32 4 thread
 % ---- results/onnx_verification.json
 \newcommand{\rnOFPErr}{\TBD[rnOFPErr]{onnx\_verification.json: 100 - rnOFPTop}} % pp | resnet18 laju galat FP32 ORT E = 100 - Acc
 \newcommand{\rnOQPTRelErr}{\TBD[rnOQPTRelErr]{onnx\_verification.json: rnOFPTop - rnOQPTTop / rnOFPErr * 100}} % % | resnet18 H1(ii): kenaikan galat relatif QAT-pt = (E_INT8 - E_FP32)/E_FP32
@@ -476,3 +569,183 @@
 \newcommand{\mbGpuFPthr}{\TBD[mbGpuFPthr]{benchmark.json: mobilenet\_v2/gpu\_context/pytorch\_cuda\_fp32/b32/throughput\_img\_s}} % citra/s | mobilenet_v2 GPU FP32 b32
 \newcommand{\mbGpuHalfThr}{\TBD[mbGpuHalfThr]{benchmark.json: mobilenet\_v2/gpu\_context/pytorch\_cuda\_fp16/b32/throughput\_img\_s}} % citra/s | mobilenet_v2 GPU FP16 b32
 \newcommand{\gpuIntErr}{\TBD[gpuIntErr]{benchmark.json: resnet18/gpu\_context/cuda\_int8\_probe/returncode\_hex}} % teks | kode keluar probe INT8 di CUDA
+% ---- results/onnx_verification.json
+\newcommand{\rnOQMKRelErr}{\TBD[rnOQMKRelErr]{onnx\_verification.json: rnOFPTop - rnOQMKTop / rnOFPErr * 100}} % % | resnet18 H1(ii): kenaikan galat relatif QAT-mk = (E_INT8 - E_FP32)/E_FP32
+% ---- results/benchmark.json
+\newcommand{\rnOQMKSpCons}{\TBD[rnOQMKSpCons]{benchmark.json: rnOFPLatA / rnOQMKLatAp}} % x | resnet18 Sp konservatif = median FP32 / p90 QAT-mk (b1 1T)
+\newcommand{\rnOQMKSpLo}{\TBD[rnOQMKSpLo]{benchmark.json: resnet18/variants/qat\_torch\_paper/speedup\_vs\_fp32/t1\_b1/ci95[0]}} % x | resnet18 qat_torch_paper: batas bawah IK95 bootstrap speedup b1 1T
+\newcommand{\rnOQMKSpHi}{\TBD[rnOQMKSpHi]{benchmark.json: resnet18/variants/qat\_torch\_paper/speedup\_vs\_fp32/t1\_b1/ci95[1]}} % x | resnet18 qat_torch_paper: batas atas IK95 bootstrap speedup b1 1T
+\newcommand{\rnOQPTSpLo}{\TBD[rnOQPTSpLo]{benchmark.json: resnet18/variants/qat\_torch\_pertensor/speedup\_vs\_fp32/t1\_b1/ci95[0]}} % x | resnet18 qat_torch_pertensor: batas bawah IK95 bootstrap speedup b1 1T
+\newcommand{\rnOQPTSpHi}{\TBD[rnOQPTSpHi]{benchmark.json: resnet18/variants/qat\_torch\_pertensor/speedup\_vs\_fp32/t1\_b1/ci95[1]}} % x | resnet18 qat_torch_pertensor: batas atas IK95 bootstrap speedup b1 1T
+% ---- results/ptq_resnet18.json
+\newcommand{\rnGapMK}{\TBD[rnGapMK]{ptq\_resnet18.json: rnTQMKTop - rnTMKTop}} % pp | resnet18 G skema makalah = Delta_QAT-mk - Delta_PTQ-mk (PyTorch)
+% ---- results/qat_resnet18_paper.json
+\newcommand{\rnFqGapMK}{\TBD[rnFqGapMK]{qat\_resnet18\_paper.json: rnTQMKTop - rnQATfqMK}} % pp | resnet18 akurasi INT8 - graf tersimulasi (QAT-mk, PyTorch)
+% ---- results/ptq_resnet18.json
+\newcommand{\rnTMKvsPT}{\TBD[rnTMKvsPT]{ptq\_resnet18.json: rnTMKTop - rnTPTTop}} % pp | resnet18 PTQ-mk - PTQ-pt (PyTorch): efek aktivasi 8 bit penuh + bobot [-127,127]
+% ---- results/qat_resnet18_paper.json
+\newcommand{\rnTQMKvsPT}{\TBD[rnTQMKvsPT]{qat\_resnet18\_paper.json: rnTQMKTop - rnTQPTTop}} % pp | resnet18 QAT-mk - QAT-pt (PyTorch)
+% ---- results/onnx_verification.json
+\newcommand{\rnOMKvsTMK}{\TBD[rnOMKvsTMK]{onnx\_verification.json: rnOMKTop - rnTMKTop}} % pp | resnet18 PTQ-mk: ORT - PyTorch (model sama, kernel berbeda)
+\newcommand{\rnVerQMKAgree}{\TBD[rnVerQMKAgree]{onnx\_verification.json: resnet18/variants/qat\_torch\_paper/top1\_agreement}} % % | resnet18 QAT-mk ONNX kecocokan top-1 vs QAT-mk PyTorch
+\newcommand{\rnVerQMKfconv}{\TBD[rnVerQMKfconv]{onnx\_verification.json: resnet18/variants/qat\_torch\_paper/float\_conv\_nodes}} %  | resnet18 QAT-mk ONNX: jumlah Conv float (syarat H3 = 0)
+\newcommand{\rnVerMKAgree}{\TBD[rnVerMKAgree]{onnx\_verification.json: resnet18/variants/ptq\_torch\_paper/top1\_agreement}} % % | resnet18 PTQ-mk ONNX kecocokan top-1 vs PTQ-mk PyTorch
+% ---- results/stats.json
+\newcommand{\rnMcGapPT}{\TBD[rnMcGapPT]{stats.json: resnet18/mcnemar/torch\_ptq\_pertensor\_\_vs\_\_torch\_qat\_pertensor/p\_value}} %  | resnet18 McNemar eksak p: H2a: PTQ-pt vs QAT-pt (PyTorch)
+\newcommand{\rnMcGapMK}{\TBD[rnMcGapMK]{stats.json: resnet18/mcnemar/torch\_ptq\_paper\_\_vs\_\_torch\_qat\_paper/p\_value}} %  | resnet18 McNemar eksak p: PTQ-mk vs QAT-mk (PyTorch)
+\newcommand{\rnMcSatPTQ}{\TBD[rnMcSatPTQ]{stats.json: resnet18/mcnemar/torch\_ptq\_pertensor\_\_vs\_\_torch\_ptq\_paper/p\_value}} %  | resnet18 McNemar eksak p: PTQ-pt vs PTQ-mk (PyTorch; aktivasi 7 vs 8 bit)
+\newcommand{\rnMcSatQAT}{\TBD[rnMcSatQAT]{stats.json: resnet18/mcnemar/torch\_qat\_pertensor\_\_vs\_\_torch\_qat\_paper/p\_value}} %  | resnet18 McNemar eksak p: QAT-pt vs QAT-mk (PyTorch; aktivasi 7 vs 8 bit)
+\newcommand{\rnMcQMK}{\TBD[rnMcQMK]{stats.json: resnet18/mcnemar/fp32\_\_vs\_\_qat\_torch\_paper/p\_value}} %  | resnet18 McNemar eksak p: FP32 vs QAT-mk (ORT)
+% ---- results/saturation_resnet18.json
+\newcommand{\rnSatN}{\TBD[rnSatN]{saturation\_resnet18.json: n\_eval}} %  | resnet18 citra uji untuk cek saturasi (test[0:n])
+\newcommand{\rnSatFP}{\TBD[rnSatFP]{saturation\_resnet18.json: fp32\_top1}} % % | resnet18 FP32 pada citra cek saturasi
+\newcommand{\rnSatNl}{\TBD[rnSatNl]{saturation\_resnet18.json: schemes/paper/summary/n\_layers}} %  | resnet18 jumlah Conv/Linear yang dicek
+\newcommand{\rnSatWorst}{\TBD[rnSatWorst]{saturation\_resnet18.json: schemes/paper/summary/worst\_layer}} % teks | resnet18 lapisan dengan fraksi > 1 LSB terbesar (skema makalah)
+\newcommand{\rnSatMkAcc}{\TBD[rnSatMkAcc]{saturation\_resnet18.json: paper\_acc\_pytorch}} % % | resnet18 PTQ paper: akurasi kernel PyTorch INT8
+\newcommand{\rnSatMkAccEx}{\TBD[rnSatMkAccEx]{saturation\_resnet18.json: paper\_acc\_exact}} % % | resnet18 PTQ paper: akurasi dengan kernel eksak tanpa saturasi
+\newcommand{\rnSatMkGap}{\TBD[rnSatMkGap]{saturation\_resnet18.json: paper\_acc\_gap\_pp}} % pp | resnet18 PTQ paper: akurasi eksak - PyTorch (akurasi yang hilang di kernel)
+\newcommand{\rnSatMkGt}{\TBD[rnSatMkGt]{saturation\_resnet18.json: paper\_frac\_outputs\_gt1lsb * 100}} %  | resnet18 PTQ paper: persen keluaran Conv/Linear yang meleset > 1 LSB
+\newcommand{\rnSatMkLsb}{\TBD[rnSatMkLsb]{saturation\_resnet18.json: paper\_max\_lsb}} % LSB | resnet18 PTQ paper: selisih maksimum (LSB)
+\newcommand{\rnSatMkNl}{\TBD[rnSatMkNl]{saturation\_resnet18.json: paper\_n\_layers\_with\_gt1lsb}} %  | resnet18 PTQ paper: jumlah lapisan dengan keluaran > 1 LSB
+\newcommand{\rnSatMkOvf}{\TBD[rnSatMkOvf]{saturation\_resnet18.json: paper\_pair\_overflow\_frac * 100}} %  | resnet18 PTQ paper: perkiraan persen pasangan u8*s8 yang melewati int16
+\newcommand{\rnSatPtAcc}{\TBD[rnSatPtAcc]{saturation\_resnet18.json: pertensor\_acc\_pytorch}} % % | resnet18 PTQ pertensor: akurasi kernel PyTorch INT8
+\newcommand{\rnSatPtAccEx}{\TBD[rnSatPtAccEx]{saturation\_resnet18.json: pertensor\_acc\_exact}} % % | resnet18 PTQ pertensor: akurasi dengan kernel eksak tanpa saturasi
+\newcommand{\rnSatPtGap}{\TBD[rnSatPtGap]{saturation\_resnet18.json: pertensor\_acc\_gap\_pp}} % pp | resnet18 PTQ pertensor: akurasi eksak - PyTorch (akurasi yang hilang di kernel)
+\newcommand{\rnSatPtGt}{\TBD[rnSatPtGt]{saturation\_resnet18.json: pertensor\_frac\_outputs\_gt1lsb * 100}} %  | resnet18 PTQ pertensor: persen keluaran Conv/Linear yang meleset > 1 LSB
+\newcommand{\rnSatPtLsb}{\TBD[rnSatPtLsb]{saturation\_resnet18.json: pertensor\_max\_lsb}} % LSB | resnet18 PTQ pertensor: selisih maksimum (LSB)
+\newcommand{\rnSatPtNl}{\TBD[rnSatPtNl]{saturation\_resnet18.json: pertensor\_n\_layers\_with\_gt1lsb}} %  | resnet18 PTQ pertensor: jumlah lapisan dengan keluaran > 1 LSB
+\newcommand{\rnSatPtOvf}{\TBD[rnSatPtOvf]{saturation\_resnet18.json: pertensor\_pair\_overflow\_frac * 100}} %  | resnet18 PTQ pertensor: perkiraan persen pasangan u8*s8 yang melewati int16
+% ---- results/bitwidth_resnet18.json
+\newcommand{\rnBwFP}{\TBD[rnBwFP]{bitwidth\_resnet18.json: fp32\_top1}} % % | resnet18 FP32 ter-fold pada citra sweep bit
+\newcommand{\rnBwN}{\TBD[rnBwN]{bitwidth\_resnet18.json: n\_eval}} %  | resnet18 citra validasi sweep bit
+\newcommand{\rnBwPtEight}{\TBD[rnBwPtEight]{bitwidth\_resnet18.json: summary/pertensor/w8a8}} % % | resnet18 sweep bit pertensor: W8A8
+\newcommand{\rnBwPtSeven}{\TBD[rnBwPtSeven]{bitwidth\_resnet18.json: summary/pertensor/w7a7}} % % | resnet18 sweep bit pertensor: W7A7
+\newcommand{\rnBwPtDiff}{\TBD[rnBwPtDiff]{bitwidth\_resnet18.json: summary/pertensor/w8a8\_minus\_w7a7\_pp}} % pp | resnet18 sweep bit pertensor: W8A8 - W7A7
+\newcommand{\rnBwPtWfour}{\TBD[rnBwPtWfour]{bitwidth\_resnet18.json: summary/pertensor/w4a8}} % % | resnet18 sweep bit pertensor: W4A8
+\newcommand{\rnBwPtAfour}{\TBD[rnBwPtAfour]{bitwidth\_resnet18.json: summary/pertensor/w8a4}} % % | resnet18 sweep bit pertensor: W8A4
+\newcommand{\rnBwPtCount}{\TBD[rnBwPtCount]{bitwidth\_resnet18.json: summary/pertensor/weights\_more\_sensitive\_count}} %  | resnet18 sweep bit pertensor: jumlah b<8 dengan top1(W8,Ab) > top1(Wb,A8)
+\newcommand{\rnBwPtAll}{\TBD[rnBwPtAll]{bitwidth\_resnet18.json: summary/pertensor/weights\_more\_sensitive\_all\_bits}} %  | resnet18 sweep bit pertensor: bobot lebih sensitif di semua b<8 (ya/tidak)
+\newcommand{\rnBwPcEight}{\TBD[rnBwPcEight]{bitwidth\_resnet18.json: summary/perchannel/w8a8}} % % | resnet18 sweep bit perchannel: W8A8
+\newcommand{\rnBwPcSeven}{\TBD[rnBwPcSeven]{bitwidth\_resnet18.json: summary/perchannel/w7a7}} % % | resnet18 sweep bit perchannel: W7A7
+\newcommand{\rnBwPcDiff}{\TBD[rnBwPcDiff]{bitwidth\_resnet18.json: summary/perchannel/w8a8\_minus\_w7a7\_pp}} % pp | resnet18 sweep bit perchannel: W8A8 - W7A7
+\newcommand{\rnBwPcWfour}{\TBD[rnBwPcWfour]{bitwidth\_resnet18.json: summary/perchannel/w4a8}} % % | resnet18 sweep bit perchannel: W4A8
+\newcommand{\rnBwPcAfour}{\TBD[rnBwPcAfour]{bitwidth\_resnet18.json: summary/perchannel/w8a4}} % % | resnet18 sweep bit perchannel: W8A4
+\newcommand{\rnBwPcCount}{\TBD[rnBwPcCount]{bitwidth\_resnet18.json: summary/perchannel/weights\_more\_sensitive\_count}} %  | resnet18 sweep bit perchannel: jumlah b<8 dengan top1(W8,Ab) > top1(Wb,A8)
+\newcommand{\rnBwPcAll}{\TBD[rnBwPcAll]{bitwidth\_resnet18.json: summary/perchannel/weights\_more\_sensitive\_all\_bits}} %  | resnet18 sweep bit perchannel: bobot lebih sensitif di semua b<8 (ya/tidak)
+\newcommand{\rnBwWonly}{\TBD[rnBwWonly]{bitwidth\_resnet18.json: weight\_only\_top1/pertensor/4}} % % | resnet18 bobot 4 bit per-tensor, aktivasi float
+\newcommand{\rnBwAonly}{\TBD[rnBwAonly]{bitwidth\_resnet18.json: act\_only\_top1/4}} % % | resnet18 aktivasi 4 bit, bobot float
+% ---- results/onnx_verification.json
+\newcommand{\mbOQMKRelErr}{\TBD[mbOQMKRelErr]{onnx\_verification.json: mbOFPTop - mbOQMKTop / mbOFPErr * 100}} % % | mobilenet_v2 H1(ii): kenaikan galat relatif QAT-mk = (E_INT8 - E_FP32)/E_FP32
+% ---- results/benchmark.json
+\newcommand{\mbOQMKSpCons}{\TBD[mbOQMKSpCons]{benchmark.json: mbOFPLatA / mbOQMKLatAp}} % x | mobilenet_v2 Sp konservatif = median FP32 / p90 QAT-mk (b1 1T)
+\newcommand{\mbOQMKSpLo}{\TBD[mbOQMKSpLo]{benchmark.json: mobilenet\_v2/variants/qat\_torch\_paper/speedup\_vs\_fp32/t1\_b1/ci95[0]}} % x | mobilenet_v2 qat_torch_paper: batas bawah IK95 bootstrap speedup b1 1T
+\newcommand{\mbOQMKSpHi}{\TBD[mbOQMKSpHi]{benchmark.json: mobilenet\_v2/variants/qat\_torch\_paper/speedup\_vs\_fp32/t1\_b1/ci95[1]}} % x | mobilenet_v2 qat_torch_paper: batas atas IK95 bootstrap speedup b1 1T
+\newcommand{\mbOQPTSpLo}{\TBD[mbOQPTSpLo]{benchmark.json: mobilenet\_v2/variants/qat\_torch\_pertensor/speedup\_vs\_fp32/t1\_b1/ci95[0]}} % x | mobilenet_v2 qat_torch_pertensor: batas bawah IK95 bootstrap speedup b1 1T
+\newcommand{\mbOQPTSpHi}{\TBD[mbOQPTSpHi]{benchmark.json: mobilenet\_v2/variants/qat\_torch\_pertensor/speedup\_vs\_fp32/t1\_b1/ci95[1]}} % x | mobilenet_v2 qat_torch_pertensor: batas atas IK95 bootstrap speedup b1 1T
+% ---- results/ptq_mobilenet_v2.json
+\newcommand{\mbGapMK}{\TBD[mbGapMK]{ptq\_mobilenet\_v2.json: mbTQMKTop - mbTMKTop}} % pp | mobilenet_v2 G skema makalah = Delta_QAT-mk - Delta_PTQ-mk (PyTorch)
+% ---- results/qat_mobilenet_v2_paper.json
+\newcommand{\mbFqGapMK}{\TBD[mbFqGapMK]{qat\_mobilenet\_v2\_paper.json: mbTQMKTop - mbQATfqMK}} % pp | mobilenet_v2 akurasi INT8 - graf tersimulasi (QAT-mk, PyTorch)
+% ---- results/ptq_mobilenet_v2.json
+\newcommand{\mbTMKvsPT}{\TBD[mbTMKvsPT]{ptq\_mobilenet\_v2.json: mbTMKTop - mbTPTTop}} % pp | mobilenet_v2 PTQ-mk - PTQ-pt (PyTorch): efek aktivasi 8 bit penuh + bobot [-127,127]
+% ---- results/qat_mobilenet_v2_paper.json
+\newcommand{\mbTQMKvsPT}{\TBD[mbTQMKvsPT]{qat\_mobilenet\_v2\_paper.json: mbTQMKTop - mbTQPTTop}} % pp | mobilenet_v2 QAT-mk - QAT-pt (PyTorch)
+% ---- results/onnx_verification.json
+\newcommand{\mbOMKvsTMK}{\TBD[mbOMKvsTMK]{onnx\_verification.json: mbOMKTop - mbTMKTop}} % pp | mobilenet_v2 PTQ-mk: ORT - PyTorch (model sama, kernel berbeda)
+\newcommand{\mbVerQMKAgree}{\TBD[mbVerQMKAgree]{onnx\_verification.json: mobilenet\_v2/variants/qat\_torch\_paper/top1\_agreement}} % % | mobilenet_v2 QAT-mk ONNX kecocokan top-1 vs QAT-mk PyTorch
+\newcommand{\mbVerQMKfconv}{\TBD[mbVerQMKfconv]{onnx\_verification.json: mobilenet\_v2/variants/qat\_torch\_paper/float\_conv\_nodes}} %  | mobilenet_v2 QAT-mk ONNX: jumlah Conv float (syarat H3 = 0)
+\newcommand{\mbVerMKAgree}{\TBD[mbVerMKAgree]{onnx\_verification.json: mobilenet\_v2/variants/ptq\_torch\_paper/top1\_agreement}} % % | mobilenet_v2 PTQ-mk ONNX kecocokan top-1 vs PTQ-mk PyTorch
+% ---- results/stats.json
+\newcommand{\mbMcGapPT}{\TBD[mbMcGapPT]{stats.json: mobilenet\_v2/mcnemar/torch\_ptq\_pertensor\_\_vs\_\_torch\_qat\_pertensor/p\_value}} %  | mobilenet_v2 McNemar eksak p: H2a: PTQ-pt vs QAT-pt (PyTorch)
+\newcommand{\mbMcGapMK}{\TBD[mbMcGapMK]{stats.json: mobilenet\_v2/mcnemar/torch\_ptq\_paper\_\_vs\_\_torch\_qat\_paper/p\_value}} %  | mobilenet_v2 McNemar eksak p: PTQ-mk vs QAT-mk (PyTorch)
+\newcommand{\mbMcSatPTQ}{\TBD[mbMcSatPTQ]{stats.json: mobilenet\_v2/mcnemar/torch\_ptq\_pertensor\_\_vs\_\_torch\_ptq\_paper/p\_value}} %  | mobilenet_v2 McNemar eksak p: PTQ-pt vs PTQ-mk (PyTorch; aktivasi 7 vs 8 bit)
+\newcommand{\mbMcSatQAT}{\TBD[mbMcSatQAT]{stats.json: mobilenet\_v2/mcnemar/torch\_qat\_pertensor\_\_vs\_\_torch\_qat\_paper/p\_value}} %  | mobilenet_v2 McNemar eksak p: QAT-pt vs QAT-mk (PyTorch; aktivasi 7 vs 8 bit)
+\newcommand{\mbMcQMK}{\TBD[mbMcQMK]{stats.json: mobilenet\_v2/mcnemar/fp32\_\_vs\_\_qat\_torch\_paper/p\_value}} %  | mobilenet_v2 McNemar eksak p: FP32 vs QAT-mk (ORT)
+% ---- results/saturation_mobilenet_v2.json
+\newcommand{\mbSatN}{\TBD[mbSatN]{saturation\_mobilenet\_v2.json: n\_eval}} %  | mobilenet_v2 citra uji untuk cek saturasi (test[0:n])
+\newcommand{\mbSatFP}{\TBD[mbSatFP]{saturation\_mobilenet\_v2.json: fp32\_top1}} % % | mobilenet_v2 FP32 pada citra cek saturasi
+\newcommand{\mbSatNl}{\TBD[mbSatNl]{saturation\_mobilenet\_v2.json: schemes/paper/summary/n\_layers}} %  | mobilenet_v2 jumlah Conv/Linear yang dicek
+\newcommand{\mbSatWorst}{\TBD[mbSatWorst]{saturation\_mobilenet\_v2.json: schemes/paper/summary/worst\_layer}} % teks | mobilenet_v2 lapisan dengan fraksi > 1 LSB terbesar (skema makalah)
+\newcommand{\mbSatMkAcc}{\TBD[mbSatMkAcc]{saturation\_mobilenet\_v2.json: paper\_acc\_pytorch}} % % | mobilenet_v2 PTQ paper: akurasi kernel PyTorch INT8
+\newcommand{\mbSatMkAccEx}{\TBD[mbSatMkAccEx]{saturation\_mobilenet\_v2.json: paper\_acc\_exact}} % % | mobilenet_v2 PTQ paper: akurasi dengan kernel eksak tanpa saturasi
+\newcommand{\mbSatMkGap}{\TBD[mbSatMkGap]{saturation\_mobilenet\_v2.json: paper\_acc\_gap\_pp}} % pp | mobilenet_v2 PTQ paper: akurasi eksak - PyTorch (akurasi yang hilang di kernel)
+\newcommand{\mbSatMkGt}{\TBD[mbSatMkGt]{saturation\_mobilenet\_v2.json: paper\_frac\_outputs\_gt1lsb * 100}} %  | mobilenet_v2 PTQ paper: persen keluaran Conv/Linear yang meleset > 1 LSB
+\newcommand{\mbSatMkLsb}{\TBD[mbSatMkLsb]{saturation\_mobilenet\_v2.json: paper\_max\_lsb}} % LSB | mobilenet_v2 PTQ paper: selisih maksimum (LSB)
+\newcommand{\mbSatMkNl}{\TBD[mbSatMkNl]{saturation\_mobilenet\_v2.json: paper\_n\_layers\_with\_gt1lsb}} %  | mobilenet_v2 PTQ paper: jumlah lapisan dengan keluaran > 1 LSB
+\newcommand{\mbSatMkOvf}{\TBD[mbSatMkOvf]{saturation\_mobilenet\_v2.json: paper\_pair\_overflow\_frac * 100}} %  | mobilenet_v2 PTQ paper: perkiraan persen pasangan u8*s8 yang melewati int16
+\newcommand{\mbSatPtAcc}{\TBD[mbSatPtAcc]{saturation\_mobilenet\_v2.json: pertensor\_acc\_pytorch}} % % | mobilenet_v2 PTQ pertensor: akurasi kernel PyTorch INT8
+\newcommand{\mbSatPtAccEx}{\TBD[mbSatPtAccEx]{saturation\_mobilenet\_v2.json: pertensor\_acc\_exact}} % % | mobilenet_v2 PTQ pertensor: akurasi dengan kernel eksak tanpa saturasi
+\newcommand{\mbSatPtGap}{\TBD[mbSatPtGap]{saturation\_mobilenet\_v2.json: pertensor\_acc\_gap\_pp}} % pp | mobilenet_v2 PTQ pertensor: akurasi eksak - PyTorch (akurasi yang hilang di kernel)
+\newcommand{\mbSatPtGt}{\TBD[mbSatPtGt]{saturation\_mobilenet\_v2.json: pertensor\_frac\_outputs\_gt1lsb * 100}} %  | mobilenet_v2 PTQ pertensor: persen keluaran Conv/Linear yang meleset > 1 LSB
+\newcommand{\mbSatPtLsb}{\TBD[mbSatPtLsb]{saturation\_mobilenet\_v2.json: pertensor\_max\_lsb}} % LSB | mobilenet_v2 PTQ pertensor: selisih maksimum (LSB)
+\newcommand{\mbSatPtNl}{\TBD[mbSatPtNl]{saturation\_mobilenet\_v2.json: pertensor\_n\_layers\_with\_gt1lsb}} %  | mobilenet_v2 PTQ pertensor: jumlah lapisan dengan keluaran > 1 LSB
+\newcommand{\mbSatPtOvf}{\TBD[mbSatPtOvf]{saturation\_mobilenet\_v2.json: pertensor\_pair\_overflow\_frac * 100}} %  | mobilenet_v2 PTQ pertensor: perkiraan persen pasangan u8*s8 yang melewati int16
+% ---- results/bitwidth_mobilenet_v2.json
+\newcommand{\mbBwFP}{\TBD[mbBwFP]{bitwidth\_mobilenet\_v2.json: fp32\_top1}} % % | mobilenet_v2 FP32 ter-fold pada citra sweep bit
+\newcommand{\mbBwN}{\TBD[mbBwN]{bitwidth\_mobilenet\_v2.json: n\_eval}} %  | mobilenet_v2 citra validasi sweep bit
+\newcommand{\mbBwPtEight}{\TBD[mbBwPtEight]{bitwidth\_mobilenet\_v2.json: summary/pertensor/w8a8}} % % | mobilenet_v2 sweep bit pertensor: W8A8
+\newcommand{\mbBwPtSeven}{\TBD[mbBwPtSeven]{bitwidth\_mobilenet\_v2.json: summary/pertensor/w7a7}} % % | mobilenet_v2 sweep bit pertensor: W7A7
+\newcommand{\mbBwPtDiff}{\TBD[mbBwPtDiff]{bitwidth\_mobilenet\_v2.json: summary/pertensor/w8a8\_minus\_w7a7\_pp}} % pp | mobilenet_v2 sweep bit pertensor: W8A8 - W7A7
+\newcommand{\mbBwPtWfour}{\TBD[mbBwPtWfour]{bitwidth\_mobilenet\_v2.json: summary/pertensor/w4a8}} % % | mobilenet_v2 sweep bit pertensor: W4A8
+\newcommand{\mbBwPtAfour}{\TBD[mbBwPtAfour]{bitwidth\_mobilenet\_v2.json: summary/pertensor/w8a4}} % % | mobilenet_v2 sweep bit pertensor: W8A4
+\newcommand{\mbBwPtCount}{\TBD[mbBwPtCount]{bitwidth\_mobilenet\_v2.json: summary/pertensor/weights\_more\_sensitive\_count}} %  | mobilenet_v2 sweep bit pertensor: jumlah b<8 dengan top1(W8,Ab) > top1(Wb,A8)
+\newcommand{\mbBwPtAll}{\TBD[mbBwPtAll]{bitwidth\_mobilenet\_v2.json: summary/pertensor/weights\_more\_sensitive\_all\_bits}} %  | mobilenet_v2 sweep bit pertensor: bobot lebih sensitif di semua b<8 (ya/tidak)
+\newcommand{\mbBwPcEight}{\TBD[mbBwPcEight]{bitwidth\_mobilenet\_v2.json: summary/perchannel/w8a8}} % % | mobilenet_v2 sweep bit perchannel: W8A8
+\newcommand{\mbBwPcSeven}{\TBD[mbBwPcSeven]{bitwidth\_mobilenet\_v2.json: summary/perchannel/w7a7}} % % | mobilenet_v2 sweep bit perchannel: W7A7
+\newcommand{\mbBwPcDiff}{\TBD[mbBwPcDiff]{bitwidth\_mobilenet\_v2.json: summary/perchannel/w8a8\_minus\_w7a7\_pp}} % pp | mobilenet_v2 sweep bit perchannel: W8A8 - W7A7
+\newcommand{\mbBwPcWfour}{\TBD[mbBwPcWfour]{bitwidth\_mobilenet\_v2.json: summary/perchannel/w4a8}} % % | mobilenet_v2 sweep bit perchannel: W4A8
+\newcommand{\mbBwPcAfour}{\TBD[mbBwPcAfour]{bitwidth\_mobilenet\_v2.json: summary/perchannel/w8a4}} % % | mobilenet_v2 sweep bit perchannel: W8A4
+\newcommand{\mbBwPcCount}{\TBD[mbBwPcCount]{bitwidth\_mobilenet\_v2.json: summary/perchannel/weights\_more\_sensitive\_count}} %  | mobilenet_v2 sweep bit perchannel: jumlah b<8 dengan top1(W8,Ab) > top1(Wb,A8)
+\newcommand{\mbBwPcAll}{\TBD[mbBwPcAll]{bitwidth\_mobilenet\_v2.json: summary/perchannel/weights\_more\_sensitive\_all\_bits}} %  | mobilenet_v2 sweep bit perchannel: bobot lebih sensitif di semua b<8 (ya/tidak)
+\newcommand{\mbBwWonly}{\TBD[mbBwWonly]{bitwidth\_mobilenet\_v2.json: weight\_only\_top1/pertensor/4}} % % | mobilenet_v2 bobot 4 bit per-tensor, aktivasi float
+\newcommand{\mbBwAonly}{\TBD[mbBwAonly]{bitwidth\_mobilenet\_v2.json: act\_only\_top1/4}} % % | mobilenet_v2 aktivasi 4 bit, bobot float
+% ---- results/intarith_check.json
+\newcommand{\iaRowKEx}{\TBD[iaRowKEx]{intarith\_check.json: resnet18/schemes/paper/layer1.0.conv1/intonly\_vs\_pytorch\_exact\_frac * 100}} % % | resnet18 paper layer1.0.conv1: integer vs PyTorch identik
+\newcommand{\iaRowKLsb}{\TBD[iaRowKLsb]{intarith\_check.json: resnet18/schemes/paper/layer1.0.conv1/intonly\_vs\_pytorch\_max\_lsb}} % LSB | resnet18 paper layer1.0.conv1: selisih maksimum
+\newcommand{\iaRowKFl}{\TBD[iaRowKFl]{intarith\_check.json: resnet18/schemes/paper/layer1.0.conv1/floatreq\_vs\_pytorch\_exact\_frac * 100}} % % | resnet18 paper layer1.0.conv1: requant float vs PyTorch identik
+\newcommand{\iaRowLEx}{\TBD[iaRowLEx]{intarith\_check.json: resnet18/schemes/paper/fc/intonly\_vs\_pytorch\_exact\_frac * 100}} % % | resnet18 paper fc: integer vs PyTorch identik
+\newcommand{\iaRowLLsb}{\TBD[iaRowLLsb]{intarith\_check.json: resnet18/schemes/paper/fc/intonly\_vs\_pytorch\_max\_lsb}} % LSB | resnet18 paper fc: selisih maksimum
+\newcommand{\iaRowLFl}{\TBD[iaRowLFl]{intarith\_check.json: resnet18/schemes/paper/fc/floatreq\_vs\_pytorch\_exact\_frac * 100}} % % | resnet18 paper fc: requant float vs PyTorch identik
+\newcommand{\iaRowMEx}{\TBD[iaRowMEx]{intarith\_check.json: mobilenet\_v2/schemes/paper/features.1.conv.0.0/intonly\_vs\_pytorch\_exact\_frac * 100}} % % | mobilenet_v2 paper features.1.conv.0.0: integer vs PyTorch identik
+\newcommand{\iaRowMLsb}{\TBD[iaRowMLsb]{intarith\_check.json: mobilenet\_v2/schemes/paper/features.1.conv.0.0/intonly\_vs\_pytorch\_max\_lsb}} % LSB | mobilenet_v2 paper features.1.conv.0.0: selisih maksimum
+\newcommand{\iaRowMFl}{\TBD[iaRowMFl]{intarith\_check.json: mobilenet\_v2/schemes/paper/features.1.conv.0.0/floatreq\_vs\_pytorch\_exact\_frac * 100}} % % | mobilenet_v2 paper features.1.conv.0.0: requant float vs PyTorch identik
+\newcommand{\iaRowNEx}{\TBD[iaRowNEx]{intarith\_check.json: mobilenet\_v2/schemes/paper/features.2.conv.1.0/intonly\_vs\_pytorch\_exact\_frac * 100}} % % | mobilenet_v2 paper features.2.conv.1.0: integer vs PyTorch identik
+\newcommand{\iaRowNLsb}{\TBD[iaRowNLsb]{intarith\_check.json: mobilenet\_v2/schemes/paper/features.2.conv.1.0/intonly\_vs\_pytorch\_max\_lsb}} % LSB | mobilenet_v2 paper features.2.conv.1.0: selisih maksimum
+\newcommand{\iaRowNFl}{\TBD[iaRowNFl]{intarith\_check.json: mobilenet\_v2/schemes/paper/features.2.conv.1.0/floatreq\_vs\_pytorch\_exact\_frac * 100}} % % | mobilenet_v2 paper features.2.conv.1.0: requant float vs PyTorch identik
+\newcommand{\iaRowOEx}{\TBD[iaRowOEx]{intarith\_check.json: mobilenet\_v2/schemes/paper/classifier.1/intonly\_vs\_pytorch\_exact\_frac * 100}} % % | mobilenet_v2 paper classifier.1: integer vs PyTorch identik
+\newcommand{\iaRowOLsb}{\TBD[iaRowOLsb]{intarith\_check.json: mobilenet\_v2/schemes/paper/classifier.1/intonly\_vs\_pytorch\_max\_lsb}} % LSB | mobilenet_v2 paper classifier.1: selisih maksimum
+\newcommand{\iaRowOFl}{\TBD[iaRowOFl]{intarith\_check.json: mobilenet\_v2/schemes/paper/classifier.1/floatreq\_vs\_pytorch\_exact\_frac * 100}} % % | mobilenet_v2 paper classifier.1: requant float vs PyTorch identik
+\newcommand{\iaAddN}{\TBD[iaAddN]{intarith\_check.json: headline\_add/n\_adds}} %  | ResNet-18 PTQ-pt, penjumlahan residual: jumlah penjumlahan residual
+\newcommand{\iaAddOut}{\TBD[iaAddOut]{intarith\_check.json: headline\_add/n\_outputs}} %  | ResNet-18 PTQ-pt, penjumlahan residual: jumlah elemen keluaran
+\newcommand{\iaAddEx}{\TBD[iaAddEx]{intarith\_check.json: headline\_add/intonly\_vs\_pytorch\_exact\_frac * 100}} % % | ResNet-18 PTQ-pt, penjumlahan residual: persen keluaran ADD integer identik dengan PyTorch
+\newcommand{\iaAddLsb}{\TBD[iaAddLsb]{intarith\_check.json: headline\_add/intonly\_vs\_pytorch\_max\_lsb}} % LSB | ResNet-18 PTQ-pt, penjumlahan residual: selisih maksimum ADD integer
+\newcommand{\iaAddFlEx}{\TBD[iaAddFlEx]{intarith\_check.json: headline\_add/floatref\_vs\_pytorch\_exact\_frac * 100}} % % | ResNet-18 PTQ-pt, penjumlahan residual: persen referensi float identik dengan PyTorch
+\newcommand{\iaAddFit}{\TBD[iaAddFit]{intarith\_check.json: headline\_add/all\_intermediates\_fit\_int32}} %  | ResNet-18 PTQ-pt, penjumlahan residual: semua nilai antara muat di int32 (ya/tidak)
+\newcommand{\iaAddName}{\TBD[iaAddName]{intarith\_check.json: headline\_add/example\_add}} % teks | ResNet-18 PTQ-pt, penjumlahan residual: contoh modul penjumlahan
+\newcommand{\iaAddMa}{\TBD[iaAddMa]{intarith\_check.json: headline\_add/example\_M\_a}} %  | ResNet-18 PTQ-pt, penjumlahan residual: contoh M_a
+\newcommand{\iaAddMb}{\TBD[iaAddMb]{intarith\_check.json: headline\_add/example\_M\_b}} %  | ResNet-18 PTQ-pt, penjumlahan residual: contoh M_b
+\newcommand{\iaAddMout}{\TBD[iaAddMout]{intarith\_check.json: headline\_add/example\_M\_out}} %  | ResNet-18 PTQ-pt, penjumlahan residual: contoh M_out
+\newcommand{\iaAddMzero}{\TBD[iaAddMzero]{intarith\_check.json: headline\_add/example\_M0\_out}} %  | ResNet-18 PTQ-pt, penjumlahan residual: contoh M0_out (Q31)
+\newcommand{\iaAddShift}{\TBD[iaAddShift]{intarith\_check.json: headline\_add/example\_n\_out}} %  | ResNet-18 PTQ-pt, penjumlahan residual: contoh geser kanan n_out
+\newcommand{\iaAddRnPtN}{\TBD[iaAddRnPtN]{intarith\_check.json: resnet18/residual\_add/pertensor/summary/n\_adds}} %  | resnet18 pertensor: jumlah penjumlahan residual
+\newcommand{\iaAddRnPtEx}{\TBD[iaAddRnPtEx]{intarith\_check.json: resnet18/residual\_add/pertensor/summary/intonly\_vs\_pytorch\_exact\_frac * 100}} % % | resnet18 pertensor: ADD integer identik dengan PyTorch
+\newcommand{\iaAddRnPtLsb}{\TBD[iaAddRnPtLsb]{intarith\_check.json: resnet18/residual\_add/pertensor/summary/intonly\_vs\_pytorch\_max\_lsb}} % LSB | resnet18 pertensor: selisih maksimum ADD
+\newcommand{\iaAddRnPcN}{\TBD[iaAddRnPcN]{intarith\_check.json: resnet18/residual\_add/perchannel/summary/n\_adds}} %  | resnet18 perchannel: jumlah penjumlahan residual
+\newcommand{\iaAddRnPcEx}{\TBD[iaAddRnPcEx]{intarith\_check.json: resnet18/residual\_add/perchannel/summary/intonly\_vs\_pytorch\_exact\_frac * 100}} % % | resnet18 perchannel: ADD integer identik dengan PyTorch
+\newcommand{\iaAddRnPcLsb}{\TBD[iaAddRnPcLsb]{intarith\_check.json: resnet18/residual\_add/perchannel/summary/intonly\_vs\_pytorch\_max\_lsb}} % LSB | resnet18 perchannel: selisih maksimum ADD
+\newcommand{\iaAddRnMkN}{\TBD[iaAddRnMkN]{intarith\_check.json: resnet18/residual\_add/paper/summary/n\_adds}} %  | resnet18 paper: jumlah penjumlahan residual
+\newcommand{\iaAddRnMkEx}{\TBD[iaAddRnMkEx]{intarith\_check.json: resnet18/residual\_add/paper/summary/intonly\_vs\_pytorch\_exact\_frac * 100}} % % | resnet18 paper: ADD integer identik dengan PyTorch
+\newcommand{\iaAddRnMkLsb}{\TBD[iaAddRnMkLsb]{intarith\_check.json: resnet18/residual\_add/paper/summary/intonly\_vs\_pytorch\_max\_lsb}} % LSB | resnet18 paper: selisih maksimum ADD
+\newcommand{\iaAddMbPtN}{\TBD[iaAddMbPtN]{intarith\_check.json: mobilenet\_v2/residual\_add/pertensor/summary/n\_adds}} %  | mobilenet_v2 pertensor: jumlah penjumlahan residual
+\newcommand{\iaAddMbPtEx}{\TBD[iaAddMbPtEx]{intarith\_check.json: mobilenet\_v2/residual\_add/pertensor/summary/intonly\_vs\_pytorch\_exact\_frac * 100}} % % | mobilenet_v2 pertensor: ADD integer identik dengan PyTorch
+\newcommand{\iaAddMbPtLsb}{\TBD[iaAddMbPtLsb]{intarith\_check.json: mobilenet\_v2/residual\_add/pertensor/summary/intonly\_vs\_pytorch\_max\_lsb}} % LSB | mobilenet_v2 pertensor: selisih maksimum ADD
+\newcommand{\iaAddMbPcN}{\TBD[iaAddMbPcN]{intarith\_check.json: mobilenet\_v2/residual\_add/perchannel/summary/n\_adds}} %  | mobilenet_v2 perchannel: jumlah penjumlahan residual
+\newcommand{\iaAddMbPcEx}{\TBD[iaAddMbPcEx]{intarith\_check.json: mobilenet\_v2/residual\_add/perchannel/summary/intonly\_vs\_pytorch\_exact\_frac * 100}} % % | mobilenet_v2 perchannel: ADD integer identik dengan PyTorch
+\newcommand{\iaAddMbPcLsb}{\TBD[iaAddMbPcLsb]{intarith\_check.json: mobilenet\_v2/residual\_add/perchannel/summary/intonly\_vs\_pytorch\_max\_lsb}} % LSB | mobilenet_v2 perchannel: selisih maksimum ADD
+\newcommand{\iaAddMbMkN}{\TBD[iaAddMbMkN]{intarith\_check.json: mobilenet\_v2/residual\_add/paper/summary/n\_adds}} %  | mobilenet_v2 paper: jumlah penjumlahan residual
+\newcommand{\iaAddMbMkEx}{\TBD[iaAddMbMkEx]{intarith\_check.json: mobilenet\_v2/residual\_add/paper/summary/intonly\_vs\_pytorch\_exact\_frac * 100}} % % | mobilenet_v2 paper: ADD integer identik dengan PyTorch
+\newcommand{\iaAddMbMkLsb}{\TBD[iaAddMbMkLsb]{intarith\_check.json: mobilenet\_v2/residual\_add/paper/summary/intonly\_vs\_pytorch\_max\_lsb}} % LSB | mobilenet_v2 paper: selisih maksimum ADD
+% ---- results/env.json
+\newcommand{\envVRAM}{\TBD[envVRAM]{env.json: gpu\_total\_mem\_gb}} %  | total VRAM GPU (GB)
+\newcommand{\envPowerPlan}{\TBD[envPowerPlan]{env.json: power\_plan}} % teks | Windows power plan saat run
+\newcommand{\envACPower}{\TBD[envACPower]{env.json: ac\_power}} % teks | laptop terhubung ke listrik saat run (True/False)

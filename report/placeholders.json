@@ -207,6 +207,27 @@
    "desc": "resnet18 akurasi uji graf kuantisasi tersimulasi pertensor (PyTorch)"
   },
   {
+   "macro": "rnQATminMK",
+   "file": "results/qat_resnet18_paper.json",
+   "key": "train_time_s / 60",
+   "unit": "menit",
+   "desc": "resnet18 waktu QAT paper"
+  },
+  {
+   "macro": "rnQATbestMK",
+   "file": "results/qat_resnet18_paper.json",
+   "key": "best_epoch",
+   "unit": "",
+   "desc": "resnet18 epoch QAT terbaik paper (val INT8)"
+  },
+  {
+   "macro": "rnQATfqMK",
+   "file": "results/qat_resnet18_paper.json",
+   "key": "test_top1_fakequant",
+   "unit": "%",
+   "desc": "resnet18 akurasi uji graf kuantisasi tersimulasi paper (PyTorch)"
+  },
+  {
    "macro": "mbParams",
    "file": "results/train_fp32_mobilenet_v2.json",
    "key": "params / 1e6",
@@ -289,6 +310,27 @@
    "key": "test_top1_fakequant",
    "unit": "%",
    "desc": "mobilenet_v2 akurasi uji graf kuantisasi tersimulasi pertensor (PyTorch)"
+  },
+  {
+   "macro": "mbQATminMK",
+   "file": "results/qat_mobilenet_v2_paper.json",
+   "key": "train_time_s / 60",
+   "unit": "menit",
+   "desc": "mobilenet_v2 waktu QAT paper"
+  },
+  {
+   "macro": "mbQATbestMK",
+   "file": "results/qat_mobilenet_v2_paper.json",
+   "key": "best_epoch",
+   "unit": "",
+   "desc": "mobilenet_v2 epoch QAT terbaik paper (val INT8)"
+  },
+  {
+   "macro": "mbQATfqMK",
+   "file": "results/qat_mobilenet_v2_paper.json",
+   "key": "test_top1_fakequant",
+   "unit": "%",
+   "desc": "mobilenet_v2 akurasi uji graf kuantisasi tersimulasi paper (PyTorch)"
   },
   {
    "macro": "rnExtrapH",
@@ -963,6 +1005,258 @@
    "desc": "resnet18 rasio throughput qat_torch_pertensor vs fp32, b32 4 thread"
   },
   {
+   "macro": "rnTMKTop",
+   "file": "results/ptq_resnet18.json",
+   "key": "schemes/paper/test_top1",
+   "unit": "%",
+   "desc": "resnet18 TMK akurasi uji top-1"
+  },
+  {
+   "macro": "rnTMKDlt",
+   "file": "results/ptq_resnet18.json",
+   "key": "rnTMKTop - rnTFPTop",
+   "unit": "pp",
+   "desc": "resnet18 TMK Delta = INT8 - FP32 runtime sama (negatif = turun; jangan memakai drop_vs_fp32 = FP32 - INT8)"
+  },
+  {
+   "macro": "rnTMKLatA",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/torch_ptq_paper/latency/t1_b1/median_ms",
+   "unit": "ms",
+   "desc": "resnet18 torch_ptq_paper b1 1 thread median"
+  },
+  {
+   "macro": "rnTMKLatAp",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/torch_ptq_paper/latency/t1_b1/p90_ms",
+   "unit": "ms",
+   "desc": "resnet18 torch_ptq_paper b1 1 thread p90"
+  },
+  {
+   "macro": "rnTMKLatB",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/torch_ptq_paper/latency/t4_b1/median_ms",
+   "unit": "ms",
+   "desc": "resnet18 torch_ptq_paper b1 4 thread median"
+  },
+  {
+   "macro": "rnTMKThr",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/torch_ptq_paper/latency/t4_b32/throughput_img_s",
+   "unit": "citra/s",
+   "desc": "resnet18 torch_ptq_paper b32 4 thread throughput"
+  },
+  {
+   "macro": "rnTMKSize",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/torch_ptq_paper/size_mb",
+   "unit": "MB",
+   "desc": "resnet18 torch_ptq_paper ukuran (ONNX: berkas; PyTorch: state_dict)"
+  },
+  {
+   "macro": "rnTMKSpA",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/torch_fp32/latency/t1_b1/median_ms / resnet18/variants/torch_ptq_paper/latency/t1_b1/median_ms",
+   "unit": "x",
+   "desc": "resnet18 speedup torch_ptq_paper vs torch_fp32, b1 1 thread"
+  },
+  {
+   "macro": "rnTMKSpT",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/torch_ptq_paper/latency/t4_b32/throughput_img_s / resnet18/variants/torch_fp32/latency/t4_b32/throughput_img_s",
+   "unit": "x",
+   "desc": "resnet18 rasio throughput torch_ptq_paper vs torch_fp32, b32 4 thread"
+  },
+  {
+   "macro": "rnTQMKTop",
+   "file": "results/qat_resnet18_paper.json",
+   "key": "test_top1_int8",
+   "unit": "%",
+   "desc": "resnet18 TQMK akurasi uji top-1"
+  },
+  {
+   "macro": "rnTQMKDlt",
+   "file": "results/qat_resnet18_paper.json",
+   "key": "rnTQMKTop - rnTFPTop",
+   "unit": "pp",
+   "desc": "resnet18 TQMK Delta = INT8 - FP32 runtime sama (negatif = turun; jangan memakai drop_vs_fp32 = FP32 - INT8)"
+  },
+  {
+   "macro": "rnTQMKLatA",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/torch_qat_paper/latency/t1_b1/median_ms",
+   "unit": "ms",
+   "desc": "resnet18 torch_qat_paper b1 1 thread median"
+  },
+  {
+   "macro": "rnTQMKLatAp",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/torch_qat_paper/latency/t1_b1/p90_ms",
+   "unit": "ms",
+   "desc": "resnet18 torch_qat_paper b1 1 thread p90"
+  },
+  {
+   "macro": "rnTQMKLatB",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/torch_qat_paper/latency/t4_b1/median_ms",
+   "unit": "ms",
+   "desc": "resnet18 torch_qat_paper b1 4 thread median"
+  },
+  {
+   "macro": "rnTQMKThr",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/torch_qat_paper/latency/t4_b32/throughput_img_s",
+   "unit": "citra/s",
+   "desc": "resnet18 torch_qat_paper b32 4 thread throughput"
+  },
+  {
+   "macro": "rnTQMKSize",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/torch_qat_paper/size_mb",
+   "unit": "MB",
+   "desc": "resnet18 torch_qat_paper ukuran (ONNX: berkas; PyTorch: state_dict)"
+  },
+  {
+   "macro": "rnTQMKSpA",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/torch_fp32/latency/t1_b1/median_ms / resnet18/variants/torch_qat_paper/latency/t1_b1/median_ms",
+   "unit": "x",
+   "desc": "resnet18 speedup torch_qat_paper vs torch_fp32, b1 1 thread"
+  },
+  {
+   "macro": "rnTQMKSpT",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/torch_qat_paper/latency/t4_b32/throughput_img_s / resnet18/variants/torch_fp32/latency/t4_b32/throughput_img_s",
+   "unit": "x",
+   "desc": "resnet18 rasio throughput torch_qat_paper vs torch_fp32, b32 4 thread"
+  },
+  {
+   "macro": "rnOMKTop",
+   "file": "results/onnx_verification.json",
+   "key": "resnet18/variants/ptq_torch_paper/onnx_top1",
+   "unit": "%",
+   "desc": "resnet18 OMK akurasi uji top-1"
+  },
+  {
+   "macro": "rnOMKDlt",
+   "file": "results/onnx_verification.json",
+   "key": "rnOMKTop - rnOFPTop",
+   "unit": "pp",
+   "desc": "resnet18 OMK Delta = INT8 - FP32 runtime sama (negatif = turun; jangan memakai drop_vs_fp32 = FP32 - INT8)"
+  },
+  {
+   "macro": "rnOMKLatA",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/ptq_torch_paper/latency/t1_b1/median_ms",
+   "unit": "ms",
+   "desc": "resnet18 ptq_torch_paper b1 1 thread median"
+  },
+  {
+   "macro": "rnOMKLatAp",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/ptq_torch_paper/latency/t1_b1/p90_ms",
+   "unit": "ms",
+   "desc": "resnet18 ptq_torch_paper b1 1 thread p90"
+  },
+  {
+   "macro": "rnOMKLatB",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/ptq_torch_paper/latency/t4_b1/median_ms",
+   "unit": "ms",
+   "desc": "resnet18 ptq_torch_paper b1 4 thread median"
+  },
+  {
+   "macro": "rnOMKThr",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/ptq_torch_paper/latency/t4_b32/throughput_img_s",
+   "unit": "citra/s",
+   "desc": "resnet18 ptq_torch_paper b32 4 thread throughput"
+  },
+  {
+   "macro": "rnOMKSize",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/ptq_torch_paper/size_mb",
+   "unit": "MB",
+   "desc": "resnet18 ptq_torch_paper ukuran (ONNX: berkas; PyTorch: state_dict)"
+  },
+  {
+   "macro": "rnOMKSpA",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/fp32/latency/t1_b1/median_ms / resnet18/variants/ptq_torch_paper/latency/t1_b1/median_ms",
+   "unit": "x",
+   "desc": "resnet18 speedup ptq_torch_paper vs fp32, b1 1 thread"
+  },
+  {
+   "macro": "rnOMKSpT",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/ptq_torch_paper/latency/t4_b32/throughput_img_s / resnet18/variants/fp32/latency/t4_b32/throughput_img_s",
+   "unit": "x",
+   "desc": "resnet18 rasio throughput ptq_torch_paper vs fp32, b32 4 thread"
+  },
+  {
+   "macro": "rnOQMKTop",
+   "file": "results/onnx_verification.json",
+   "key": "resnet18/variants/qat_torch_paper/onnx_top1",
+   "unit": "%",
+   "desc": "resnet18 OQMK akurasi uji top-1"
+  },
+  {
+   "macro": "rnOQMKDlt",
+   "file": "results/onnx_verification.json",
+   "key": "rnOQMKTop - rnOFPTop",
+   "unit": "pp",
+   "desc": "resnet18 OQMK Delta = INT8 - FP32 runtime sama (negatif = turun; jangan memakai drop_vs_fp32 = FP32 - INT8)"
+  },
+  {
+   "macro": "rnOQMKLatA",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/qat_torch_paper/latency/t1_b1/median_ms",
+   "unit": "ms",
+   "desc": "resnet18 qat_torch_paper b1 1 thread median"
+  },
+  {
+   "macro": "rnOQMKLatAp",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/qat_torch_paper/latency/t1_b1/p90_ms",
+   "unit": "ms",
+   "desc": "resnet18 qat_torch_paper b1 1 thread p90"
+  },
+  {
+   "macro": "rnOQMKLatB",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/qat_torch_paper/latency/t4_b1/median_ms",
+   "unit": "ms",
+   "desc": "resnet18 qat_torch_paper b1 4 thread median"
+  },
+  {
+   "macro": "rnOQMKThr",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/qat_torch_paper/latency/t4_b32/throughput_img_s",
+   "unit": "citra/s",
+   "desc": "resnet18 qat_torch_paper b32 4 thread throughput"
+  },
+  {
+   "macro": "rnOQMKSize",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/qat_torch_paper/size_mb",
+   "unit": "MB",
+   "desc": "resnet18 qat_torch_paper ukuran (ONNX: berkas; PyTorch: state_dict)"
+  },
+  {
+   "macro": "rnOQMKSpA",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/fp32/latency/t1_b1/median_ms / resnet18/variants/qat_torch_paper/latency/t1_b1/median_ms",
+   "unit": "x",
+   "desc": "resnet18 speedup qat_torch_paper vs fp32, b1 1 thread"
+  },
+  {
+   "macro": "rnOQMKSpT",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/qat_torch_paper/latency/t4_b32/throughput_img_s / resnet18/variants/fp32/latency/t4_b32/throughput_img_s",
+   "unit": "x",
+   "desc": "resnet18 rasio throughput qat_torch_paper vs fp32, b32 4 thread"
+  },
+  {
    "macro": "mbTFPTop",
    "file": "results/ptq_mobilenet_v2.json",
    "key": "fp32/test_top1",
@@ -1626,6 +1920,258 @@
    "key": "mobilenet_v2/variants/qat_torch_pertensor/latency/t4_b32/throughput_img_s / mobilenet_v2/variants/fp32/latency/t4_b32/throughput_img_s",
    "unit": "x",
    "desc": "mobilenet_v2 rasio throughput qat_torch_pertensor vs fp32, b32 4 thread"
+  },
+  {
+   "macro": "mbTMKTop",
+   "file": "results/ptq_mobilenet_v2.json",
+   "key": "schemes/paper/test_top1",
+   "unit": "%",
+   "desc": "mobilenet_v2 TMK akurasi uji top-1"
+  },
+  {
+   "macro": "mbTMKDlt",
+   "file": "results/ptq_mobilenet_v2.json",
+   "key": "mbTMKTop - mbTFPTop",
+   "unit": "pp",
+   "desc": "mobilenet_v2 TMK Delta = INT8 - FP32 runtime sama (negatif = turun; jangan memakai drop_vs_fp32 = FP32 - INT8)"
+  },
+  {
+   "macro": "mbTMKLatA",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/torch_ptq_paper/latency/t1_b1/median_ms",
+   "unit": "ms",
+   "desc": "mobilenet_v2 torch_ptq_paper b1 1 thread median"
+  },
+  {
+   "macro": "mbTMKLatAp",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/torch_ptq_paper/latency/t1_b1/p90_ms",
+   "unit": "ms",
+   "desc": "mobilenet_v2 torch_ptq_paper b1 1 thread p90"
+  },
+  {
+   "macro": "mbTMKLatB",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/torch_ptq_paper/latency/t4_b1/median_ms",
+   "unit": "ms",
+   "desc": "mobilenet_v2 torch_ptq_paper b1 4 thread median"
+  },
+  {
+   "macro": "mbTMKThr",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/torch_ptq_paper/latency/t4_b32/throughput_img_s",
+   "unit": "citra/s",
+   "desc": "mobilenet_v2 torch_ptq_paper b32 4 thread throughput"
+  },
+  {
+   "macro": "mbTMKSize",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/torch_ptq_paper/size_mb",
+   "unit": "MB",
+   "desc": "mobilenet_v2 torch_ptq_paper ukuran (ONNX: berkas; PyTorch: state_dict)"
+  },
+  {
+   "macro": "mbTMKSpA",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/torch_fp32/latency/t1_b1/median_ms / mobilenet_v2/variants/torch_ptq_paper/latency/t1_b1/median_ms",
+   "unit": "x",
+   "desc": "mobilenet_v2 speedup torch_ptq_paper vs torch_fp32, b1 1 thread"
+  },
+  {
+   "macro": "mbTMKSpT",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/torch_ptq_paper/latency/t4_b32/throughput_img_s / mobilenet_v2/variants/torch_fp32/latency/t4_b32/throughput_img_s",
+   "unit": "x",
+   "desc": "mobilenet_v2 rasio throughput torch_ptq_paper vs torch_fp32, b32 4 thread"
+  },
+  {
+   "macro": "mbTQMKTop",
+   "file": "results/qat_mobilenet_v2_paper.json",
+   "key": "test_top1_int8",
+   "unit": "%",
+   "desc": "mobilenet_v2 TQMK akurasi uji top-1"
+  },
+  {
+   "macro": "mbTQMKDlt",
+   "file": "results/qat_mobilenet_v2_paper.json",
+   "key": "mbTQMKTop - mbTFPTop",
+   "unit": "pp",
+   "desc": "mobilenet_v2 TQMK Delta = INT8 - FP32 runtime sama (negatif = turun; jangan memakai drop_vs_fp32 = FP32 - INT8)"
+  },
+  {
+   "macro": "mbTQMKLatA",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/torch_qat_paper/latency/t1_b1/median_ms",
+   "unit": "ms",
+   "desc": "mobilenet_v2 torch_qat_paper b1 1 thread median"
+  },
+  {
+   "macro": "mbTQMKLatAp",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/torch_qat_paper/latency/t1_b1/p90_ms",
+   "unit": "ms",
+   "desc": "mobilenet_v2 torch_qat_paper b1 1 thread p90"
+  },
+  {
+   "macro": "mbTQMKLatB",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/torch_qat_paper/latency/t4_b1/median_ms",
+   "unit": "ms",
+   "desc": "mobilenet_v2 torch_qat_paper b1 4 thread median"
+  },
+  {
+   "macro": "mbTQMKThr",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/torch_qat_paper/latency/t4_b32/throughput_img_s",
+   "unit": "citra/s",
+   "desc": "mobilenet_v2 torch_qat_paper b32 4 thread throughput"
+  },
+  {
+   "macro": "mbTQMKSize",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/torch_qat_paper/size_mb",
+   "unit": "MB",
+   "desc": "mobilenet_v2 torch_qat_paper ukuran (ONNX: berkas; PyTorch: state_dict)"
+  },
+  {
+   "macro": "mbTQMKSpA",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/torch_fp32/latency/t1_b1/median_ms / mobilenet_v2/variants/torch_qat_paper/latency/t1_b1/median_ms",
+   "unit": "x",
+   "desc": "mobilenet_v2 speedup torch_qat_paper vs torch_fp32, b1 1 thread"
+  },
+  {
+   "macro": "mbTQMKSpT",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/torch_qat_paper/latency/t4_b32/throughput_img_s / mobilenet_v2/variants/torch_fp32/latency/t4_b32/throughput_img_s",
+   "unit": "x",
+   "desc": "mobilenet_v2 rasio throughput torch_qat_paper vs torch_fp32, b32 4 thread"
+  },
+  {
+   "macro": "mbOMKTop",
+   "file": "results/onnx_verification.json",
+   "key": "mobilenet_v2/variants/ptq_torch_paper/onnx_top1",
+   "unit": "%",
+   "desc": "mobilenet_v2 OMK akurasi uji top-1"
+  },
+  {
+   "macro": "mbOMKDlt",
+   "file": "results/onnx_verification.json",
+   "key": "mbOMKTop - mbOFPTop",
+   "unit": "pp",
+   "desc": "mobilenet_v2 OMK Delta = INT8 - FP32 runtime sama (negatif = turun; jangan memakai drop_vs_fp32 = FP32 - INT8)"
+  },
+  {
+   "macro": "mbOMKLatA",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/ptq_torch_paper/latency/t1_b1/median_ms",
+   "unit": "ms",
+   "desc": "mobilenet_v2 ptq_torch_paper b1 1 thread median"
+  },
+  {
+   "macro": "mbOMKLatAp",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/ptq_torch_paper/latency/t1_b1/p90_ms",
+   "unit": "ms",
+   "desc": "mobilenet_v2 ptq_torch_paper b1 1 thread p90"
+  },
+  {
+   "macro": "mbOMKLatB",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/ptq_torch_paper/latency/t4_b1/median_ms",
+   "unit": "ms",
+   "desc": "mobilenet_v2 ptq_torch_paper b1 4 thread median"
+  },
+  {
+   "macro": "mbOMKThr",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/ptq_torch_paper/latency/t4_b32/throughput_img_s",
+   "unit": "citra/s",
+   "desc": "mobilenet_v2 ptq_torch_paper b32 4 thread throughput"
+  },
+  {
+   "macro": "mbOMKSize",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/ptq_torch_paper/size_mb",
+   "unit": "MB",
+   "desc": "mobilenet_v2 ptq_torch_paper ukuran (ONNX: berkas; PyTorch: state_dict)"
+  },
+  {
+   "macro": "mbOMKSpA",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/fp32/latency/t1_b1/median_ms / mobilenet_v2/variants/ptq_torch_paper/latency/t1_b1/median_ms",
+   "unit": "x",
+   "desc": "mobilenet_v2 speedup ptq_torch_paper vs fp32, b1 1 thread"
+  },
+  {
+   "macro": "mbOMKSpT",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/ptq_torch_paper/latency/t4_b32/throughput_img_s / mobilenet_v2/variants/fp32/latency/t4_b32/throughput_img_s",
+   "unit": "x",
+   "desc": "mobilenet_v2 rasio throughput ptq_torch_paper vs fp32, b32 4 thread"
+  },
+  {
+   "macro": "mbOQMKTop",
+   "file": "results/onnx_verification.json",
+   "key": "mobilenet_v2/variants/qat_torch_paper/onnx_top1",
+   "unit": "%",
+   "desc": "mobilenet_v2 OQMK akurasi uji top-1"
+  },
+  {
+   "macro": "mbOQMKDlt",
+   "file": "results/onnx_verification.json",
+   "key": "mbOQMKTop - mbOFPTop",
+   "unit": "pp",
+   "desc": "mobilenet_v2 OQMK Delta = INT8 - FP32 runtime sama (negatif = turun; jangan memakai drop_vs_fp32 = FP32 - INT8)"
+  },
+  {
+   "macro": "mbOQMKLatA",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/qat_torch_paper/latency/t1_b1/median_ms",
+   "unit": "ms",
+   "desc": "mobilenet_v2 qat_torch_paper b1 1 thread median"
+  },
+  {
+   "macro": "mbOQMKLatAp",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/qat_torch_paper/latency/t1_b1/p90_ms",
+   "unit": "ms",
+   "desc": "mobilenet_v2 qat_torch_paper b1 1 thread p90"
+  },
+  {
+   "macro": "mbOQMKLatB",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/qat_torch_paper/latency/t4_b1/median_ms",
+   "unit": "ms",
+   "desc": "mobilenet_v2 qat_torch_paper b1 4 thread median"
+  },
+  {
+   "macro": "mbOQMKThr",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/qat_torch_paper/latency/t4_b32/throughput_img_s",
+   "unit": "citra/s",
+   "desc": "mobilenet_v2 qat_torch_paper b32 4 thread throughput"
+  },
+  {
+   "macro": "mbOQMKSize",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/qat_torch_paper/size_mb",
+   "unit": "MB",
+   "desc": "mobilenet_v2 qat_torch_paper ukuran (ONNX: berkas; PyTorch: state_dict)"
+  },
+  {
+   "macro": "mbOQMKSpA",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/fp32/latency/t1_b1/median_ms / mobilenet_v2/variants/qat_torch_paper/latency/t1_b1/median_ms",
+   "unit": "x",
+   "desc": "mobilenet_v2 speedup qat_torch_paper vs fp32, b1 1 thread"
+  },
+  {
+   "macro": "mbOQMKSpT",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/qat_torch_paper/latency/t4_b32/throughput_img_s / mobilenet_v2/variants/fp32/latency/t4_b32/throughput_img_s",
+   "unit": "x",
+   "desc": "mobilenet_v2 rasio throughput qat_torch_paper vs fp32, b32 4 thread"
   },
   {
    "macro": "rnOFPErr",
@@ -2734,11 +3280,1096 @@
    "desc": "kode keluar probe INT8 di CUDA"
   },
   {
+   "macro": "rnOQMKRelErr",
+   "file": "results/onnx_verification.json",
+   "key": "rnOFPTop - rnOQMKTop / rnOFPErr * 100",
+   "unit": "%",
+   "desc": "resnet18 H1(ii): kenaikan galat relatif QAT-mk = (E_INT8 - E_FP32)/E_FP32"
+  },
+  {
+   "macro": "rnOQMKSpCons",
+   "file": "results/benchmark.json",
+   "key": "rnOFPLatA / rnOQMKLatAp",
+   "unit": "x",
+   "desc": "resnet18 Sp konservatif = median FP32 / p90 QAT-mk (b1 1T)"
+  },
+  {
+   "macro": "rnOQMKSpLo",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/qat_torch_paper/speedup_vs_fp32/t1_b1/ci95[0]",
+   "unit": "x",
+   "desc": "resnet18 qat_torch_paper: batas bawah IK95 bootstrap speedup b1 1T"
+  },
+  {
+   "macro": "rnOQMKSpHi",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/qat_torch_paper/speedup_vs_fp32/t1_b1/ci95[1]",
+   "unit": "x",
+   "desc": "resnet18 qat_torch_paper: batas atas IK95 bootstrap speedup b1 1T"
+  },
+  {
+   "macro": "rnOQPTSpLo",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/qat_torch_pertensor/speedup_vs_fp32/t1_b1/ci95[0]",
+   "unit": "x",
+   "desc": "resnet18 qat_torch_pertensor: batas bawah IK95 bootstrap speedup b1 1T"
+  },
+  {
+   "macro": "rnOQPTSpHi",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/qat_torch_pertensor/speedup_vs_fp32/t1_b1/ci95[1]",
+   "unit": "x",
+   "desc": "resnet18 qat_torch_pertensor: batas atas IK95 bootstrap speedup b1 1T"
+  },
+  {
+   "macro": "rnGapMK",
+   "file": "results/ptq_resnet18.json",
+   "key": "rnTQMKTop - rnTMKTop",
+   "unit": "pp",
+   "desc": "resnet18 G skema makalah = Delta_QAT-mk - Delta_PTQ-mk (PyTorch)"
+  },
+  {
+   "macro": "rnFqGapMK",
+   "file": "results/qat_resnet18_paper.json",
+   "key": "rnTQMKTop - rnQATfqMK",
+   "unit": "pp",
+   "desc": "resnet18 akurasi INT8 - graf tersimulasi (QAT-mk, PyTorch)"
+  },
+  {
+   "macro": "rnTMKvsPT",
+   "file": "results/ptq_resnet18.json",
+   "key": "rnTMKTop - rnTPTTop",
+   "unit": "pp",
+   "desc": "resnet18 PTQ-mk - PTQ-pt (PyTorch): efek aktivasi 8 bit penuh + bobot [-127,127]"
+  },
+  {
+   "macro": "rnTQMKvsPT",
+   "file": "results/qat_resnet18_paper.json",
+   "key": "rnTQMKTop - rnTQPTTop",
+   "unit": "pp",
+   "desc": "resnet18 QAT-mk - QAT-pt (PyTorch)"
+  },
+  {
+   "macro": "rnOMKvsTMK",
+   "file": "results/onnx_verification.json",
+   "key": "rnOMKTop - rnTMKTop",
+   "unit": "pp",
+   "desc": "resnet18 PTQ-mk: ORT - PyTorch (model sama, kernel berbeda)"
+  },
+  {
+   "macro": "rnVerQMKAgree",
+   "file": "results/onnx_verification.json",
+   "key": "resnet18/variants/qat_torch_paper/top1_agreement",
+   "unit": "%",
+   "desc": "resnet18 QAT-mk ONNX kecocokan top-1 vs QAT-mk PyTorch"
+  },
+  {
+   "macro": "rnVerQMKfconv",
+   "file": "results/onnx_verification.json",
+   "key": "resnet18/variants/qat_torch_paper/float_conv_nodes",
+   "unit": "",
+   "desc": "resnet18 QAT-mk ONNX: jumlah Conv float (syarat H3 = 0)"
+  },
+  {
+   "macro": "rnVerMKAgree",
+   "file": "results/onnx_verification.json",
+   "key": "resnet18/variants/ptq_torch_paper/top1_agreement",
+   "unit": "%",
+   "desc": "resnet18 PTQ-mk ONNX kecocokan top-1 vs PTQ-mk PyTorch"
+  },
+  {
+   "macro": "rnMcGapPT",
+   "file": "results/stats.json",
+   "key": "resnet18/mcnemar/torch_ptq_pertensor__vs__torch_qat_pertensor/p_value",
+   "unit": "",
+   "desc": "resnet18 McNemar eksak p: H2a: PTQ-pt vs QAT-pt (PyTorch)"
+  },
+  {
+   "macro": "rnMcGapMK",
+   "file": "results/stats.json",
+   "key": "resnet18/mcnemar/torch_ptq_paper__vs__torch_qat_paper/p_value",
+   "unit": "",
+   "desc": "resnet18 McNemar eksak p: PTQ-mk vs QAT-mk (PyTorch)"
+  },
+  {
+   "macro": "rnMcSatPTQ",
+   "file": "results/stats.json",
+   "key": "resnet18/mcnemar/torch_ptq_pertensor__vs__torch_ptq_paper/p_value",
+   "unit": "",
+   "desc": "resnet18 McNemar eksak p: PTQ-pt vs PTQ-mk (PyTorch; aktivasi 7 vs 8 bit)"
+  },
+  {
+   "macro": "rnMcSatQAT",
+   "file": "results/stats.json",
+   "key": "resnet18/mcnemar/torch_qat_pertensor__vs__torch_qat_paper/p_value",
+   "unit": "",
+   "desc": "resnet18 McNemar eksak p: QAT-pt vs QAT-mk (PyTorch; aktivasi 7 vs 8 bit)"
+  },
+  {
+   "macro": "rnMcQMK",
+   "file": "results/stats.json",
+   "key": "resnet18/mcnemar/fp32__vs__qat_torch_paper/p_value",
+   "unit": "",
+   "desc": "resnet18 McNemar eksak p: FP32 vs QAT-mk (ORT)"
+  },
+  {
+   "macro": "rnSatN",
+   "file": "results/saturation_resnet18.json",
+   "key": "n_eval",
+   "unit": "",
+   "desc": "resnet18 citra uji untuk cek saturasi (test[0:n])"
+  },
+  {
+   "macro": "rnSatFP",
+   "file": "results/saturation_resnet18.json",
+   "key": "fp32_top1",
+   "unit": "%",
+   "desc": "resnet18 FP32 pada citra cek saturasi"
+  },
+  {
+   "macro": "rnSatNl",
+   "file": "results/saturation_resnet18.json",
+   "key": "schemes/paper/summary/n_layers",
+   "unit": "",
+   "desc": "resnet18 jumlah Conv/Linear yang dicek"
+  },
+  {
+   "macro": "rnSatWorst",
+   "file": "results/saturation_resnet18.json",
+   "key": "schemes/paper/summary/worst_layer",
+   "unit": "teks",
+   "desc": "resnet18 lapisan dengan fraksi > 1 LSB terbesar (skema makalah)"
+  },
+  {
+   "macro": "rnSatMkAcc",
+   "file": "results/saturation_resnet18.json",
+   "key": "paper_acc_pytorch",
+   "unit": "%",
+   "desc": "resnet18 PTQ paper: akurasi kernel PyTorch INT8"
+  },
+  {
+   "macro": "rnSatMkAccEx",
+   "file": "results/saturation_resnet18.json",
+   "key": "paper_acc_exact",
+   "unit": "%",
+   "desc": "resnet18 PTQ paper: akurasi dengan kernel eksak tanpa saturasi"
+  },
+  {
+   "macro": "rnSatMkGap",
+   "file": "results/saturation_resnet18.json",
+   "key": "paper_acc_gap_pp",
+   "unit": "pp",
+   "desc": "resnet18 PTQ paper: akurasi eksak - PyTorch (akurasi yang hilang di kernel)"
+  },
+  {
+   "macro": "rnSatMkGt",
+   "file": "results/saturation_resnet18.json",
+   "key": "paper_frac_outputs_gt1lsb * 100",
+   "unit": "",
+   "desc": "resnet18 PTQ paper: persen keluaran Conv/Linear yang meleset > 1 LSB"
+  },
+  {
+   "macro": "rnSatMkLsb",
+   "file": "results/saturation_resnet18.json",
+   "key": "paper_max_lsb",
+   "unit": "LSB",
+   "desc": "resnet18 PTQ paper: selisih maksimum (LSB)"
+  },
+  {
+   "macro": "rnSatMkNl",
+   "file": "results/saturation_resnet18.json",
+   "key": "paper_n_layers_with_gt1lsb",
+   "unit": "",
+   "desc": "resnet18 PTQ paper: jumlah lapisan dengan keluaran > 1 LSB"
+  },
+  {
+   "macro": "rnSatMkOvf",
+   "file": "results/saturation_resnet18.json",
+   "key": "paper_pair_overflow_frac * 100",
+   "unit": "",
+   "desc": "resnet18 PTQ paper: perkiraan persen pasangan u8*s8 yang melewati int16"
+  },
+  {
+   "macro": "rnSatPtAcc",
+   "file": "results/saturation_resnet18.json",
+   "key": "pertensor_acc_pytorch",
+   "unit": "%",
+   "desc": "resnet18 PTQ pertensor: akurasi kernel PyTorch INT8"
+  },
+  {
+   "macro": "rnSatPtAccEx",
+   "file": "results/saturation_resnet18.json",
+   "key": "pertensor_acc_exact",
+   "unit": "%",
+   "desc": "resnet18 PTQ pertensor: akurasi dengan kernel eksak tanpa saturasi"
+  },
+  {
+   "macro": "rnSatPtGap",
+   "file": "results/saturation_resnet18.json",
+   "key": "pertensor_acc_gap_pp",
+   "unit": "pp",
+   "desc": "resnet18 PTQ pertensor: akurasi eksak - PyTorch (akurasi yang hilang di kernel)"
+  },
+  {
+   "macro": "rnSatPtGt",
+   "file": "results/saturation_resnet18.json",
+   "key": "pertensor_frac_outputs_gt1lsb * 100",
+   "unit": "",
+   "desc": "resnet18 PTQ pertensor: persen keluaran Conv/Linear yang meleset > 1 LSB"
+  },
+  {
+   "macro": "rnSatPtLsb",
+   "file": "results/saturation_resnet18.json",
+   "key": "pertensor_max_lsb",
+   "unit": "LSB",
+   "desc": "resnet18 PTQ pertensor: selisih maksimum (LSB)"
+  },
+  {
+   "macro": "rnSatPtNl",
+   "file": "results/saturation_resnet18.json",
+   "key": "pertensor_n_layers_with_gt1lsb",
+   "unit": "",
+   "desc": "resnet18 PTQ pertensor: jumlah lapisan dengan keluaran > 1 LSB"
+  },
+  {
+   "macro": "rnSatPtOvf",
+   "file": "results/saturation_resnet18.json",
+   "key": "pertensor_pair_overflow_frac * 100",
+   "unit": "",
+   "desc": "resnet18 PTQ pertensor: perkiraan persen pasangan u8*s8 yang melewati int16"
+  },
+  {
+   "macro": "rnBwFP",
+   "file": "results/bitwidth_resnet18.json",
+   "key": "fp32_top1",
+   "unit": "%",
+   "desc": "resnet18 FP32 ter-fold pada citra sweep bit"
+  },
+  {
+   "macro": "rnBwN",
+   "file": "results/bitwidth_resnet18.json",
+   "key": "n_eval",
+   "unit": "",
+   "desc": "resnet18 citra validasi sweep bit"
+  },
+  {
+   "macro": "rnBwPtEight",
+   "file": "results/bitwidth_resnet18.json",
+   "key": "summary/pertensor/w8a8",
+   "unit": "%",
+   "desc": "resnet18 sweep bit pertensor: W8A8"
+  },
+  {
+   "macro": "rnBwPtSeven",
+   "file": "results/bitwidth_resnet18.json",
+   "key": "summary/pertensor/w7a7",
+   "unit": "%",
+   "desc": "resnet18 sweep bit pertensor: W7A7"
+  },
+  {
+   "macro": "rnBwPtDiff",
+   "file": "results/bitwidth_resnet18.json",
+   "key": "summary/pertensor/w8a8_minus_w7a7_pp",
+   "unit": "pp",
+   "desc": "resnet18 sweep bit pertensor: W8A8 - W7A7"
+  },
+  {
+   "macro": "rnBwPtWfour",
+   "file": "results/bitwidth_resnet18.json",
+   "key": "summary/pertensor/w4a8",
+   "unit": "%",
+   "desc": "resnet18 sweep bit pertensor: W4A8"
+  },
+  {
+   "macro": "rnBwPtAfour",
+   "file": "results/bitwidth_resnet18.json",
+   "key": "summary/pertensor/w8a4",
+   "unit": "%",
+   "desc": "resnet18 sweep bit pertensor: W8A4"
+  },
+  {
+   "macro": "rnBwPtCount",
+   "file": "results/bitwidth_resnet18.json",
+   "key": "summary/pertensor/weights_more_sensitive_count",
+   "unit": "",
+   "desc": "resnet18 sweep bit pertensor: jumlah b<8 dengan top1(W8,Ab) > top1(Wb,A8)"
+  },
+  {
+   "macro": "rnBwPtAll",
+   "file": "results/bitwidth_resnet18.json",
+   "key": "summary/pertensor/weights_more_sensitive_all_bits",
+   "unit": "",
+   "desc": "resnet18 sweep bit pertensor: bobot lebih sensitif di semua b<8 (ya/tidak)"
+  },
+  {
+   "macro": "rnBwPcEight",
+   "file": "results/bitwidth_resnet18.json",
+   "key": "summary/perchannel/w8a8",
+   "unit": "%",
+   "desc": "resnet18 sweep bit perchannel: W8A8"
+  },
+  {
+   "macro": "rnBwPcSeven",
+   "file": "results/bitwidth_resnet18.json",
+   "key": "summary/perchannel/w7a7",
+   "unit": "%",
+   "desc": "resnet18 sweep bit perchannel: W7A7"
+  },
+  {
+   "macro": "rnBwPcDiff",
+   "file": "results/bitwidth_resnet18.json",
+   "key": "summary/perchannel/w8a8_minus_w7a7_pp",
+   "unit": "pp",
+   "desc": "resnet18 sweep bit perchannel: W8A8 - W7A7"
+  },
+  {
+   "macro": "rnBwPcWfour",
+   "file": "results/bitwidth_resnet18.json",
+   "key": "summary/perchannel/w4a8",
+   "unit": "%",
+   "desc": "resnet18 sweep bit perchannel: W4A8"
+  },
+  {
+   "macro": "rnBwPcAfour",
+   "file": "results/bitwidth_resnet18.json",
+   "key": "summary/perchannel/w8a4",
+   "unit": "%",
+   "desc": "resnet18 sweep bit perchannel: W8A4"
+  },
+  {
+   "macro": "rnBwPcCount",
+   "file": "results/bitwidth_resnet18.json",
+   "key": "summary/perchannel/weights_more_sensitive_count",
+   "unit": "",
+   "desc": "resnet18 sweep bit perchannel: jumlah b<8 dengan top1(W8,Ab) > top1(Wb,A8)"
+  },
+  {
+   "macro": "rnBwPcAll",
+   "file": "results/bitwidth_resnet18.json",
+   "key": "summary/perchannel/weights_more_sensitive_all_bits",
+   "unit": "",
+   "desc": "resnet18 sweep bit perchannel: bobot lebih sensitif di semua b<8 (ya/tidak)"
+  },
+  {
+   "macro": "rnBwWonly",
+   "file": "results/bitwidth_resnet18.json",
+   "key": "weight_only_top1/pertensor/4",
+   "unit": "%",
+   "desc": "resnet18 bobot 4 bit per-tensor, aktivasi float"
+  },
+  {
+   "macro": "rnBwAonly",
+   "file": "results/bitwidth_resnet18.json",
+   "key": "act_only_top1/4",
+   "unit": "%",
+   "desc": "resnet18 aktivasi 4 bit, bobot float"
+  },
+  {
+   "macro": "mbOQMKRelErr",
+   "file": "results/onnx_verification.json",
+   "key": "mbOFPTop - mbOQMKTop / mbOFPErr * 100",
+   "unit": "%",
+   "desc": "mobilenet_v2 H1(ii): kenaikan galat relatif QAT-mk = (E_INT8 - E_FP32)/E_FP32"
+  },
+  {
+   "macro": "mbOQMKSpCons",
+   "file": "results/benchmark.json",
+   "key": "mbOFPLatA / mbOQMKLatAp",
+   "unit": "x",
+   "desc": "mobilenet_v2 Sp konservatif = median FP32 / p90 QAT-mk (b1 1T)"
+  },
+  {
+   "macro": "mbOQMKSpLo",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/qat_torch_paper/speedup_vs_fp32/t1_b1/ci95[0]",
+   "unit": "x",
+   "desc": "mobilenet_v2 qat_torch_paper: batas bawah IK95 bootstrap speedup b1 1T"
+  },
+  {
+   "macro": "mbOQMKSpHi",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/qat_torch_paper/speedup_vs_fp32/t1_b1/ci95[1]",
+   "unit": "x",
+   "desc": "mobilenet_v2 qat_torch_paper: batas atas IK95 bootstrap speedup b1 1T"
+  },
+  {
+   "macro": "mbOQPTSpLo",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/qat_torch_pertensor/speedup_vs_fp32/t1_b1/ci95[0]",
+   "unit": "x",
+   "desc": "mobilenet_v2 qat_torch_pertensor: batas bawah IK95 bootstrap speedup b1 1T"
+  },
+  {
+   "macro": "mbOQPTSpHi",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/qat_torch_pertensor/speedup_vs_fp32/t1_b1/ci95[1]",
+   "unit": "x",
+   "desc": "mobilenet_v2 qat_torch_pertensor: batas atas IK95 bootstrap speedup b1 1T"
+  },
+  {
+   "macro": "mbGapMK",
+   "file": "results/ptq_mobilenet_v2.json",
+   "key": "mbTQMKTop - mbTMKTop",
+   "unit": "pp",
+   "desc": "mobilenet_v2 G skema makalah = Delta_QAT-mk - Delta_PTQ-mk (PyTorch)"
+  },
+  {
+   "macro": "mbFqGapMK",
+   "file": "results/qat_mobilenet_v2_paper.json",
+   "key": "mbTQMKTop - mbQATfqMK",
+   "unit": "pp",
+   "desc": "mobilenet_v2 akurasi INT8 - graf tersimulasi (QAT-mk, PyTorch)"
+  },
+  {
+   "macro": "mbTMKvsPT",
+   "file": "results/ptq_mobilenet_v2.json",
+   "key": "mbTMKTop - mbTPTTop",
+   "unit": "pp",
+   "desc": "mobilenet_v2 PTQ-mk - PTQ-pt (PyTorch): efek aktivasi 8 bit penuh + bobot [-127,127]"
+  },
+  {
+   "macro": "mbTQMKvsPT",
+   "file": "results/qat_mobilenet_v2_paper.json",
+   "key": "mbTQMKTop - mbTQPTTop",
+   "unit": "pp",
+   "desc": "mobilenet_v2 QAT-mk - QAT-pt (PyTorch)"
+  },
+  {
+   "macro": "mbOMKvsTMK",
+   "file": "results/onnx_verification.json",
+   "key": "mbOMKTop - mbTMKTop",
+   "unit": "pp",
+   "desc": "mobilenet_v2 PTQ-mk: ORT - PyTorch (model sama, kernel berbeda)"
+  },
+  {
+   "macro": "mbVerQMKAgree",
+   "file": "results/onnx_verification.json",
+   "key": "mobilenet_v2/variants/qat_torch_paper/top1_agreement",
+   "unit": "%",
+   "desc": "mobilenet_v2 QAT-mk ONNX kecocokan top-1 vs QAT-mk PyTorch"
+  },
+  {
+   "macro": "mbVerQMKfconv",
+   "file": "results/onnx_verification.json",
+   "key": "mobilenet_v2/variants/qat_torch_paper/float_conv_nodes",
+   "unit": "",
+   "desc": "mobilenet_v2 QAT-mk ONNX: jumlah Conv float (syarat H3 = 0)"
+  },
+  {
+   "macro": "mbVerMKAgree",
+   "file": "results/onnx_verification.json",
+   "key": "mobilenet_v2/variants/ptq_torch_paper/top1_agreement",
+   "unit": "%",
+   "desc": "mobilenet_v2 PTQ-mk ONNX kecocokan top-1 vs PTQ-mk PyTorch"
+  },
+  {
+   "macro": "mbMcGapPT",
+   "file": "results/stats.json",
+   "key": "mobilenet_v2/mcnemar/torch_ptq_pertensor__vs__torch_qat_pertensor/p_value",
+   "unit": "",
+   "desc": "mobilenet_v2 McNemar eksak p: H2a: PTQ-pt vs QAT-pt (PyTorch)"
+  },
+  {
+   "macro": "mbMcGapMK",
+   "file": "results/stats.json",
+   "key": "mobilenet_v2/mcnemar/torch_ptq_paper__vs__torch_qat_paper/p_value",
+   "unit": "",
+   "desc": "mobilenet_v2 McNemar eksak p: PTQ-mk vs QAT-mk (PyTorch)"
+  },
+  {
+   "macro": "mbMcSatPTQ",
+   "file": "results/stats.json",
+   "key": "mobilenet_v2/mcnemar/torch_ptq_pertensor__vs__torch_ptq_paper/p_value",
+   "unit": "",
+   "desc": "mobilenet_v2 McNemar eksak p: PTQ-pt vs PTQ-mk (PyTorch; aktivasi 7 vs 8 bit)"
+  },
+  {
+   "macro": "mbMcSatQAT",
+   "file": "results/stats.json",
+   "key": "mobilenet_v2/mcnemar/torch_qat_pertensor__vs__torch_qat_paper/p_value",
+   "unit": "",
+   "desc": "mobilenet_v2 McNemar eksak p: QAT-pt vs QAT-mk (PyTorch; aktivasi 7 vs 8 bit)"
+  },
+  {
+   "macro": "mbMcQMK",
+   "file": "results/stats.json",
+   "key": "mobilenet_v2/mcnemar/fp32__vs__qat_torch_paper/p_value",
+   "unit": "",
+   "desc": "mobilenet_v2 McNemar eksak p: FP32 vs QAT-mk (ORT)"
+  },
+  {
+   "macro": "mbSatN",
+   "file": "results/saturation_mobilenet_v2.json",
+   "key": "n_eval",
+   "unit": "",
+   "desc": "mobilenet_v2 citra uji untuk cek saturasi (test[0:n])"
+  },
+  {
+   "macro": "mbSatFP",
+   "file": "results/saturation_mobilenet_v2.json",
+   "key": "fp32_top1",
+   "unit": "%",
+   "desc": "mobilenet_v2 FP32 pada citra cek saturasi"
+  },
+  {
+   "macro": "mbSatNl",
+   "file": "results/saturation_mobilenet_v2.json",
+   "key": "schemes/paper/summary/n_layers",
+   "unit": "",
+   "desc": "mobilenet_v2 jumlah Conv/Linear yang dicek"
+  },
+  {
+   "macro": "mbSatWorst",
+   "file": "results/saturation_mobilenet_v2.json",
+   "key": "schemes/paper/summary/worst_layer",
+   "unit": "teks",
+   "desc": "mobilenet_v2 lapisan dengan fraksi > 1 LSB terbesar (skema makalah)"
+  },
+  {
+   "macro": "mbSatMkAcc",
+   "file": "results/saturation_mobilenet_v2.json",
+   "key": "paper_acc_pytorch",
+   "unit": "%",
+   "desc": "mobilenet_v2 PTQ paper: akurasi kernel PyTorch INT8"
+  },
+  {
+   "macro": "mbSatMkAccEx",
+   "file": "results/saturation_mobilenet_v2.json",
+   "key": "paper_acc_exact",
+   "unit": "%",
+   "desc": "mobilenet_v2 PTQ paper: akurasi dengan kernel eksak tanpa saturasi"
+  },
+  {
+   "macro": "mbSatMkGap",
+   "file": "results/saturation_mobilenet_v2.json",
+   "key": "paper_acc_gap_pp",
+   "unit": "pp",
+   "desc": "mobilenet_v2 PTQ paper: akurasi eksak - PyTorch (akurasi yang hilang di kernel)"
+  },
+  {
+   "macro": "mbSatMkGt",
+   "file": "results/saturation_mobilenet_v2.json",
+   "key": "paper_frac_outputs_gt1lsb * 100",
+   "unit": "",
+   "desc": "mobilenet_v2 PTQ paper: persen keluaran Conv/Linear yang meleset > 1 LSB"
+  },
+  {
+   "macro": "mbSatMkLsb",
+   "file": "results/saturation_mobilenet_v2.json",
+   "key": "paper_max_lsb",
+   "unit": "LSB",
+   "desc": "mobilenet_v2 PTQ paper: selisih maksimum (LSB)"
+  },
+  {
+   "macro": "mbSatMkNl",
+   "file": "results/saturation_mobilenet_v2.json",
+   "key": "paper_n_layers_with_gt1lsb",
+   "unit": "",
+   "desc": "mobilenet_v2 PTQ paper: jumlah lapisan dengan keluaran > 1 LSB"
+  },
+  {
+   "macro": "mbSatMkOvf",
+   "file": "results/saturation_mobilenet_v2.json",
+   "key": "paper_pair_overflow_frac * 100",
+   "unit": "",
+   "desc": "mobilenet_v2 PTQ paper: perkiraan persen pasangan u8*s8 yang melewati int16"
+  },
+  {
+   "macro": "mbSatPtAcc",
+   "file": "results/saturation_mobilenet_v2.json",
+   "key": "pertensor_acc_pytorch",
+   "unit": "%",
+   "desc": "mobilenet_v2 PTQ pertensor: akurasi kernel PyTorch INT8"
+  },
+  {
+   "macro": "mbSatPtAccEx",
+   "file": "results/saturation_mobilenet_v2.json",
+   "key": "pertensor_acc_exact",
+   "unit": "%",
+   "desc": "mobilenet_v2 PTQ pertensor: akurasi dengan kernel eksak tanpa saturasi"
+  },
+  {
+   "macro": "mbSatPtGap",
+   "file": "results/saturation_mobilenet_v2.json",
+   "key": "pertensor_acc_gap_pp",
+   "unit": "pp",
+   "desc": "mobilenet_v2 PTQ pertensor: akurasi eksak - PyTorch (akurasi yang hilang di kernel)"
+  },
+  {
+   "macro": "mbSatPtGt",
+   "file": "results/saturation_mobilenet_v2.json",
+   "key": "pertensor_frac_outputs_gt1lsb * 100",
+   "unit": "",
+   "desc": "mobilenet_v2 PTQ pertensor: persen keluaran Conv/Linear yang meleset > 1 LSB"
+  },
+  {
+   "macro": "mbSatPtLsb",
+   "file": "results/saturation_mobilenet_v2.json",
+   "key": "pertensor_max_lsb",
+   "unit": "LSB",
+   "desc": "mobilenet_v2 PTQ pertensor: selisih maksimum (LSB)"
+  },
+  {
+   "macro": "mbSatPtNl",
+   "file": "results/saturation_mobilenet_v2.json",
+   "key": "pertensor_n_layers_with_gt1lsb",
+   "unit": "",
+   "desc": "mobilenet_v2 PTQ pertensor: jumlah lapisan dengan keluaran > 1 LSB"
+  },
+  {
+   "macro": "mbSatPtOvf",
+   "file": "results/saturation_mobilenet_v2.json",
+   "key": "pertensor_pair_overflow_frac * 100",
+   "unit": "",
+   "desc": "mobilenet_v2 PTQ pertensor: perkiraan persen pasangan u8*s8 yang melewati int16"
+  },
+  {
+   "macro": "mbBwFP",
+   "file": "results/bitwidth_mobilenet_v2.json",
+   "key": "fp32_top1",
+   "unit": "%",
+   "desc": "mobilenet_v2 FP32 ter-fold pada citra sweep bit"
+  },
+  {
+   "macro": "mbBwN",
+   "file": "results/bitwidth_mobilenet_v2.json",
+   "key": "n_eval",
+   "unit": "",
+   "desc": "mobilenet_v2 citra validasi sweep bit"
+  },
+  {
+   "macro": "mbBwPtEight",
+   "file": "results/bitwidth_mobilenet_v2.json",
+   "key": "summary/pertensor/w8a8",
+   "unit": "%",
+   "desc": "mobilenet_v2 sweep bit pertensor: W8A8"
+  },
+  {
+   "macro": "mbBwPtSeven",
+   "file": "results/bitwidth_mobilenet_v2.json",
+   "key": "summary/pertensor/w7a7",
+   "unit": "%",
+   "desc": "mobilenet_v2 sweep bit pertensor: W7A7"
+  },
+  {
+   "macro": "mbBwPtDiff",
+   "file": "results/bitwidth_mobilenet_v2.json",
+   "key": "summary/pertensor/w8a8_minus_w7a7_pp",
+   "unit": "pp",
+   "desc": "mobilenet_v2 sweep bit pertensor: W8A8 - W7A7"
+  },
+  {
+   "macro": "mbBwPtWfour",
+   "file": "results/bitwidth_mobilenet_v2.json",
+   "key": "summary/pertensor/w4a8",
+   "unit": "%",
+   "desc": "mobilenet_v2 sweep bit pertensor: W4A8"
+  },
+  {
+   "macro": "mbBwPtAfour",
+   "file": "results/bitwidth_mobilenet_v2.json",
+   "key": "summary/pertensor/w8a4",
+   "unit": "%",
+   "desc": "mobilenet_v2 sweep bit pertensor: W8A4"
+  },
+  {
+   "macro": "mbBwPtCount",
+   "file": "results/bitwidth_mobilenet_v2.json",
+   "key": "summary/pertensor/weights_more_sensitive_count",
+   "unit": "",
+   "desc": "mobilenet_v2 sweep bit pertensor: jumlah b<8 dengan top1(W8,Ab) > top1(Wb,A8)"
+  },
+  {
+   "macro": "mbBwPtAll",
+   "file": "results/bitwidth_mobilenet_v2.json",
+   "key": "summary/pertensor/weights_more_sensitive_all_bits",
+   "unit": "",
+   "desc": "mobilenet_v2 sweep bit pertensor: bobot lebih sensitif di semua b<8 (ya/tidak)"
+  },
+  {
+   "macro": "mbBwPcEight",
+   "file": "results/bitwidth_mobilenet_v2.json",
+   "key": "summary/perchannel/w8a8",
+   "unit": "%",
+   "desc": "mobilenet_v2 sweep bit perchannel: W8A8"
+  },
+  {
+   "macro": "mbBwPcSeven",
+   "file": "results/bitwidth_mobilenet_v2.json",
+   "key": "summary/perchannel/w7a7",
+   "unit": "%",
+   "desc": "mobilenet_v2 sweep bit perchannel: W7A7"
+  },
+  {
+   "macro": "mbBwPcDiff",
+   "file": "results/bitwidth_mobilenet_v2.json",
+   "key": "summary/perchannel/w8a8_minus_w7a7_pp",
+   "unit": "pp",
+   "desc": "mobilenet_v2 sweep bit perchannel: W8A8 - W7A7"
+  },
+  {
+   "macro": "mbBwPcWfour",
+   "file": "results/bitwidth_mobilenet_v2.json",
+   "key": "summary/perchannel/w4a8",
+   "unit": "%",
+   "desc": "mobilenet_v2 sweep bit perchannel: W4A8"
+  },
+  {
+   "macro": "mbBwPcAfour",
+   "file": "results/bitwidth_mobilenet_v2.json",
+   "key": "summary/perchannel/w8a4",
+   "unit": "%",
+   "desc": "mobilenet_v2 sweep bit perchannel: W8A4"
+  },
+  {
+   "macro": "mbBwPcCount",
+   "file": "results/bitwidth_mobilenet_v2.json",
+   "key": "summary/perchannel/weights_more_sensitive_count",
+   "unit": "",
+   "desc": "mobilenet_v2 sweep bit perchannel: jumlah b<8 dengan top1(W8,Ab) > top1(Wb,A8)"
+  },
+  {
+   "macro": "mbBwPcAll",
+   "file": "results/bitwidth_mobilenet_v2.json",
+   "key": "summary/perchannel/weights_more_sensitive_all_bits",
+   "unit": "",
+   "desc": "mobilenet_v2 sweep bit perchannel: bobot lebih sensitif di semua b<8 (ya/tidak)"
+  },
+  {
+   "macro": "mbBwWonly",
+   "file": "results/bitwidth_mobilenet_v2.json",
+   "key": "weight_only_top1/pertensor/4",
+   "unit": "%",
+   "desc": "mobilenet_v2 bobot 4 bit per-tensor, aktivasi float"
+  },
+  {
+   "macro": "mbBwAonly",
+   "file": "results/bitwidth_mobilenet_v2.json",
+   "key": "act_only_top1/4",
+   "unit": "%",
+   "desc": "mobilenet_v2 aktivasi 4 bit, bobot float"
+  },
+  {
+   "macro": "iaRowKEx",
+   "file": "results/intarith_check.json",
+   "key": "resnet18/schemes/paper/layer1.0.conv1/intonly_vs_pytorch_exact_frac * 100",
+   "unit": "%",
+   "desc": "resnet18 paper layer1.0.conv1: integer vs PyTorch identik"
+  },
+  {
+   "macro": "iaRowKLsb",
+   "file": "results/intarith_check.json",
+   "key": "resnet18/schemes/paper/layer1.0.conv1/intonly_vs_pytorch_max_lsb",
+   "unit": "LSB",
+   "desc": "resnet18 paper layer1.0.conv1: selisih maksimum"
+  },
+  {
+   "macro": "iaRowKFl",
+   "file": "results/intarith_check.json",
+   "key": "resnet18/schemes/paper/layer1.0.conv1/floatreq_vs_pytorch_exact_frac * 100",
+   "unit": "%",
+   "desc": "resnet18 paper layer1.0.conv1: requant float vs PyTorch identik"
+  },
+  {
+   "macro": "iaRowLEx",
+   "file": "results/intarith_check.json",
+   "key": "resnet18/schemes/paper/fc/intonly_vs_pytorch_exact_frac * 100",
+   "unit": "%",
+   "desc": "resnet18 paper fc: integer vs PyTorch identik"
+  },
+  {
+   "macro": "iaRowLLsb",
+   "file": "results/intarith_check.json",
+   "key": "resnet18/schemes/paper/fc/intonly_vs_pytorch_max_lsb",
+   "unit": "LSB",
+   "desc": "resnet18 paper fc: selisih maksimum"
+  },
+  {
+   "macro": "iaRowLFl",
+   "file": "results/intarith_check.json",
+   "key": "resnet18/schemes/paper/fc/floatreq_vs_pytorch_exact_frac * 100",
+   "unit": "%",
+   "desc": "resnet18 paper fc: requant float vs PyTorch identik"
+  },
+  {
+   "macro": "iaRowMEx",
+   "file": "results/intarith_check.json",
+   "key": "mobilenet_v2/schemes/paper/features.1.conv.0.0/intonly_vs_pytorch_exact_frac * 100",
+   "unit": "%",
+   "desc": "mobilenet_v2 paper features.1.conv.0.0: integer vs PyTorch identik"
+  },
+  {
+   "macro": "iaRowMLsb",
+   "file": "results/intarith_check.json",
+   "key": "mobilenet_v2/schemes/paper/features.1.conv.0.0/intonly_vs_pytorch_max_lsb",
+   "unit": "LSB",
+   "desc": "mobilenet_v2 paper features.1.conv.0.0: selisih maksimum"
+  },
+  {
+   "macro": "iaRowMFl",
+   "file": "results/intarith_check.json",
+   "key": "mobilenet_v2/schemes/paper/features.1.conv.0.0/floatreq_vs_pytorch_exact_frac * 100",
+   "unit": "%",
+   "desc": "mobilenet_v2 paper features.1.conv.0.0: requant float vs PyTorch identik"
+  },
+  {
+   "macro": "iaRowNEx",
+   "file": "results/intarith_check.json",
+   "key": "mobilenet_v2/schemes/paper/features.2.conv.1.0/intonly_vs_pytorch_exact_frac * 100",
+   "unit": "%",
+   "desc": "mobilenet_v2 paper features.2.conv.1.0: integer vs PyTorch identik"
+  },
+  {
+   "macro": "iaRowNLsb",
+   "file": "results/intarith_check.json",
+   "key": "mobilenet_v2/schemes/paper/features.2.conv.1.0/intonly_vs_pytorch_max_lsb",
+   "unit": "LSB",
+   "desc": "mobilenet_v2 paper features.2.conv.1.0: selisih maksimum"
+  },
+  {
+   "macro": "iaRowNFl",
+   "file": "results/intarith_check.json",
+   "key": "mobilenet_v2/schemes/paper/features.2.conv.1.0/floatreq_vs_pytorch_exact_frac * 100",
+   "unit": "%",
+   "desc": "mobilenet_v2 paper features.2.conv.1.0: requant float vs PyTorch identik"
+  },
+  {
+   "macro": "iaRowOEx",
+   "file": "results/intarith_check.json",
+   "key": "mobilenet_v2/schemes/paper/classifier.1/intonly_vs_pytorch_exact_frac * 100",
+   "unit": "%",
+   "desc": "mobilenet_v2 paper classifier.1: integer vs PyTorch identik"
+  },
+  {
+   "macro": "iaRowOLsb",
+   "file": "results/intarith_check.json",
+   "key": "mobilenet_v2/schemes/paper/classifier.1/intonly_vs_pytorch_max_lsb",
+   "unit": "LSB",
+   "desc": "mobilenet_v2 paper classifier.1: selisih maksimum"
+  },
+  {
+   "macro": "iaRowOFl",
+   "file": "results/intarith_check.json",
+   "key": "mobilenet_v2/schemes/paper/classifier.1/floatreq_vs_pytorch_exact_frac * 100",
+   "unit": "%",
+   "desc": "mobilenet_v2 paper classifier.1: requant float vs PyTorch identik"
+  },
+  {
+   "macro": "iaAddN",
+   "file": "results/intarith_check.json",
+   "key": "headline_add/n_adds",
+   "unit": "",
+   "desc": "ResNet-18 PTQ-pt, penjumlahan residual: jumlah penjumlahan residual"
+  },
+  {
+   "macro": "iaAddOut",
+   "file": "results/intarith_check.json",
+   "key": "headline_add/n_outputs",
+   "unit": "",
+   "desc": "ResNet-18 PTQ-pt, penjumlahan residual: jumlah elemen keluaran"
+  },
+  {
+   "macro": "iaAddEx",
+   "file": "results/intarith_check.json",
+   "key": "headline_add/intonly_vs_pytorch_exact_frac * 100",
+   "unit": "%",
+   "desc": "ResNet-18 PTQ-pt, penjumlahan residual: persen keluaran ADD integer identik dengan PyTorch"
+  },
+  {
+   "macro": "iaAddLsb",
+   "file": "results/intarith_check.json",
+   "key": "headline_add/intonly_vs_pytorch_max_lsb",
+   "unit": "LSB",
+   "desc": "ResNet-18 PTQ-pt, penjumlahan residual: selisih maksimum ADD integer"
+  },
+  {
+   "macro": "iaAddFlEx",
+   "file": "results/intarith_check.json",
+   "key": "headline_add/floatref_vs_pytorch_exact_frac * 100",
+   "unit": "%",
+   "desc": "ResNet-18 PTQ-pt, penjumlahan residual: persen referensi float identik dengan PyTorch"
+  },
+  {
+   "macro": "iaAddFit",
+   "file": "results/intarith_check.json",
+   "key": "headline_add/all_intermediates_fit_int32",
+   "unit": "",
+   "desc": "ResNet-18 PTQ-pt, penjumlahan residual: semua nilai antara muat di int32 (ya/tidak)"
+  },
+  {
+   "macro": "iaAddName",
+   "file": "results/intarith_check.json",
+   "key": "headline_add/example_add",
+   "unit": "teks",
+   "desc": "ResNet-18 PTQ-pt, penjumlahan residual: contoh modul penjumlahan"
+  },
+  {
+   "macro": "iaAddMa",
+   "file": "results/intarith_check.json",
+   "key": "headline_add/example_M_a",
+   "unit": "",
+   "desc": "ResNet-18 PTQ-pt, penjumlahan residual: contoh M_a"
+  },
+  {
+   "macro": "iaAddMb",
+   "file": "results/intarith_check.json",
+   "key": "headline_add/example_M_b",
+   "unit": "",
+   "desc": "ResNet-18 PTQ-pt, penjumlahan residual: contoh M_b"
+  },
+  {
+   "macro": "iaAddMout",
+   "file": "results/intarith_check.json",
+   "key": "headline_add/example_M_out",
+   "unit": "",
+   "desc": "ResNet-18 PTQ-pt, penjumlahan residual: contoh M_out"
+  },
+  {
+   "macro": "iaAddMzero",
+   "file": "results/intarith_check.json",
+   "key": "headline_add/example_M0_out",
+   "unit": "",
+   "desc": "ResNet-18 PTQ-pt, penjumlahan residual: contoh M0_out (Q31)"
+  },
+  {
+   "macro": "iaAddShift",
+   "file": "results/intarith_check.json",
+   "key": "headline_add/example_n_out",
+   "unit": "",
+   "desc": "ResNet-18 PTQ-pt, penjumlahan residual: contoh geser kanan n_out"
+  },
+  {
+   "macro": "iaAddRnPtN",
+   "file": "results/intarith_check.json",
+   "key": "resnet18/residual_add/pertensor/summary/n_adds",
+   "unit": "",
+   "desc": "resnet18 pertensor: jumlah penjumlahan residual"
+  },
+  {
+   "macro": "iaAddRnPtEx",
+   "file": "results/intarith_check.json",
+   "key": "resnet18/residual_add/pertensor/summary/intonly_vs_pytorch_exact_frac * 100",
+   "unit": "%",
+   "desc": "resnet18 pertensor: ADD integer identik dengan PyTorch"
+  },
+  {
+   "macro": "iaAddRnPtLsb",
+   "file": "results/intarith_check.json",
+   "key": "resnet18/residual_add/pertensor/summary/intonly_vs_pytorch_max_lsb",
+   "unit": "LSB",
+   "desc": "resnet18 pertensor: selisih maksimum ADD"
+  },
+  {
+   "macro": "iaAddRnPcN",
+   "file": "results/intarith_check.json",
+   "key": "resnet18/residual_add/perchannel/summary/n_adds",
+   "unit": "",
+   "desc": "resnet18 perchannel: jumlah penjumlahan residual"
+  },
+  {
+   "macro": "iaAddRnPcEx",
+   "file": "results/intarith_check.json",
+   "key": "resnet18/residual_add/perchannel/summary/intonly_vs_pytorch_exact_frac * 100",
+   "unit": "%",
+   "desc": "resnet18 perchannel: ADD integer identik dengan PyTorch"
+  },
+  {
+   "macro": "iaAddRnPcLsb",
+   "file": "results/intarith_check.json",
+   "key": "resnet18/residual_add/perchannel/summary/intonly_vs_pytorch_max_lsb",
+   "unit": "LSB",
+   "desc": "resnet18 perchannel: selisih maksimum ADD"
+  },
+  {
+   "macro": "iaAddRnMkN",
+   "file": "results/intarith_check.json",
+   "key": "resnet18/residual_add/paper/summary/n_adds",
+   "unit": "",
+   "desc": "resnet18 paper: jumlah penjumlahan residual"
+  },
+  {
+   "macro": "iaAddRnMkEx",
+   "file": "results/intarith_check.json",
+   "key": "resnet18/residual_add/paper/summary/intonly_vs_pytorch_exact_frac * 100",
+   "unit": "%",
+   "desc": "resnet18 paper: ADD integer identik dengan PyTorch"
+  },
+  {
+   "macro": "iaAddRnMkLsb",
+   "file": "results/intarith_check.json",
+   "key": "resnet18/residual_add/paper/summary/intonly_vs_pytorch_max_lsb",
+   "unit": "LSB",
+   "desc": "resnet18 paper: selisih maksimum ADD"
+  },
+  {
+   "macro": "iaAddMbPtN",
+   "file": "results/intarith_check.json",
+   "key": "mobilenet_v2/residual_add/pertensor/summary/n_adds",
+   "unit": "",
+   "desc": "mobilenet_v2 pertensor: jumlah penjumlahan residual"
+  },
+  {
+   "macro": "iaAddMbPtEx",
+   "file": "results/intarith_check.json",
+   "key": "mobilenet_v2/residual_add/pertensor/summary/intonly_vs_pytorch_exact_frac * 100",
+   "unit": "%",
+   "desc": "mobilenet_v2 pertensor: ADD integer identik dengan PyTorch"
+  },
+  {
+   "macro": "iaAddMbPtLsb",
+   "file": "results/intarith_check.json",
+   "key": "mobilenet_v2/residual_add/pertensor/summary/intonly_vs_pytorch_max_lsb",
+   "unit": "LSB",
+   "desc": "mobilenet_v2 pertensor: selisih maksimum ADD"
+  },
+  {
+   "macro": "iaAddMbPcN",
+   "file": "results/intarith_check.json",
+   "key": "mobilenet_v2/residual_add/perchannel/summary/n_adds",
+   "unit": "",
+   "desc": "mobilenet_v2 perchannel: jumlah penjumlahan residual"
+  },
+  {
+   "macro": "iaAddMbPcEx",
+   "file": "results/intarith_check.json",
+   "key": "mobilenet_v2/residual_add/perchannel/summary/intonly_vs_pytorch_exact_frac * 100",
+   "unit": "%",
+   "desc": "mobilenet_v2 perchannel: ADD integer identik dengan PyTorch"
+  },
+  {
+   "macro": "iaAddMbPcLsb",
+   "file": "results/intarith_check.json",
+   "key": "mobilenet_v2/residual_add/perchannel/summary/intonly_vs_pytorch_max_lsb",
+   "unit": "LSB",
+   "desc": "mobilenet_v2 perchannel: selisih maksimum ADD"
+  },
+  {
+   "macro": "iaAddMbMkN",
+   "file": "results/intarith_check.json",
+   "key": "mobilenet_v2/residual_add/paper/summary/n_adds",
+   "unit": "",
+   "desc": "mobilenet_v2 paper: jumlah penjumlahan residual"
+  },
+  {
+   "macro": "iaAddMbMkEx",
+   "file": "results/intarith_check.json",
+   "key": "mobilenet_v2/residual_add/paper/summary/intonly_vs_pytorch_exact_frac * 100",
+   "unit": "%",
+   "desc": "mobilenet_v2 paper: ADD integer identik dengan PyTorch"
+  },
+  {
+   "macro": "iaAddMbMkLsb",
+   "file": "results/intarith_check.json",
+   "key": "mobilenet_v2/residual_add/paper/summary/intonly_vs_pytorch_max_lsb",
+   "unit": "LSB",
+   "desc": "mobilenet_v2 paper: selisih maksimum ADD"
+  },
+  {
    "macro": "envVRAM",
    "file": "results/env.json",
    "key": "gpu_total_mem_gb",
-   "unit": "GB",
-   "desc": "total VRAM GPU"
+   "unit": "",
+   "desc": "total VRAM GPU (GB)"
   },
   {
    "macro": "envPowerPlan",
