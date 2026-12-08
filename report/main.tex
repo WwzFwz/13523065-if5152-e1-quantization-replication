@@ -607,78 +607,42 @@ ReLU6 tidak diuji; dan lebar bit hanya diuji dengan PTQ tersimulasi (Lampiran~\r
 % =====================================================================================================================
 \clearpage
 \appendices
+\raggedbottom
 \section{Reproduksi}\label{app:repro}
 \RaggedRight
 \setlength{\parskip}{3pt}
-\textbf{Repositori.} Kode, hasil, dan perintah reproduksi: \url{https://github.com/WwzFwz/13523065-if5152-e1-quantization-replication}. Isinya:
-\texttt{src/} (pipeline eksperimen), \texttt{tools/} (pengisian makro, pengemasan artefak),
-\texttt{notebooks/}, \texttt{results/} (semua JSON, log, logit, dan prediksi), \texttt{report/} (LaTeX
-laporan ini), dan \texttt{docs/} (catatan makalah dan log audit AI). \emph{Checkpoint} dan model ONNX
-(\texttt{checkpoints/}) tidak disertakan di repositori; keduanya ada di arsip artefak yang ditautkan di \texttt{README.md}.
+Seluruh kode, hasil mentah, dan notebook dengan output tersimpan ada di repositori
+\url{https://github.com/WwzFwz/13523065-if5152-e1-quantization-replication}. README di repositori itu memuat perintah
+untuk setiap tahap dan penjelasan isi setiap folder, sehingga lampiran ini hanya merangkum hal yang penting.
 
-\textbf{Lingkungan.} Windows 11, Python \envPy, PyTorch \envTorch, torchvision \envTV, ORT \envORT, onnx \envONNX,
-CUDA \envCUDA, GPU \envGPU, CPU \envCPU. Semua \emph{seed} bernilai 42. CIFAR-10 diunduh otomatis ke \texttt{data/}.
-Semua perintah dijalankan dari direktori akar \texttt{final-project-2/}. Tambahkan \flag{smoke} untuk uji cepat
-(keluaran ke \texttt{results\_smoke/} dan \texttt{checkpoints\_smoke/}).
+\textbf{Lingkungan.} Eksperimen dijalankan di Windows~11 dengan Python \envPy, PyTorch \envTorch, torchvision \envTV,
+ONNX Runtime \envORT, onnx \envONNX, dan CUDA \envCUDA. Pelatihan memakai GPU \envGPU, sedangkan semua pengukuran
+latensi memakai CPU \envCPU. Semua \emph{seed} bernilai 42, dan CIFAR-10 diunduh otomatis saat pertama kali dijalankan.
 
-\textbf{Alur bertahap (disarankan).} Kedua arsitektur, semua tahap (\texttt{train\_fp32 ptq qat export bench
-sens intarith sat bitwidth}), lalu gambar, \texttt{stats.json}, \texttt{sanity.json}, dan \texttt{manifest.json}; log
-di \texttt{results/logs/}. Durasi run penuh terukur \runTotalH{} jam (tahap 1: \runStageOneMin{} menit; tahap 2: \runStageTwoMin{} menit), yaitu jumlah waktu semua tahap di \texttt{results/run\_all\_timing.json}:\par
+\textbf{Menjalankan ulang dari awal.} Satu skrip pengendali menjalankan seluruh eksperimen untuk kedua arsitektur
+dalam dua langkah. Langkah pertama melatih model FP32. Setelah hasilnya diperiksa, langkah kedua menjalankan semua tahap
+lain: PTQ, QAT, ekspor ONNX, \emph{benchmark}, analisis sensitivitas, uji aritmetika integer, cek saturasi, dan
+\emph{sweep} lebar bit. Perintah terakhir mengisi angka laporan langsung dari berkas hasil. Di laptop yang dipakai, run
+penuh butuh \runTotalH{} jam.\par
 {\scriptsize
 \begin{verbatim}
-python src/run_all.py --stages train_fp32 \
-       --stop-on-fail
-# periksa results/sanity.json
+python src/run_all.py --stages train_fp32 --stop-on-fail
 python src/run_all.py --resume --stop-on-fail
 python tools/fill_numbers.py
-python tools/pack_artifacts.py
 \end{verbatim}}
-\noindent \flag{resume} melewati tahap yang hasil dan \emph{provenance}-nya (argumen dan hash kode) cocok, dan
-menjalankan ulang tahap hilir bila tahap hulunya berubah. Perintah per tahap yang setara (ganti \texttt{resnet18}
-dengan \texttt{mobilenet\_v2}; nilai bawaan ditulis eksplisit):\par
-{\scriptsize
-\begin{verbatim}
-python src/train_fp32.py --arch resnet18 --epochs 60
-python src/ptq.py --arch resnet18 --calib-batches 16 \
-       --ablation-batches 1 4 16 64 --ablation-eval val
-python src/qat.py --arch resnet18 --epochs 10 \
-       --scheme paper      # juga: pertensor, perchannel
-python src/export_onnx.py --arch resnet18
-python src/benchmark.py --arch resnet18 --threads 1 4
-python src/sensitivity.py --arch resnet18 --subset 2000
-python src/intarith_check.py --arch resnet18
-python src/saturation_check.py --arch resnet18 \
-       --n-images 2000
-python src/bitwidth_sweep.py --arch resnet18
-python src/sanity_check.py --arch resnet18
-python src/make_figures.py
-python src/stats.py
-python src/manifest.py
-python src/count_macs.py
-\end{verbatim}}
-\noindent \texttt{fill\_numbers.py} menulis \texttt{report/numbers\_filled.tex}; \texttt{pack\_artifacts.py} mengemas
-\emph{checkpoint} dan \texttt{results/} ke \texttt{dist/E1\_artifacts\_<tanggal>.zip}. \texttt{make\_figures.py}
-menyalin PDF gambar laporan ke \texttt{report/figures/} (hanya untuk hasil non-uji cepat). \texttt{fill\_numbers.py}
-membaca \texttt{report/placeholders.json} dan menulis
-\texttt{report/numbers\_filled.tex}, yang otomatis dipakai \texttt{main.tex} bila ada. Rasio MAC di
-Subbagian~\ref{sec:design} berasal dari \texttt{results/macs.json} (\texttt{count\_macs.py}; tidak dijalankan oleh \texttt{run\_all}, tanpa GPU). Kriteria H1--H4 dan perubahannya
-disimpan bertanggal di \texttt{report/PREREG\_2026-12-07.md}.
+\noindent Bila proses terhenti di tengah jalan, perintah kedua cukup dijalankan lagi. Tahap yang hasil, argumen, dan
+kodenya tidak berubah akan dilewati, dan pelatihan dilanjutkan dari \emph{checkpoint} terakhir.
 
-\textbf{Analisis ulang dari keluaran tersimpan.} Semua angka dan gambar dapat dibuat ulang dari \texttt{results/} saja,
-tanpa \emph{checkpoint} dan GPU (\texttt{make\_figures.py}, \texttt{stats.py}, \texttt{sanity\_check.py} \flag{results-only}, \texttt{fill\_numbers.py}, masing-masing dengan \flag{results-dir}~\texttt{results}). Bahan mentahnya:
-logit uji float16 setiap varian (\texttt{logits/}), prediksi per citra (\texttt{preds/}), parameter kuantisasi per
-lapisan (\texttt{qparams/}), waktu per iterasi (\texttt{latency\_raw/}), dan sha256 semua berkas beserta
-\emph{provenance} tiap tahap (\texttt{manifest.json}).
+\textbf{Memeriksa tanpa melatih ulang.} Semua gambar, uji statistik, dan angka laporan dapat dibuat ulang dari hasil
+tersimpan saja, tanpa GPU dan tanpa \emph{checkpoint}. Hasil tersimpan itu juga memuat prediksi dan logit setiap varian
+untuk setiap citra uji, parameter kuantisasi setiap lapisan, dan waktu setiap iterasi \emph{benchmark}, sehingga analisis
+lanjutan tidak perlu menjalankan model lagi. Bobot model terlatih dan berkas ONNX tidak disimpan di repositori karena
+ukurannya, tetapi tersedia di arsip artefak yang ditautkan di README.
 
-\textbf{Catatan ekspor} (Subbagian~\ref{sec:frict}). Paket \texttt{onnxscript} tidak terpasang, sehingga ekspor
-memakai \texttt{dynamo=False}. \texttt{quantize\_static} ORT atas bobot float QAT hanya dicatat sebagai kontrol karena
-rentang QAT dibuang. Pesan galat ekspor langsung model \texttt{prepare\_qat}:\par
+\textbf{Catatan ekspor.} Ekspor memakai eksportir TorchScript karena paket yang dibutuhkan eksportir baru PyTorch tidak
+terpasang. Kuantisasi statis ORT atas bobot float hasil QAT hanya dipakai sebagai kontrol, karena rentang kuantisasi
+hasil QAT dibuang. Ekspor langsung model QAT sebelum konversi (Subbagian~\ref{sec:frict}) gagal dengan pesan berikut:\par
 {\raggedright\footnotesize\texttt{\qatRawErr}\par}
-
-\textbf{Kompilasi laporan.} Dari \texttt{report/}, jalankan \texttt{pdflatex -interaction=nonstopmode main.tex},
-\texttt{bibtex main}, lalu \texttt{pdflatex} dua kali. Untuk menampilkan berkas dan kunci sumber setiap
-\emph{placeholder}, ganti \texttt{\textbackslash TBDshorttrue} dengan \texttt{\textbackslash TBDshortfalse} di
-\emph{preamble}.
 
 \justifying
 \setlength{\parskip}{0pt}
