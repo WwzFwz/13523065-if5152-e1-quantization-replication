@@ -261,8 +261,7 @@ jumlah \emph{thread} intra-op yang sama. Batch 1 (b1) memakai \cfgWarm{} iterasi
 terukur (median dan p90). Batch 32 (b32) memakai \cfgWarmB{} iterasi \emph{warm-up} dan \cfgItersB{} iterasi terukur, dan
 \emph{throughput} (thr) dihitung dari mediannya. IK95 median dan \emph{speedup} dihitung dengan \emph{bootstrap}
 persentil (\bignum{\cfgBoot} sampel ulang) dari waktu per iterasi. Waktu per panggilan mencakup \emph{overhead} Python,
-yang relatif besar pada input 32$\times$32. Semua varian diukur berurutan dalam satu proses (\emph{power plan}
-\envPowerPlan, terhubung ke listrik: \envACPower). GPU hanya diukur sebagai konteks.
+yang relatif besar pada input 32$\times$32. Semua varian diukur berurutan dalam satu proses. GPU hanya diukur sebagai konteks.
 
 \subsection{Analisis Diagnostik}
 Sensitivitas per lapisan diukur pada PTQ-pt, PTQ-pc, dan PTQ-mk (kalibrasi \sensCalib{} citra) dengan tiga metrik.

@@ -86,8 +86,7 @@ python src/run_all.py --smoke --resume     # semua tahap harus ditandai SKIPPED 
 python src/run_all.py --smoke --archs resnet18 --stages train_fp32 --stop-on-fail
 python src/run_all.py --smoke --resume --stop-on-fail
 ```
-Hasil ke `results_smoke/` dan `checkpoints_smoke/`. Durasi smoke tidak representatif untuk full run (subset kecil;
-laptop bisa sedang memakai baterai).
+Hasil ke `results_smoke/` dan `checkpoints_smoke/`. Durasi smoke tidak representatif untuk full run (subset kecil).
 
 ### 2.2 Full run: alur bertahap yang disarankan
 ```powershell
@@ -187,7 +186,7 @@ ringkas + `.npz` array lengkap: scale, zero-point, rentang observer, dtype, qsch
 (`results/latency_raw/`), CSV per layer (sensitivitas, saturasi, sweep bit), dan provenance (perintah, argumen, hash
 kode, commit git) di setiap JSON hasil. Contoh analisis ada di bagian 11 notebook.
 
-### 2.4 Perkiraan durasi full run (RTX 3060 Laptop + Ryzen 9 6900HS, di charger)
+### 2.4 Perkiraan durasi full run (RTX 3060 Laptop + Ryzen 9 6900HS)
 Perkiraan dari pengukuran throughput (training GPU-only: ResNet-18 ~2 650 citra/s, MobileNetV2 ~2 780 citra/s dengan AMP;
 DataLoader 2 worker ~7 300 citra/s), dari run diagnostik 3 epoch (QAT ResNet-18 ~60 s/epoch), dan dari rasio durasi
 tahap pada smoke run. Durasi sebenarnya tercatat di `results/run_all_timing.json`.
@@ -207,9 +206,9 @@ tahap pada smoke run. Durasi sebenarnya tercatat di `results/run_all_timing.json
 | **Total (perkiraan awal)** | | **~4,5-5,5 jam** |
 
 **Terukur pada full run 8 Desember 2026** (`results/run_all_timing.json`): ResNet-18 78,3 menit, MobileNetV2
-84,6 menit, total sekitar 2,7 jam (laptop terhubung ke listrik, power plan Performance).
+84,6 menit, total sekitar 2,7 jam.
 
-Benchmark latensi sebaiknya dijalankan saat laptop terhubung ke charger, mode daya "Best performance", tanpa beban lain.
+Benchmark latensi sebaiknya dijalankan tanpa beban lain di mesin.
 
 ## 3. Pemetaan klaim paper -> skrip -> file hasil
 
