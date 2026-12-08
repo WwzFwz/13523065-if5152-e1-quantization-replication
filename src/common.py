@@ -25,7 +25,8 @@ import torch  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHS = ("resnet18", "mobilenet_v2")
-SCHEMES = ("perchannel", "pertensor", "pertensor_hist")
+SCHEMES = ("perchannel", "pertensor", "pertensor_hist", "paper")
+QAT_SCHEMES = ("perchannel", "pertensor", "paper")
 
 
 # --------------------------------------------------------------------------------------
@@ -189,7 +190,146 @@ def save_preds(results_dir: str | Path, tag: str, variant: str, logits, labels) 
     np.save(d / f"{tag}_labels.npy", labels.astype(np.int8))
     path = d / f"{tag}_{variant}.npy"
     np.save(path, np.stack([pred, (pred == labels).astype(np.int8)], axis=1))
+    save_logits(results_dir, tag, variant, logits, labels)
     return path
+
+
+def save_logits(results_dir: str | Path, tag: str, variant: str, logits, labels=None) -> Path:
+    """Raw test logits for later re-analysis without re-running any model.
+
+    results/logits/<tag>_<variant>.npy : float16 array (N, 10), same image order as preds/ and <tag>_labels.npy.
+    results/logits/<tag>_labels.npy    : int64 array (N,) ground-truth class ids (written once per tag).
+    """
+    logits = logits.detach().cpu().numpy() if isinstance(logits, torch.Tensor) else np.asarray(logits)
+    d = Path(results_dir) / "logits"
+    d.mkdir(parents=True, exist_ok=True)
+    if labels is not None:
+        labels = labels.detach().cpu().numpy() if isinstance(labels, torch.Tensor) else np.asarray(labels)
+        lab_path = d / f"{tag}_labels.npy"
+        if not lab_path.exists() or len(np.load(lab_path)) != len(logits):
+            np.save(lab_path, labels[: len(logits)].astype(np.int64))
+    path = d / f"{tag}_{variant}.npy"
+    np.save(path, logits.astype(np.float16))
+    return path
+
+
+# --------------------------------------------------------------------------------------
+# Provenance: code-version hash + git commit, stored in every result JSON (run_all --resume uses it)
+# --------------------------------------------------------------------------------------
+SRC_DIR = ROOT / "src"
+# modules whose changes do not change any stage's numbers (figures only); excluded from stage code hashes
+_HASH_EXCLUDE = {"make_figures"}
+_GIT_CACHE: dict = {}
+
+
+def _local_imports(path: Path) -> set[str]:
+    import re
+    names = set()
+    text = path.read_text(encoding="utf-8")
+    for a, b in re.findall(r"^\s*(?:from\s+(\w+)\s+import|import\s+([\w ,]+))", text, re.M):
+        for n in ([a] if a else [x.strip().split(" as ")[0].strip() for x in b.split(",")]):
+            if n and (SRC_DIR / f"{n}.py").exists():
+                names.add(n)
+    return names
+
+
+def stage_dependencies(script: str | Path) -> list[Path]:
+    """The stage script plus every src/ module it imports, transitively (make_figures excluded)."""
+    start = Path(script)
+    start = start if start.is_absolute() else SRC_DIR / start.name
+    seen, stack = set(), [start.stem]
+    while stack:
+        n = stack.pop()
+        if n in seen or (n in _HASH_EXCLUDE and n != start.stem):
+            continue
+        seen.add(n)
+        stack.extend(_local_imports(SRC_DIR / f"{n}.py"))
+    return sorted(SRC_DIR / f"{n}.py" for n in seen)
+
+
+def _hash_files(files) -> str:
+    import hashlib
+    h = hashlib.sha256()
+    for f in files:
+        h.update(Path(f).name.encode())
+        h.update(Path(f).read_bytes().replace(b"\r\n", b"\n"))
+    return h.hexdigest()[:16]
+
+
+def code_hash(script: str | Path) -> str:
+    """sha256 (16 hex) of the stage script and its local imports; CRLF/LF-insensitive."""
+    return _hash_files(stage_dependencies(script))
+
+
+def src_hash() -> str:
+    """sha256 (16 hex) of every src/*.py file."""
+    return _hash_files(sorted(SRC_DIR.glob("*.py")))
+
+
+def git_info() -> dict:
+    if not _GIT_CACHE:
+        import subprocess
+        info = {"git_commit": None, "git_dirty": None}
+        try:
+            r = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, timeout=10)
+            if r.returncode == 0:
+                info["git_commit"] = r.stdout.strip()
+                st = subprocess.run(["git", "status", "--porcelain", "--", "src", "tools"], cwd=ROOT,
+                                    capture_output=True, text=True, timeout=10)
+                info["git_dirty"] = bool(st.stdout.strip()) if st.returncode == 0 else None
+        except (OSError, subprocess.SubprocessError):
+            pass
+        _GIT_CACHE.update(info)
+    return dict(_GIT_CACHE)
+
+
+def provenance(args: argparse.Namespace | None = None, script: str | Path | None = None) -> dict:
+    """What produced a result file: command line, parsed arguments, code hashes, git commit, time."""
+    script = Path(script or sys.argv[0])
+    out = {"script": script.name, "argv": [str(a) for a in sys.argv[1:]],
+           "args": {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(args).items()} if args else None,
+           "code_hash": code_hash(script) if (SRC_DIR / script.name).exists() else None,
+           "src_hash": src_hash(), **git_info(), "created": now_iso()}
+    return out
+
+
+def rng_state() -> dict:
+    """Python / NumPy / torch CPU / CUDA RNG states (stored in resumable *_last.pth checkpoints)."""
+    st = {"python": random.getstate(), "numpy": np.random.get_state(), "torch": torch.get_rng_state()}
+    if torch.cuda.is_available():
+        st["cuda"] = torch.cuda.get_rng_state_all()
+    return st
+
+
+def set_rng_state(st: dict) -> None:
+    random.setstate(st["python"])
+    np.random.set_state(st["numpy"])
+    torch.set_rng_state(st["torch"])
+    if "cuda" in st and torch.cuda.is_available():
+        torch.cuda.set_rng_state_all(st["cuda"])
+
+
+def atomic_torch_save(obj: Any, path: str | Path) -> None:
+    """torch.save to <path>.tmp then rename, so an interrupted save never leaves a corrupt checkpoint."""
+    path = Path(path)
+    tmp = path.with_name(path.name + ".tmp")
+    torch.save(obj, tmp)
+    os.replace(tmp, path)
+
+
+def load_resume_checkpoint(path: str | Path) -> dict:
+    """Load a *_last.pth written by this project (contains RNG states -> weights_only=False; own file only)."""
+    return torch.load(path, map_location="cpu", weights_only=False)
+
+
+def file_sha256(path: str | Path, chunk: int = 1 << 20) -> str:
+    """sha256 of a file (used to tie a QAT *_last.pth to the exact FP32 checkpoint it started from)."""
+    import hashlib
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(chunk), b""):
+            h.update(b)
+    return h.hexdigest()
 
 
 def now_iso() -> str:

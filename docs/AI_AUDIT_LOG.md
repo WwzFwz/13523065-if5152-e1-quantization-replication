@@ -202,6 +202,78 @@ per-tensor/per-channel as named (observer `qscheme` printed); the one-layer-FP32
 a float `nni.ConvReLU2d` between `DeQuantize`/`Quantize` after `convert()`; `srdhm` and `rounding_divide_by_pot`
 match gemmlowp, including negative values (-5, -6, -7 >> 2 -> -1, -2, -2).
 
+## Ronde 3 (8 Des 2026): skema `paper`, saturasi, sweep bit, residual add, artefak, resume, sanity check
+
+Fitur baru (disetujui mahasiswa): skema `paper` (aktivasi uint8 penuh, bobot [-127, 127]) di PTQ/QAT/ONNX/benchmark/
+sensitivitas/intarith/stats; `saturation_check.py`; `bitwidth_sweep.py`; residual add integer murni di
+`intarith_check.py`; logit float16 dan `qparams/` untuk setiap varian; checkpoint `*_last.pth` + `--resume` di
+train_fp32/qat; provenance (argv, hash kode, commit git) di setiap JSON; `run_all.py --resume/--stop-on-fail`;
+`manifest.py`, `tools/pack_artifacts.py`, `sanity_check.py`. Masalah nyata yang terjadi di ronde ini:
+
+### 17. [AI/ENV] Kode Python yang ditulis lewat heredoc Bash rusak pada escape `\r\n`
+* **Gejala.** `SyntaxError: unterminated string literal` di `src/common.py` baris 255 setelah menambah `_hash_files`.
+  Literal `b"\r\n"` yang ditulis lewat heredoc di tool Bash berubah menjadi karakter CR/LF asli di dalam file.
+* **Perbaikan.** Baris itu ditulis ulang dengan tool Write (file skrip kecil), lalu diperiksa dengan `sed -n`.
+  Sejak itu, kode yang mengandung backslash hanya ditulis dengan tool Write/Edit.
+
+### 18. [AI] Output uji ditulis ke luar folder proyek
+* **Gejala.** Uji cepat `intarith_check.py --results-dir ../../scratch_e1`, dijalankan dari `src/`, membuat folder
+  `C:\Users\ASUS\comvis\scratch_e1` (di luar `final-project-2`, melanggar batas kerja).
+* **Perbaikan.** Folder itu langsung dihapus (isinya hanya hasil uji tersebut). Uji berikutnya memakai folder
+  scratchpad sesi.
+
+### 19. [AI] Tidak bisa memvalidasi saturasi / sweep bit pada model yang benar-benar terlatih
+* Run diagnostik 4 epoch (ResNet-18, ke scratchpad) untuk melihat angka saturasi dan sweep bit pada model
+  non-degeneratif **ditolak oleh pengaman izin** (dianggap training non-smoke, yang memang dilarang untuk agen).
+  Akibatnya `saturation_check.py` dan `bitwidth_sweep.py` hanya diuji pada model smoke (akurasi sekitar 10-25 %).
+  Logikanya sudah diuji (lihat 20), tetapi besarnya efek pada model 60 epoch baru akan terlihat di full run.
+
+### 20. [LIB] `reduce_range` tidak sepenuhnya mencegah saturasi fbgemm (temuan, bukan bug)
+* **Gejala.** Pada smoke ResNet-18, skema `pertensor` (aktivasi 7-bit) juga punya beberapa output yang meleset
+  > 1 LSB dari referensi eksak (4 dari 21 layer, maksimum 29 LSB, sekitar 3e-7 dari semua output). Skema `paper`
+  jauh lebih sering (14/21 layer, 2,5e-4 dari output, maksimum 39 LSB, terburuk pada `conv1` dengan zero-point input 123).
+* **Penjelasan (diperiksa).** Input layer yang terdampak memuat nilai uint8 > 127 (`input_q_max = 255`).
+  `reduce_range` hanya mengecilkan rentang *kalibrasi* ke [0, 127]; nilai di atas maksimum kalibrasi tetap dikuantisasi
+  sampai 255 (clamp quint8), jadi pasangan u8 x s8 masih bisa melewati int16. Selisih > 1 LSB tidak bisa berasal dari
+  pembulatan requantization (selisih float32 vs float64 paling besar 1 LSB), dan referensi eksak cocok dengan PyTorch
+  pada > 99,99 % output, jadi formulanya benar.
+* **Tindakan.** `saturation_check.py` sekarang juga mencatat `frac_inputs_gt127` per layer, dan definisinya ada di
+  `docs/RESULTS_SCHEMA.md`, agar laporan tidak menulis bahwa `reduce_range` "menghilangkan" saturasi.
+
+### 21. [ENV] Folder `results_smoke/` tidak bisa dipindahkan sebelum smoke run ulang
+* `mv results_smoke ...` gagal dengan `Permission denied` (ada file yang sedang dikunci proses lain di Windows).
+  Smoke run ditulis di atas folder lama, sehingga file dengan nama sama tertimpa. File lama yang namanya tidak
+  diproduksi lagi bisa saja tersisa. `stats.py` sudah melewati file `preds/` yang panjangnya tidak cocok.
+
+### 22. [AI] `--resume` melanjutkan QAT dari checkpoint yang dibangun di atas FP32 lama
+* **Gejala.** Pada uji alur bertahap (langkah 1 melatih ulang FP32, langkah 2 `run_all --resume`), stage QAT
+  memang dijalankan ulang (FP32 lebih baru), tetapi `run_all` meneruskan `--resume` dan `qat.py` memuat
+  `*_qat_<scheme>_last.pth` dari run sebelumnya: "resumed ... at epoch 3". Hasil QAT itu berasal dari bobot FP32 yang
+  sudah diganti, padahal tidak ada pesan apa pun.
+* **Perbaikan.** (a) `qat.py` menyimpan sha256 checkpoint FP32 di `*_last.pth` (dan `fp32_checkpoint_sha256` di
+  `qat_<arch>_<scheme>.json`). Bila sha256 tidak cocok, state lama diabaikan dengan pesan `WARN` dan training mulai dari
+  epoch 1. (b) `run_all` tidak meneruskan `--resume` ke train/qat jika stage dijalankan ulang karena stage upstream
+  berubah. Uji bertahap diulang setelah perbaikan (lihat di bawah).
+
+### Uji resume (bit-exact)
+`train_fp32.py` dan `qat.py` (skema `paper`) pada ukuran smoke dengan `--num-workers 0`, 2 epoch: run tanpa putus vs
+`--stop-after-epoch 1` lalu `--resume`. Loss per epoch dan akurasi uji identik (perbandingan `==` pada nilai float di
+JSON). Dengan `--num-workers > 0`, hasil resume tidak bit-identik karena worker augmentasi dibuat dan di-seed ulang;
+hal ini didokumentasikan di README dan docstring.
+
+### Verifikasi ronde 3 (smoke, 8 Des 2026)
+* `run_all --smoke` penuh: semua tahap returncode 0 (26,8 menit; laptop lambat, waktu smoke tidak representatif).
+  Sanity akhir: PASS 155, WARN 11 (semua kesepakatan ONNX vs PyTorch 79-95 % karena logit kembar pada model smoke),
+  FAIL 0. Dry run placeholder: 368 terisi, 8 tidak (titik ablasi kalibrasi 16/64 yang tidak ada di smoke).
+* Alur bertahap setelah perbaikan item 22: (1) `--archs resnet18 --stages train_fp32 --stop-on-fail` (1,5 menit);
+  (2) `--resume --stop-on-fail`: semua tahap hilir ResNet-18 jalan ulang, `*_last.pth` QAT lama ditolak dengan
+  `WARN` (24,8 menit, karena perubahan `common.py` juga memicu MobileNetV2); (3) `--resume`: 22/22 tahap SKIPPED
+  (0,7 menit).
+* Analisis ulang tanpa checkpoint (`checkpoints_smoke/` di-rename): `make_figures`, `stats`, `fill_numbers`, dan notebook
+  (35 sel, 0 error, 11 gambar) jalan. `sanity_check` tanpa flag memberi 22 FAIL "checkpoint tidak ada", sehingga
+  ditambahkan `--results-only` (checkpoint hilang -> SKIP; hasilnya 0 FAIL).
+* `tools/pack_artifacts.py --smoke --results-only`: 509 file, 5,9 MB, `testzip` bersih.
+
 ## How the assistant's output was checked
 * Every stage was run end-to-end in `--smoke` mode for both architectures (`python src/run_all.py --smoke`,
   logs in `results_smoke/logs/`), plus a 3-epoch ResNet-18 diagnostic run (scratch directory, not reported)

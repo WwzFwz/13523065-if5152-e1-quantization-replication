@@ -1,0 +1,1978 @@
+{
+  "arch": "mobilenet_v2",
+  "variant": "torch_ptq_paper",
+  "scheme": "paper",
+  "checkpoint": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\mobilenet_v2_ptq_paper_int8.pth",
+  "kind": "pytorch",
+  "n_layers": 71,
+  "layers": {
+    "features.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.019065750762820244,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        32,
+        3,
+        3,
+        3
+      ],
+      "weight_scale": 0.0021091531962156296,
+      "weight_zero_point": -7,
+      "bias_abs_max": 0.4495317339897156
+    },
+    "features.1.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.050764262676239014,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        32,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": 0.010202869772911072,
+      "weight_zero_point": -24,
+      "bias_abs_max": 1.000761866569519
+    },
+    "features.1.conv.1": {
+      "type": "Conv2d",
+      "out_scale": 0.08416486531496048,
+      "out_zero_point": 128,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        16,
+        32,
+        1,
+        1
+      ],
+      "weight_scale": 0.00825694389641285,
+      "weight_zero_point": 23,
+      "bias_abs_max": 0.9882099628448486
+    },
+    "features.1.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 1.0,
+      "out_zero_point": 0
+    },
+    "features.2.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.0534588061273098,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        96,
+        16,
+        1,
+        1
+      ],
+      "weight_scale": 0.006723302882164717,
+      "weight_zero_point": 11,
+      "bias_abs_max": 0.12172780930995941
+    },
+    "features.2.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.1190163642168045,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        96,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": 0.013615752570331097,
+      "weight_zero_point": -27,
+      "bias_abs_max": 1.07488214969635
+    },
+    "features.2.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 0.16721029579639435,
+      "out_zero_point": 135,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        24,
+        96,
+        1,
+        1
+      ],
+      "weight_scale": 0.005058690439909697,
+      "weight_zero_point": -7,
+      "bias_abs_max": 1.4123502969741821
+    },
+    "features.2.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 1.0,
+      "out_zero_point": 0
+    },
+    "features.3.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.11880317330360413,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        144,
+        24,
+        1,
+        1
+      ],
+      "weight_scale": 0.006383912637829781,
+      "weight_zero_point": -2,
+      "bias_abs_max": 0.05228528007864952
+    },
+    "features.3.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.2428981363773346,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        144,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": 0.01114236656576395,
+      "weight_zero_point": -8,
+      "bias_abs_max": 0.8232812285423279
+    },
+    "features.3.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 0.31804826855659485,
+      "out_zero_point": 111,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        24,
+        144,
+        1,
+        1
+      ],
+      "weight_scale": 0.004195256624370813,
+      "weight_zero_point": 1,
+      "bias_abs_max": 1.3583136796951294
+    },
+    "features.3.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 0.39518484473228455,
+      "out_zero_point": 113
+    },
+    "features.4.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.18121998012065887,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        144,
+        24,
+        1,
+        1
+      ],
+      "weight_scale": 0.0036556299310177565,
+      "weight_zero_point": -5,
+      "bias_abs_max": 0.062354676425457
+    },
+    "features.4.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.3242608308792114,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        144,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": 0.010684002190828323,
+      "weight_zero_point": 10,
+      "bias_abs_max": 0.7900027632713318
+    },
+    "features.4.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 0.4966887831687927,
+      "out_zero_point": 139,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        32,
+        144,
+        1,
+        1
+      ],
+      "weight_scale": 0.004103156737983227,
+      "weight_zero_point": 11,
+      "bias_abs_max": 1.142911434173584
+    },
+    "features.4.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 1.0,
+      "out_zero_point": 0
+    },
+    "features.5.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.3137739598751068,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        192,
+        32,
+        1,
+        1
+      ],
+      "weight_scale": 0.00555588910356164,
+      "weight_zero_point": 19,
+      "bias_abs_max": 0.03919926658272743
+    },
+    "features.5.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.6132394075393677,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        192,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": 0.010649806819856167,
+      "weight_zero_point": -18,
+      "bias_abs_max": 0.7760133147239685
+    },
+    "features.5.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 0.8242340683937073,
+      "out_zero_point": 129,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        32,
+        192,
+        1,
+        1
+      ],
+      "weight_scale": 0.0036352688912302256,
+      "weight_zero_point": -3,
+      "bias_abs_max": 1.0157536268234253
+    },
+    "features.5.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 1.0131351947784424,
+      "out_zero_point": 147
+    },
+    "features.6.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.5024023652076721,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        192,
+        32,
+        1,
+        1
+      ],
+      "weight_scale": 0.003437788924202323,
+      "weight_zero_point": 5,
+      "bias_abs_max": 0.028686366975307465
+    },
+    "features.6.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.9138641357421875,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        192,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": 0.00827312096953392,
+      "weight_zero_point": -7,
+      "bias_abs_max": 0.6752822995185852
+    },
+    "features.6.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 1.2072079181671143,
+      "out_zero_point": 120,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        32,
+        192,
+        1,
+        1
+      ],
+      "weight_scale": 0.0032795502338558435,
+      "weight_zero_point": 0,
+      "bias_abs_max": 1.352803349494934
+    },
+    "features.6.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 1.7853484153747559,
+      "out_zero_point": 124
+    },
+    "features.7.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.6602246761322021,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        192,
+        32,
+        1,
+        1
+      ],
+      "weight_scale": 0.0026436024345457554,
+      "weight_zero_point": -3,
+      "bias_abs_max": 0.03681575506925583
+    },
+    "features.7.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.9739755392074585,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        192,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": 0.010061543434858322,
+      "weight_zero_point": -18,
+      "bias_abs_max": 0.7215888500213623
+    },
+    "features.7.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 1.596059799194336,
+      "out_zero_point": 133,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        64,
+        192,
+        1,
+        1
+      ],
+      "weight_scale": 0.0037105244118720293,
+      "weight_zero_point": 5,
+      "bias_abs_max": 1.5532914400100708
+    },
+    "features.7.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 1.0,
+      "out_zero_point": 0
+    },
+    "features.8.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.9123842716217041,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        384,
+        64,
+        1,
+        1
+      ],
+      "weight_scale": 0.003952353727072477,
+      "weight_zero_point": 1,
+      "bias_abs_max": 0.014753386378288269
+    },
+    "features.8.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 1.696816086769104,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        384,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": 0.007912239991128445,
+      "weight_zero_point": -6,
+      "bias_abs_max": 0.5012945532798767
+    },
+    "features.8.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 2.0128588676452637,
+      "out_zero_point": 115,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        64,
+        384,
+        1,
+        1
+      ],
+      "weight_scale": 0.0025774522218853235,
+      "weight_zero_point": -4,
+      "bias_abs_max": 1.112212061882019
+    },
+    "features.8.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 2.748785972595215,
+      "out_zero_point": 105
+    },
+    "features.9.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 1.1622860431671143,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        384,
+        64,
+        1,
+        1
+      ],
+      "weight_scale": 0.003016568021848798,
+      "weight_zero_point": -13,
+      "bias_abs_max": 0.011707005091011524
+    },
+    "features.9.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 1.8339293003082275,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        384,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": 0.006791604682803154,
+      "weight_zero_point": -13,
+      "bias_abs_max": 0.45799747109413147
+    },
+    "features.9.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 1.9096121788024902,
+      "out_zero_point": 123,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        64,
+        384,
+        1,
+        1
+      ],
+      "weight_scale": 0.0026273198891431093,
+      "weight_zero_point": -4,
+      "bias_abs_max": 1.0960640907287598
+    },
+    "features.9.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 3.295952081680298,
+      "out_zero_point": 111
+    },
+    "features.10.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 1.0598140954971313,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        384,
+        64,
+        1,
+        1
+      ],
+      "weight_scale": 0.002126110251992941,
+      "weight_zero_point": 3,
+      "bias_abs_max": 0.008801435120403767
+    },
+    "features.10.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 1.768659234046936,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        384,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": 0.00571742607280612,
+      "weight_zero_point": -14,
+      "bias_abs_max": 0.45647820830345154
+    },
+    "features.10.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 1.5468661785125732,
+      "out_zero_point": 102,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        64,
+        384,
+        1,
+        1
+      ],
+      "weight_scale": 0.0028337109833955765,
+      "weight_zero_point": -1,
+      "bias_abs_max": 1.1617648601531982
+    },
+    "features.10.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 4.3828325271606445,
+      "out_zero_point": 103
+    },
+    "features.11.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 1.0987962484359741,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        384,
+        64,
+        1,
+        1
+      ],
+      "weight_scale": 0.002058387268334627,
+      "weight_zero_point": 11,
+      "bias_abs_max": 0.013846003450453281
+    },
+    "features.11.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 1.6766349077224731,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        384,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": 0.007389589678496122,
+      "weight_zero_point": -7,
+      "bias_abs_max": 0.4659491777420044
+    },
+    "features.11.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 2.3435823917388916,
+      "out_zero_point": 127,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        96,
+        384,
+        1,
+        1
+      ],
+      "weight_scale": 0.002557904226705432,
+      "weight_zero_point": 6,
+      "bias_abs_max": 1.5655757188796997
+    },
+    "features.11.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 1.0,
+      "out_zero_point": 0
+    },
+    "features.12.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 1.4050981998443604,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        576,
+        96,
+        1,
+        1
+      ],
+      "weight_scale": 0.0032574355136603117,
+      "weight_zero_point": -12,
+      "bias_abs_max": 0.007890854962170124
+    },
+    "features.12.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 1.54961359500885,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        576,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": 0.005901072174310684,
+      "weight_zero_point": -11,
+      "bias_abs_max": 0.36556604504585266
+    },
+    "features.12.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 1.8587902784347534,
+      "out_zero_point": 122,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        96,
+        576,
+        1,
+        1
+      ],
+      "weight_scale": 0.0022812930401414633,
+      "weight_zero_point": 10,
+      "bias_abs_max": 1.153364658355713
+    },
+    "features.12.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 3.466123580932617,
+      "out_zero_point": 123
+    },
+    "features.13.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 1.421374797821045,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        576,
+        96,
+        1,
+        1
+      ],
+      "weight_scale": 0.002490998012945056,
+      "weight_zero_point": 5,
+      "bias_abs_max": 0.004858166910707951
+    },
+    "features.13.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 1.1754176616668701,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        576,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": 0.004468812607228756,
+      "weight_zero_point": -11,
+      "bias_abs_max": 0.3416840434074402
+    },
+    "features.13.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 1.4817557334899902,
+      "out_zero_point": 134,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        96,
+        576,
+        1,
+        1
+      ],
+      "weight_scale": 0.0022332328371703625,
+      "weight_zero_point": 3,
+      "bias_abs_max": 1.1552743911743164
+    },
+    "features.13.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 3.285741090774536,
+      "out_zero_point": 126
+    },
+    "features.14.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.9894952178001404,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        576,
+        96,
+        1,
+        1
+      ],
+      "weight_scale": 0.0019932587165385485,
+      "weight_zero_point": 11,
+      "bias_abs_max": 0.00571753503754735
+    },
+    "features.14.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 1.1207597255706787,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        576,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": 0.005552113056182861,
+      "weight_zero_point": -12,
+      "bias_abs_max": 0.34952688217163086
+    },
+    "features.14.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 1.732964038848877,
+      "out_zero_point": 128,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        160,
+        576,
+        1,
+        1
+      ],
+      "weight_scale": 0.0024584864731878042,
+      "weight_zero_point": 2,
+      "bias_abs_max": 1.3664478063583374
+    },
+    "features.14.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 1.0,
+      "out_zero_point": 0
+    },
+    "features.15.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.9571447968482971,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        960,
+        160,
+        1,
+        1
+      ],
+      "weight_scale": 0.0028673994820564985,
+      "weight_zero_point": 6,
+      "bias_abs_max": 0.0034493589773774147
+    },
+    "features.15.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.6099010705947876,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        960,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": 0.003611173713579774,
+      "weight_zero_point": -15,
+      "bias_abs_max": 0.2599960267543793
+    },
+    "features.15.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 0.7801616191864014,
+      "out_zero_point": 133,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        160,
+        960,
+        1,
+        1
+      ],
+      "weight_scale": 0.0017468469450250268,
+      "weight_zero_point": -4,
+      "bias_abs_max": 1.435682773590088
+    },
+    "features.15.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 1.7605957984924316,
+      "out_zero_point": 130
+    },
+    "features.16.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.8698650598526001,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        960,
+        160,
+        1,
+        1
+      ],
+      "weight_scale": 0.0019558360800147057,
+      "weight_zero_point": 4,
+      "bias_abs_max": 0.0021615957375615835
+    },
+    "features.16.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.4517855644226074,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        960,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": 0.0029634677339345217,
+      "weight_zero_point": -4,
+      "bias_abs_max": 0.23889213800430298
+    },
+    "features.16.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 0.5078482627868652,
+      "out_zero_point": 145,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        160,
+        960,
+        1,
+        1
+      ],
+      "weight_scale": 0.001793588511645794,
+      "weight_zero_point": 7,
+      "bias_abs_max": 1.632665753364563
+    },
+    "features.16.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 2.015366792678833,
+      "out_zero_point": 129
+    },
+    "features.17.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.6496787667274475,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        960,
+        160,
+        1,
+        1
+      ],
+      "weight_scale": 0.0014685105998069048,
+      "weight_zero_point": -1,
+      "bias_abs_max": 0.0034333989024162292
+    },
+    "features.17.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.4892277419567108,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        960,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": 0.003886248217895627,
+      "weight_zero_point": -11,
+      "bias_abs_max": 0.24543435871601105
+    },
+    "features.17.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 0.6417017579078674,
+      "out_zero_point": 112,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        320,
+        960,
+        1,
+        1
+      ],
+      "weight_scale": 0.0019735158421099186,
+      "weight_zero_point": -1,
+      "bias_abs_max": 1.5752578973770142
+    },
+    "features.17.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 1.0,
+      "out_zero_point": 0
+    },
+    "features.18.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.42427945137023926,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        1280,
+        320,
+        1,
+        1
+      ],
+      "weight_scale": 0.0020127962343394756,
+      "weight_zero_point": 8,
+      "bias_abs_max": 0.013969332911074162
+    },
+    "classifier.1": {
+      "type": "Linear",
+      "out_scale": 0.5910289883613586,
+      "out_zero_point": 172,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_tensor_affine",
+      "weight_int_min": -127,
+      "weight_int_max": 127,
+      "weight_shape": [
+        10,
+        1280
+      ],
+      "weight_scale": 0.0008206587517634034,
+      "weight_zero_point": 0,
+      "bias_abs_max": 0.049598198384046555
+    },
+    "quant": {
+      "type": "Quantize",
+      "out_scale": 0.016141029074788094,
+      "out_zero_point": 123,
+      "dtype": "torch.quint8"
+    }
+  },
+  "observers": {
+    "features.0.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 4.861766338348389,
+      "scale": 0.019065750762820244,
+      "zero_point": 0
+    },
+    "features.1.conv.0.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 12.944887161254883,
+      "scale": 0.050764262676239014,
+      "zero_point": 0
+    },
+    "features.1.conv.1.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": -10.813933372497559,
+      "max_val": 10.648106575012207,
+      "scale": 0.08416486531496048,
+      "zero_point": 128
+    },
+    "features.1.skip_add.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": Infinity,
+      "max_val": -Infinity,
+      "scale": 1.0,
+      "zero_point": 0
+    },
+    "features.2.conv.0.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 13.63199520111084,
+      "scale": 0.0534588061273098,
+      "zero_point": 0
+    },
+    "features.2.conv.1.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 30.349172592163086,
+      "scale": 0.1190163642168045,
+      "zero_point": 0
+    },
+    "features.2.conv.2.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": -22.649723052978516,
+      "max_val": 19.98890495300293,
+      "scale": 0.16721029579639435,
+      "zero_point": 135
+    },
+    "features.2.skip_add.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": Infinity,
+      "max_val": -Infinity,
+      "scale": 1.0,
+      "zero_point": 0
+    },
+    "features.3.conv.0.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 30.294809341430664,
+      "scale": 0.11880317330360413,
+      "zero_point": 0
+    },
+    "features.3.conv.1.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 61.93902587890625,
+      "scale": 0.2428981363773346,
+      "zero_point": 0
+    },
+    "features.3.conv.2.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": -35.35026550292969,
+      "max_val": 45.75204849243164,
+      "scale": 0.31804826855659485,
+      "zero_point": 111
+    },
+    "features.3.skip_add.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": -44.7232666015625,
+      "max_val": 56.048866271972656,
+      "scale": 0.39518484473228455,
+      "zero_point": 113
+    },
+    "features.4.conv.0.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 46.21109390258789,
+      "scale": 0.18121998012065887,
+      "zero_point": 0
+    },
+    "features.4.conv.1.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 82.68650817871094,
+      "scale": 0.3242608308792114,
+      "zero_point": 0
+    },
+    "features.4.conv.2.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": -69.0430908203125,
+      "max_val": 57.612552642822266,
+      "scale": 0.4966887831687927,
+      "zero_point": 139
+    },
+    "features.4.skip_add.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": Infinity,
+      "max_val": -Infinity,
+      "scale": 1.0,
+      "zero_point": 0
+    },
+    "features.5.conv.0.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 80.01235961914062,
+      "scale": 0.3137739598751068,
+      "zero_point": 0
+    },
+    "features.5.conv.1.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 156.3760528564453,
+      "scale": 0.6132394075393677,
+      "zero_point": 0
+    },
+    "features.5.conv.2.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": -106.03146362304688,
+      "max_val": 104.14822387695312,
+      "scale": 0.8242340683937073,
+      "zero_point": 129
+    },
+    "features.5.skip_add.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": -149.079833984375,
+      "max_val": 109.26963806152344,
+      "scale": 1.0131351947784424,
+      "zero_point": 147
+    },
+    "features.6.conv.0.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 128.11260986328125,
+      "scale": 0.5024023652076721,
+      "zero_point": 0
+    },
+    "features.6.conv.1.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 233.0353546142578,
+      "scale": 0.9138641357421875,
+      "zero_point": 0
+    },
+    "features.6.conv.2.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": -144.63681030273438,
+      "max_val": 163.20118713378906,
+      "scale": 1.2072079181671143,
+      "zero_point": 120
+    },
+    "features.6.skip_add.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": -221.57391357421875,
+      "max_val": 233.68994140625,
+      "scale": 1.7853484153747559,
+      "zero_point": 124
+    },
+    "features.7.conv.0.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 168.3572998046875,
+      "scale": 0.6602246761322021,
+      "zero_point": 0
+    },
+    "features.7.conv.1.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 248.36376953125,
+      "scale": 0.9739755392074585,
+      "zero_point": 0
+    },
+    "features.7.conv.2.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": -212.6645965576172,
+      "max_val": 194.33065795898438,
+      "scale": 1.596059799194336,
+      "zero_point": 133
+    },
+    "features.7.skip_add.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": Infinity,
+      "max_val": -Infinity,
+      "scale": 1.0,
+      "zero_point": 0
+    },
+    "features.8.conv.0.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 232.65798950195312,
+      "scale": 0.9123842716217041,
+      "zero_point": 0
+    },
+    "features.8.conv.1.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 432.6881103515625,
+      "scale": 1.696816086769104,
+      "zero_point": 0
+    },
+    "features.8.conv.2.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": -231.2482452392578,
+      "max_val": 282.0307312011719,
+      "scale": 2.0128588676452637,
+      "zero_point": 115
+    },
+    "features.8.skip_add.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": -289.9842224121094,
+      "max_val": 410.9561767578125,
+      "scale": 2.748785972595215,
+      "zero_point": 105
+    },
+    "features.9.conv.0.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 296.3829345703125,
+      "scale": 1.1622860431671143,
+      "zero_point": 0
+    },
+    "features.9.conv.1.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 467.6519775390625,
+      "scale": 1.8339293003082275,
+      "zero_point": 0
+    },
+    "features.9.conv.2.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": -234.2975311279297,
+      "max_val": 252.653564453125,
+      "scale": 1.9096121788024902,
+      "zero_point": 123
+    },
+    "features.9.skip_add.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": -366.4303283691406,
+      "max_val": 474.0374450683594,
+      "scale": 3.295952081680298,
+      "zero_point": 111
+    },
+    "features.10.conv.0.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 270.2525939941406,
+      "scale": 1.0598140954971313,
+      "zero_point": 0
+    },
+    "features.10.conv.1.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 451.00811767578125,
+      "scale": 1.768659234046936,
+      "zero_point": 0
+    },
+    "features.10.conv.2.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": -158.1306915283203,
+      "max_val": 236.3201904296875,
+      "scale": 1.5468661785125732,
+      "zero_point": 102
+    },
+    "features.10.skip_add.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": -451.86279296875,
+      "max_val": 665.7594604492188,
+      "scale": 4.3828325271606445,
+      "zero_point": 103
+    },
+    "features.11.conv.0.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 280.19305419921875,
+      "scale": 1.0987962484359741,
+      "zero_point": 0
+    },
+    "features.11.conv.1.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 427.5419006347656,
+      "scale": 1.6766349077224731,
+      "zero_point": 0
+    },
+    "features.11.conv.2.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": -297.4955749511719,
+      "max_val": 300.1179504394531,
+      "scale": 2.3435823917388916,
+      "zero_point": 127
+    },
+    "features.11.skip_add.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": Infinity,
+      "max_val": -Infinity,
+      "scale": 1.0,
+      "zero_point": 0
+    },
+    "features.12.conv.0.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 358.300048828125,
+      "scale": 1.4050981998443604,
+      "zero_point": 0
+    },
+    "features.12.conv.1.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 395.1514587402344,
+      "scale": 1.54961359500885,
+      "zero_point": 0
+    },
+    "features.12.conv.2.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": -226.26014709472656,
+      "max_val": 247.73135375976562,
+      "scale": 1.8587902784347534,
+      "zero_point": 122
+    },
+    "features.12.skip_add.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": -427.07806396484375,
+      "max_val": 456.783447265625,
+      "scale": 3.466123580932617,
+      "zero_point": 123
+    },
+    "features.13.conv.0.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 362.4505615234375,
+      "scale": 1.421374797821045,
+      "zero_point": 0
+    },
+    "features.13.conv.1.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 299.73150634765625,
+      "scale": 1.1754176616668701,
+      "zero_point": 0
+    },
+    "features.13.conv.2.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": -199.19395446777344,
+      "max_val": 178.6537628173828,
+      "scale": 1.4817557334899902,
+      "zero_point": 134
+    },
+    "features.13.skip_add.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": -415.53729248046875,
+      "max_val": 422.32666015625,
+      "scale": 3.285741090774536,
+      "zero_point": 126
+    },
+    "features.14.conv.0.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 252.32127380371094,
+      "scale": 0.9894952178001404,
+      "zero_point": 0
+    },
+    "features.14.conv.1.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 285.7937316894531,
+      "scale": 1.1207597255706787,
+      "zero_point": 0
+    },
+    "features.14.conv.2.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": -222.0779266357422,
+      "max_val": 219.82789611816406,
+      "scale": 1.732964038848877,
+      "zero_point": 128
+    },
+    "features.14.skip_add.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": Infinity,
+      "max_val": -Infinity,
+      "scale": 1.0,
+      "zero_point": 0
+    },
+    "features.15.conv.0.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 244.07192993164062,
+      "scale": 0.9571447968482971,
+      "zero_point": 0
+    },
+    "features.15.conv.1.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 155.5247802734375,
+      "scale": 0.6099010705947876,
+      "zero_point": 0
+    },
+    "features.15.conv.2.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": -103.76153564453125,
+      "max_val": 95.17967224121094,
+      "scale": 0.7801616191864014,
+      "zero_point": 133
+    },
+    "features.15.skip_add.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": -229.0621795654297,
+      "max_val": 219.88975524902344,
+      "scale": 1.7605957984924316,
+      "zero_point": 130
+    },
+    "features.16.conv.0.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 221.8155975341797,
+      "scale": 0.8698650598526001,
+      "zero_point": 0
+    },
+    "features.16.conv.1.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 115.205322265625,
+      "scale": 0.4517855644226074,
+      "zero_point": 0
+    },
+    "features.16.conv.2.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": -73.39701843261719,
+      "max_val": 56.104286193847656,
+      "scale": 0.5078482627868652,
+      "zero_point": 145
+    },
+    "features.16.skip_add.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": -260.56097412109375,
+      "max_val": 253.3575439453125,
+      "scale": 2.015366792678833,
+      "zero_point": 129
+    },
+    "features.17.conv.0.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 165.6680908203125,
+      "scale": 0.6496787667274475,
+      "zero_point": 0
+    },
+    "features.17.conv.1.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 124.7530746459961,
+      "scale": 0.4892277419567108,
+      "zero_point": 0
+    },
+    "features.17.conv.2.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": -71.90238952636719,
+      "max_val": 91.7315444946289,
+      "scale": 0.6417017579078674,
+      "zero_point": 112
+    },
+    "features.17.skip_add.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": Infinity,
+      "max_val": -Infinity,
+      "scale": 1.0,
+      "zero_point": 0
+    },
+    "features.18.0.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": 0.0,
+      "max_val": 108.1912612915039,
+      "scale": 0.42427945137023926,
+      "zero_point": 0
+    },
+    "classifier.1.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": -101.69792175292969,
+      "max_val": 49.014469146728516,
+      "scale": 0.5910289883613586,
+      "zero_point": 172
+    },
+    "quant.activation_post_process": {
+      "type": "MinMaxObserver",
+      "observer": "MinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 255,
+      "reduce_range": false,
+      "min_val": -1.9894737005233765,
+      "max_val": 2.12648868560791,
+      "scale": 0.016141029074788094,
+      "zero_point": 123
+    }
+  }
+}

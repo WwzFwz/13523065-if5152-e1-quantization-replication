@@ -28,7 +28,7 @@
         "float_gemm_nodes": 1,
         "qdq_nodes": 0,
         "executes_int8": false,
-        "verify_time_s": 11.575780099985423
+        "verify_time_s": 10.562421200011158
       },
       "ptq_ort_perchannel": {
         "status": "ok",
@@ -57,14 +57,15 @@
         "float_gemm_nodes": 0,
         "qdq_nodes": 2,
         "executes_int8": true,
-        "verify_time_s": 1.617072699998971,
-        "quantize_time_s": 3.6436036999803036,
+        "verify_time_s": 2.2747514999937266,
+        "quantize_time_s": 3.2453952000068966,
         "per_channel": true,
         "reduce_range": false,
         "weight_symmetric": true,
         "activation_symmetric": false,
         "calib_method": "minmax",
         "calib_images": 64,
+        "qparams_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\qparams\\resnet18_ptq_ort_perchannel.json",
         "agreement_vs_torch_ptq_same_scheme": 98.2
       },
       "ptq_ort_pertensor": {
@@ -94,14 +95,15 @@
         "float_gemm_nodes": 0,
         "qdq_nodes": 2,
         "executes_int8": true,
-        "verify_time_s": 1.591527299984591,
-        "quantize_time_s": 2.357110700017074,
+        "verify_time_s": 2.2574274000071455,
+        "quantize_time_s": 2.9241669999901205,
         "per_channel": false,
         "reduce_range": false,
         "weight_symmetric": true,
         "activation_symmetric": false,
         "calib_method": "minmax",
         "calib_images": 64,
+        "qparams_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\qparams\\resnet18_ptq_ort_pertensor.json",
         "agreement_vs_torch_ptq_same_scheme": 96.6
       },
       "ptq_ort_perchannel_rr": {
@@ -131,14 +133,15 @@
         "float_gemm_nodes": 0,
         "qdq_nodes": 2,
         "executes_int8": true,
-        "verify_time_s": 1.3954633999965154,
-        "quantize_time_s": 252.30197410000255,
+        "verify_time_s": 2.227079700009199,
+        "quantize_time_s": 3.6307401999947615,
         "per_channel": true,
         "reduce_range": true,
         "weight_symmetric": true,
         "activation_symmetric": false,
         "calib_method": "minmax",
         "calib_images": 64,
+        "qparams_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\qparams\\resnet18_ptq_ort_perchannel_rr.json",
         "agreement_vs_torch_ptq_same_scheme": 98.1
       },
       "ptq_torch_perchannel": {
@@ -168,7 +171,8 @@
         "float_gemm_nodes": 0,
         "qdq_nodes": 2,
         "executes_int8": true,
-        "verify_time_s": 1.5253968999895733
+        "verify_time_s": 2.2872636999818496,
+        "qparams_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\qparams\\resnet18_ptq_torch_perchannel.json"
       },
       "ptq_torch_pertensor": {
         "status": "ok",
@@ -197,12 +201,38 @@
         "float_gemm_nodes": 0,
         "qdq_nodes": 2,
         "executes_int8": true,
-        "verify_time_s": 1.7802209999936167
+        "verify_time_s": 3.469131900026696,
+        "qparams_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\qparams\\resnet18_ptq_torch_pertensor.json"
       },
-      "qat_fq_raw_perchannel": {
-        "status": "failed_expected",
-        "error": "UnsupportedOperatorError: Exporting the operator 'aten::fused_moving_avg_obs_fake_quant' to ONNX opset version 17 is not supported. Please feel free to request support or submit a pull request on PyTorch GitHub: https://github.com/pytorch/pytorch/issues.",
-        "error_log": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\errors\\resnet18_qat_fq_raw_perchannel_export.txt"
+      "ptq_torch_paper": {
+        "status": "ok",
+        "onnx_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\onnx\\resnet18_ptq_torch_paper.onnx",
+        "size_mb": 11.250212,
+        "reference": "torch_ptq_paper",
+        "max_abs_diff": 73.11865234375,
+        "mean_abs_diff": 4.043447017669678,
+        "top1_agreement": 99.8,
+        "onnx_top1": 9.0,
+        "ref_top1": 9.0,
+        "agreement_vs_fp32": 97.7,
+        "preds_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\preds\\resnet18_ptq_torch_paper.npy",
+        "ort_optimized_ops": {
+          "QuantizeLinear": 1,
+          "Transpose": 2,
+          "QLinearConv": 20,
+          "QLinearAdd": 8,
+          "QLinearGlobalAveragePool": 1,
+          "Flatten": 1,
+          "QGemm": 1,
+          "DequantizeLinear": 1
+        },
+        "int8_kernel_nodes": 30,
+        "float_conv_nodes": 0,
+        "float_gemm_nodes": 0,
+        "qdq_nodes": 2,
+        "executes_int8": true,
+        "verify_time_s": 6.858047499990789,
+        "qparams_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\qparams\\resnet18_ptq_torch_paper.json"
       },
       "qat_torch_perchannel": {
         "status": "ok",
@@ -231,7 +261,13 @@
         "float_gemm_nodes": 0,
         "qdq_nodes": 2,
         "executes_int8": true,
-        "verify_time_s": 4.456594100018265
+        "verify_time_s": 6.101156599994283,
+        "qparams_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\qparams\\resnet18_qat_torch_perchannel.json"
+      },
+      "qat_fq_raw_perchannel": {
+        "status": "failed_expected",
+        "error": "UnsupportedOperatorError: Exporting the operator 'aten::fused_moving_avg_obs_fake_quant' to ONNX opset version 17 is not supported. Please feel free to request support or submit a pull request on PyTorch GitHub: https://github.com/pytorch/pytorch/issues.",
+        "error_log": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\errors\\resnet18_qat_fq_raw_perchannel_export.txt"
       },
       "qat_fakequant_perchannel": {
         "status": "ok",
@@ -262,7 +298,8 @@
         "float_gemm_nodes": 1,
         "qdq_nodes": 65,
         "executes_int8": false,
-        "verify_time_s": 15.544592999998713
+        "verify_time_s": 19.070854799996596,
+        "qparams_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\qparams\\resnet18_qat_fakequant_perchannel.json"
       },
       "qat_ort_static_perchannel": {
         "status": "ok",
@@ -291,13 +328,9 @@
         "float_gemm_nodes": 0,
         "qdq_nodes": 2,
         "executes_int8": true,
-        "verify_time_s": 1.6641916999942623,
-        "label": "fallback/control: ORT quantize_static on QAT float weights (QAT ranges discarded)"
-      },
-      "qat_fq_raw_pertensor": {
-        "status": "failed_expected",
-        "error": "UnsupportedOperatorError: Exporting the operator 'aten::fused_moving_avg_obs_fake_quant' to ONNX opset version 17 is not supported. Please feel free to request support or submit a pull request on PyTorch GitHub: https://github.com/pytorch/pytorch/issues.",
-        "error_log": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\errors\\resnet18_qat_fq_raw_pertensor_export.txt"
+        "verify_time_s": 2.216875499987509,
+        "label": "fallback/control: ORT quantize_static on QAT float weights (QAT ranges discarded)",
+        "qparams_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\qparams\\resnet18_qat_ort_static_perchannel.json"
       },
       "qat_torch_pertensor": {
         "status": "ok",
@@ -326,7 +359,13 @@
         "float_gemm_nodes": 0,
         "qdq_nodes": 2,
         "executes_int8": true,
-        "verify_time_s": 5.393249199987622
+        "verify_time_s": 7.206506399990758,
+        "qparams_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\qparams\\resnet18_qat_torch_pertensor.json"
+      },
+      "qat_fq_raw_pertensor": {
+        "status": "failed_expected",
+        "error": "UnsupportedOperatorError: Exporting the operator 'aten::fused_moving_avg_obs_fake_quant' to ONNX opset version 17 is not supported. Please feel free to request support or submit a pull request on PyTorch GitHub: https://github.com/pytorch/pytorch/issues.",
+        "error_log": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\errors\\resnet18_qat_fq_raw_pertensor_export.txt"
       },
       "qat_fakequant_pertensor": {
         "status": "ok",
@@ -357,7 +396,8 @@
         "float_gemm_nodes": 1,
         "qdq_nodes": 65,
         "executes_int8": false,
-        "verify_time_s": 14.753104600007646
+        "verify_time_s": 19.924621799989836,
+        "qparams_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\qparams\\resnet18_qat_fakequant_pertensor.json"
       },
       "qat_ort_static_pertensor": {
         "status": "ok",
@@ -386,11 +426,98 @@
         "float_gemm_nodes": 0,
         "qdq_nodes": 2,
         "executes_int8": true,
-        "verify_time_s": 1.6565046999894548,
-        "label": "fallback/control: ORT quantize_static on QAT float weights (QAT ranges discarded)"
+        "verify_time_s": 2.447312000003876,
+        "label": "fallback/control: ORT quantize_static on QAT float weights (QAT ranges discarded)",
+        "qparams_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\qparams\\resnet18_qat_ort_static_pertensor.json"
+      },
+      "qat_torch_paper": {
+        "status": "ok",
+        "onnx_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\onnx\\resnet18_qat_torch_paper.onnx",
+        "size_mb": 11.250212,
+        "reference": "torch_qat_paper",
+        "max_abs_diff": 0.23834633827209473,
+        "mean_abs_diff": 0.02252371236681938,
+        "top1_agreement": 91.4,
+        "onnx_top1": 20.9,
+        "ref_top1": 21.0,
+        "agreement_vs_fp32": 0.7000000000000001,
+        "preds_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\preds\\resnet18_qat_torch_paper.npy",
+        "ort_optimized_ops": {
+          "QuantizeLinear": 1,
+          "Transpose": 2,
+          "QLinearConv": 20,
+          "QLinearAdd": 8,
+          "QLinearGlobalAveragePool": 1,
+          "Flatten": 1,
+          "QGemm": 1,
+          "DequantizeLinear": 1
+        },
+        "int8_kernel_nodes": 30,
+        "float_conv_nodes": 0,
+        "float_gemm_nodes": 0,
+        "qdq_nodes": 2,
+        "executes_int8": true,
+        "verify_time_s": 7.792478699993808,
+        "qparams_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\qparams\\resnet18_qat_torch_paper.json"
       }
     },
-    "smoke": true
+    "smoke": true,
+    "provenance": {
+      "script": "export_onnx.py",
+      "argv": [
+        "--arch",
+        "resnet18",
+        "--seed",
+        "42",
+        "--act",
+        "relu",
+        "--smoke",
+        "--qat-schemes",
+        "perchannel",
+        "pertensor",
+        "paper"
+      ],
+      "args": {
+        "arch": "resnet18",
+        "act": "relu",
+        "seed": 42,
+        "device": "cuda",
+        "smoke": true,
+        "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+        "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+        "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke",
+        "num_workers": 2,
+        "train_subset": 4096,
+        "val_subset": 1024,
+        "test_subset": 1000,
+        "eval_batch_size": 256,
+        "opset": 17,
+        "calib_batches": 2,
+        "calib_batch_size": 32,
+        "ort_calib_method": "minmax",
+        "ptq_schemes": [
+          "perchannel",
+          "pertensor",
+          "paper"
+        ],
+        "qat_schemes": [
+          "perchannel",
+          "pertensor",
+          "paper"
+        ],
+        "control_schemes": [
+          "perchannel",
+          "pertensor"
+        ],
+        "no_rr_variant": false,
+        "engine": "x86"
+      },
+      "code_hash": "aa04e1e7bf981d41",
+      "src_hash": "c92572c790c8b027",
+      "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+      "git_dirty": true,
+      "created": "2026-12-08T07:41:23"
+    }
   },
   "mobilenet_v2": {
     "opset": 17,
@@ -421,7 +548,7 @@
         "float_gemm_nodes": 1,
         "qdq_nodes": 0,
         "executes_int8": false,
-        "verify_time_s": 4.739947900001425
+        "verify_time_s": 4.449456900008954
       },
       "ptq_ort_perchannel": {
         "status": "ok",
@@ -450,14 +577,15 @@
         "float_gemm_nodes": 0,
         "qdq_nodes": 2,
         "executes_int8": true,
-        "verify_time_s": 0.8649124000221491,
-        "quantize_time_s": 2.3425962000037543,
+        "verify_time_s": 0.7029284999880474,
+        "quantize_time_s": 2.106445299985353,
         "per_channel": true,
         "reduce_range": false,
         "weight_symmetric": true,
         "activation_symmetric": false,
         "calib_method": "minmax",
         "calib_images": 64,
+        "qparams_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\qparams\\mobilenet_v2_ptq_ort_perchannel.json",
         "agreement_vs_torch_ptq_same_scheme": 79.3
       },
       "ptq_ort_pertensor": {
@@ -487,14 +615,15 @@
         "float_gemm_nodes": 0,
         "qdq_nodes": 2,
         "executes_int8": true,
-        "verify_time_s": 0.8518041000061203,
-        "quantize_time_s": 1.3289007999992464,
+        "verify_time_s": 0.6692087999836076,
+        "quantize_time_s": 1.2204105000128038,
         "per_channel": false,
         "reduce_range": false,
         "weight_symmetric": true,
         "activation_symmetric": false,
         "calib_method": "minmax",
         "calib_images": 64,
+        "qparams_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\qparams\\mobilenet_v2_ptq_ort_pertensor.json",
         "agreement_vs_torch_ptq_same_scheme": 86.4
       },
       "ptq_ort_perchannel_rr": {
@@ -524,14 +653,15 @@
         "float_gemm_nodes": 0,
         "qdq_nodes": 2,
         "executes_int8": true,
-        "verify_time_s": 0.8241074999968987,
-        "quantize_time_s": 2.7330617000116035,
+        "verify_time_s": 0.7842453000193927,
+        "quantize_time_s": 2.360532400023658,
         "per_channel": true,
         "reduce_range": true,
         "weight_symmetric": true,
         "activation_symmetric": false,
         "calib_method": "minmax",
         "calib_images": 64,
+        "qparams_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\qparams\\mobilenet_v2_ptq_ort_perchannel_rr.json",
         "agreement_vs_torch_ptq_same_scheme": 86.2
       },
       "ptq_torch_perchannel": {
@@ -561,7 +691,8 @@
         "float_gemm_nodes": 0,
         "qdq_nodes": 2,
         "executes_int8": true,
-        "verify_time_s": 0.9573932999919634
+        "verify_time_s": 0.8322663999861106,
+        "qparams_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\qparams\\mobilenet_v2_ptq_torch_perchannel.json"
       },
       "ptq_torch_pertensor": {
         "status": "ok",
@@ -590,12 +721,38 @@
         "float_gemm_nodes": 0,
         "qdq_nodes": 2,
         "executes_int8": true,
-        "verify_time_s": 1.723791299998993
+        "verify_time_s": 1.551156000001356,
+        "qparams_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\qparams\\mobilenet_v2_ptq_torch_pertensor.json"
       },
-      "qat_fq_raw_perchannel": {
-        "status": "failed_expected",
-        "error": "UnsupportedOperatorError: Exporting the operator 'aten::fused_moving_avg_obs_fake_quant' to ONNX opset version 17 is not supported. Please feel free to request support or submit a pull request on PyTorch GitHub: https://github.com/pytorch/pytorch/issues.",
-        "error_log": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\errors\\mobilenet_v2_qat_fq_raw_perchannel_export.txt"
+      "ptq_torch_paper": {
+        "status": "ok",
+        "onnx_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\onnx\\mobilenet_v2_ptq_torch_paper.onnx",
+        "size_mb": 2.435956,
+        "reference": "torch_ptq_paper",
+        "max_abs_diff": 1.7730865478515625,
+        "mean_abs_diff": 0.14799365401268005,
+        "top1_agreement": 92.80000000000001,
+        "onnx_top1": 11.1,
+        "ref_top1": 11.4,
+        "agreement_vs_fp32": 89.7,
+        "preds_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\preds\\mobilenet_v2_ptq_torch_paper.npy",
+        "ort_optimized_ops": {
+          "QuantizeLinear": 1,
+          "Transpose": 2,
+          "QLinearConv": 52,
+          "QLinearAdd": 10,
+          "QLinearGlobalAveragePool": 1,
+          "Flatten": 1,
+          "QGemm": 1,
+          "DequantizeLinear": 1
+        },
+        "int8_kernel_nodes": 64,
+        "float_conv_nodes": 0,
+        "float_gemm_nodes": 0,
+        "qdq_nodes": 2,
+        "executes_int8": true,
+        "verify_time_s": 3.048083100002259,
+        "qparams_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\qparams\\mobilenet_v2_ptq_torch_paper.json"
       },
       "qat_torch_perchannel": {
         "status": "ok",
@@ -624,7 +781,13 @@
         "float_gemm_nodes": 0,
         "qdq_nodes": 2,
         "executes_int8": true,
-        "verify_time_s": 4.149231099989265
+        "verify_time_s": 3.4404864000098314,
+        "qparams_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\qparams\\mobilenet_v2_qat_torch_perchannel.json"
+      },
+      "qat_fq_raw_perchannel": {
+        "status": "failed_expected",
+        "error": "UnsupportedOperatorError: Exporting the operator 'aten::fused_moving_avg_obs_fake_quant' to ONNX opset version 17 is not supported. Please feel free to request support or submit a pull request on PyTorch GitHub: https://github.com/pytorch/pytorch/issues.",
+        "error_log": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\errors\\mobilenet_v2_qat_fq_raw_perchannel_export.txt"
       },
       "qat_fakequant_perchannel": {
         "status": "ok",
@@ -655,7 +818,8 @@
         "float_gemm_nodes": 1,
         "qdq_nodes": 161,
         "executes_int8": false,
-        "verify_time_s": 19.631005799979903
+        "verify_time_s": 15.783269599982304,
+        "qparams_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\qparams\\mobilenet_v2_qat_fakequant_perchannel.json"
       },
       "qat_ort_static_perchannel": {
         "status": "ok",
@@ -684,13 +848,9 @@
         "float_gemm_nodes": 0,
         "qdq_nodes": 2,
         "executes_int8": true,
-        "verify_time_s": 1.0791888000094332,
-        "label": "fallback/control: ORT quantize_static on QAT float weights (QAT ranges discarded)"
-      },
-      "qat_fq_raw_pertensor": {
-        "status": "failed_expected",
-        "error": "UnsupportedOperatorError: Exporting the operator 'aten::fused_moving_avg_obs_fake_quant' to ONNX opset version 17 is not supported. Please feel free to request support or submit a pull request on PyTorch GitHub: https://github.com/pytorch/pytorch/issues.",
-        "error_log": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\errors\\mobilenet_v2_qat_fq_raw_pertensor_export.txt"
+        "verify_time_s": 0.7084139999933541,
+        "label": "fallback/control: ORT quantize_static on QAT float weights (QAT ranges discarded)",
+        "qparams_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\qparams\\mobilenet_v2_qat_ort_static_perchannel.json"
       },
       "qat_torch_pertensor": {
         "status": "ok",
@@ -719,7 +879,13 @@
         "float_gemm_nodes": 0,
         "qdq_nodes": 2,
         "executes_int8": true,
-        "verify_time_s": 4.22287320002215
+        "verify_time_s": 3.1958635000046343,
+        "qparams_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\qparams\\mobilenet_v2_qat_torch_pertensor.json"
+      },
+      "qat_fq_raw_pertensor": {
+        "status": "failed_expected",
+        "error": "UnsupportedOperatorError: Exporting the operator 'aten::fused_moving_avg_obs_fake_quant' to ONNX opset version 17 is not supported. Please feel free to request support or submit a pull request on PyTorch GitHub: https://github.com/pytorch/pytorch/issues.",
+        "error_log": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\errors\\mobilenet_v2_qat_fq_raw_pertensor_export.txt"
       },
       "qat_fakequant_pertensor": {
         "status": "ok",
@@ -750,7 +916,8 @@
         "float_gemm_nodes": 1,
         "qdq_nodes": 161,
         "executes_int8": false,
-        "verify_time_s": 18.382385999982944
+        "verify_time_s": 16.225178799999412,
+        "qparams_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\qparams\\mobilenet_v2_qat_fakequant_pertensor.json"
       },
       "qat_ort_static_pertensor": {
         "status": "ok",
@@ -779,10 +946,97 @@
         "float_gemm_nodes": 0,
         "qdq_nodes": 2,
         "executes_int8": true,
-        "verify_time_s": 0.961786600004416,
-        "label": "fallback/control: ORT quantize_static on QAT float weights (QAT ranges discarded)"
+        "verify_time_s": 0.9336258999828715,
+        "label": "fallback/control: ORT quantize_static on QAT float weights (QAT ranges discarded)",
+        "qparams_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\qparams\\mobilenet_v2_qat_ort_static_pertensor.json"
+      },
+      "qat_torch_paper": {
+        "status": "ok",
+        "onnx_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\onnx\\mobilenet_v2_qat_torch_paper.onnx",
+        "size_mb": 2.435956,
+        "reference": "torch_qat_paper",
+        "max_abs_diff": 0.24639105796813965,
+        "mean_abs_diff": 0.035862188786268234,
+        "top1_agreement": 87.0,
+        "onnx_top1": 20.4,
+        "ref_top1": 19.8,
+        "agreement_vs_fp32": 10.7,
+        "preds_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\preds\\mobilenet_v2_qat_torch_paper.npy",
+        "ort_optimized_ops": {
+          "QuantizeLinear": 1,
+          "Transpose": 2,
+          "QLinearConv": 52,
+          "QLinearAdd": 10,
+          "QLinearGlobalAveragePool": 1,
+          "Flatten": 1,
+          "QGemm": 1,
+          "DequantizeLinear": 1
+        },
+        "int8_kernel_nodes": 64,
+        "float_conv_nodes": 0,
+        "float_gemm_nodes": 0,
+        "qdq_nodes": 2,
+        "executes_int8": true,
+        "verify_time_s": 3.917489099985687,
+        "qparams_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\qparams\\mobilenet_v2_qat_torch_paper.json"
       }
     },
-    "smoke": true
+    "smoke": true,
+    "provenance": {
+      "script": "export_onnx.py",
+      "argv": [
+        "--arch",
+        "mobilenet_v2",
+        "--seed",
+        "42",
+        "--act",
+        "relu",
+        "--smoke",
+        "--qat-schemes",
+        "perchannel",
+        "pertensor",
+        "paper"
+      ],
+      "args": {
+        "arch": "mobilenet_v2",
+        "act": "relu",
+        "seed": 42,
+        "device": "cuda",
+        "smoke": true,
+        "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+        "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+        "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke",
+        "num_workers": 2,
+        "train_subset": 4096,
+        "val_subset": 1024,
+        "test_subset": 1000,
+        "eval_batch_size": 256,
+        "opset": 17,
+        "calib_batches": 2,
+        "calib_batch_size": 32,
+        "ort_calib_method": "minmax",
+        "ptq_schemes": [
+          "perchannel",
+          "pertensor",
+          "paper"
+        ],
+        "qat_schemes": [
+          "perchannel",
+          "pertensor",
+          "paper"
+        ],
+        "control_schemes": [
+          "perchannel",
+          "pertensor"
+        ],
+        "no_rr_variant": false,
+        "engine": "x86"
+      },
+      "code_hash": "aa04e1e7bf981d41",
+      "src_hash": "c92572c790c8b027",
+      "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+      "git_dirty": true,
+      "created": "2026-12-08T07:52:59"
+    }
   }
 }

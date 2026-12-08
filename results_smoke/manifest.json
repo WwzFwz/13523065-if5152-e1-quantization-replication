@@ -1,0 +1,4396 @@
+{
+  "created": "2026-12-08T08:01:01",
+  "results_dir": "results_smoke",
+  "ckpt_dir": "results_smoke/__none__",
+  "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+  "git_dirty": true,
+  "src_hash": "77b5c4f3b8008157",
+  "env": {
+    "captured_at": "2026-12-08T07:54:06",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.4",
+    "cpu_name": "AMD Ryzen 9 6900HS with Radeon Graphics",
+    "cpu_arch": "AMD64",
+    "logical_cores": 16,
+    "ram_gb": 15.3,
+    "torch": "2.6.0+cu124",
+    "torchvision": "0.21.0+cu124",
+    "numpy": "2.0.2",
+    "torch_cpu_capability": "AVX2",
+    "torch_num_threads_default": 8,
+    "quantized_engines_supported": [
+      "none",
+      "onednn",
+      "x86",
+      "fbgemm"
+    ],
+    "quantized_engine_used": "x86",
+    "cuda_available": true,
+    "cuda_version": "12.4",
+    "cudnn_version": 90100,
+    "gpu_name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "gpu_total_mem_gb": 6.0,
+    "power_plan": "Performance",
+    "power_plan_guid": "27fa6203-3987-4dcc-918d-748559d549ec",
+    "ac_power": true,
+    "battery_percent": 100,
+    "onnx": "1.22.0",
+    "onnxruntime": "1.27.0",
+    "onnxruntime_providers": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ]
+  },
+  "run_all_timing": {
+    "resnet18": {
+      "train": {
+        "seconds": 43.8,
+        "returncode": 0,
+        "smoke": true,
+        "finished": "2026-12-08T07:32:29",
+        "skipped_at": "2026-12-08T07:58:12"
+      },
+      "ptq": {
+        "seconds": 72.2,
+        "returncode": 0,
+        "smoke": true,
+        "finished": "2026-12-08T07:34:29",
+        "skipped_at": "2026-12-08T07:58:12"
+      },
+      "qat_perchannel": {
+        "seconds": 86.0,
+        "returncode": 0,
+        "smoke": true,
+        "finished": "2026-12-08T07:36:00",
+        "skipped_at": "2026-12-08T07:58:12"
+      },
+      "qat_pertensor": {
+        "seconds": 73.0,
+        "returncode": 0,
+        "smoke": true,
+        "finished": "2026-12-08T07:37:17",
+        "skipped_at": "2026-12-08T07:58:12"
+      },
+      "export": {
+        "seconds": 166.1,
+        "returncode": 0,
+        "smoke": true,
+        "finished": "2026-12-08T07:41:25",
+        "skipped_at": "2026-12-08T07:58:12"
+      },
+      "bench": {
+        "seconds": 83.7,
+        "returncode": 0,
+        "smoke": true,
+        "finished": "2026-12-08T07:42:54",
+        "skipped_at": "2026-12-08T07:58:12"
+      },
+      "sens": {
+        "seconds": 62.0,
+        "returncode": 0,
+        "smoke": true,
+        "finished": "2026-12-08T07:44:01",
+        "skipped_at": "2026-12-08T07:58:12"
+      },
+      "intarith": {
+        "seconds": 20.3,
+        "returncode": 0,
+        "smoke": true,
+        "finished": "2026-12-08T07:44:26",
+        "skipped_at": "2026-12-08T07:58:12"
+      },
+      "qat_paper": {
+        "seconds": 73.2,
+        "returncode": 0,
+        "smoke": true,
+        "finished": "2026-12-08T07:38:35",
+        "skipped_at": "2026-12-08T07:58:12"
+      },
+      "sat": {
+        "seconds": 38.4,
+        "returncode": 0,
+        "smoke": true,
+        "finished": "2026-12-08T07:45:09",
+        "skipped_at": "2026-12-08T07:58:12"
+      },
+      "bitwidth": {
+        "seconds": 40.7,
+        "returncode": 0,
+        "smoke": true,
+        "finished": "2026-12-08T07:45:54",
+        "skipped_at": "2026-12-08T07:58:12"
+      }
+    },
+    "mobilenet_v2": {
+      "train": {
+        "seconds": 16.6,
+        "returncode": 0,
+        "smoke": true,
+        "finished": "2026-12-08T07:46:15",
+        "skipped_at": "2026-12-08T07:58:12"
+      },
+      "ptq": {
+        "seconds": 51.0,
+        "returncode": 0,
+        "smoke": true,
+        "finished": "2026-12-08T07:47:11",
+        "skipped_at": "2026-12-08T07:58:12"
+      },
+      "qat_perchannel": {
+        "seconds": 72.2,
+        "returncode": 0,
+        "smoke": true,
+        "finished": "2026-12-08T07:48:28",
+        "skipped_at": "2026-12-08T07:58:12"
+      },
+      "qat_pertensor": {
+        "seconds": 66.2,
+        "returncode": 0,
+        "smoke": true,
+        "finished": "2026-12-08T07:49:38",
+        "skipped_at": "2026-12-08T07:58:12"
+      },
+      "export": {
+        "seconds": 128.0,
+        "returncode": 0,
+        "smoke": true,
+        "finished": "2026-12-08T07:53:01",
+        "skipped_at": "2026-12-08T07:58:12"
+      },
+      "bench": {
+        "seconds": 61.3,
+        "returncode": 0,
+        "smoke": true,
+        "finished": "2026-12-08T07:54:07",
+        "skipped_at": "2026-12-08T07:58:12"
+      },
+      "sens": {
+        "seconds": 50.9,
+        "returncode": 0,
+        "smoke": true,
+        "finished": "2026-12-08T07:55:02",
+        "skipped_at": "2026-12-08T07:58:12"
+      },
+      "intarith": {
+        "seconds": 18.9,
+        "returncode": 0,
+        "smoke": true,
+        "finished": "2026-12-08T07:55:26",
+        "skipped_at": "2026-12-08T07:58:12"
+      },
+      "qat_paper": {
+        "seconds": 65.5,
+        "returncode": 0,
+        "smoke": true,
+        "finished": "2026-12-08T07:50:48",
+        "skipped_at": "2026-12-08T07:58:12"
+      },
+      "sat": {
+        "seconds": 45.1,
+        "returncode": 0,
+        "smoke": true,
+        "finished": "2026-12-08T07:56:15",
+        "skipped_at": "2026-12-08T07:58:12"
+      },
+      "bitwidth": {
+        "seconds": 61.8,
+        "returncode": 0,
+        "smoke": true,
+        "finished": "2026-12-08T07:57:22",
+        "skipped_at": "2026-12-08T07:58:12"
+      }
+    }
+  },
+  "stages": {
+    "mobilenet_v2": {
+      "ablation_calibration_mobilenet_v2": {
+        "script": "ptq.py",
+        "argv": [
+          "--arch",
+          "mobilenet_v2",
+          "--seed",
+          "42",
+          "--act",
+          "relu",
+          "--smoke"
+        ],
+        "args": {
+          "arch": "mobilenet_v2",
+          "act": "relu",
+          "seed": 42,
+          "device": "cuda",
+          "smoke": true,
+          "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+          "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+          "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke",
+          "num_workers": 2,
+          "train_subset": 4096,
+          "val_subset": 1024,
+          "test_subset": 1000,
+          "eval_batch_size": 256,
+          "schemes": [
+            "perchannel",
+            "pertensor",
+            "pertensor_hist",
+            "paper"
+          ],
+          "calib_batches": 2,
+          "calib_batch_size": 32,
+          "ablation_batches": [
+            1,
+            2
+          ],
+          "ablation_schemes": [
+            "perchannel",
+            "pertensor",
+            "paper"
+          ],
+          "ablation_eval": "val",
+          "engine": "x86"
+        },
+        "code_hash": "bc06479311e9e941",
+        "src_hash": "c92572c790c8b027",
+        "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+        "git_dirty": true,
+        "created": "2026-12-08T07:46:56"
+      },
+      "benchmark": {
+        "script": "benchmark.py",
+        "argv": [
+          "--arch",
+          "mobilenet_v2",
+          "--seed",
+          "42",
+          "--act",
+          "relu",
+          "--smoke"
+        ],
+        "args": {
+          "arch": "mobilenet_v2",
+          "act": "relu",
+          "seed": 42,
+          "device": "cuda",
+          "smoke": true,
+          "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+          "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+          "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke",
+          "num_workers": 2,
+          "train_subset": 4096,
+          "val_subset": 1024,
+          "test_subset": 1000,
+          "eval_batch_size": 256,
+          "threads": [
+            1,
+            4
+          ],
+          "warmup": 3,
+          "iters": 10,
+          "batch": 32,
+          "iters_batch": 3,
+          "skip_torch": false,
+          "skip_gpu": false,
+          "engine": "x86",
+          "probe_cuda_int8": false
+        },
+        "code_hash": "ed14d68fc431a7d7",
+        "src_hash": "c92572c790c8b027",
+        "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+        "git_dirty": true,
+        "created": "2026-12-08T07:54:06"
+      },
+      "bitwidth_mobilenet_v2": {
+        "script": "bitwidth_sweep.py",
+        "argv": [
+          "--arch",
+          "mobilenet_v2",
+          "--seed",
+          "42",
+          "--act",
+          "relu",
+          "--smoke"
+        ],
+        "args": {
+          "arch": "mobilenet_v2",
+          "act": "relu",
+          "seed": 42,
+          "device": "cuda",
+          "smoke": true,
+          "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+          "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+          "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke",
+          "num_workers": 2,
+          "train_subset": 4096,
+          "val_subset": 1024,
+          "test_subset": 1000,
+          "eval_batch_size": 256,
+          "bits": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "granularities": [
+            "pertensor",
+            "perchannel"
+          ],
+          "calib_batches": 2,
+          "calib_batch_size": 32,
+          "eval_start": 128,
+          "subset": 256
+        },
+        "code_hash": "9ad374e64c8d5f3d",
+        "src_hash": "c92572c790c8b027",
+        "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+        "git_dirty": true,
+        "created": "2026-12-08T07:57:19"
+      },
+      "intarith_check": {
+        "script": "intarith_check.py",
+        "argv": [
+          "--arch",
+          "mobilenet_v2",
+          "--seed",
+          "42",
+          "--act",
+          "relu",
+          "--smoke"
+        ],
+        "args": {
+          "arch": "mobilenet_v2",
+          "act": "relu",
+          "seed": 42,
+          "device": "cuda",
+          "smoke": true,
+          "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+          "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+          "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke",
+          "num_workers": 2,
+          "train_subset": 4096,
+          "val_subset": 1024,
+          "test_subset": 1000,
+          "eval_batch_size": 256,
+          "schemes": [
+            "pertensor",
+            "perchannel",
+            "paper"
+          ],
+          "conv_layer": null,
+          "extra_conv_layers": null,
+          "linear_layer": null,
+          "n_images": 8,
+          "engine": "x86"
+        },
+        "code_hash": "70241f50e58ea977",
+        "src_hash": "c92572c790c8b027",
+        "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+        "git_dirty": true,
+        "created": "2026-12-08T07:55:17"
+      },
+      "onnx_verification": {
+        "script": "export_onnx.py",
+        "argv": [
+          "--arch",
+          "mobilenet_v2",
+          "--seed",
+          "42",
+          "--act",
+          "relu",
+          "--smoke",
+          "--qat-schemes",
+          "perchannel",
+          "pertensor",
+          "paper"
+        ],
+        "args": {
+          "arch": "mobilenet_v2",
+          "act": "relu",
+          "seed": 42,
+          "device": "cuda",
+          "smoke": true,
+          "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+          "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+          "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke",
+          "num_workers": 2,
+          "train_subset": 4096,
+          "val_subset": 1024,
+          "test_subset": 1000,
+          "eval_batch_size": 256,
+          "opset": 17,
+          "calib_batches": 2,
+          "calib_batch_size": 32,
+          "ort_calib_method": "minmax",
+          "ptq_schemes": [
+            "perchannel",
+            "pertensor",
+            "paper"
+          ],
+          "qat_schemes": [
+            "perchannel",
+            "pertensor",
+            "paper"
+          ],
+          "control_schemes": [
+            "perchannel",
+            "pertensor"
+          ],
+          "no_rr_variant": false,
+          "engine": "x86"
+        },
+        "code_hash": "aa04e1e7bf981d41",
+        "src_hash": "c92572c790c8b027",
+        "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+        "git_dirty": true,
+        "created": "2026-12-08T07:52:59"
+      },
+      "ptq_mobilenet_v2": {
+        "script": "ptq.py",
+        "argv": [
+          "--arch",
+          "mobilenet_v2",
+          "--seed",
+          "42",
+          "--act",
+          "relu",
+          "--smoke"
+        ],
+        "args": {
+          "arch": "mobilenet_v2",
+          "act": "relu",
+          "seed": 42,
+          "device": "cuda",
+          "smoke": true,
+          "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+          "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+          "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke",
+          "num_workers": 2,
+          "train_subset": 4096,
+          "val_subset": 1024,
+          "test_subset": 1000,
+          "eval_batch_size": 256,
+          "schemes": [
+            "perchannel",
+            "pertensor",
+            "pertensor_hist",
+            "paper"
+          ],
+          "calib_batches": 2,
+          "calib_batch_size": 32,
+          "ablation_batches": [
+            1,
+            2
+          ],
+          "ablation_schemes": [
+            "perchannel",
+            "pertensor",
+            "paper"
+          ],
+          "ablation_eval": "val",
+          "engine": "x86"
+        },
+        "code_hash": "bc06479311e9e941",
+        "src_hash": "c92572c790c8b027",
+        "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+        "git_dirty": true,
+        "created": "2026-12-08T07:46:37"
+      },
+      "qat_mobilenet_v2_paper": {
+        "script": "qat.py",
+        "argv": [
+          "--arch",
+          "mobilenet_v2",
+          "--seed",
+          "42",
+          "--act",
+          "relu",
+          "--smoke",
+          "--scheme",
+          "paper"
+        ],
+        "args": {
+          "arch": "mobilenet_v2",
+          "act": "relu",
+          "seed": 42,
+          "device": "cuda",
+          "smoke": true,
+          "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+          "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+          "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke",
+          "num_workers": 2,
+          "train_subset": 4096,
+          "val_subset": 1024,
+          "test_subset": 1000,
+          "eval_batch_size": 256,
+          "scheme": "paper",
+          "stop_after_epoch": null,
+          "resume": false,
+          "epochs": 2,
+          "batch_size": 128,
+          "lr": 0.001,
+          "wd": 0.0005,
+          "freeze_bn_epoch": 1,
+          "freeze_observer_epoch": 1,
+          "engine": "x86"
+        },
+        "code_hash": "ce8b89de97715442",
+        "src_hash": "c92572c790c8b027",
+        "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+        "git_dirty": true,
+        "created": "2026-12-08T07:50:47"
+      },
+      "qat_mobilenet_v2_perchannel": {
+        "script": "qat.py",
+        "argv": [
+          "--arch",
+          "mobilenet_v2",
+          "--seed",
+          "42",
+          "--act",
+          "relu",
+          "--smoke",
+          "--scheme",
+          "perchannel"
+        ],
+        "args": {
+          "arch": "mobilenet_v2",
+          "act": "relu",
+          "seed": 42,
+          "device": "cuda",
+          "smoke": true,
+          "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+          "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+          "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke",
+          "num_workers": 2,
+          "train_subset": 4096,
+          "val_subset": 1024,
+          "test_subset": 1000,
+          "eval_batch_size": 256,
+          "scheme": "perchannel",
+          "stop_after_epoch": null,
+          "resume": false,
+          "epochs": 2,
+          "batch_size": 128,
+          "lr": 0.001,
+          "wd": 0.0005,
+          "freeze_bn_epoch": 1,
+          "freeze_observer_epoch": 1,
+          "engine": "x86"
+        },
+        "code_hash": "ce8b89de97715442",
+        "src_hash": "c92572c790c8b027",
+        "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+        "git_dirty": true,
+        "created": "2026-12-08T07:48:26"
+      },
+      "qat_mobilenet_v2_pertensor": {
+        "script": "qat.py",
+        "argv": [
+          "--arch",
+          "mobilenet_v2",
+          "--seed",
+          "42",
+          "--act",
+          "relu",
+          "--smoke",
+          "--scheme",
+          "pertensor"
+        ],
+        "args": {
+          "arch": "mobilenet_v2",
+          "act": "relu",
+          "seed": 42,
+          "device": "cuda",
+          "smoke": true,
+          "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+          "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+          "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke",
+          "num_workers": 2,
+          "train_subset": 4096,
+          "val_subset": 1024,
+          "test_subset": 1000,
+          "eval_batch_size": 256,
+          "scheme": "pertensor",
+          "stop_after_epoch": null,
+          "resume": false,
+          "epochs": 2,
+          "batch_size": 128,
+          "lr": 0.001,
+          "wd": 0.0005,
+          "freeze_bn_epoch": 1,
+          "freeze_observer_epoch": 1,
+          "engine": "x86"
+        },
+        "code_hash": "ce8b89de97715442",
+        "src_hash": "c92572c790c8b027",
+        "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+        "git_dirty": true,
+        "created": "2026-12-08T07:49:36"
+      },
+      "saturation_mobilenet_v2": {
+        "script": "saturation_check.py",
+        "argv": [
+          "--arch",
+          "mobilenet_v2",
+          "--seed",
+          "42",
+          "--act",
+          "relu",
+          "--smoke"
+        ],
+        "args": {
+          "arch": "mobilenet_v2",
+          "act": "relu",
+          "seed": 42,
+          "device": "cuda",
+          "smoke": true,
+          "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+          "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+          "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke",
+          "num_workers": 2,
+          "train_subset": 4096,
+          "val_subset": 1024,
+          "test_subset": 1000,
+          "eval_batch_size": 256,
+          "schemes": [
+            "paper",
+            "pertensor"
+          ],
+          "n_images": 200,
+          "batch_size": 100,
+          "pair_images": 2,
+          "engine": "x86"
+        },
+        "code_hash": "7a0b28fa9f2be8bd",
+        "src_hash": "c92572c790c8b027",
+        "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+        "git_dirty": true,
+        "created": "2026-12-08T07:55:40"
+      },
+      "sensitivity_mobilenet_v2": {
+        "script": "sensitivity.py",
+        "argv": [
+          "--arch",
+          "mobilenet_v2",
+          "--seed",
+          "42",
+          "--act",
+          "relu",
+          "--smoke"
+        ],
+        "args": {
+          "arch": "mobilenet_v2",
+          "act": "relu",
+          "seed": 42,
+          "device": "cuda",
+          "smoke": true,
+          "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+          "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+          "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke",
+          "num_workers": 2,
+          "train_subset": 4096,
+          "val_subset": 1024,
+          "test_subset": 1000,
+          "eval_batch_size": 256,
+          "schemes": [
+            "pertensor",
+            "perchannel",
+            "paper"
+          ],
+          "subset": 256,
+          "calib_batches": 2,
+          "calib_batch_size": 32,
+          "max_layers": 6,
+          "engine": "x86"
+        },
+        "code_hash": "d0c5573275012db3",
+        "src_hash": "c92572c790c8b027",
+        "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+        "git_dirty": true,
+        "created": "2026-12-08T07:54:22"
+      },
+      "train_fp32_mobilenet_v2": {
+        "script": "train_fp32.py",
+        "argv": [
+          "--arch",
+          "mobilenet_v2",
+          "--seed",
+          "42",
+          "--act",
+          "relu",
+          "--smoke",
+          "--resume"
+        ],
+        "args": {
+          "arch": "mobilenet_v2",
+          "act": "relu",
+          "seed": 42,
+          "device": "cuda",
+          "smoke": true,
+          "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+          "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+          "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke",
+          "num_workers": 2,
+          "train_subset": 4096,
+          "val_subset": 1024,
+          "test_subset": 1000,
+          "eval_batch_size": 256,
+          "epochs": 1,
+          "batch_size": 128,
+          "lr": 0.1,
+          "momentum": 0.9,
+          "wd": 0.0005,
+          "warmup_epochs": 1.0,
+          "label_smoothing": 0.0,
+          "no_amp": false,
+          "stop_after_epoch": null,
+          "resume": true,
+          "channels_last": false
+        },
+        "code_hash": "f9db35a149b04f46",
+        "src_hash": "c92572c790c8b027",
+        "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+        "git_dirty": true,
+        "created": "2026-12-08T07:46:14"
+      }
+    },
+    "resnet18": {
+      "ablation_calibration_resnet18": {
+        "script": "ptq.py",
+        "argv": [
+          "--arch",
+          "resnet18",
+          "--seed",
+          "42",
+          "--act",
+          "relu",
+          "--smoke"
+        ],
+        "args": {
+          "arch": "resnet18",
+          "act": "relu",
+          "seed": 42,
+          "device": "cuda",
+          "smoke": true,
+          "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+          "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+          "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke",
+          "num_workers": 2,
+          "train_subset": 4096,
+          "val_subset": 1024,
+          "test_subset": 1000,
+          "eval_batch_size": 256,
+          "schemes": [
+            "perchannel",
+            "pertensor",
+            "pertensor_hist",
+            "paper"
+          ],
+          "calib_batches": 2,
+          "calib_batch_size": 32,
+          "ablation_batches": [
+            1,
+            2
+          ],
+          "ablation_schemes": [
+            "perchannel",
+            "pertensor",
+            "paper"
+          ],
+          "ablation_eval": "val",
+          "engine": "x86"
+        },
+        "code_hash": "bc06479311e9e941",
+        "src_hash": "4ec052a2bff04a59",
+        "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+        "git_dirty": true,
+        "created": "2026-12-08T07:34:09"
+      },
+      "benchmark": {
+        "script": "benchmark.py",
+        "argv": [
+          "--arch",
+          "resnet18",
+          "--seed",
+          "42",
+          "--act",
+          "relu",
+          "--smoke"
+        ],
+        "args": {
+          "arch": "resnet18",
+          "act": "relu",
+          "seed": 42,
+          "device": "cuda",
+          "smoke": true,
+          "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+          "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+          "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke",
+          "num_workers": 2,
+          "train_subset": 4096,
+          "val_subset": 1024,
+          "test_subset": 1000,
+          "eval_batch_size": 256,
+          "threads": [
+            1,
+            4
+          ],
+          "warmup": 3,
+          "iters": 10,
+          "batch": 32,
+          "iters_batch": 3,
+          "skip_torch": false,
+          "skip_gpu": false,
+          "engine": "x86",
+          "probe_cuda_int8": false
+        },
+        "code_hash": "ed14d68fc431a7d7",
+        "src_hash": "c92572c790c8b027",
+        "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+        "git_dirty": true,
+        "created": "2026-12-08T07:42:53"
+      },
+      "bitwidth_resnet18": {
+        "script": "bitwidth_sweep.py",
+        "argv": [
+          "--arch",
+          "resnet18",
+          "--seed",
+          "42",
+          "--act",
+          "relu",
+          "--smoke"
+        ],
+        "args": {
+          "arch": "resnet18",
+          "act": "relu",
+          "seed": 42,
+          "device": "cuda",
+          "smoke": true,
+          "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+          "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+          "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke",
+          "num_workers": 2,
+          "train_subset": 4096,
+          "val_subset": 1024,
+          "test_subset": 1000,
+          "eval_batch_size": 256,
+          "bits": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "granularities": [
+            "pertensor",
+            "perchannel"
+          ],
+          "calib_batches": 2,
+          "calib_batch_size": 32,
+          "eval_start": 128,
+          "subset": 256
+        },
+        "code_hash": "9ad374e64c8d5f3d",
+        "src_hash": "c92572c790c8b027",
+        "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+        "git_dirty": true,
+        "created": "2026-12-08T07:45:51"
+      },
+      "intarith_check": {
+        "script": "intarith_check.py",
+        "argv": [
+          "--arch",
+          "resnet18",
+          "--seed",
+          "42",
+          "--act",
+          "relu",
+          "--smoke"
+        ],
+        "args": {
+          "arch": "resnet18",
+          "act": "relu",
+          "seed": 42,
+          "device": "cuda",
+          "smoke": true,
+          "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+          "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+          "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke",
+          "num_workers": 2,
+          "train_subset": 4096,
+          "val_subset": 1024,
+          "test_subset": 1000,
+          "eval_batch_size": 256,
+          "schemes": [
+            "pertensor",
+            "perchannel",
+            "paper"
+          ],
+          "conv_layer": null,
+          "extra_conv_layers": null,
+          "linear_layer": null,
+          "n_images": 8,
+          "engine": "x86"
+        },
+        "code_hash": "70241f50e58ea977",
+        "src_hash": "c92572c790c8b027",
+        "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+        "git_dirty": true,
+        "created": "2026-12-08T07:44:16"
+      },
+      "onnx_verification": {
+        "script": "export_onnx.py",
+        "argv": [
+          "--arch",
+          "resnet18",
+          "--seed",
+          "42",
+          "--act",
+          "relu",
+          "--smoke",
+          "--qat-schemes",
+          "perchannel",
+          "pertensor",
+          "paper"
+        ],
+        "args": {
+          "arch": "resnet18",
+          "act": "relu",
+          "seed": 42,
+          "device": "cuda",
+          "smoke": true,
+          "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+          "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+          "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke",
+          "num_workers": 2,
+          "train_subset": 4096,
+          "val_subset": 1024,
+          "test_subset": 1000,
+          "eval_batch_size": 256,
+          "opset": 17,
+          "calib_batches": 2,
+          "calib_batch_size": 32,
+          "ort_calib_method": "minmax",
+          "ptq_schemes": [
+            "perchannel",
+            "pertensor",
+            "paper"
+          ],
+          "qat_schemes": [
+            "perchannel",
+            "pertensor",
+            "paper"
+          ],
+          "control_schemes": [
+            "perchannel",
+            "pertensor"
+          ],
+          "no_rr_variant": false,
+          "engine": "x86"
+        },
+        "code_hash": "aa04e1e7bf981d41",
+        "src_hash": "c92572c790c8b027",
+        "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+        "git_dirty": true,
+        "created": "2026-12-08T07:41:23"
+      },
+      "ptq_resnet18": {
+        "script": "ptq.py",
+        "argv": [
+          "--arch",
+          "resnet18",
+          "--seed",
+          "42",
+          "--act",
+          "relu",
+          "--smoke"
+        ],
+        "args": {
+          "arch": "resnet18",
+          "act": "relu",
+          "seed": 42,
+          "device": "cuda",
+          "smoke": true,
+          "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+          "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+          "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke",
+          "num_workers": 2,
+          "train_subset": 4096,
+          "val_subset": 1024,
+          "test_subset": 1000,
+          "eval_batch_size": 256,
+          "schemes": [
+            "perchannel",
+            "pertensor",
+            "pertensor_hist",
+            "paper"
+          ],
+          "calib_batches": 2,
+          "calib_batch_size": 32,
+          "ablation_batches": [
+            1,
+            2
+          ],
+          "ablation_schemes": [
+            "perchannel",
+            "pertensor",
+            "paper"
+          ],
+          "ablation_eval": "val",
+          "engine": "x86"
+        },
+        "code_hash": "bc06479311e9e941",
+        "src_hash": "4ec052a2bff04a59",
+        "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+        "git_dirty": true,
+        "created": "2026-12-08T07:33:38"
+      },
+      "qat_resnet18_paper": {
+        "script": "qat.py",
+        "argv": [
+          "--arch",
+          "resnet18",
+          "--seed",
+          "42",
+          "--act",
+          "relu",
+          "--smoke",
+          "--scheme",
+          "paper",
+          "--resume"
+        ],
+        "args": {
+          "arch": "resnet18",
+          "act": "relu",
+          "seed": 42,
+          "device": "cuda",
+          "smoke": true,
+          "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+          "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+          "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke",
+          "num_workers": 2,
+          "train_subset": 4096,
+          "val_subset": 1024,
+          "test_subset": 1000,
+          "eval_batch_size": 256,
+          "scheme": "paper",
+          "stop_after_epoch": null,
+          "resume": true,
+          "epochs": 2,
+          "batch_size": 128,
+          "lr": 0.001,
+          "wd": 0.0005,
+          "freeze_bn_epoch": 1,
+          "freeze_observer_epoch": 1,
+          "engine": "x86"
+        },
+        "code_hash": "ce8b89de97715442",
+        "src_hash": "c92572c790c8b027",
+        "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+        "git_dirty": true,
+        "created": "2026-12-08T07:38:33"
+      },
+      "qat_resnet18_perchannel": {
+        "script": "qat.py",
+        "argv": [
+          "--arch",
+          "resnet18",
+          "--seed",
+          "42",
+          "--act",
+          "relu",
+          "--smoke",
+          "--scheme",
+          "perchannel",
+          "--resume"
+        ],
+        "args": {
+          "arch": "resnet18",
+          "act": "relu",
+          "seed": 42,
+          "device": "cuda",
+          "smoke": true,
+          "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+          "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+          "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke",
+          "num_workers": 2,
+          "train_subset": 4096,
+          "val_subset": 1024,
+          "test_subset": 1000,
+          "eval_batch_size": 256,
+          "scheme": "perchannel",
+          "stop_after_epoch": null,
+          "resume": true,
+          "epochs": 2,
+          "batch_size": 128,
+          "lr": 0.001,
+          "wd": 0.0005,
+          "freeze_bn_epoch": 1,
+          "freeze_observer_epoch": 1,
+          "engine": "x86"
+        },
+        "code_hash": "ce8b89de97715442",
+        "src_hash": "4ec052a2bff04a59",
+        "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+        "git_dirty": true,
+        "created": "2026-12-08T07:35:58"
+      },
+      "qat_resnet18_pertensor": {
+        "script": "qat.py",
+        "argv": [
+          "--arch",
+          "resnet18",
+          "--seed",
+          "42",
+          "--act",
+          "relu",
+          "--smoke",
+          "--scheme",
+          "pertensor",
+          "--resume"
+        ],
+        "args": {
+          "arch": "resnet18",
+          "act": "relu",
+          "seed": 42,
+          "device": "cuda",
+          "smoke": true,
+          "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+          "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+          "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke",
+          "num_workers": 2,
+          "train_subset": 4096,
+          "val_subset": 1024,
+          "test_subset": 1000,
+          "eval_batch_size": 256,
+          "scheme": "pertensor",
+          "stop_after_epoch": null,
+          "resume": true,
+          "epochs": 2,
+          "batch_size": 128,
+          "lr": 0.001,
+          "wd": 0.0005,
+          "freeze_bn_epoch": 1,
+          "freeze_observer_epoch": 1,
+          "engine": "x86"
+        },
+        "code_hash": "ce8b89de97715442",
+        "src_hash": "c92572c790c8b027",
+        "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+        "git_dirty": true,
+        "created": "2026-12-08T07:37:15"
+      },
+      "saturation_resnet18": {
+        "script": "saturation_check.py",
+        "argv": [
+          "--arch",
+          "resnet18",
+          "--seed",
+          "42",
+          "--act",
+          "relu",
+          "--smoke"
+        ],
+        "args": {
+          "arch": "resnet18",
+          "act": "relu",
+          "seed": 42,
+          "device": "cuda",
+          "smoke": true,
+          "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+          "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+          "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke",
+          "num_workers": 2,
+          "train_subset": 4096,
+          "val_subset": 1024,
+          "test_subset": 1000,
+          "eval_batch_size": 256,
+          "schemes": [
+            "paper",
+            "pertensor"
+          ],
+          "n_images": 200,
+          "batch_size": 100,
+          "pair_images": 2,
+          "engine": "x86"
+        },
+        "code_hash": "7a0b28fa9f2be8bd",
+        "src_hash": "c92572c790c8b027",
+        "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+        "git_dirty": true,
+        "created": "2026-12-08T07:44:42"
+      },
+      "sensitivity_resnet18": {
+        "script": "sensitivity.py",
+        "argv": [
+          "--arch",
+          "resnet18",
+          "--seed",
+          "42",
+          "--act",
+          "relu",
+          "--smoke"
+        ],
+        "args": {
+          "arch": "resnet18",
+          "act": "relu",
+          "seed": 42,
+          "device": "cuda",
+          "smoke": true,
+          "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+          "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+          "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke",
+          "num_workers": 2,
+          "train_subset": 4096,
+          "val_subset": 1024,
+          "test_subset": 1000,
+          "eval_batch_size": 256,
+          "schemes": [
+            "pertensor",
+            "perchannel",
+            "paper"
+          ],
+          "subset": 256,
+          "calib_batches": 2,
+          "calib_batch_size": 32,
+          "max_layers": 6,
+          "engine": "x86"
+        },
+        "code_hash": "d0c5573275012db3",
+        "src_hash": "c92572c790c8b027",
+        "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+        "git_dirty": true,
+        "created": "2026-12-08T07:43:11"
+      },
+      "train_fp32_resnet18": {
+        "script": "train_fp32.py",
+        "argv": [
+          "--arch",
+          "resnet18",
+          "--seed",
+          "42",
+          "--act",
+          "relu",
+          "--smoke"
+        ],
+        "args": {
+          "arch": "resnet18",
+          "act": "relu",
+          "seed": 42,
+          "device": "cuda",
+          "smoke": true,
+          "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+          "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+          "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke",
+          "num_workers": 2,
+          "train_subset": 4096,
+          "val_subset": 1024,
+          "test_subset": 1000,
+          "eval_batch_size": 256,
+          "epochs": 1,
+          "batch_size": 128,
+          "lr": 0.1,
+          "momentum": 0.9,
+          "wd": 0.0005,
+          "warmup_epochs": 1.0,
+          "label_smoothing": 0.0,
+          "no_amp": false,
+          "stop_after_epoch": null,
+          "resume": false,
+          "channels_last": false
+        },
+        "code_hash": "f9db35a149b04f46",
+        "src_hash": "4ec052a2bff04a59",
+        "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+        "git_dirty": true,
+        "created": "2026-12-08T07:32:26"
+      }
+    },
+    "_all": {
+      "stats": {
+        "script": "stats.py",
+        "argv": [
+          "--smoke"
+        ],
+        "args": {
+          "smoke": true,
+          "results_dir": null
+        },
+        "code_hash": "d9dee4cc61bdd9a3",
+        "src_hash": "c92572c790c8b027",
+        "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+        "git_dirty": true,
+        "created": "2026-12-08T07:59:36"
+      }
+    }
+  },
+  "totals": {
+    "result": {
+      "n": 87,
+      "bytes": 3226029
+    },
+    "log": {
+      "n": 59,
+      "bytes": 5029383
+    },
+    "figure": {
+      "n": 22,
+      "bytes": 3134076
+    },
+    "array": {
+      "n": 340,
+      "bytes": 3968273
+    }
+  },
+  "n_files": 508,
+  "files": [
+    {
+      "path": "results_smoke/ablation_calibration_mobilenet_v2.json",
+      "kind": "result",
+      "size_bytes": 2623,
+      "sha256": "aa9cba8c22c197fd498066be89dbf650bc1a1b876ef09bd8b7cda2e6034e0fcb"
+    },
+    {
+      "path": "results_smoke/ablation_calibration_resnet18.json",
+      "kind": "result",
+      "size_bytes": 2607,
+      "sha256": "8df069d652a1ecf9f4a171a30654d64e93021ac8f4ba97eca18808f79417632c"
+    },
+    {
+      "path": "results_smoke/benchmark.csv",
+      "kind": "result",
+      "size_bytes": 28857,
+      "sha256": "9700895cb4cf9e0a4e4e93a6813cbd52bbdfb4b8c07bef03f8aae6950be10fb3"
+    },
+    {
+      "path": "results_smoke/benchmark.json",
+      "kind": "result",
+      "size_bytes": 148989,
+      "sha256": "4ceb43c1b24713affa99f8d856ce15ae797753e24cb266c4dbab36b2c20dc9cc"
+    },
+    {
+      "path": "results_smoke/bitwidth_mobilenet_v2.csv",
+      "kind": "result",
+      "size_bytes": 2138,
+      "sha256": "b08d716fd8b215ff0f042e5c333e619c04866c44b958f6038a7169724661b0b7"
+    },
+    {
+      "path": "results_smoke/bitwidth_mobilenet_v2.json",
+      "kind": "result",
+      "size_bytes": 14760,
+      "sha256": "01148dd9356e42928b71d77d69f94155069cdd9e0b23685448adf47d20c548f2"
+    },
+    {
+      "path": "results_smoke/bitwidth_resnet18.csv",
+      "kind": "result",
+      "size_bytes": 2023,
+      "sha256": "3bf6478027f58f69ac2a17519499296a04d9261dcf54d5ae797f216687768e0e"
+    },
+    {
+      "path": "results_smoke/bitwidth_resnet18.json",
+      "kind": "result",
+      "size_bytes": 14575,
+      "sha256": "7ffe43900b6b23b6a3697ad893d147a448824eb4a7d526545aa212f49702746d"
+    },
+    {
+      "path": "results_smoke/env.json",
+      "kind": "result",
+      "size_bytes": 961,
+      "sha256": "836151af6bbb373994e795a0d98cac96ca3c76a0754f21b24a7889f2198f14db"
+    },
+    {
+      "path": "results_smoke/errors/mobilenet_v2_cuda_int8_probe.txt",
+      "kind": "log",
+      "size_bytes": 1457,
+      "sha256": "c0718c519cb76881956fd3951a0281162f985fa13c6f5009fdebab6467107e1e"
+    },
+    {
+      "path": "results_smoke/errors/mobilenet_v2_qat_fq_raw_perchannel_export.txt",
+      "kind": "log",
+      "size_bytes": 2207,
+      "sha256": "ef7e3d5fa8f9d9a4aec71e3409671f51a82546a07cac9b40d200b1a5c268bc95"
+    },
+    {
+      "path": "results_smoke/errors/mobilenet_v2_qat_fq_raw_pertensor_export.txt",
+      "kind": "log",
+      "size_bytes": 2206,
+      "sha256": "521f40337dc9e2ee45d99c8cc6ad1d0d02dec93fa344baccb47933f3b9b89a0b"
+    },
+    {
+      "path": "results_smoke/errors/resnet18_cuda_int8_probe.txt",
+      "kind": "log",
+      "size_bytes": 1189,
+      "sha256": "b066182b8d8666756112754541ef6f2a857c1ee0a00808a19cd57ab013af0f98"
+    },
+    {
+      "path": "results_smoke/errors/resnet18_qat_fq_raw_perchannel_export.txt",
+      "kind": "log",
+      "size_bytes": 2203,
+      "sha256": "dc0b75a35a559e0d1f8f511ab3eca846d461893dc5137dd4bb3376fc484ae0b8"
+    },
+    {
+      "path": "results_smoke/errors/resnet18_qat_fq_raw_pertensor_export.txt",
+      "kind": "log",
+      "size_bytes": 2202,
+      "sha256": "d881d29c12d0311f7f9c5723f32d00fde0457ea2d05e1b10db5057c8c310ce48"
+    },
+    {
+      "path": "results_smoke/figures/accuracy_vs_latency.pdf",
+      "kind": "figure",
+      "size_bytes": 37841,
+      "sha256": "c9066e59e9334808b1fc75b98b12c88c29aa34f771589994b79377978f256304"
+    },
+    {
+      "path": "results_smoke/figures/accuracy_vs_latency.png",
+      "kind": "figure",
+      "size_bytes": 391618,
+      "sha256": "7322883ed1475519da4cffc4ec20593f842122a8aed0a65a1beae20500b28e1c"
+    },
+    {
+      "path": "results_smoke/figures/bitwidth_mobilenet_v2.pdf",
+      "kind": "figure",
+      "size_bytes": 26007,
+      "sha256": "e78ceca995df432829f4487143180c9712c21d2828d34a6c529310c7916c4854"
+    },
+    {
+      "path": "results_smoke/figures/bitwidth_mobilenet_v2.png",
+      "kind": "figure",
+      "size_bytes": 146439,
+      "sha256": "791567129f5b304e994471c8d99bb1dd7dcbbfab3a7f52ed3d6dfe8bd48951a1"
+    },
+    {
+      "path": "results_smoke/figures/bitwidth_resnet18.pdf",
+      "kind": "figure",
+      "size_bytes": 25681,
+      "sha256": "4595d884cddc5663375d92439ffd5a5a2160433ed07aeab8b544544cc4f59bdc"
+    },
+    {
+      "path": "results_smoke/figures/bitwidth_resnet18.png",
+      "kind": "figure",
+      "size_bytes": 139854,
+      "sha256": "039516ff5704b95587fae1c040ef2b1c31795f2fb5f8f32abeccbcba0925f173"
+    },
+    {
+      "path": "results_smoke/figures/calibration_ablation.pdf",
+      "kind": "figure",
+      "size_bytes": 19765,
+      "sha256": "646e0a33f82c52e9fc64c95b5714e97078451a9a4ceb597bcdd749da8117cd77"
+    },
+    {
+      "path": "results_smoke/figures/calibration_ablation.png",
+      "kind": "figure",
+      "size_bytes": 124832,
+      "sha256": "c7c741bfb45cc428ec6560c91d2b44ddbc45aeef5b5b8e0544df1727f343f49d"
+    },
+    {
+      "path": "results_smoke/figures/model_size.pdf",
+      "kind": "figure",
+      "size_bytes": 23114,
+      "sha256": "a43b76cae07fef44c20d310882b00628499e4108ba1b016db59d809166d210fb"
+    },
+    {
+      "path": "results_smoke/figures/model_size.png",
+      "kind": "figure",
+      "size_bytes": 178813,
+      "sha256": "fb747f64f7549555391ca02c244d10e5de24120a1f7c8668666a60a0b22b2b2d"
+    },
+    {
+      "path": "results_smoke/figures/saturation.pdf",
+      "kind": "figure",
+      "size_bytes": 32435,
+      "sha256": "b3a2e067057880e9ddd2ae647d44d818404ec65fa60ed22be97680cfc903b461"
+    },
+    {
+      "path": "results_smoke/figures/saturation.png",
+      "kind": "figure",
+      "size_bytes": 209139,
+      "sha256": "fb7b7b002bb3d0962b42ba97e0b145af02fea4664d5a6d331a5f917203573df9"
+    },
+    {
+      "path": "results_smoke/figures/sensitivity_mobilenet_v2.pdf",
+      "kind": "figure",
+      "size_bytes": 36865,
+      "sha256": "eeb43cb8d95ecff6a952e4604a9da032194adc84481ac7a34a7151dab5c4d773"
+    },
+    {
+      "path": "results_smoke/figures/sensitivity_mobilenet_v2.png",
+      "kind": "figure",
+      "size_bytes": 496248,
+      "sha256": "ce0a19254a7c57eef95a907ac3d6a320a3cf722decee4ceee2b52b31804be81b"
+    },
+    {
+      "path": "results_smoke/figures/sensitivity_resnet18.pdf",
+      "kind": "figure",
+      "size_bytes": 28255,
+      "sha256": "105c89a410068d75ef948ac889f4210251513401adcdf1836c276eda3ec193de"
+    },
+    {
+      "path": "results_smoke/figures/sensitivity_resnet18.png",
+      "kind": "figure",
+      "size_bytes": 322100,
+      "sha256": "aeb9ac23f58a432a207a04cb91f50489954f4639c37b9aa0dfbb7684c49b7862"
+    },
+    {
+      "path": "results_smoke/figures/speedup.pdf",
+      "kind": "figure",
+      "size_bytes": 25745,
+      "sha256": "9bb4990c159071ddbd954fe3db8078c65b4cc292a3621f8cbdcff7141279827d"
+    },
+    {
+      "path": "results_smoke/figures/speedup.png",
+      "kind": "figure",
+      "size_bytes": 240908,
+      "sha256": "9139a310f9ff0fdc23a878befecdd908717d6f6a9053d23bf86f912a3738de55"
+    },
+    {
+      "path": "results_smoke/figures/training_curves.pdf",
+      "kind": "figure",
+      "size_bytes": 20428,
+      "sha256": "432814a88d8b8f3e8eeb2ead48b303781c0598a5c319d2fea827a2239a5ed78e"
+    },
+    {
+      "path": "results_smoke/figures/training_curves.png",
+      "kind": "figure",
+      "size_bytes": 124833,
+      "sha256": "1ce7ea24338216e8284904bb0c5c52a9731641ec0f5c076afeea0b7be77ca2ad"
+    },
+    {
+      "path": "results_smoke/figures/variant_overview.pdf",
+      "kind": "figure",
+      "size_bytes": 41044,
+      "sha256": "852cb5da39ab6a59acc08d0943bc286e59fd77b6e5e95091b72e2e299b14c04a"
+    },
+    {
+      "path": "results_smoke/figures/variant_overview.png",
+      "kind": "figure",
+      "size_bytes": 442112,
+      "sha256": "ce3f451306d391362be673c55d76383ab83fa3bc6bb90ea4ce6b891879a79941"
+    },
+    {
+      "path": "results_smoke/intarith_check.json",
+      "kind": "result",
+      "size_bytes": 84919,
+      "sha256": "30df854416dd18326fdb116890b2c5ab6bc08507a3e30e521e194acff68e76c5"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_cuda_fp16_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "88c85cac1d82e67b83fe73149a657e1932fd3a6c2087767fe8c6beae77f4775a"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_cuda_fp16_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "5cf6ec4219fcfb1c28a766fdeac21437e4ad93414b7d9868bcc26b6db6f2dd87"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_cuda_fp32_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "58cc7c5ce8a0270574dc4317098e85fc83273836aca028dd3862b637c60d9120"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_cuda_fp32_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "d3567fbe152fba0d1ad79f8e1125e96c1585d5d21981dca185858aa91f418416"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_fp32_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "c86b433ebbeed6742d2043fcb919e7360c92cb1c578fc544f9bd3c310e669c8d"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_fp32_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "940bcf6ec17815b5cdf0eddce8cb889fe8b9d299f0c419a21bf8f2768f4b0162"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_fp32_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "95aa50c31e5d7da3c0126384e9c8a313c065e2dcd4f4cbbb715184b21e5a4f93"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_fp32_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "1563254dc1dcb3466e21394ae3b5ff86e401fac1d483d5464a8c0d7dc27a101e"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_ptq_ort_perchannel_rr_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "e6e3b0b668fbb7e727d44b12e6e486f21c97aaa3701f38ad7b1156c383ea43e2"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_ptq_ort_perchannel_rr_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "5408152721162c4d3bff32fa685ae6d4350ac2c5bb9e694a8c1d351c2395e123"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_ptq_ort_perchannel_rr_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "e772f1213af7ec079994252345e1be2ce041a709ba744aacc1221dcf74d83b1a"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_ptq_ort_perchannel_rr_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "6e65517f931d93a2cf53dd0a2f802e549aab0780854ff1a91a1a2afb82ec1464"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_ptq_ort_perchannel_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "d4d1b95f1ef91f5e60992f9f8795c51901f8896dcd19cccfbaf10fb8049946d5"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_ptq_ort_perchannel_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "d0ba1aeb559d6ca3e43f6e51a0ab6b36181bcfbeccbadd041b0c2c03c5b50a28"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_ptq_ort_perchannel_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "221b9e9bb3d905e8a955fa0f7ddb5b9c1f704eb258a5ffa4539a8fa6ac49d972"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_ptq_ort_perchannel_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "c988a3898e26aa9d5c864f17d57af26af0f2eeb514d75af19e0d0d770041df1c"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_ptq_ort_pertensor_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "39317d2282e6b6bb9d659348be28b545d88c76248d0b1fbc604e09645fd7d25b"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_ptq_ort_pertensor_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "d59c871d28c0950b0f7be5607a3d3a2367168c352c55f5673497ee4283a3b873"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_ptq_ort_pertensor_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "5d58d9033241e0a15d8d97fef16316099aa68a9b3553efd48b7b88de09e7e3ee"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_ptq_ort_pertensor_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "835c781dfd864d33e577378a7714735899de36c36f9537455bf76b486588da48"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_ptq_torch_paper_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "a50ec2d66d10578879ce9df8fbe325d827ed0c931a69abda0eb6ef241582597b"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_ptq_torch_paper_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "dde537c94adef1b642f859b053a1ebeee5de9d499cd64476f4481a9bd59dd12a"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_ptq_torch_paper_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "076431139f157da70b1666e6e3ea2088f21c0f9085b94d191a370e55f98d4be5"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_ptq_torch_paper_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "22731b54dfb5578b115b7d6c724da9fcd16b05bc087263495c9fe8949d6b8678"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_ptq_torch_perchannel_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "0a2e7785df4a88f8e43ea4c0234a97f8e05ea9e0acc20b32e27fb1a967347d70"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_ptq_torch_perchannel_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "afaac2b75f5381faf89766fca294507e69a17e68557d048642579fd4723cdb15"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_ptq_torch_perchannel_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "d11af1e2237d7debf76ea283d89d0887fce396fd00f472fcc42b00a068fdbf3c"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_ptq_torch_perchannel_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "dd9b65c504bc3edf8d40031b1f38e09743e7a1ba90df7f85c108301b58bab512"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_ptq_torch_pertensor_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "c755cb6cea208ee4f0908fc2bc79008f059a5d919a16d1d5196ed2576f0ad839"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_ptq_torch_pertensor_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "2098380aa2f4552d1cef9f227101ab78c0b2465953242e06715f04807befe00c"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_ptq_torch_pertensor_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "c6397acdd41fbad0f9f6378c010ecd2713ae16cacaa08802560422760518e7b4"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_ptq_torch_pertensor_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "5cae89a40d3e51b3c63374d0bcdeb940dc2fb9fd17ba8bd11cfb70390b3fd681"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_qat_fakequant_perchannel_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "74b6d9b6f93713bad2b6f2dca1b584bd005ecc800130b436373ae2e92e6b0516"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_qat_fakequant_perchannel_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "425b5f5f7a4a6833e8f1aa3ab011b55bb273baa024511be1a21ebcb8f9e08eb2"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_qat_fakequant_perchannel_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "a307c0d6bcc9a86ad0304e9bab64cb45a0b444b1f1117e88f4a3cabfc850c5d5"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_qat_fakequant_perchannel_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "8cec6cc768ea884d75379ef4a17d6b27fd803eae40cba705dcf4bf709be748a6"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_qat_fakequant_pertensor_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "2d2a7f4e85c73bdc911f3027cbf42befa80b6239aef17112182cedf981cce9bd"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_qat_fakequant_pertensor_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "650a377df3979ed2c485f1eaa4d2475f6a7860de906b5d1f3ffd9d1667d1a1d6"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_qat_fakequant_pertensor_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "7be88d0112c078b8d12adc79769dece30488c2071071d01905a1ab02dc55e2ad"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_qat_fakequant_pertensor_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "fd53bc80597b99adc6f92b524b1a5c76676595ad5c11fa25b7a82dc3ff67b85d"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_qat_ort_static_perchannel_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "04739bfcd6723d07a6685588d12e9176e33940821b399aaf648fcf3639e22dd9"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_qat_ort_static_perchannel_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "57bd3524599f2a41f39fa2d5f4cb8cf86de2e98974bc8381e0bde74aa26e53c5"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_qat_ort_static_perchannel_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "6d21f3100862f67315855e242ad79377b26694ffe41921e087e638c41f9e0abf"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_qat_ort_static_perchannel_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "afe26a1581761d2cf61c7c4bc8990649e25d558c65717374f827105c5ab37c38"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_qat_ort_static_pertensor_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "404023e9983fad21333322586d7dd6351aa38b7ec24897ba1e5f279400455db4"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_qat_ort_static_pertensor_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "5bf52b5578313c29290fbae24dbeb5ab80aa4c2ecff082fe962a49145917860e"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_qat_ort_static_pertensor_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "49b92c50f08d40accb5853325745e14db5b946b06ff176bbafd216c020b2ed00"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_qat_ort_static_pertensor_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "294087bc14525bd49e5bdb033cd7e5e07709cfed6ec89544edceddd621af65c9"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_qat_torch_paper_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "defcaeae299ed1e2c294827b9bc3fb5ff0710c24849f884d954621aca6cc35ee"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_qat_torch_paper_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "a64aba83c3dc494ac3784f97fbe784ba5a5ae25b58588b060244f924ed7bf94a"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_qat_torch_paper_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "40298747a8a1f518b425e636c65d597cf4e93b665f2173fae16c98bb7c00980a"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_qat_torch_paper_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "88f29351fd2c00352cedfa7fad69703968ecf878dbc5586531f8c7f054f985e5"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_qat_torch_perchannel_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "fe3cda38e56c22b9fac11443b3034550da09b3db527b17863b81eccd1c7b4f87"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_qat_torch_perchannel_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "5fdb00d32225c49a96259a2db65adadde587fabde4a91df4fe087fade04e75c7"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_qat_torch_perchannel_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "9c95ac9a3829d192e1b9bafc6e66447e7da83199a92099679f9bc6e4e1a202b6"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_qat_torch_perchannel_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "a0da9c82f4f1e4a88f376a9c5518223a53ecfe99f30234dba67383bd2c604649"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_qat_torch_pertensor_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "f6ac79ec210880de50884586ba96570b2e378d9cdf09f273b4eda6b75a4d9495"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_qat_torch_pertensor_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "b996eb642993bcf08dda6932ee8881014feb2834becc9ca3af93a5a00a55670e"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_qat_torch_pertensor_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "23c2079538ba497ab3a1ac834320609ed6b728f76a2018c45817f2fd45d3308c"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_qat_torch_pertensor_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "56279603c3bf33823ce9375fb771f09e914ebf66f7387cc52c0dfaa7752c923d"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_torch_fp32_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "7af1e6b8272eb5a55cb2810d631e47de6d16c54908430ebaebb2fff5a2f34030"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_torch_fp32_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "fcc1c199badf3fce95d8b4da199561f5a6f3592f75ccfca5475ef9412bac32ba"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_torch_fp32_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "9d29219f5d8372e1f7a357f18040cccc7569befab8e3af1c2b76c153c6300f10"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_torch_fp32_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "d43fdd103cedae982149c9c50b91479f10d064a6e518a8f5165f5559327a3545"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_torch_ptq_paper_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "3aec325e3e67687c3d4ae6a8850024c0fceb56cc5668825c1c24332582ba7cf4"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_torch_ptq_paper_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "04a45ed3001358ffa5611787ee3dacc6759c6cd5b79187843f9a8399316b4a8f"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_torch_ptq_paper_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "1679d0ab354b6ba719ea79c3b57ded6d8430bd5b3d0436e498200b759be1747d"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_torch_ptq_paper_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "64cac852c116abfd876cc32b126fbcaa73963e354df472be50046e430f5af7de"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_torch_ptq_perchannel_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "40f49e912dcc5b2b01e1626cc7e5b09af34fbedd8c270188fa2ebdd418f8bf59"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_torch_ptq_perchannel_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "4703a63fe3917f8251620860fd01afbe32cde819e05094ceb6565459ad6dd97f"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_torch_ptq_perchannel_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "e64555f79c7fecdea6ce11fe31687903985cb694b0d3d4a234a35c97d34c41c3"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_torch_ptq_perchannel_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "2a7d16f002aea27a4f6d5878829f465a1641afde74416a77d94180170a297875"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_torch_ptq_pertensor_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "7fd564e4cfe595fd406d66077928a5f7672d3876f430194f06d286c33177f030"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_torch_ptq_pertensor_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "6bcdd4457a8ce3d967e08a6d78375faf0a9ad2a5e490660b546740cab2e2b9bb"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_torch_ptq_pertensor_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "705fae7e2e184a560383d748ee4d29fc1f581f309fc7631903b532894331230d"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_torch_ptq_pertensor_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "122ddc00ac31effbcf964264814b22125c0cf1d2ce5a0ee06058124e54628c30"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_torch_qat_paper_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "a3158b98883243a502750172fba4418db8adacd01775a2af91110e177b788482"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_torch_qat_paper_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "377485555848460fc3d4077e92ef6f0078d3e24cc0ff7bcacac9846bf1856050"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_torch_qat_paper_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "88a133e1c2844cf1afbb515d5bb6d36d3287de4eb5a7b9934a40496e84a83298"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_torch_qat_paper_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "9513cf5ac431432cae525d6da87667932aaaec6522bdd992dc9f272e154a76bb"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_torch_qat_perchannel_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "a4114360801f6a4d40333b4eae1ff9571b64a8a04d49c4483a168fa16a4c5127"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_torch_qat_perchannel_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "ed3e2c4ad987150e8d1415039e3148267ae5a3e444cc7629e1ff34ac5a5db5af"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_torch_qat_perchannel_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "9140ee8f0882423d96c5681d54591e33b2242dba58c9aa3887321c2f0e9b5bd1"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_torch_qat_perchannel_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "439f46b75b1182e9dc23c6304c15c64f280db3bd626171cb89fc8df3361c994f"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_torch_qat_pertensor_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "f31d73f81c4f5f6ccc55ba031e64d2c6d63db25d8c0127f54a5aa82ba7d3fb85"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_torch_qat_pertensor_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "c2687c51d19e49d6b1c25754af37deea5ace096eb338fab620751a32a2c9120e"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_torch_qat_pertensor_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "38154db6409e55b4d3e528e0f810894c304efeaab525c0bc74de38d7e01ca963"
+    },
+    {
+      "path": "results_smoke/latency_raw/mobilenet_v2_torch_qat_pertensor_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "4643aa282224a6d73c2bf06c23c4b15140db88dd6162f3b8c9e1ddcd866c19f5"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_cuda_fp16_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "80c83ce89d13051749abfd6cf99b8f8b4d2c1d145a5401c9f232a415adcb33b2"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_cuda_fp16_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "b1c9bf5f775b31601ae851b77aa8d32dd01b6cfddbd696ccc171f934b869bfc7"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_cuda_fp32_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "91376e7e95e7e79263e48b7124355b8cc2fa2f094a40345e5c533bfb08d66768"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_cuda_fp32_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "b802fe63685dd64c446964fd4f6006859c2d9883e8b98a7670d5be37932652c7"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_fp32_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "158629581f3aaa29846115abc70d1b23b9abdc9e147eb8648306acfa7d31b0ea"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_fp32_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "8bf3a2ab72e5d443075b0274ddc27dd2df0db8b930bb7222d7a670a4b04a919a"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_fp32_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "60df8d260154b0ea558d74f44af2a0034aa4dc7680391d8500ff1fc42b3fddfc"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_fp32_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "fd6941d51bd9132055df2e311d2a4f0a181deb1e155d6ea64680e31312e33ea9"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_ptq_ort_perchannel_rr_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "123b442a868993d6c00762f49738e89967c2a7dcc224302134450f9311abc145"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_ptq_ort_perchannel_rr_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "baf53b375333985aba1bce625664b82a8fe232b72fe46159249ea81c41cf0173"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_ptq_ort_perchannel_rr_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "83df130c3c34bbb8ce55a5837a60fc1a216e652fc59567caf953516fecc90a99"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_ptq_ort_perchannel_rr_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "082cebd822845355492a43bdbd60c15d0b6a648a649d4c846747bbb70c0223ca"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_ptq_ort_perchannel_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "f956cdb82576f248c101d5fe7c216fd8fce4a2a849a3acdb981b3ba85639f1a7"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_ptq_ort_perchannel_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "fd64604c7071f9f817bcbeb28a9dfeeed4ade947c76277571cd20a18b63ff404"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_ptq_ort_perchannel_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "b355488cb215bac19feee36e45e7f433fafc505628b85d7e5e7a6ca62f743757"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_ptq_ort_perchannel_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "7e53e5bf12922d5e95f41cccb607912b6316b93b29f6e08f92889d736d3d7bd3"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_ptq_ort_pertensor_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "fb66ddf1204f3536267ffddf72b40bd8f7e29f025312f0671061c215f536ef01"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_ptq_ort_pertensor_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "789e793d98b0aeae3fa354a7f818250bf6bb04113e46282080e0d35a60dbb939"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_ptq_ort_pertensor_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "36a85e8afedb85d85ae48158d1e86909d9d3274b9cbe466f05babe80dbfd35f0"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_ptq_ort_pertensor_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "149595b1a59d206130febae660dbd2a88a4a795dce4cd8a59f9c1ee9c83b56cc"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_ptq_torch_paper_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "4f1b38b6e1318732d09c4395a6e26da492973e38a4f7b9d3a5edb27cd808c801"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_ptq_torch_paper_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "4d46e7c60135cc86220848e06fa04f369a843ddfafa0e1c89823dd5ad0dcc162"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_ptq_torch_paper_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "0614ab948e6435fd4b2c4c705df77df8ced5aba423b82415537082fcee28715f"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_ptq_torch_paper_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "88cea2f6d3c43696f5a02b061516b0fad12e6e8e68d0e9e490499cc8ef607391"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_ptq_torch_perchannel_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "351138d0ac8e522d6cbe92484760a5a0b92634883e54749f42c91013141b7671"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_ptq_torch_perchannel_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "7275d4e9661ca96f16fa7d1f73a4e160db7f7e82554eb988e4244b6828620d3c"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_ptq_torch_perchannel_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "8e45309e388dd487210b23df0aa02ea5fb9394bbcd3b6478c243db7cc829358e"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_ptq_torch_perchannel_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "fdb469a6f9b530f68689e522e52fa4fc8b1935c100fdd6430afff9cbcb3097fc"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_ptq_torch_pertensor_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "d3602b8b72b863441046f55fefd6adf55b87e87cd62af6573b3e3eaf9a1a0648"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_ptq_torch_pertensor_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "c9ec20988c43d804a71dd9a0dbedb9595f67c457c6646b472c7ac90bde2f6b7e"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_ptq_torch_pertensor_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "5a318c14ffb4186591f02eb5ae78337713d484cfc1e539b2d7cd170b0ef0d7b1"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_ptq_torch_pertensor_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "2302f9dd00eeb040cf0d6e0ac98291ef8e08ba4023eafb14f601a7be71172843"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_qat_fakequant_perchannel_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "c3dfdc68be5ab6571b5ef5526915a007b92f97c71fd5bc68b9439c9145160cb6"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_qat_fakequant_perchannel_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "01bf8c5578d7313d070a58fe40aa3b2c1d1edba97a9544dbd21ac80af5c90887"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_qat_fakequant_perchannel_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "3c8b878df7f33944a37fe9423ef6d663ccce0b491f5d81bcb7616a28b0e0a967"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_qat_fakequant_perchannel_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "009e92ce69659210d9646e2a7b14f1b83a0a36e2755183b86a9015f80806dd53"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_qat_fakequant_pertensor_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "7f3813eb7d863fd3abaf5222b83499fc533991c165c7b156fc313207a57985aa"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_qat_fakequant_pertensor_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "a4e48d26760559dbf40aa34c201e1b2ecaea0e1aec972a7c429a62441fcb0060"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_qat_fakequant_pertensor_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "14b6a091f2c2b1f1e3b8183292ba77168cdccd99b28b07316943f2a67bc1fe04"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_qat_fakequant_pertensor_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "7a757ec03f5d98e35cba63c6c9ac9ec05a2f64cd898f26a6ac58d3c7898106d8"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_qat_ort_static_perchannel_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "bc5b048ed51aea33bcf9cb7312d6315e0893f942d23fd61aaf7c93872ca552fa"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_qat_ort_static_perchannel_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "1871cfb0c3e5af399fb8430651d5dbd13138a2e86521a306f0ebf47e438d73cb"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_qat_ort_static_perchannel_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "46ed6abba118723c3e1e958c96e7da6e78193a1806c90d0671a7823373f8d698"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_qat_ort_static_perchannel_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "84af0341120c0832e8de62ca517748860d3b82dfbd6ac213f8f87ad37d2f89bc"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_qat_ort_static_pertensor_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "9a71bac222e49e2b29e74ca007cbca279c58ca0c854a74fedff3da0aebfd7ee4"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_qat_ort_static_pertensor_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "31e3c06b4f0e61ee81b65c3a78d756e9050f10a9be459b099952dddf8599e525"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_qat_ort_static_pertensor_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "4d2f5fa4fdae1eeff4c6ac9d874af88fb0e5cb893bf752d33d00396a89467962"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_qat_ort_static_pertensor_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "44e5fe7bb223a45d31607d57f6e1f9ab9b3c0008df13eb10c96508a414cb1c42"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_qat_torch_paper_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "10860f1557bd5c6e9c3e47daea47a19c6d8013666997883a6ffcd33a8424d2d4"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_qat_torch_paper_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "8ae42e4418454b10cb23dad9133020c7f5ec6c92d6c1b804f81726838ec4e0c7"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_qat_torch_paper_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "32a02ba479f2e4df3d54f97f1c1224e5e1941af95896964e6a3d214ad068a936"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_qat_torch_paper_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "3dcae85de4756bf82904ca32a0fb51397945ac5bd402c47910abf69c8b25958f"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_qat_torch_perchannel_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "7020bd63c621096f43be5508ee1ed0ac531130f4c18e9d827dd99f70ff20e38d"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_qat_torch_perchannel_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "aff6f043ab47e0fcff51f28a1751ec739081a1771cbebb445cbbd49a5270a977"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_qat_torch_perchannel_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "b8e8df798924ef86c71cc5ec50ec6ba558fd5a5d2e663181532bad91136115ff"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_qat_torch_perchannel_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "176d5277f7a6e0ff6afddaa113f5a69bc845d78258a06e8374b33f14a65302a1"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_qat_torch_pertensor_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "f4ecf192509dbbf54385145a47fe8e6551947d783124a9dc42a76646697411fe"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_qat_torch_pertensor_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "9aa817e8b08e029117de01a027da81e1f170a794084195acc148740ae444bb45"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_qat_torch_pertensor_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "c0f6790ea1fb0ed34b125303acc24ecacf77d1576e76ba7702dabd29d77f6e20"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_qat_torch_pertensor_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "a84e4d43c0514a34da4f9faea3600f35c81bac2291afb8aed5e94e5491e29710"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_torch_fp32_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "c69af206ce57ff09671f800346d895efedb01022f260b2468aa3b5e5622b9425"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_torch_fp32_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "b54998c51258d7a4ef6468475ff98e24fe422a0c79eaaaf1b3ce7133d520278b"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_torch_fp32_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "8e69066e31a81a38c8530272fd0c2fa845c615c8fc444f326ec9dd41907c2ca7"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_torch_fp32_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "bc33b0a11164b190db8dc68269e8cb17903ab3f224cf811732ec42ef95b4161c"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_torch_ptq_paper_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "9a63ed159007ed02b29ce02c877e112a9b9fe310d55736daf28c47ef9542d934"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_torch_ptq_paper_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "d0aba70250b0e5a45f55113e9d572717e987884c1e0c7015bc3348fea9be4fb4"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_torch_ptq_paper_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "4c61a19f154465c025ff75e7a562ddab2b511c0397b55a3288da97fc706354a6"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_torch_ptq_paper_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "6e78e077a487739f6341b97ecdd849328726211d8490f980e049decb0157c43e"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_torch_ptq_perchannel_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "08a63a7deca77a612248d7aeca57cef7dc026dd8695661a4d2899466440c05ba"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_torch_ptq_perchannel_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "b4475d50512b569ca194cfdebc55e9e4fdea6e2f1713da8049a2a288ded684e8"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_torch_ptq_perchannel_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "e31b69b4ae3221c44edf259165a48041d3e4209545aafa7404ea6d7b56238526"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_torch_ptq_perchannel_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "c12ce37372343e95281f62d4d70b9c0c1117ad99c8f421bafe6621718acb9b82"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_torch_ptq_pertensor_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "2e74ed4462e9eda2a83eda9661c8b57b79f481770ad2e27b6a6728f335ae6524"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_torch_ptq_pertensor_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "fd1ff54be8cc71c74bef10c602b569dba1a4413091145ca71d0ff3be9712108f"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_torch_ptq_pertensor_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "afe2c715477f685f848e250ff79e7341b911ab5888d5795329e8bb79bf49aaa8"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_torch_ptq_pertensor_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "86f0c0339cb9bbc8906d0398ce56f3d76710b136078ee22ac48d4beac5b14134"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_torch_qat_paper_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "28d578b14865e4980920ec949a4fae6882989452fd52267a7b08af83be6e0b65"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_torch_qat_paper_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "24c9a6ea7161b0264e8efc7ba03d3a47ec6fafc68334819b03aa778b22232bd5"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_torch_qat_paper_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "8a2ebb30b7b019542845621b6b6a7f314093024ed60239151ca540287bb3c518"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_torch_qat_paper_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "bf647e2ba26976383fabb7c26927befa7f7440cbda14518be9d5398051c19c7e"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_torch_qat_perchannel_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "7eba676ef7922cfe6c5fa0939115563d1bafc58bcaad1049698155bed54f8f66"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_torch_qat_perchannel_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "4c3c3dbfd0fbf3c497d8276eb3058e23fd520730d04f4ae2a531529c156fba04"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_torch_qat_perchannel_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "2d4aad1ad31bcdd15e1a31b0bc8ce0332c65146394ae887148b6252cc3420368"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_torch_qat_perchannel_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "ba214ac2c21a50cf220945a84b2164ef3dfb880b6257a5513b77c0dbb73d7ea2"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_torch_qat_pertensor_t1_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "7aaed7ac60dbe039be93a2255b41de8a3df29dff34047acccbc9907f3bcbd950"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_torch_qat_pertensor_t1_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "cc808c3b299623c3ccd23805b7fba579183c276247d0ceb50d734177859945b6"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_torch_qat_pertensor_t4_b1.npy",
+      "kind": "array",
+      "size_bytes": 208,
+      "sha256": "0d9550c3468e59d17f6651a26299b2c2375c74623c91dd40d337da6afd331388"
+    },
+    {
+      "path": "results_smoke/latency_raw/resnet18_torch_qat_pertensor_t4_b32.npy",
+      "kind": "array",
+      "size_bytes": 152,
+      "sha256": "710a1390d696d6cc342d110368296f561b9ac1456c3b465b4fe58eaa2c595a49"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_fp32.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "5bf18a829df8033d2edf6a7f79cfcfda29077c20ae1a9dbaca3ded9397795b34"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_labels.npy",
+      "kind": "array",
+      "size_bytes": 8128,
+      "sha256": "6de7e9b661ab157feaa1511491c601e2719a6abce07104b7580dc118ca3ced93"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_ptq_ort_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "9df9fd826a97b1fb674fd8b4cf2693ed00e12bc9b2cf78bfec3b4b55ae81d6b1"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_ptq_ort_perchannel_rr.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "82ad820319f2405c661996ee53f714e3d2d57de5e8995e60cc130832df573f91"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_ptq_ort_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "55127bf38898a5a87bf913cf3492afcabda2f88b50d555163ea3458d2acaada8"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_ptq_torch_paper.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "d215d4dc256adbf9c3f08d596c793417c23785b45832419bd6f4a6e70e29c02c"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_ptq_torch_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "71f33f5e8c991871770e0bcac2aa793829ddb5abe46be5392e01bb5f1974aa3f"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_ptq_torch_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "99f0bae190ae9c5a58a07bb1c7e3004e964ab1dfaf494d26cd53aa55132072b7"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_qat_fakequant_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "b1a5d1809b4be922deb8223f8ee43dade761ddaab3db2e396257a33f1c066fb0"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_qat_fakequant_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "b6c94b0f6b92bc27c15510fabdff1699d019f7351f85c18c96aa6ab860a60ab9"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_qat_ort_static_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "55d16bc07076244fa480234d26658006bd326363c9fda96e96a56a8c27af6f94"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_qat_ort_static_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "7d00fb69728f05accaf0bd4c9d96750838e3d0f951ea75f25a4ec5009ce27f18"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_qat_torch_paper.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "433ab9a643761a919663162ecad3aa49355df122d88b5565c7bed5a4a957b44d"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_qat_torch_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "1190cb59feed9c0c1fb84c374be1f953cc528fba4e5785f2cfbb0767d333c8ef"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_qat_torch_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "cc29e4d5f187adb536c840249636626ed063a25be45e7446475f4560c490c067"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_satcheck_paper_exact.npy",
+      "kind": "array",
+      "size_bytes": 4128,
+      "sha256": "6d633ee930125f60f1bbe673868e0f941801e71e2ea3ab91f8545556cdd43a64"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_satcheck_paper_pytorch.npy",
+      "kind": "array",
+      "size_bytes": 4128,
+      "sha256": "22c7424573d79d90cc99492fab3a3e231f3554ebce2764a84bed542b7098c7b6"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_satcheck_pertensor_exact.npy",
+      "kind": "array",
+      "size_bytes": 4128,
+      "sha256": "a6f68320c676d78b5d4ed09d834e3f51ba75b667c2923105b250e10716ae001b"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_satcheck_pertensor_pytorch.npy",
+      "kind": "array",
+      "size_bytes": 4128,
+      "sha256": "8ee24defb0fe3a08eedd08e38fad313623ba8126c4a5b515fd648e412c2d46b0"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_torch_fp32.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "34f090f1b4be48d3446414f2c54569460a7b49c8e05a1a62efb853722dd1a5e1"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_torch_ptq_paper.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "d73494ba46e812bb63b7536c063bd530830c64f6bfefa650b4950cfb0ab2ce89"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_torch_ptq_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "22ce86ed28bce395f94fcd9608509b1a3eb697ca3ec0414f8162e799d53bddbc"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_torch_ptq_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "f485179850064b5f6259ae906458cc85dcb23599a8e4521b3448f41e70afdcb2"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_torch_ptq_pertensor_hist.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "ed267c51626b9a380bb16e00d7529a47d5fe42de063a0bbcc414d1732e5e3046"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_torch_qat_float_paper.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "003070af92903a322f62451dbf4a052a1b6502300205c05dfbffd301876591d1"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_torch_qat_float_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "30dd7abf20733095fa67dfd0a70ab55a5241102fb5cb85f5ac0e0bb28e7f48ca"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_torch_qat_float_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "ef2a84205fdff9e9712f448af2886e33fd1bf3386fb4eb926455531a0974530b"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_torch_qat_fq_paper.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "275713da74b493e32484347e695597fa26cb16155990d0620be5f828e994484b"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_torch_qat_fq_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "0840051b8731142b402320a8772ef2c222990a81d356924be16559a466ee3e92"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_torch_qat_fq_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "606090007448c338f5cba43d951488639f59200d416d37b31b48ae7d62a58d2c"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_torch_qat_paper.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "668f8f166d13f70ccde9f696360a5b4f77a5e2be82192248438f031bc2a342b4"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_torch_qat_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "2c965e549f90e0eb462892767846bd6be9899580ff2083895fd326a89e875f9f"
+    },
+    {
+      "path": "results_smoke/logits/mobilenet_v2_torch_qat_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "0b8c53f9bbba1153733ebb32ab556c768a2030e60063c1f9aa705645daa1bc63"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_fp32.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "20b4386776592842122065885f7fdfdb45cacea4012663859e2146c31a6f873e"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_labels.npy",
+      "kind": "array",
+      "size_bytes": 8128,
+      "sha256": "6de7e9b661ab157feaa1511491c601e2719a6abce07104b7580dc118ca3ced93"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_ptq_ort_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "3990ab902d8aae3a2f8949b06b074b3f4a4ec7baa2d98c859f89069ef912e640"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_ptq_ort_perchannel_rr.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "b2065dd2378d544675e9b73df97c6d2a166b3d1301fb307a3edc951d0422d309"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_ptq_ort_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "bd04a160724699ffe7103c5f742dcd920bfaba49ee18680f7b659556e4b2befb"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_ptq_torch_paper.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "36d8b65a02aacec6f683186e3fe22b5f4b87ab3642a6adde2bddf48a1486223a"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_ptq_torch_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "52c3b8825a077dcd57dcdd6b5333468e93d5b2be5894cdf5b12f251e060ae646"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_ptq_torch_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "d9c154517dc6d3ffabae0c7935a5e69fddf3bb9cbfbb3d6fe92a3e269c1d8f44"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_qat_fakequant_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "a5ea8d7cc6258a5c605f16b6fe6baf6e9109aa7170ae5ee29c5c1308faea0b8c"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_qat_fakequant_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "fd72cfdeb64374211f94966454f5a112359d78eeb314bd2fec5a3fa79c27e652"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_qat_ort_static_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "f5b402252c53cc4a4f1cd5319965e8e2677839c54ca3c61cba76bb7381cd6ba7"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_qat_ort_static_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "0b8b89d5b514beb15f96aae650d948e8490b6341bd7fed430c9efda4d664ae22"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_qat_torch_paper.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "1a95cb4faba171c940c57ac7fbe399cc651e45f5b406493b13b0f9bcbdbcafbb"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_qat_torch_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "f67768e95f37a88da2b7b5fb6d0b8f461c7126fe612c2f60bc4417384a7db221"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_qat_torch_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "432f5d505e59c7a2c1a4bbc117bd3abebf626fff53f44eaaf0ad2d135e1e33ee"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_satcheck_paper_exact.npy",
+      "kind": "array",
+      "size_bytes": 4128,
+      "sha256": "c99861f613ceb714ec90baa6c1992e5d085d6294ab218c93bc6073fa3b15e6a5"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_satcheck_paper_pytorch.npy",
+      "kind": "array",
+      "size_bytes": 4128,
+      "sha256": "969ea350db1cf31f9c05b90aaa2fe434bb2b9322a4102bcc08acf921aeb77213"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_satcheck_pertensor_exact.npy",
+      "kind": "array",
+      "size_bytes": 4128,
+      "sha256": "044334ea3a6dc9861ab9af9bc54cb7dedf230de09867f9783e2d4ba8b74a86a3"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_satcheck_pertensor_pytorch.npy",
+      "kind": "array",
+      "size_bytes": 4128,
+      "sha256": "4bdc613195eb5fd55e508f0f70a130545fdc32b9a0e07206324dbac60e405c81"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_torch_fp32.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "483c9b60df5907872d7f37a2ef43e7272b6d417bd7533462766e1e985b374aa6"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_torch_ptq_paper.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "7a2df7013e25469900503ff79d207fd9d97b4b2c3352d6b51339859f32410f14"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_torch_ptq_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "b160382b09210ef910fbd4299f2736edc77b86e0de10867ab4847c135da8ab4e"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_torch_ptq_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "ea76680f9200657d9a482392a47a09c62314f78bda4164b75b26cb490474f3f2"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_torch_ptq_pertensor_hist.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "ab79edbf0d7188b1f76520a9222f42d52f56217a27a0a25b51c76494f71ad40e"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_torch_qat_float_paper.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "48aa3970c2944f4eef000ee849f21950b261d002d3a5a0582cf2af76e4bad241"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_torch_qat_float_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "2193767764b5fa51c77fd2c259d334f11bbd0c9478290d4410d99f569af23b04"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_torch_qat_float_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "09a2bc239c53b3e761763519b921f76769ac2b5e2a81e82af29d0e5ed4704eb8"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_torch_qat_fq_paper.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "3ffa6bad22878ba90ba61b14f3a0c5bbac85bdf2f2cec6105e160c3e22beb3dc"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_torch_qat_fq_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "0630d75c1abbe12c38a34b0ba596eda1ffb2b740c4a7d79f76f142e91da21875"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_torch_qat_fq_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "715021fac5a184c5b3c775061c8a0b22ae0f97ca634a288735a02332d9af614d"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_torch_qat_paper.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "4c2eca448cb156840fad14bcffa2f51a7516eb80e1b526b99807e2ba414b796c"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_torch_qat_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "9638d1c747a159816866f63280de474e0bf919d62d69a75f72c88b73944ed6eb"
+    },
+    {
+      "path": "results_smoke/logits/resnet18_torch_qat_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 20128,
+      "sha256": "d7234d2af6f24ec8f586aa74eaf462f9ff00047f2865dcb87d0242ec42fed90b"
+    },
+    {
+      "path": "results_smoke/logs/bench_mobilenet_v2.log",
+      "kind": "log",
+      "size_bytes": 5215,
+      "sha256": "60ba72c39f9ffe036bf4b25563dc53dd2bd50b5351b2ecbf9b368150c5a6dd54"
+    },
+    {
+      "path": "results_smoke/logs/bench_resnet18.log",
+      "kind": "log",
+      "size_bytes": 4725,
+      "sha256": "a0c5d5f5efe41c15258d90cdd158f072b15382fa4ae02fe0b8c8023a1250d7bf"
+    },
+    {
+      "path": "results_smoke/logs/bitwidth_mobilenet_v2.log",
+      "kind": "log",
+      "size_bytes": 3800,
+      "sha256": "55b2fc2452f373ae35d2db46808760e24db0482e06c1bd35aae90a0a68b4651a"
+    },
+    {
+      "path": "results_smoke/logs/bitwidth_resnet18.log",
+      "kind": "log",
+      "size_bytes": 3780,
+      "sha256": "79aa4d4491762b362d5a837c31042e12f4b40254837dfe07c11248dd8963d59a"
+    },
+    {
+      "path": "results_smoke/logs/export_mobilenet_v2.log",
+      "kind": "log",
+      "size_bytes": 1169277,
+      "sha256": "75be257f849164501676d5da429597a21be045eb22b6b6307ed5c3457e1bb3d8"
+    },
+    {
+      "path": "results_smoke/logs/export_resnet18.log",
+      "kind": "log",
+      "size_bytes": 420459,
+      "sha256": "59b9e0b88d13b8668d19b4feb5eda7317ca62767b10fbf31973899d8ce6f672a"
+    },
+    {
+      "path": "results_smoke/logs/figures.log",
+      "kind": "log",
+      "size_bytes": 5415,
+      "sha256": "1859c91d82b7dd1e308b0d6599af8950f0fda27b18de48c1188f92abf0bfe399"
+    },
+    {
+      "path": "results_smoke/logs/intarith_mobilenet_v2.log",
+      "kind": "log",
+      "size_bytes": 3545,
+      "sha256": "e36410f6de89c5a8bba27008088d0498ba809be725d38147c9eb24cf2f55e7b4"
+    },
+    {
+      "path": "results_smoke/logs/intarith_resnet18.log",
+      "kind": "log",
+      "size_bytes": 2587,
+      "sha256": "bb0d48302abcd1880dceeb9bd18b800bd88b24c49a23e5b98c04eb95d02188a0"
+    },
+    {
+      "path": "results_smoke/logs/make_figures.log",
+      "kind": "log",
+      "size_bytes": 4423,
+      "sha256": "90292a5177b3175a731150d5e7a99b79e74f3c73bb6af478408b87fd9397fb14"
+    },
+    {
+      "path": "results_smoke/logs/manifest.log",
+      "kind": "log",
+      "size_bytes": 429,
+      "sha256": "7a0f952658a6dd619a3cd9304d3967d1c94d5a10ff6a036107f8aabfc47f003f"
+    },
+    {
+      "path": "results_smoke/logs/ptq_mobilenet_v2.log",
+      "kind": "log",
+      "size_bytes": 1921,
+      "sha256": "f05e58e8e26a97313ea6806796c65b954c4f87bedba7bf27d95e6b953d18e384"
+    },
+    {
+      "path": "results_smoke/logs/ptq_resnet18.log",
+      "kind": "log",
+      "size_bytes": 1427,
+      "sha256": "350f7fcd1a9a273fe28cfee67d42b497aa5dc4e8af35e77b8860d5e7dd740a88"
+    },
+    {
+      "path": "results_smoke/logs/qat_paper_mobilenet_v2.log",
+      "kind": "log",
+      "size_bytes": 1420,
+      "sha256": "fe78066d802f8d268da6ce528612174f9fa88d891b7cbb5eaea68ff81df054bd"
+    },
+    {
+      "path": "results_smoke/logs/qat_paper_resnet18.log",
+      "kind": "log",
+      "size_bytes": 1418,
+      "sha256": "a50484d3a8eedf5e732a605a7d9118f92b896aa8ad561e3f7801b6e11f98d25f"
+    },
+    {
+      "path": "results_smoke/logs/qat_perchannel_mobilenet_v2.log",
+      "kind": "log",
+      "size_bytes": 1722,
+      "sha256": "0c4786a88c9181217d2712dc0379982e76dd1a1817b7ff535e7861a122995828"
+    },
+    {
+      "path": "results_smoke/logs/qat_perchannel_resnet18.log",
+      "kind": "log",
+      "size_bytes": 1725,
+      "sha256": "074cb388808925ebd1ae10fe6080709c823493270152c11c7d38a1c1a8b05489"
+    },
+    {
+      "path": "results_smoke/logs/qat_pertensor_mobilenet_v2.log",
+      "kind": "log",
+      "size_bytes": 1719,
+      "sha256": "f4ba9a4b8622102266792816cd4a85f16eb834a5ca961bc5360fbf8d84d59b66"
+    },
+    {
+      "path": "results_smoke/logs/qat_pertensor_resnet18.log",
+      "kind": "log",
+      "size_bytes": 1721,
+      "sha256": "2d8dbc80d1c28fb5b08d494c45a93f8f664fca8a413132612f6e58b12fb8e4e9"
+    },
+    {
+      "path": "results_smoke/logs/run_all_console.txt",
+      "kind": "log",
+      "size_bytes": 1654507,
+      "sha256": "d7fc8cb75608b529aa1ff9abd593a5488bd70a2ac55928a527a6c9aea902bc1b"
+    },
+    {
+      "path": "results_smoke/logs/run_all_resume_console.txt",
+      "kind": "log",
+      "size_bytes": 19264,
+      "sha256": "9b1c9d4a6330e4f6cbaa891a16eea1a606dc6fd86f22a7ce31f3de2f323b2cce"
+    },
+    {
+      "path": "results_smoke/logs/run_all_staged1_console.txt",
+      "kind": "log",
+      "size_bytes": 15929,
+      "sha256": "88c8223fe8137d5c2031c4dd8c80cb425738f10c165cbe577f0e37f97b125252"
+    },
+    {
+      "path": "results_smoke/logs/run_all_staged2_console.txt",
+      "kind": "log",
+      "size_bytes": 1656133,
+      "sha256": "ff2e71846e24c2c97c09109de85d0896174327d733075d25aaa1a89d09a3dda1"
+    },
+    {
+      "path": "results_smoke/logs/sanity_all.log",
+      "kind": "log",
+      "size_bytes": 2690,
+      "sha256": "f838857e0469ccdaf81f6ede372baf05bdfcc446bd464b73ac7b37615042f752"
+    },
+    {
+      "path": "results_smoke/logs/sanity_bench_mobilenet_v2.log",
+      "kind": "log",
+      "size_bytes": 435,
+      "sha256": "666e9482bf038639d9e337aa2f0ad7a0cc9a82b3fed37572dff782761bf7d0e4"
+    },
+    {
+      "path": "results_smoke/logs/sanity_bench_resnet18.log",
+      "kind": "log",
+      "size_bytes": 427,
+      "sha256": "cfdc8aa56f3da1d8bcc0f27842207febd41cc6f267de6b3b7303dddecaa55210"
+    },
+    {
+      "path": "results_smoke/logs/sanity_bitwidth_mobilenet_v2.log",
+      "kind": "log",
+      "size_bytes": 441,
+      "sha256": "4e1c4fa6649f246b8767274bc1b58601bafdac0fc1d12503a8038bdfa7dd1f54"
+    },
+    {
+      "path": "results_smoke/logs/sanity_bitwidth_resnet18.log",
+      "kind": "log",
+      "size_bytes": 433,
+      "sha256": "e49abac902e63f472ca481ed617556fa0afa847196b76f4b1cbbcdedc1189bf7"
+    },
+    {
+      "path": "results_smoke/logs/sanity_export_mobilenet_v2.log",
+      "kind": "log",
+      "size_bytes": 1758,
+      "sha256": "a922dc27e639a5e0c7bdad78f3ac138b50f08bc49ccfc3c4ad06ca011ed3c278"
+    },
+    {
+      "path": "results_smoke/logs/sanity_export_resnet18.log",
+      "kind": "log",
+      "size_bytes": 1173,
+      "sha256": "7df512e02c5def30718f22169572384b240dccabd7d8efedd19fa0edf415867a"
+    },
+    {
+      "path": "results_smoke/logs/sanity_intarith_mobilenet_v2.log",
+      "kind": "log",
+      "size_bytes": 442,
+      "sha256": "3337979e56f96c143806aa42f09118fa5b632ce58f9213d443402f7176ce6539"
+    },
+    {
+      "path": "results_smoke/logs/sanity_intarith_resnet18.log",
+      "kind": "log",
+      "size_bytes": 433,
+      "sha256": "1af749dbac7904850e392c3976219573776ce90a5c3c89da502ce83b3d9eda84"
+    },
+    {
+      "path": "results_smoke/logs/sanity_ptq_mobilenet_v2.log",
+      "kind": "log",
+      "size_bytes": 432,
+      "sha256": "dfc90ef1cc5a8b9cede18b65590d8f4d9ac1e2333c2ab697073e6ba3b1944af4"
+    },
+    {
+      "path": "results_smoke/logs/sanity_ptq_resnet18.log",
+      "kind": "log",
+      "size_bytes": 424,
+      "sha256": "59a134f02d083f86204a1b536188bec9864c5b57ab536834b3ff24eeadbafd10"
+    },
+    {
+      "path": "results_smoke/logs/sanity_qat_paper_mobilenet_v2.log",
+      "kind": "log",
+      "size_bytes": 443,
+      "sha256": "0cb164b482313b6967abf522a673db512390340df8ed3febd50855648e2bfb04"
+    },
+    {
+      "path": "results_smoke/logs/sanity_qat_paper_resnet18.log",
+      "kind": "log",
+      "size_bytes": 435,
+      "sha256": "59566dff7949bf83a15da1b05214f4d8c0ae9ecb4d89310667292f21629313d1"
+    },
+    {
+      "path": "results_smoke/logs/sanity_qat_perchannel_mobilenet_v2.log",
+      "kind": "log",
+      "size_bytes": 453,
+      "sha256": "7d0b7b35c093148a0fa53c7b75f99824d43f6359f9c47a0649133b5a54479492"
+    },
+    {
+      "path": "results_smoke/logs/sanity_qat_perchannel_resnet18.log",
+      "kind": "log",
+      "size_bytes": 445,
+      "sha256": "969923673ac14e6b6f2e11f9e02c2128c259a7d23aeb0ab30a7a6a9677d42a92"
+    },
+    {
+      "path": "results_smoke/logs/sanity_qat_pertensor_mobilenet_v2.log",
+      "kind": "log",
+      "size_bytes": 451,
+      "sha256": "8e67f7c67fcac3cfd4b93e6d68d33580da08dfadcf9caeccddfbde4ad2aa5e80"
+    },
+    {
+      "path": "results_smoke/logs/sanity_qat_pertensor_resnet18.log",
+      "kind": "log",
+      "size_bytes": 443,
+      "sha256": "49a1c77507b91be1633f29cac90dcff08975bf23c85c79e453501d69d58a0e97"
+    },
+    {
+      "path": "results_smoke/logs/sanity_sat_mobilenet_v2.log",
+      "kind": "log",
+      "size_bytes": 431,
+      "sha256": "d6ba27d845707fce0f2ec37f0db0608515f333081fa4da6cf6cd904f65017fe2"
+    },
+    {
+      "path": "results_smoke/logs/sanity_sat_resnet18.log",
+      "kind": "log",
+      "size_bytes": 423,
+      "sha256": "d2f5a1ae4e344348beb50f0d22f737f0efb87125344f59650dc0cb92cea5eeac"
+    },
+    {
+      "path": "results_smoke/logs/sanity_sens_mobilenet_v2.log",
+      "kind": "log",
+      "size_bytes": 433,
+      "sha256": "9d7190c6d9c1d91129e4cf52c5b9d72a9ed1d6098911d496e9a2e5bc245142ec"
+    },
+    {
+      "path": "results_smoke/logs/sanity_sens_resnet18.log",
+      "kind": "log",
+      "size_bytes": 425,
+      "sha256": "f270eb5fbb91e5cb53bec64bf1a0a928474889f5a894668d40214a4a5fa98005"
+    },
+    {
+      "path": "results_smoke/logs/sanity_train_mobilenet_v2.log",
+      "kind": "log",
+      "size_bytes": 435,
+      "sha256": "f55bfc83f04c087493392d6d84e6bd97d0f897e8b83a56097ec57fd6f9196e1f"
+    },
+    {
+      "path": "results_smoke/logs/sanity_train_resnet18.log",
+      "kind": "log",
+      "size_bytes": 427,
+      "sha256": "01176e741b9a6fa8f742a9e6a8844c2eba48340190956729c5a7719015e79bff"
+    },
+    {
+      "path": "results_smoke/logs/sat_mobilenet_v2.log",
+      "kind": "log",
+      "size_bytes": 1883,
+      "sha256": "9f59291568b890ebdf3c85ac9ddfb1bcce2127005c80f02a1b171c77e263c300"
+    },
+    {
+      "path": "results_smoke/logs/sat_resnet18.log",
+      "kind": "log",
+      "size_bytes": 1656,
+      "sha256": "8a2f5053fc881bc8e7988ff5496a7f4ca0d936c4ec49cbc9ca56f562de1ec26b"
+    },
+    {
+      "path": "results_smoke/logs/sens_mobilenet_v2.log",
+      "kind": "log",
+      "size_bytes": 4277,
+      "sha256": "ea68bf76753142e13004f4c2005c56a0f4fe3f78a0be9274b3b8b94d093708ea"
+    },
+    {
+      "path": "results_smoke/logs/sens_resnet18.log",
+      "kind": "log",
+      "size_bytes": 3562,
+      "sha256": "2222fe719b0e19392f74c7ef1c38f1c7a1b1d9a328a712f6a8d03d7b4ec9d942"
+    },
+    {
+      "path": "results_smoke/logs/stats.log",
+      "kind": "log",
+      "size_bytes": 8216,
+      "sha256": "01f4f964948710e509abcd596990f2d94068bf08216220f77baf1ac4f0bc50b2"
+    },
+    {
+      "path": "results_smoke/logs/train_mobilenet_v2.log",
+      "kind": "log",
+      "size_bytes": 768,
+      "sha256": "f64d75933ec5ab665888f870526978983d8864c4eedd256d5a4a6827dc007578"
+    },
+    {
+      "path": "results_smoke/logs/train_resnet18.log",
+      "kind": "log",
+      "size_bytes": 664,
+      "sha256": "5f7e283dd5f4233a623876650bb47123962443d7dfc13fed8fcadf751f24da30"
+    },
+    {
+      "path": "results_smoke/onnx_verification.json",
+      "kind": "result",
+      "size_bytes": 41748,
+      "sha256": "f795fafc381c374cf41336a503cfad48c5d5760b76dd421ce3e1ac934d2fddb7"
+    },
+    {
+      "path": "results_smoke/preds/mobilenet_v2_fp32.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "91852af0f635b756c45ed1eda0250f0a91f50a4874effaa9b3e2339843b1d33a"
+    },
+    {
+      "path": "results_smoke/preds/mobilenet_v2_labels.npy",
+      "kind": "array",
+      "size_bytes": 1128,
+      "sha256": "22a2e306b09b5d9c0f45852faf4305617ee1652be629c0ff3014c2fa4a93b06f"
+    },
+    {
+      "path": "results_smoke/preds/mobilenet_v2_ptq_ort_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "36d772012b347a92ff9d5d3b8ab53f4d932eb8d297206ee183802b71f50fe8ec"
+    },
+    {
+      "path": "results_smoke/preds/mobilenet_v2_ptq_ort_perchannel_rr.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "95060fc30341569e75bb7979f3fa95047a4cecd5fce961c9a170821c69fbb882"
+    },
+    {
+      "path": "results_smoke/preds/mobilenet_v2_ptq_ort_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "6118b198a6aec0ace5326e15f45b5e8e316ff45b49bece2b60b324912457c728"
+    },
+    {
+      "path": "results_smoke/preds/mobilenet_v2_ptq_torch_paper.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "006e9e155bb286a534bf60f2954cd758b630c90d0e4a57baa8b849c66767a13d"
+    },
+    {
+      "path": "results_smoke/preds/mobilenet_v2_ptq_torch_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "971213e7632e144cdaeda8cdb1397489d8061a99897dd6cd77f6cd7381c96be5"
+    },
+    {
+      "path": "results_smoke/preds/mobilenet_v2_ptq_torch_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "f30c27baebc600bca3ee91cc74249f2557a086b239b09529da0877ed48828b25"
+    },
+    {
+      "path": "results_smoke/preds/mobilenet_v2_qat_fakequant_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "71573a13dcc28b2290e54712bbb38cf1d2d491341ef8a56b64cc53173073af97"
+    },
+    {
+      "path": "results_smoke/preds/mobilenet_v2_qat_fakequant_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "5d7fb25647232a272c2b1c2c87f854bc3d70d115da8355d19f25647d98c829fb"
+    },
+    {
+      "path": "results_smoke/preds/mobilenet_v2_qat_ort_static_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "0f3ccd0aa97968c306471b2d4a2011bcf341632588473d518945d63e0b4356ea"
+    },
+    {
+      "path": "results_smoke/preds/mobilenet_v2_qat_ort_static_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "85d1e42ae3e000ab558c7673f1e99403e41b78ecc88a3991a54773d8496f73ef"
+    },
+    {
+      "path": "results_smoke/preds/mobilenet_v2_qat_torch_paper.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "75d12c3f7782b7f5fad759a500532f61e4dea4a7717e0f97435dcda22c9a49b6"
+    },
+    {
+      "path": "results_smoke/preds/mobilenet_v2_qat_torch_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "99ce574589ee056deb8e7a47d49c237842b3ebb9496235e35686a9b292699ae6"
+    },
+    {
+      "path": "results_smoke/preds/mobilenet_v2_qat_torch_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "60422ebd8f8fc21e2b97c104698cdae0a968f2f576031585218b82585fdc611b"
+    },
+    {
+      "path": "results_smoke/preds/mobilenet_v2_torch_fp32.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "91852af0f635b756c45ed1eda0250f0a91f50a4874effaa9b3e2339843b1d33a"
+    },
+    {
+      "path": "results_smoke/preds/mobilenet_v2_torch_ptq_paper.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "dc23812570854b892c4291dfa0d01a1946810fbaecdf9372683084442c3cb8b1"
+    },
+    {
+      "path": "results_smoke/preds/mobilenet_v2_torch_ptq_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "2697df09d1caf09602dcb5abf088cb73733087f616bd2ad0f1d867aff8811056"
+    },
+    {
+      "path": "results_smoke/preds/mobilenet_v2_torch_ptq_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "57d5e5037459d616a8033fb50b1ac3f35b7d7a7810318c1b2b42011f98edaa59"
+    },
+    {
+      "path": "results_smoke/preds/mobilenet_v2_torch_ptq_pertensor_hist.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "99dc55e525026a8b5dc89b9f3f296bde8bfb9521cca09c114ee171120347adab"
+    },
+    {
+      "path": "results_smoke/preds/mobilenet_v2_torch_qat_float_paper.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "22fb5f356f2271b22c89e3aa0141996058ac19cb05206a2be9ba40858625e0ca"
+    },
+    {
+      "path": "results_smoke/preds/mobilenet_v2_torch_qat_float_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "acd3ae26f56464664c6f7e777e1cfa3e169621befe5756fb385adc47d13c4bb6"
+    },
+    {
+      "path": "results_smoke/preds/mobilenet_v2_torch_qat_float_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "9236f82855ff1c55e3d4bc20c205025ddd4164cadbf82e378b812e4c66d1f3e0"
+    },
+    {
+      "path": "results_smoke/preds/mobilenet_v2_torch_qat_fq_paper.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "57926875c704cfeca1b800299731580346249277a964d93f9ebdda3605221142"
+    },
+    {
+      "path": "results_smoke/preds/mobilenet_v2_torch_qat_fq_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "11375d79a44b85a4a8623e5ad5402ee56997ddab37855ff0c94bfc9b279592e1"
+    },
+    {
+      "path": "results_smoke/preds/mobilenet_v2_torch_qat_fq_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "749ecd21636108db65b29a456cc698addb2a3ad53bbd16a967f9f86e614c7cc3"
+    },
+    {
+      "path": "results_smoke/preds/mobilenet_v2_torch_qat_paper.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "c445bd413fac634d7a688e7b655c3074bd44e4ed39f252f00190b62c9a4490fb"
+    },
+    {
+      "path": "results_smoke/preds/mobilenet_v2_torch_qat_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "caf8d339ff171b0895208098ca4b3222bc59b1f4f9aa518a8f3c919e657ec750"
+    },
+    {
+      "path": "results_smoke/preds/mobilenet_v2_torch_qat_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "f4c05192b545f5531d0e6c0d348b9532b120bfb746f53532f10bcf34d49abf60"
+    },
+    {
+      "path": "results_smoke/preds/resnet18_fp32.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "2a35db851b8c84b47e25405886c5f998f398425b8233c7dfea00273a147194e9"
+    },
+    {
+      "path": "results_smoke/preds/resnet18_labels.npy",
+      "kind": "array",
+      "size_bytes": 1128,
+      "sha256": "22a2e306b09b5d9c0f45852faf4305617ee1652be629c0ff3014c2fa4a93b06f"
+    },
+    {
+      "path": "results_smoke/preds/resnet18_ptq_ort_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "9af59d42e76501dbebda52c7308751af8f9207a147b78b65b79db39482ffa2ec"
+    },
+    {
+      "path": "results_smoke/preds/resnet18_ptq_ort_perchannel_rr.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "0ae21ae90c018194c16d8a8fbc2d3d838f1cd3b391b64273c4bf20cfe4ca6de9"
+    },
+    {
+      "path": "results_smoke/preds/resnet18_ptq_ort_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "34532f09f7ead82378abe1b04ee165e809d87b2343f7fd0b47510b48dee447d3"
+    },
+    {
+      "path": "results_smoke/preds/resnet18_ptq_torch_paper.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "5bc60d792b51ab77bffa075215553ec5fc3d2af8d9e4137c0c664f9d0727f72c"
+    },
+    {
+      "path": "results_smoke/preds/resnet18_ptq_torch_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "70772d4875dcd5aead407922a932c5c35ea76efdab5b0db1bd2ef498da15099f"
+    },
+    {
+      "path": "results_smoke/preds/resnet18_ptq_torch_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "1b66b4f97f27cfa997696856bfd00049a4ae9b30802050a60a4ed05dd8a482fb"
+    },
+    {
+      "path": "results_smoke/preds/resnet18_qat_fakequant_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "7bde16919f80df2d06fd46f8f20a96fe3051338eef0095d7ca2ab818cb1fe50d"
+    },
+    {
+      "path": "results_smoke/preds/resnet18_qat_fakequant_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "4f20547bb82a12c14733e82efafd392de8e29da0aca40c64423f3ecbcd81c649"
+    },
+    {
+      "path": "results_smoke/preds/resnet18_qat_ort_static_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "661c64f11d98190372112903db600a235c58f66b16a66698c80583499630368d"
+    },
+    {
+      "path": "results_smoke/preds/resnet18_qat_ort_static_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "1c44b4ffc41beec014079489da0442d2be01fb0e8134966ad5367c332c7bc17d"
+    },
+    {
+      "path": "results_smoke/preds/resnet18_qat_torch_paper.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "a7fed7d4e9f53e39abb20db34ef3ec4a7bd6aeb413c8ef6b45c4828a1ca54adb"
+    },
+    {
+      "path": "results_smoke/preds/resnet18_qat_torch_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "0fb99f4ead02c74bb031896351dc078d32f6497f9c8d1d5a656a43a0f9fcbb7c"
+    },
+    {
+      "path": "results_smoke/preds/resnet18_qat_torch_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "ec49975385f80ff8c302b8ebc091317ffd36ba5ca58ddf95c61e475a949be12e"
+    },
+    {
+      "path": "results_smoke/preds/resnet18_torch_fp32.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "2a35db851b8c84b47e25405886c5f998f398425b8233c7dfea00273a147194e9"
+    },
+    {
+      "path": "results_smoke/preds/resnet18_torch_ptq_paper.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "d459f5b76e787a0cae93eb50a30c504f84e53cc9ed903594fb31f8af76be14bf"
+    },
+    {
+      "path": "results_smoke/preds/resnet18_torch_ptq_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "3ebeff2001908a8e118deaf0abfa3a754ca8e1906c2b6c52d3ba7082badbb7d7"
+    },
+    {
+      "path": "results_smoke/preds/resnet18_torch_ptq_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "8ecf8c93a59bb465c2449637a24cef03e7021f4475fb77e6b7cde3fce7840766"
+    },
+    {
+      "path": "results_smoke/preds/resnet18_torch_ptq_pertensor_hist.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "f98ac431fbed8b956f07117921d8b888e4208f8e9059dc817c808d82b5d84d97"
+    },
+    {
+      "path": "results_smoke/preds/resnet18_torch_qat_float_paper.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "a0a54136156f70e5b4a9b964421213e11592b284d881ec25ef6d63297b8286be"
+    },
+    {
+      "path": "results_smoke/preds/resnet18_torch_qat_float_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "7b986aa007b61000c7b452dea23cd1f994e5a40a66548594ae042790a0abea07"
+    },
+    {
+      "path": "results_smoke/preds/resnet18_torch_qat_float_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "462441c27c1de8a3465d60d12281180a054d19b5faca74218f5927c23446eeee"
+    },
+    {
+      "path": "results_smoke/preds/resnet18_torch_qat_fq_paper.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "a75daec0a33e1e5c9c53eaadc82075d4e5f0789ad3bb8c0ca356dcabbfa9b3b2"
+    },
+    {
+      "path": "results_smoke/preds/resnet18_torch_qat_fq_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "13fa684a8252d9978ba490b5dfa5114d31d0b672074db9d94e07c7b43a173aea"
+    },
+    {
+      "path": "results_smoke/preds/resnet18_torch_qat_fq_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "42b5e8a9cb50eecc856d08b8af62234819ff5024d92a7a458542345b5029f7c7"
+    },
+    {
+      "path": "results_smoke/preds/resnet18_torch_qat_paper.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "2c69e3dd8c8372b3bf3ed69bb19b7526dcacd045a26da9fd39dfba9eee6e8fae"
+    },
+    {
+      "path": "results_smoke/preds/resnet18_torch_qat_perchannel.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "33d200c295bcb99ab842128588d256b4156220ea0275ca3900c31cdbfe95ed7d"
+    },
+    {
+      "path": "results_smoke/preds/resnet18_torch_qat_pertensor.npy",
+      "kind": "array",
+      "size_bytes": 2128,
+      "sha256": "782b9985c08b264abefbe92216b8dc21c0bfcf606ca9818cff4d6a2a8996715f"
+    },
+    {
+      "path": "results_smoke/ptq_mobilenet_v2.json",
+      "kind": "result",
+      "size_bytes": 3388,
+      "sha256": "4a32fc1132473217c50c41b7b1a9f2684757570f110d27d46c56a3ddd28ed931"
+    },
+    {
+      "path": "results_smoke/ptq_resnet18.json",
+      "kind": "result",
+      "size_bytes": 3385,
+      "sha256": "c36c58c9cb124f116875d7dd64d4823871972087c828c3f9b2cbfc8eacfab6dd"
+    },
+    {
+      "path": "results_smoke/qat_mobilenet_v2_paper.csv",
+      "kind": "result",
+      "size_bytes": 330,
+      "sha256": "9b93f16c5047a42614117467e1dd3b2f7d3c6e18802d81133389d18fbf3e619c"
+    },
+    {
+      "path": "results_smoke/qat_mobilenet_v2_paper.json",
+      "kind": "result",
+      "size_bytes": 4127,
+      "sha256": "62997d9b4682796eec0c386c4314780c7439352110888ba632c43fd875878caa"
+    },
+    {
+      "path": "results_smoke/qat_mobilenet_v2_perchannel.csv",
+      "kind": "result",
+      "size_bytes": 326,
+      "sha256": "c1f59fd91e27eaad35f869b46b1607a346856497b6f5980004126b5afa7f0861"
+    },
+    {
+      "path": "results_smoke/qat_mobilenet_v2_perchannel.json",
+      "kind": "result",
+      "size_bytes": 4156,
+      "sha256": "b27ff2194d3265915228da4bb984408e5157f03a73a0a09e24b35ad9c92c647f"
+    },
+    {
+      "path": "results_smoke/qat_mobilenet_v2_pertensor.csv",
+      "kind": "result",
+      "size_bytes": 335,
+      "sha256": "4739e7fe75f2e39fb7524e2d5ca3ba2bb49b77fb1cd8362fac58efc16b4003ab"
+    },
+    {
+      "path": "results_smoke/qat_mobilenet_v2_pertensor.json",
+      "kind": "result",
+      "size_bytes": 4165,
+      "sha256": "9cd2c886057e261efe2ae1e55994fcfccf5d217e1e5f77ae41ba4ee758dbdf58"
+    },
+    {
+      "path": "results_smoke/qat_resnet18_paper.csv",
+      "kind": "result",
+      "size_bytes": 335,
+      "sha256": "04ff9f1a2b783dd8ac18cee13652071a2a0feaa0c984b9ea6986a2c5a59067fd"
+    },
+    {
+      "path": "results_smoke/qat_resnet18_paper.json",
+      "kind": "result",
+      "size_bytes": 4138,
+      "sha256": "73d691e38c973e77bfd0630b3362d67bda9d9711b1eaca9d0977e5883444c44a"
+    },
+    {
+      "path": "results_smoke/qat_resnet18_perchannel.csv",
+      "kind": "result",
+      "size_bytes": 334,
+      "sha256": "821ef5b135be2c6651ae2c98d07b78e56aaa721bd778c74dab104546558fd2b9"
+    },
+    {
+      "path": "results_smoke/qat_resnet18_perchannel.json",
+      "kind": "result",
+      "size_bytes": 4163,
+      "sha256": "d923fb2b22e949b074c4ff3c3492aca8f91542e0694a21af0fb64511166871fb"
+    },
+    {
+      "path": "results_smoke/qat_resnet18_pertensor.csv",
+      "kind": "result",
+      "size_bytes": 334,
+      "sha256": "52945709a5fc216366988535aa184f3ea4a34b94432a8a18a2c80e7cacd27d2a"
+    },
+    {
+      "path": "results_smoke/qat_resnet18_pertensor.json",
+      "kind": "result",
+      "size_bytes": 4161,
+      "sha256": "3f91bd1cf4e4d8334fb839cdfe7021b5fb4d1da28ad7dd59ef93ac0a6c5dba33"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_ptq_ort_perchannel.json",
+      "kind": "result",
+      "size_bytes": 96959,
+      "sha256": "aeec0ada169f292c79ca6f0e1382b867e988dc4bbffca987a729fc31c8939536"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_ptq_ort_perchannel.npz",
+      "kind": "array",
+      "size_bytes": 181080,
+      "sha256": "c5e0dc85d76532e211fbd15b393c538c0a52a746ac98b0c456aae52289c0d6b8"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_ptq_ort_perchannel_rr.json",
+      "kind": "result",
+      "size_bytes": 96869,
+      "sha256": "29ab96b19684683e1ed9867a8310d0b23c39dd23d954ec3173f296e220ed25dc"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_ptq_ort_perchannel_rr.npz",
+      "kind": "array",
+      "size_bytes": 181141,
+      "sha256": "5f0b0d4e45b6d2d6f971eb1b3f5103afd673f706df2d0fb3bee854e590f0c20c"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_ptq_ort_pertensor.json",
+      "kind": "result",
+      "size_bytes": 71854,
+      "sha256": "e2b56d4719227f3216c5cb2207d2fcd7e943a2fca995e3c49d3aa7c8899d6398"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_ptq_ort_pertensor.npz",
+      "kind": "array",
+      "size_bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_ptq_torch_paper.json",
+      "kind": "result",
+      "size_bytes": 70881,
+      "sha256": "0b870aff4caae581b4ea79f32e59db372a4e79d8d2d50175c855199a466f9131"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_ptq_torch_paper.npz",
+      "kind": "array",
+      "size_bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_ptq_torch_perchannel.json",
+      "kind": "result",
+      "size_bytes": 95790,
+      "sha256": "38b9a998f9c2b86a2161b11af344ab463d293596b4b050f074e8fdded32e3fe8"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_ptq_torch_perchannel.npz",
+      "kind": "array",
+      "size_bytes": 187672,
+      "sha256": "f174a98003be3dbfb4c086ad03bc763a14a5eedaa0753d7bf8fda0aca47d6bdc"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_ptq_torch_pertensor.json",
+      "kind": "result",
+      "size_bytes": 70776,
+      "sha256": "28fb18cd08d53afa7d0e1aa279f83db82191c5be54a9c0b4df6aedece0ae893e"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_ptq_torch_pertensor.npz",
+      "kind": "array",
+      "size_bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_qat_fakequant_perchannel.json",
+      "kind": "result",
+      "size_bytes": 101923,
+      "sha256": "4c674d7528959b79ffeaca4f2a4877694d19905eb94ad89e3e0cb97f0f0f3252"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_qat_fakequant_perchannel.npz",
+      "kind": "array",
+      "size_bytes": 193984,
+      "sha256": "40aff55f2474633986a6240b7d925a1c905d93402c926ae5a9dc8a56ed351fa6"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_qat_fakequant_pertensor.json",
+      "kind": "result",
+      "size_bytes": 76693,
+      "sha256": "3b6d5fc426d91d773bf0797289cd4cd0ab6f57039dd1bff8dd3a1ab1b7b5f5c4"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_qat_fakequant_pertensor.npz",
+      "kind": "array",
+      "size_bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_qat_ort_static_perchannel.json",
+      "kind": "result",
+      "size_bytes": 101169,
+      "sha256": "3a22bfdd07f689692767c66afbca8e95988149392313455ab8d2490668ea74f3"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_qat_ort_static_perchannel.npz",
+      "kind": "array",
+      "size_bytes": 187050,
+      "sha256": "96bcec465a60392e57d8d77ba9215319aff0577873b5981aa21001fe1baea13d"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_qat_ort_static_pertensor.json",
+      "kind": "result",
+      "size_bytes": 76093,
+      "sha256": "a122d7dc2995c3818fa3152cb0824dd163ff63befbd4a31954e0d50ed23db85f"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_qat_ort_static_pertensor.npz",
+      "kind": "array",
+      "size_bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_qat_torch_paper.json",
+      "kind": "result",
+      "size_bytes": 71074,
+      "sha256": "c73c9c2e750ccc76e3e9fa320a01838ab90d81138cf47615fd0df8c82bf73564"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_qat_torch_paper.npz",
+      "kind": "array",
+      "size_bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_qat_torch_perchannel.json",
+      "kind": "result",
+      "size_bytes": 96083,
+      "sha256": "ccf32534fea2ee35925c899dd8ae6fa50e42868226644543be70a981a3839311"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_qat_torch_perchannel.npz",
+      "kind": "array",
+      "size_bytes": 187648,
+      "sha256": "cf099e507f2a23dd0769320a5659c7b71fa6f9bffaffd5a082f2ec88d13f7c5a"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_qat_torch_pertensor.json",
+      "kind": "result",
+      "size_bytes": 70937,
+      "sha256": "0ca640672970b27c0ccfac84ebbd968e0457843daf23fb7cd4543d5e65b416d1"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_qat_torch_pertensor.npz",
+      "kind": "array",
+      "size_bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_torch_ptq_paper.json",
+      "kind": "result",
+      "size_bytes": 57738,
+      "sha256": "d04b3f48f140dc568ec871faef90b66c9d5d839ce4a18f5d7c36b7aee5fde6f1"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_torch_ptq_paper.npz",
+      "kind": "array",
+      "size_bytes": 76991,
+      "sha256": "814ae7c2eab32a6d5b902b2f72f98eccd1a5bbc41628a7b46200c66fa388d79e"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_torch_ptq_perchannel.json",
+      "kind": "result",
+      "size_bytes": 69603,
+      "sha256": "9e16c6bec5f1127ade5213d34415b7f8fc654dcd8caee79663ca85eda8e5543b"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_torch_ptq_perchannel.npz",
+      "kind": "array",
+      "size_bytes": 175493,
+      "sha256": "45d47a6ac13ae17c71c5bf96800cc829ceadbea54f72c5e22ea4ad34cf13bc0f"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_torch_ptq_pertensor.json",
+      "kind": "result",
+      "size_bytes": 57586,
+      "sha256": "3fe8e2873484ff2e9c7109bfd760ade85111355107f715f128f25d4792f3fa68"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_torch_ptq_pertensor.npz",
+      "kind": "array",
+      "size_bytes": 76991,
+      "sha256": "814ae7c2eab32a6d5b902b2f72f98eccd1a5bbc41628a7b46200c66fa388d79e"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_torch_ptq_pertensor_hist.json",
+      "kind": "result",
+      "size_bytes": 58025,
+      "sha256": "d4ebca415e68774150aceb3e2c62c5a644a20a3b1dd8156691d12f4b09b57d94"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_torch_ptq_pertensor_hist.npz",
+      "kind": "array",
+      "size_bytes": 76991,
+      "sha256": "814ae7c2eab32a6d5b902b2f72f98eccd1a5bbc41628a7b46200c66fa388d79e"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_torch_qat_paper.json",
+      "kind": "result",
+      "size_bytes": 83719,
+      "sha256": "7f06d9c343d96770447c81697803a7f3bce99579cb426814bcd24dba69e81263"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_torch_qat_paper.npz",
+      "kind": "array",
+      "size_bytes": 76863,
+      "sha256": "aa6ebd644f235c5afcb2f7f95d2e04c78c9d6a40c6321e5f48cdfded6af81624"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_torch_qat_perchannel.json",
+      "kind": "result",
+      "size_bytes": 120582,
+      "sha256": "ad3690abb2bb7f9f7a4a6700cba8b48e5989cdb3d1150313eb1fb40775b2f66d"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_torch_qat_perchannel.npz",
+      "kind": "array",
+      "size_bytes": 327529,
+      "sha256": "4608a275d4eb4a3837538b4bcb1b7b5bef5ae1701c32c4bbd0dd6d256d3d8cbd"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_torch_qat_pertensor.json",
+      "kind": "result",
+      "size_bytes": 83567,
+      "sha256": "e3b09ee0466888436ffcc4f9d982052280bace1e9e01fbe11d34e44d8c58d6cf"
+    },
+    {
+      "path": "results_smoke/qparams/mobilenet_v2_torch_qat_pertensor.npz",
+      "kind": "array",
+      "size_bytes": 76884,
+      "sha256": "c4605c4a2ddd5607d56ad8568df4cd774ce32e8efbef4a24b2d8032854af5622"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_ptq_ort_perchannel.json",
+      "kind": "result",
+      "size_bytes": 40590,
+      "sha256": "c139c07a9385bd2e5673f5358c545cbd7006e3d2ca21686594b26c5eb9ce8107"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_ptq_ort_perchannel.npz",
+      "kind": "array",
+      "size_bytes": 58831,
+      "sha256": "656a4b2f03a943dff9d4fd8478ce43f1acf4d9939cc1891465e6917ba0e4539e"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_ptq_ort_perchannel_rr.json",
+      "kind": "result",
+      "size_bytes": 40570,
+      "sha256": "698e6d68df7250808ab7eca93fa1202278c944a1b288b47647e9273827a11356"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_ptq_ort_perchannel_rr.npz",
+      "kind": "array",
+      "size_bytes": 58620,
+      "sha256": "d1d8ed6fc201ea82aa682cd3da7c3b33d8c8a0c0efb341f968eac517c06b859b"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_ptq_ort_pertensor.json",
+      "kind": "result",
+      "size_bytes": 30622,
+      "sha256": "fec942a24455ff4813a9de1a44c4c606c1208ec917e0ae8c6b0a0485bc006ac9"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_ptq_ort_pertensor.npz",
+      "kind": "array",
+      "size_bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_ptq_torch_paper.json",
+      "kind": "result",
+      "size_bytes": 31506,
+      "sha256": "a40c4025189711546065d8b6b742c3b148938d380896a1cff311ea64a6db493a"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_ptq_torch_paper.npz",
+      "kind": "array",
+      "size_bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_ptq_torch_perchannel.json",
+      "kind": "result",
+      "size_bytes": 41425,
+      "sha256": "b903209006a295fca87181778ed7548fc8775102eb1f0c76a4bd6dc2b4f5b523"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_ptq_torch_perchannel.npz",
+      "kind": "array",
+      "size_bytes": 60468,
+      "sha256": "b1cc9f42000baf742c132eae5e6214d2ad4c9716848edbe3a1b2919274006c01"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_ptq_torch_pertensor.json",
+      "kind": "result",
+      "size_bytes": 31452,
+      "sha256": "f2d0f9cd89462a20345b8c9b9c59c969cffe11a5b10e99436b31092c744c4476"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_ptq_torch_pertensor.npz",
+      "kind": "array",
+      "size_bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_qat_fakequant_perchannel.json",
+      "kind": "result",
+      "size_bytes": 41513,
+      "sha256": "f6cf659fd28a66e33b3cdd3cda7125ed20f6269d205bdc69b5e30ef7bf905b8a"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_qat_fakequant_perchannel.npz",
+      "kind": "array",
+      "size_bytes": 61970,
+      "sha256": "5a9c11019911fd8a2ce08fcf5d07e0c623d51bac5421f383ecb6dacf353725ed"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_qat_fakequant_pertensor.json",
+      "kind": "result",
+      "size_bytes": 31559,
+      "sha256": "0c1f08d991991d253dee1c4d340293b985ccf0dbc7377761316757bb876916ab"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_qat_fakequant_pertensor.npz",
+      "kind": "array",
+      "size_bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_qat_ort_static_perchannel.json",
+      "kind": "result",
+      "size_bytes": 41674,
+      "sha256": "e4bab6898202d59951ec2b2dc51e0d75dfe2837879ef10c03ac6b5c40004115d"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_qat_ort_static_perchannel.npz",
+      "kind": "array",
+      "size_bytes": 60176,
+      "sha256": "dd4a6011db7f1029240e3972dbc33090b44908ec5105a227160cf18281d5e29b"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_qat_ort_static_pertensor.json",
+      "kind": "result",
+      "size_bytes": 31676,
+      "sha256": "b64f370b5021147592cefdfc5605d1acb9a58fa03a9991a7f830308c3147b28e"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_qat_ort_static_pertensor.npz",
+      "kind": "array",
+      "size_bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_qat_torch_paper.json",
+      "kind": "result",
+      "size_bytes": 31594,
+      "sha256": "d27a3e863eef579c343cc0b3d212a675fa0c7d716fed77c62bdd7f173138e883"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_qat_torch_paper.npz",
+      "kind": "array",
+      "size_bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_qat_torch_perchannel.json",
+      "kind": "result",
+      "size_bytes": 41543,
+      "sha256": "37f76b92793d2cca90ba06c816bc3603c9f41cb0a46224ee26d98f1f16802edb"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_qat_torch_perchannel.npz",
+      "kind": "array",
+      "size_bytes": 60576,
+      "sha256": "9bfcbe96be8cb75148d70763c2690c844f4f2aea134042d3dbbc28ecab316038"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_qat_torch_pertensor.json",
+      "kind": "result",
+      "size_bytes": 31583,
+      "sha256": "13a1d05b93a8347d14c329fe643162d8c618e20c46d54daf93a721b210f16978"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_qat_torch_pertensor.npz",
+      "kind": "array",
+      "size_bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_torch_ptq_paper.json",
+      "kind": "result",
+      "size_bytes": 23873,
+      "sha256": "13298db02c07b3bde15288ca875006b40fb0b5eb425eb019bc0dd5c45ead9f02"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_torch_ptq_paper.npz",
+      "kind": "array",
+      "size_bytes": 23149,
+      "sha256": "6ec7c06138db2f254752e584b182ad46b04a3ed061350b1aecd091533d213ed6"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_torch_ptq_perchannel.json",
+      "kind": "result",
+      "size_bytes": 28619,
+      "sha256": "775b61277e9b519595defb25cdd8b31b52246ebc20a4586fbbc0edcd8d7f3b4e"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_torch_ptq_perchannel.npz",
+      "kind": "array",
+      "size_bytes": 54870,
+      "sha256": "a5eee29fb77b5ab126d1e817f2a797feed5b3fcd1bd3260d642f27cc4db16c69"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_torch_ptq_pertensor.json",
+      "kind": "result",
+      "size_bytes": 23797,
+      "sha256": "d70bb0f9ad8ca58a7e6c6d9be12071381a6828de9e49b3e75e69bee07ed42487"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_torch_ptq_pertensor.npz",
+      "kind": "array",
+      "size_bytes": 23149,
+      "sha256": "6ec7c06138db2f254752e584b182ad46b04a3ed061350b1aecd091533d213ed6"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_torch_ptq_pertensor_hist.json",
+      "kind": "result",
+      "size_bytes": 24008,
+      "sha256": "a00bd0fbacb81562c024d3d085f7907e440f648c40bb611f14418455954692c9"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_torch_ptq_pertensor_hist.npz",
+      "kind": "array",
+      "size_bytes": 23149,
+      "sha256": "6ec7c06138db2f254752e584b182ad46b04a3ed061350b1aecd091533d213ed6"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_torch_qat_paper.json",
+      "kind": "result",
+      "size_bytes": 34207,
+      "sha256": "8b10b49be6a70074113fc7dadad0d2772fce39e4292c188ee1f2558ae94d5b1c"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_torch_qat_paper.npz",
+      "kind": "array",
+      "size_bytes": 23015,
+      "sha256": "f7403e445d3ec3a29c67212b1af31ced004782df67d748d7e1f7d52a3bec19b6"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_torch_qat_perchannel.json",
+      "kind": "result",
+      "size_bytes": 48866,
+      "sha256": "399975b8ba9bc0ae56b481ef9674280a111f29670c8e13eee478c0f8253b3a1f"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_torch_qat_perchannel.npz",
+      "kind": "array",
+      "size_bytes": 101104,
+      "sha256": "5c383001d5a5a32ffdab7cfd4f0e397b9a4b9149182dfc5acc63110ed429ac0f"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_torch_qat_pertensor.json",
+      "kind": "result",
+      "size_bytes": 34163,
+      "sha256": "101917520ecaef6c7d5b3e83fd737028d9586a6abdda73e54c384b53f7abafcf"
+    },
+    {
+      "path": "results_smoke/qparams/resnet18_torch_qat_pertensor.npz",
+      "kind": "array",
+      "size_bytes": 23019,
+      "sha256": "01dbbda58bbe0e4cdc52f4de019f12407829cbf4b696b8317d61da73a638a6e3"
+    },
+    {
+      "path": "results_smoke/run_all_timing.json",
+      "kind": "result",
+      "size_bytes": 4037,
+      "sha256": "1c028d2b7daf6fdc6f6eb56e5a3165822dd4642966fe9b82e3eed019a6ff17be"
+    },
+    {
+      "path": "results_smoke/sanity.json",
+      "kind": "result",
+      "size_bytes": 59403,
+      "sha256": "e32dddc421fe5cdc9a879af19321d37189d6142f15e9dac0bf1c209556eae239"
+    },
+    {
+      "path": "results_smoke/saturation_mobilenet_v2.csv",
+      "kind": "result",
+      "size_bytes": 15819,
+      "sha256": "991d388175f7e5c6a7449867f1a868ee0001c7032c8f3400a04a25855bcb9be7"
+    },
+    {
+      "path": "results_smoke/saturation_mobilenet_v2.json",
+      "kind": "result",
+      "size_bytes": 84471,
+      "sha256": "6a8b86c12329defe3715e882140b2d60a1dd3d6f97be6a10fae6f448b6711f6d"
+    },
+    {
+      "path": "results_smoke/saturation_resnet18.csv",
+      "kind": "result",
+      "size_bytes": 7002,
+      "sha256": "ffd513b9a8826efb64c3d58e33e0d8b24ebda886c9c7858bfaaca7cd9141035f"
+    },
+    {
+      "path": "results_smoke/saturation_resnet18.json",
+      "kind": "result",
+      "size_bytes": 36970,
+      "sha256": "9feb86ecc115417eb93b1893a1f30de53d536d5686ef4ace3edc13da34b0e850"
+    },
+    {
+      "path": "results_smoke/sensitivity_mobilenet_v2.json",
+      "kind": "result",
+      "size_bytes": 144653,
+      "sha256": "cebce36557596d4b8f5c787c1572de3ca48d437fb66482ec880215915c161314"
+    },
+    {
+      "path": "results_smoke/sensitivity_mobilenet_v2_paper.csv",
+      "kind": "result",
+      "size_bytes": 12204,
+      "sha256": "12ecfb5c53bcf12498ae4b77d807825205fefa333efc002875ee9633207c0ae0"
+    },
+    {
+      "path": "results_smoke/sensitivity_mobilenet_v2_perchannel.csv",
+      "kind": "result",
+      "size_bytes": 12201,
+      "sha256": "10f9bcbd6372f61a5f9f8a856af0cddce0f4bb99abab1b80396ced8eeaafc17a"
+    },
+    {
+      "path": "results_smoke/sensitivity_mobilenet_v2_pertensor.csv",
+      "kind": "result",
+      "size_bytes": 12206,
+      "sha256": "c05c570c6271a7449df1139f61fc37300f0d742fbb7f6339edebdd7191f8a886"
+    },
+    {
+      "path": "results_smoke/sensitivity_resnet18.json",
+      "kind": "result",
+      "size_bytes": 64429,
+      "sha256": "c528044bd51c93e2dad21d2f48ef85d5b5debd74784812ba48ea58515a4a0cb6"
+    },
+    {
+      "path": "results_smoke/sensitivity_resnet18_paper.csv",
+      "kind": "result",
+      "size_bytes": 4905,
+      "sha256": "d7ebc4a035b8d99fa48656d4a5d1b8681a8b3981471818bff198ec7d529c6bde"
+    },
+    {
+      "path": "results_smoke/sensitivity_resnet18_perchannel.csv",
+      "kind": "result",
+      "size_bytes": 4914,
+      "sha256": "49adecd0395510ca3fd8f8639a3857abe341be2850d34292096a5f145bcfe4ac"
+    },
+    {
+      "path": "results_smoke/sensitivity_resnet18_pertensor.csv",
+      "kind": "result",
+      "size_bytes": 4939,
+      "sha256": "1372023135304acd52b5c627ac304c8541fd7931d2b2fb1781ac18781d4c5812"
+    },
+    {
+      "path": "results_smoke/stats.json",
+      "kind": "result",
+      "size_bytes": 39938,
+      "sha256": "8be2eb7a6f7ec3193e9c0fa1243523d25cfa8f39ec6e13f394911f233b4bb5ec"
+    },
+    {
+      "path": "results_smoke/summary_table.csv",
+      "kind": "result",
+      "size_bytes": 6187,
+      "sha256": "ef37e97411025018755c3e8659d534dfd92f002110455932ec3cee88c6882572"
+    },
+    {
+      "path": "results_smoke/train_fp32_mobilenet_v2.csv",
+      "kind": "result",
+      "size_bytes": 154,
+      "sha256": "a5f3b96f3faf4f8cfadaf22cce18332336c9ff91e394d7d21d918ad778d79e95"
+    },
+    {
+      "path": "results_smoke/train_fp32_mobilenet_v2.json",
+      "kind": "result",
+      "size_bytes": 2796,
+      "sha256": "ec0c281e52af19de8f0177b9e6ee42e2d3442a73e749e72f200cf42b7e5ff67b"
+    },
+    {
+      "path": "results_smoke/train_fp32_resnet18.csv",
+      "kind": "result",
+      "size_bytes": 159,
+      "sha256": "de98a519485fd9d5b67a25999d9218f920c44c06bd7f85135d563151ea291c3e"
+    },
+    {
+      "path": "results_smoke/train_fp32_resnet18.json",
+      "kind": "result",
+      "size_bytes": 2642,
+      "sha256": "05c3ca213529236ee43263304cb1fe311f9f66c731ea79730c5e732c8f04cea8"
+    },
+    {
+      "path": "results_smoke/weight_stats_mobilenet_v2.csv",
+      "kind": "result",
+      "size_bytes": 10985,
+      "sha256": "f2cf4e3649f99ca32924eacccf86547b4fdeae606459f152db3d7bff166dfb01"
+    },
+    {
+      "path": "results_smoke/weight_stats_resnet18.csv",
+      "kind": "result",
+      "size_bytes": 4377,
+      "sha256": "a0d69d43ab9dc0a71f94ed27e4e8cd11c5937772db8a054fff16099ee0efec76"
+    }
+  ]
+}

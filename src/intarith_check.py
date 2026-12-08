@@ -16,7 +16,12 @@ gemmlowp fixed-point multiplier, so occasional 1-LSB differences are expected; w
 float-requantization reference to show where the residual differences come from.
 Padding is done with Z1 (the quantized representation of real 0, paper Sec. 2.1 requirement).
 
-Output: results/intarith_check.json (keyed by arch).
+Residual additions (ResNet-18 add_relu, MobileNetV2 add) are re-computed with the gemmlowp/TFLite integer-only
+ADD (common-scale rescaling with fixed-point multipliers, int32 sum, requantization, clamp) on the real inputs
+captured from the INT8 model and compared bit-for-bit with PyTorch's quantized add (see check_add).
+
+Output: results/intarith_check.json (keyed by arch; flat "headline" for the conv check and "headline_add" for the
+residual add, ResNet-18 preferred).
 
 Example:
     python src/intarith_check.py --arch resnet18 --schemes pertensor perchannel
@@ -182,6 +187,112 @@ def check_layer(mod, q_in: torch.Tensor) -> dict:
     }
 
 
+# ---------------------------------------------------------------- integer-only residual addition
+ADD_LEFT_SHIFT = 20  # TFLite/gemmlowp uint8 ADD: inputs are left-shifted by 20 bits before rescaling
+
+
+def check_add(q_a: torch.Tensor, q_b: torch.Tensor, s_out: float, z_out: int, relu: bool,
+              y_pt: torch.Tensor) -> dict:
+    """Integer-only quantized addition (gemmlowp / TFLite reference ``Add`` for uint8) vs PyTorch.
+
+    Both inputs are brought to a common scale 2*max(S_a, S_b) with fixed-point multipliers:
+        a' = RDivPOT(SRDHM((q_a - Z_a) << 20, M0_a), n_a)          M_a = S_a / (2 max(S_a, S_b)) <= 0.5
+        b' = RDivPOT(SRDHM((q_b - Z_b) << 20, M0_b), n_b)          M_b = S_b / (2 max(S_a, S_b)) <= 0.5
+        q_out = Z_out + RDivPOT(SRDHM(a' + b', M0_o), n_o)          M_o = 2 max(S_a, S_b) / (2^20 S_out)
+    then clamp to [Z_out (fused add+ReLU) or 0, 255]. All intermediate values are int32.
+    PyTorch's x86 quantized add instead dequantizes to float32, adds and requantizes with round-to-nearest
+    (QuantizedOpKernels.cpp qadd_kernel); that float reference is computed too.
+    """
+    qa = q_a.int_repr().numpy().astype(np.int64)
+    qb = q_b.int_repr().numpy().astype(np.int64)
+    sa, za = float(q_a.q_scale()), int(q_a.q_zero_point())
+    sb, zb = float(q_b.q_scale()), int(q_b.q_zero_point())
+    twice_max = 2.0 * max(sa, sb)
+    m_a, m_b = sa / twice_max, sb / twice_max
+    m_o = twice_max / ((1 << ADD_LEFT_SHIFT) * s_out)
+    (m0_a, n_a), (m0_b, n_b), (m0_o, n_o) = (quantize_multiplier(np.array([m])) for m in (m_a, m_b, m_o))
+    sh_a = (qa - za) * (1 << ADD_LEFT_SHIFT)
+    sh_b = (qb - zb) * (1 << ADD_LEFT_SHIFT)
+    sc_a = requantize_fixed_point(sh_a, m0_a[0], n_a[0])
+    sc_b = requantize_fixed_point(sh_b, m0_b[0], n_b[0])
+    raw = sc_a + sc_b
+    fits = all(int(np.abs(v).max()) <= INT32_MAX for v in (sh_a, sh_b, raw))
+    lo = z_out if relu else 0
+    y_int = np.clip(requantize_fixed_point(raw, m0_o[0], n_o[0]) + z_out, lo, 255)
+    # float32 reference, same operation order as PyTorch's vectorised qadd kernel
+    f32 = np.float32
+    da = qa.astype(f32) * f32(sa) + f32(-za * sa)
+    db = qb.astype(f32) * f32(sb) + f32(-zb * sb)
+    c = da + db
+    if relu:
+        c = np.maximum(c, f32(0))
+    y_flt = np.clip(np.rint(c * f32(1.0 / s_out)).astype(np.int64) + z_out, lo, 255)
+    # exact real-valued reference (float64, round-half-even)
+    y_ex = np.rint((sa * (qa - za) + sb * (qb - zb)) / s_out) + z_out
+    if relu:
+        y_ex = np.maximum(y_ex, z_out)
+    y_ex = np.clip(y_ex, lo, 255).astype(np.int64)
+    ypt = y_pt.int_repr().numpy().astype(np.int64)
+    d_int, d_flt = np.abs(y_int - ypt), np.abs(y_flt - ypt)
+    return {
+        "fused_relu": relu, "n_outputs": int(ypt.size), "S_a": sa, "Z_a": za, "S_b": sb, "Z_b": zb,
+        "S_out": float(s_out), "Z_out": int(z_out), "left_shift": ADD_LEFT_SHIFT,
+        "M_a": m_a, "M_b": m_b, "M_out": m_o, "M0_a": int(m0_a[0]), "n_a": int(n_a[0]), "M0_b": int(m0_b[0]),
+        "n_b": int(n_b[0]), "M0_out": int(m0_o[0]), "n_out": int(n_o[0]), "intermediates_fit_int32": bool(fits),
+        "intonly_vs_pytorch_exact_frac": float((d_int == 0).mean()), "intonly_vs_pytorch_max_lsb": int(d_int.max()),
+        "intonly_vs_pytorch_hist_lsb": {str(k): int((d_int == k).sum()) for k in range(int(d_int.max()) + 1)},
+        "floatref_vs_pytorch_exact_frac": float((d_flt == 0).mean()), "floatref_vs_pytorch_max_lsb": int(d_flt.max()),
+        "intonly_vs_exactreal_exact_frac": float((y_int == y_ex).mean()),
+        "pytorch_vs_exactreal_exact_frac": float((ypt == y_ex).mean()),
+    }
+
+
+def capture_adds(q: torch.nn.Module, x: torch.Tensor) -> dict:
+    """Run the INT8 model once and capture (a, b, relu, output) of every QFunctional add / add_relu call.
+
+    QFunctional.add/add_relu are plain methods (no forward hooks), so they are wrapped per instance."""
+    captured, patched = {}, []
+    for name, m in q.named_modules():
+        if isinstance(m, nnq.QFunctional):
+            for meth, relu in (("add", False), ("add_relu", True)):
+                orig = getattr(m, meth)
+
+                def wrapper(a, b, orig=orig, name=name, relu=relu):
+                    y = orig(a, b)
+                    captured.setdefault(name, (a, b, relu, y))
+                    return y
+                setattr(m, meth, wrapper)
+            patched.append(m)
+    try:
+        with torch.no_grad():
+            q(x)
+    finally:
+        for m in patched:
+            for meth in ("add", "add_relu"):
+                m.__dict__.pop(meth, None)
+    return captured
+
+
+def residual_add_report(q: torch.nn.Module, x: torch.Tensor) -> dict:
+    caps = capture_adds(q, x)
+    adds = {}
+    for name, (a, b, relu, y) in caps.items():
+        m = q.get_submodule(name)
+        adds[name] = check_add(a, b, float(m.scale), int(m.zero_point), relu, y)
+    if not adds:
+        return {"adds": {}, "summary": None}
+    n = sum(r["n_outputs"] for r in adds.values())
+    summ = {"n_adds": len(adds), "n_outputs": n, "fused_relu_any": any(r["fused_relu"] for r in adds.values()),
+            "intonly_vs_pytorch_exact_frac": sum(r["intonly_vs_pytorch_exact_frac"] * r["n_outputs"]
+                                                 for r in adds.values()) / n,
+            "intonly_vs_pytorch_max_lsb": max(r["intonly_vs_pytorch_max_lsb"] for r in adds.values()),
+            "floatref_vs_pytorch_exact_frac": sum(r["floatref_vs_pytorch_exact_frac"] * r["n_outputs"]
+                                                  for r in adds.values()) / n,
+            "floatref_vs_pytorch_max_lsb": max(r["floatref_vs_pytorch_max_lsb"] for r in adds.values()),
+            "all_intermediates_fit_int32": all(r["intermediates_fit_int32"] for r in adds.values())}
+    return {"adds": adds, "summary": summ}
+
+
 def pick_layers(q, conv_name: str | None, linear_name: str | None):
     convs = [n for n, m in q.named_modules() if isinstance(m, (nniq.ConvReLU2d, nnq.Conv2d))]
     lins = [n for n, m in q.named_modules() if isinstance(m, nnq.Linear)]
@@ -194,7 +305,7 @@ def pick_layers(q, conv_name: str | None, linear_name: str | None):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     common.add_common_args(p)
-    p.add_argument("--schemes", nargs="+", default=["pertensor", "perchannel"])
+    p.add_argument("--schemes", nargs="+", default=["pertensor", "perchannel", "paper"])
     p.add_argument("--conv-layer", default=None, help="module name (default: first ConvReLU2d after the stem)")
     p.add_argument("--extra-conv-layers", nargs="*", default=None,
                    help="additional conv layers to check (default: a depthwise conv for mobilenet_v2)")
@@ -209,7 +320,8 @@ def main():
     engine = common.set_quant_engine(args.engine)
     val, _ = get_eval_splits(args.data_dir, args.val_subset, test_subset=1)
     x = val.x[:args.n_images]
-    out = {"arch": tag, "engine": engine, "n_images": int(len(x)), "schemes": {}, "smoke": args.smoke}
+    out = {"arch": tag, "engine": engine, "n_images": int(len(x)), "schemes": {}, "residual_add": {},
+           "smoke": args.smoke, "provenance": common.provenance(args)}
     for scheme in args.schemes:
         path = Path(args.ckpt_dir) / f"{tag}_ptq_{scheme}_int8.pth"
         if not path.exists():
@@ -238,6 +350,13 @@ def main():
                   f"float-requant exact {100 * r['floatreq_vs_pytorch_exact_frac']:.2f}% | M={r['M_example']:.3e} "
                   f"-> M0={r['M0_example']}, n={r['n_shift_example']}")
         out["schemes"][scheme] = res
+        ra = residual_add_report(q, x)
+        out["residual_add"][scheme] = ra
+        if ra["summary"]:
+            sm = ra["summary"]
+            print(f"  [{scheme}] residual adds: {sm['n_adds']} ({'add_relu' if sm['fused_relu_any'] else 'add'}), "
+                  f"int-only exact {100 * sm['intonly_vs_pytorch_exact_frac']:.2f}% (max {sm['intonly_vs_pytorch_max_lsb']} "
+                  f"LSB) | float32 ref exact {100 * sm['floatref_vs_pytorch_exact_frac']:.2f}%")
     data = common.update_json(Path(args.results_dir) / "intarith_check.json", tag, out)
     # flat "headline" entry for the report: first conv layer, paper-style per-tensor scheme, ResNet-18 preferred
     if out["schemes"] and (tag == "resnet18" or "headline" not in data):
@@ -249,6 +368,16 @@ def main():
                             "float_requant_exact_frac": r["floatreq_vs_pytorch_exact_frac"],
                             "max_lsb_diff": r["intonly_vs_pytorch_max_lsb"], "num_outputs": r["n_outputs"],
                             "eq7_expanded_equals_direct": r["eq7_expanded_equals_direct"]}
+        common.save_json(data, Path(args.results_dir) / "intarith_check.json")
+    ras = {s: r for s, r in out["residual_add"].items() if r.get("summary")}
+    if ras and (tag == "resnet18" or "headline_add" not in data):
+        hs = "pertensor" if "pertensor" in ras else next(iter(ras))
+        sm = ras[hs]["summary"]
+        first_name, first = next(iter(ras[hs]["adds"].items()))
+        data["headline_add"] = {"arch": tag, "scheme": hs, **sm, "example_add": first_name,
+                                "example_M_a": first["M_a"], "example_M_b": first["M_b"], "example_M_out": first["M_out"],
+                                "example_M0_out": first["M0_out"], "example_n_out": first["n_out"],
+                                "per_scheme": {s: r["summary"] for s, r in ras.items()}}
         common.save_json(data, Path(args.results_dir) / "intarith_check.json")
     print(f"[intarith_check] wrote {Path(args.results_dir) / 'intarith_check.json'}")
 

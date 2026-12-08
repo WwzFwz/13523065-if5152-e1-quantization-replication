@@ -1,5 +1,5 @@
 # mobilenet_v2_qat_fq_raw_perchannel_export
-# time: 2026-12-08T06:13:45
+# time: 2026-12-08T07:51:56
 # python: 3.12.4  torch: 2.6.0+cu124
 
 Naive torch.onnx.export(dynamo=False) of the prepared QAT model (eval mode, CPU, observers disabled, opset 17).
@@ -7,7 +7,7 @@ Naive torch.onnx.export(dynamo=False) of the prepared QAT model (eval mode, CPU,
 UnsupportedOperatorError: Exporting the operator 'aten::fused_moving_avg_obs_fake_quant' to ONNX opset version 17 is not supported. Please feel free to request support or submit a pull request on PyTorch GitHub: https://github.com/pytorch/pytorch/issues.
 
 Traceback (most recent call last):
-  File "C:\Users\ASUS\comvis\final-project-2\src\export_onnx.py", line 183, in main
+  File "C:\Users\ASUS\comvis\final-project-2\src\export_onnx.py", line 204, in main
     ou.export_torch(fq_fn(), raw, args.opset)
   File "C:\Users\ASUS\comvis\final-project-2\src\onnx_utils.py", line 24, in export_torch
     torch.onnx.export(model, dummy, str(path), export_params=True, opset_version=opset, do_constant_folding=True,

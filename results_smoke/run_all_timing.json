@@ -1,102 +1,160 @@
 {
   "resnet18": {
     "train": {
-      "seconds": 35.1,
+      "seconds": 43.8,
       "returncode": 0,
       "smoke": true,
-      "finished": "2026-12-07T20:07:21"
+      "finished": "2026-12-08T07:32:29",
+      "skipped_at": "2026-12-08T07:58:12"
     },
     "ptq": {
-      "seconds": 52.2,
+      "seconds": 72.2,
       "returncode": 0,
       "smoke": true,
-      "finished": "2026-12-08T05:22:09"
+      "finished": "2026-12-08T07:34:29",
+      "skipped_at": "2026-12-08T07:58:12"
     },
     "qat_perchannel": {
-      "seconds": 74.7,
+      "seconds": 86.0,
       "returncode": 0,
       "smoke": true,
-      "finished": "2026-12-08T05:23:24"
+      "finished": "2026-12-08T07:36:00",
+      "skipped_at": "2026-12-08T07:58:12"
     },
     "qat_pertensor": {
-      "seconds": 66.6,
+      "seconds": 73.0,
       "returncode": 0,
       "smoke": true,
-      "finished": "2026-12-08T05:24:31"
+      "finished": "2026-12-08T07:37:17",
+      "skipped_at": "2026-12-08T07:58:12"
     },
     "export": {
-      "seconds": 2598.6,
+      "seconds": 166.1,
       "returncode": 0,
       "smoke": true,
-      "finished": "2026-12-08T06:07:41"
+      "finished": "2026-12-08T07:41:25",
+      "skipped_at": "2026-12-08T07:58:12"
     },
     "bench": {
-      "seconds": 69.1,
+      "seconds": 83.7,
       "returncode": 0,
       "smoke": true,
-      "finished": "2026-12-08T06:08:50"
+      "finished": "2026-12-08T07:42:54",
+      "skipped_at": "2026-12-08T07:58:12"
     },
     "sens": {
-      "seconds": 24.0,
+      "seconds": 62.0,
       "returncode": 0,
       "smoke": true,
-      "finished": "2026-12-07T20:12:54"
+      "finished": "2026-12-08T07:44:01",
+      "skipped_at": "2026-12-08T07:58:12"
     },
     "intarith": {
-      "seconds": 15.9,
+      "seconds": 20.3,
       "returncode": 0,
       "smoke": true,
-      "finished": "2026-12-08T06:09:06"
+      "finished": "2026-12-08T07:44:26",
+      "skipped_at": "2026-12-08T07:58:12"
+    },
+    "qat_paper": {
+      "seconds": 73.2,
+      "returncode": 0,
+      "smoke": true,
+      "finished": "2026-12-08T07:38:35",
+      "skipped_at": "2026-12-08T07:58:12"
+    },
+    "sat": {
+      "seconds": 38.4,
+      "returncode": 0,
+      "smoke": true,
+      "finished": "2026-12-08T07:45:09",
+      "skipped_at": "2026-12-08T07:58:12"
+    },
+    "bitwidth": {
+      "seconds": 40.7,
+      "returncode": 0,
+      "smoke": true,
+      "finished": "2026-12-08T07:45:54",
+      "skipped_at": "2026-12-08T07:58:12"
     }
   },
   "mobilenet_v2": {
     "train": {
-      "seconds": 30.8,
+      "seconds": 16.6,
       "returncode": 0,
       "smoke": true,
-      "finished": "2026-12-07T20:13:37"
+      "finished": "2026-12-08T07:46:15",
+      "skipped_at": "2026-12-08T07:58:12"
     },
     "ptq": {
-      "seconds": 44.1,
+      "seconds": 51.0,
       "returncode": 0,
       "smoke": true,
-      "finished": "2026-12-08T06:10:27"
+      "finished": "2026-12-08T07:47:11",
+      "skipped_at": "2026-12-08T07:58:12"
     },
     "qat_perchannel": {
-      "seconds": 75.5,
+      "seconds": 72.2,
       "returncode": 0,
       "smoke": true,
-      "finished": "2026-12-08T06:11:43"
+      "finished": "2026-12-08T07:48:28",
+      "skipped_at": "2026-12-08T07:58:12"
     },
     "qat_pertensor": {
-      "seconds": 68.3,
+      "seconds": 66.2,
       "returncode": 0,
       "smoke": true,
-      "finished": "2026-12-08T06:12:51"
+      "finished": "2026-12-08T07:49:38",
+      "skipped_at": "2026-12-08T07:58:12"
     },
     "export": {
-      "seconds": 128.6,
+      "seconds": 128.0,
       "returncode": 0,
       "smoke": true,
-      "finished": "2026-12-08T06:15:00"
+      "finished": "2026-12-08T07:53:01",
+      "skipped_at": "2026-12-08T07:58:12"
     },
     "bench": {
-      "seconds": 58.0,
+      "seconds": 61.3,
       "returncode": 0,
       "smoke": true,
-      "finished": "2026-12-08T06:15:58"
+      "finished": "2026-12-08T07:54:07",
+      "skipped_at": "2026-12-08T07:58:12"
     },
     "sens": {
-      "seconds": 20.0,
+      "seconds": 50.9,
       "returncode": 0,
       "smoke": true,
-      "finished": "2026-12-07T20:18:25"
+      "finished": "2026-12-08T07:55:02",
+      "skipped_at": "2026-12-08T07:58:12"
     },
     "intarith": {
-      "seconds": 18.5,
+      "seconds": 18.9,
       "returncode": 0,
       "smoke": true,
-      "finished": "2026-12-08T06:16:16"
+      "finished": "2026-12-08T07:55:26",
+      "skipped_at": "2026-12-08T07:58:12"
+    },
+    "qat_paper": {
+      "seconds": 65.5,
+      "returncode": 0,
+      "smoke": true,
+      "finished": "2026-12-08T07:50:48",
+      "skipped_at": "2026-12-08T07:58:12"
+    },
+    "sat": {
+      "seconds": 45.1,
+      "returncode": 0,
+      "smoke": true,
+      "finished": "2026-12-08T07:56:15",
+      "skipped_at": "2026-12-08T07:58:12"
+    },
+    "bitwidth": {
+      "seconds": 61.8,
+      "returncode": 0,
+      "smoke": true,
+      "finished": "2026-12-08T07:57:22",
+      "skipped_at": "2026-12-08T07:58:12"
     }
   }
 }

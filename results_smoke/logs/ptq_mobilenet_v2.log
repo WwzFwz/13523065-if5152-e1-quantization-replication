@@ -10,12 +10,15 @@ C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantizati
   warnings.warn(
 C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\observer.py:1318: UserWarning: must run observer before calling calculate_qparams.                                    Returning default scale and zero point 
   warnings.warn(
-PTQ perchannel      test 10.80% (drop +0.60)  val 12.11%  calib 1.2s
+PTQ perchannel      test 10.80% (drop +0.60)  val 12.11%  calib 1.1s
 C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\utils.py:408: UserWarning: must run observer before calling calculate_qparams. Returning default values.
   warnings.warn(
-PTQ pertensor       test 11.30% (drop +0.10)  val 12.40%  calib 0.4s
+PTQ pertensor       test 11.30% (drop +0.10)  val 12.40%  calib 0.3s
 PTQ pertensor_hist  test 10.90% (drop +0.50)  val 12.01%  calib 1.1s
+PTQ paper           test 11.40% (drop +0.00)  val 12.40%  calib 0.4s
   ablation perchannel   batches=  1 (32 img) -> 11.87%
   ablation perchannel   batches=  2 (64 img) -> 11.98%
   ablation pertensor    batches=  1 (32 img) -> 11.77%
   ablation pertensor    batches=  2 (64 img) -> 12.08%
+  ablation paper        batches=  1 (32 img) -> 12.71%
+  ablation paper        batches=  2 (64 img) -> 12.19%

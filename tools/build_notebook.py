@@ -38,17 +38,23 @@ Pertanyaan yang dijawab:
    (quantization-aware training) pada ResNet-18 dan MobileNetV2 (CIFAR-10)?
 2. Apakah INT8 benar-benar lebih cepat dan lebih kecil di **CPU ONNX Runtime**? Mengapa tidak di GPU tanpa TensorRT?
 3. Layer mana yang paling sensitif terhadap kuantisasi, dan mengapa (per-tensor vs per-channel, depthwise conv)?
-4. Apakah aritmetika integer murni pada paper (Sec. 2) mereproduksi output kernel INT8 PyTorch?
+4. Apakah aritmetika integer murni pada paper (Sec. 2) mereproduksi output kernel INT8 PyTorch, termasuk
+   penjumlahan residual?
+5. Apakah rentang persis paper (aktivasi 8-bit penuh, bobot [-127, 127]) memicu saturasi pada kernel CPU AVX2?
+6. Apakah bobot lebih sensitif terhadap pengurangan bit depth daripada aktivasi (Table 4.7/4.8)?
 """)
 
 md(r"""
 ## 0. Pengaturan
 
-* `RUN_PIPELINE = False`: notebook hanya membaca hasil yang sudah ada di `results/` (cepat).
-* `RUN_PIPELINE = True`: notebook menjalankan ulang setiap tahap (full run sekitar 3-3,5 jam di RTX 3060 Laptop +
-  Ryzen 9 6900HS; lihat README).
-* `SMOKE = True`: versi sangat kecil untuk cek bahwa kode berjalan (hasil ditulis ke `results_smoke/`,
-  angkanya tidak bermakna).
+* `RUN_PIPELINE = False`: notebook hanya membaca hasil yang sudah ada di `results/` (cepat, tidak butuh
+  checkpoint maupun GPU; semua tabel dan gambar dibangun dari file JSON/CSV/NPY yang tersimpan).
+* `RUN_PIPELINE = True`: notebook menjalankan ulang setiap tahap (full run sekitar 5-6 jam di RTX 3060 Laptop +
+  Ryzen 9 6900HS; lihat README). Untuk full run, `python src/run_all.py` di terminal lebih disarankan
+  (ada `--resume`, sanity check, dan log per tahap).
+* `SMOKE = True` (atau variabel lingkungan `E1_SMOKE=1`): versi sangat kecil untuk cek bahwa kode berjalan
+  (hasil ditulis ke `results_smoke/`, angkanya tidak bermakna). `E1_RESULTS_DIR` dapat menunjuk folder hasil lain,
+  misalnya hasil yang diunduh dari arsip artefak.
 """)
 
 code(r"""
@@ -60,11 +66,14 @@ from IPython.display import Image, Markdown, display
 ROOT = Path.cwd().resolve()
 if not (ROOT / "src").exists():          # notebook dijalankan dari folder notebooks/
     ROOT = ROOT.parent
+import os
 RUN_PIPELINE = False
 SMOKE = False
+SMOKE = SMOKE or os.environ.get("E1_SMOKE", "0") == "1"   # override tanpa mengedit notebook
 ARCHS = ["resnet18", "mobilenet_v2"]
+QAT_SCHEMES = ["perchannel", "pertensor", "paper"]
 SEED = 42
-RES = ROOT / ("results_smoke" if SMOKE else "results")
+RES = Path(os.environ.get("E1_RESULTS_DIR", ROOT / ("results_smoke" if SMOKE else "results")))
 pd.set_option("display.max_columns", 40)
 pd.set_option("display.width", 200)
 
@@ -124,10 +133,14 @@ code('show_fig("training_curves.png")')
 md(r"""
 ## 3. PTQ eager-mode PyTorch (CPU, engine x86)
 
-Fuse Conv+BN(+ReLU) -> observer -> kalibrasi pada batch validasi -> `convert` ke INT8. Tiga skema:
+Fuse Conv+BN(+ReLU) -> observer -> kalibrasi pada batch validasi -> `convert` ke INT8. Empat skema:
 * `perchannel`: default x86 PyTorch (HistogramObserver aktivasi, bobot per-channel simetris);
-* `pertensor`: paling dekat dengan paper (satu scale/zero-point per tensor, rentang dari min/max, bobot affine);
-* `pertensor_hist`: HistogramObserver + bobot per-tensor (hanya granularitas bobot yang berbeda dari `perchannel`).
+* `pertensor`: satu scale/zero-point per tensor, rentang dari min/max, bobot affine, aktivasi 7-bit
+  (`reduce_range=True`, default PyTorch di x86);
+* `pertensor_hist`: HistogramObserver + bobot per-tensor (hanya granularitas bobot yang berbeda dari `perchannel`);
+* `paper`: persis rentang paper: per-tensor affine, aktivasi uint8 penuh [0, 255] (tanpa `reduce_range`) dan bobot
+  dibatasi ke [-127, 127] (Sec. 3.1 / Appendix B). Di CPU AVX2 tanpa VNNI, kernel fbgemm u8 x s8 dapat mengalami
+  saturasi int16 (255 x 127 x 2 = 64770 > 32767); bagian 9 mengukur dampaknya.
 
 Catatan: paper tidak memiliki eksperimen PTQ; PTQ di sini adalah baseline pembanding untuk QAT.
 """)
@@ -159,11 +172,11 @@ mengikuti praktik paper (Sec. 3.2) dan tutorial PyTorch. Model dipilih dari akur
 code(r"""
 if RUN_PIPELINE:
     for a in ARCHS:
-        for s in ("perchannel", "pertensor"):
+        for s in QAT_SCHEMES:
             run("qat.py", "--arch", a, "--scheme", s)
 rows = []
 for a in ARCHS:
-    for s in ("perchannel", "pertensor"):
+    for s in QAT_SCHEMES:
         d = load(f"qat_{a}_{s}.json")
         if d:
             rows.append({k: d[k] for k in ("arch", "scheme", "fp32_test_top1", "test_top1_int8", "drop_vs_fp32",
@@ -266,7 +279,7 @@ if RUN_PIPELINE:
 ia = load("intarith_check.json", {})
 rows = []
 for a, d in ia.items():
-    if a == "headline":
+    if a.startswith("headline"):
         continue
     for s, layers in d["schemes"].items():
         for n, r in layers.items():
@@ -277,7 +290,115 @@ for a, d in ia.items():
 pd.DataFrame(rows)
 """)
 
-md("## 9. Log error (bukti friction point)")
+md(r"""
+### 8b. Penjumlahan residual integer murni (ResNet-18 `add_relu`, MobileNetV2 `add`)
+
+Kedua input dibawa ke skala bersama 2 max(S_a, S_b) dengan pengali fixed-point (input digeser kiri 20 bit seperti
+referensi gemmlowp/TFLite), dijumlahkan dalam int32, lalu di-requantize ke skala/zero-point output dan di-clamp
+(batas bawah Z_out bila ada ReLU yang difusikan). Input diambil dari model INT8 sungguhan. Kernel PyTorch sendiri
+melakukan penjumlahan dalam float32, jadi referensi float32 juga ditampilkan.
+""")
+code(r"""
+rows = []
+for a, d in ia.items():
+    if a.startswith("headline"):
+        continue
+    for s, ra in (d.get("residual_add") or {}).items():
+        for n, r in ra.get("adds", {}).items():
+            rows.append({"arch": a, "scheme": s, "add": n, "relu": r["fused_relu"], "M_a": r["M_a"], "M_b": r["M_b"],
+                         "M_out": r["M_out"], "int_only_exact_%": 100 * r["intonly_vs_pytorch_exact_frac"],
+                         "max_lsb": r["intonly_vs_pytorch_max_lsb"],
+                         "float32_ref_exact_%": 100 * r["floatref_vs_pytorch_exact_frac"]})
+display(pd.DataFrame(rows))
+print("headline_add:", ia.get("headline_add"))
+""")
+
+md(r"""
+## 9. Saturasi kernel INT8 (skema `paper` vs `pertensor`)
+
+Untuk setiap Conv/Linear, output kernel PyTorch dibandingkan dengan referensi eksak (akumulasi tanpa saturasi,
+requantization float yang sama dengan fbgemm) pada input yang identik. Selisih lebih dari 1 LSB tidak bisa berasal
+dari pembulatan, jadi menjadi bukti kesalahan aritmetika di dalam kernel (saturasi int16 pada `vpmaddubsw`).
+Akurasi end-to-end juga dihitung ulang dengan semua Conv/Linear diganti referensi eksak.
+""")
+code(r"""
+if RUN_PIPELINE:
+    for a in ARCHS:
+        run("saturation_check.py", "--arch", a)
+rows = []
+for a in ARCHS:
+    d = load(f"saturation_{a}.json")
+    if not d: continue
+    for s, r in d["schemes"].items():
+        sm = r["summary"]
+        rows.append({"arch": a, "scheme": s, "n_eval": d["n_eval"], "fp32": d["fp32_top1"],
+                     "int8_pytorch": r["acc_int8_pytorch"], "int8_exact": r["acc_int8_exact_kernels"],
+                     "gap_pp": r["acc_gap_pp"], "outputs_gt1lsb_%": 100 * sm["frac_outputs_gt1lsb"],
+                     "layers_gt1lsb": f"{sm['n_layers_with_gt1lsb']}/{sm['n_layers']}", "max_lsb": sm["max_lsb"],
+                     "worst_layer": sm["worst_layer"], "pair_overflow_est_%": 100 * (sm["pair_overflow_frac"] or 0)})
+display(pd.DataFrame(rows))
+show_fig("saturation.png", 1000)
+""")
+
+md(r"""
+## 10. Sweep bit depth bobot x aktivasi (fake quantization PTQ)
+
+Menguji klaim paper (Table 4.7/4.8): bobot lebih sensitif terhadap pengurangan bit daripada aktivasi, serta baris
+7-bit vs 8-bit pada Table 4.3. Kalibrasi pada val[0:512], skor pada subset validasi yang terpisah (sama seperti
+ablasi kalibrasi). Catatan: paper memakai QAT, sedangkan sweep ini PTQ, jadi yang dibandingkan hanya urutannya.
+""")
+code(r"""
+if RUN_PIPELINE:
+    for a in ARCHS:
+        run("bitwidth_sweep.py", "--arch", a)
+for a in ARCHS:
+    d = load(f"bitwidth_{a}.json")
+    if not d: continue
+    display(Markdown(f"**{a}**: FP32 {d['fp32_top1']:.2f}% pada {d['eval_desc']}"))
+    for g, grid in d["top1"].items():
+        display(pd.DataFrame(grid, index=[f"W{b}" for b in d["bits"]], columns=[f"A{b}" for b in d["bits"]]).round(2))
+    display(pd.DataFrame({"weights_only": d["weight_only_top1"][d["granularities"][0]],
+                          "activations_only": d["act_only_top1"]}).T.round(2))
+    print({k: v for k, v in d["headline"].items()})
+    show_fig(f"bitwidth_{a}.png", 1000)
+""")
+
+md(r"""
+## 11. Analisis ulang dari output tersimpan (tanpa menjalankan model)
+
+Semua varian menyimpan logit uji (`results/logits/<arch>_<varian>.npy`, float16), prediksi per gambar
+(`results/preds/`), parameter kuantisasi per layer (`results/qparams/<arch>_<varian>.json/.npz`), latensi per iterasi
+(`results/latency_raw/`), serta `results/manifest.json` (sha256 setiap file) dan `results/sanity.json`.
+Contoh di bawah menghitung ulang akurasi dan kesepakatan antar-varian langsung dari logit.
+""")
+code(r"""
+import numpy as np
+for a in ARCHS:
+    lab_f = RES / "logits" / f"{a}_labels.npy"
+    if not lab_f.exists(): continue
+    y = np.load(lab_f)
+    L = {f.stem[len(a) + 1:]: np.load(f).astype(np.float32) for f in sorted((RES / "logits").glob(f"{a}_*.npy"))
+         if f.name != lab_f.name and "satcheck" not in f.stem and not f.stem.startswith(a + "_relu6")}
+    L = {k: v for k, v in L.items() if len(v) == len(y)}
+    ref = L.get("torch_fp32")
+    rows = [{"variant": k, "top1_%": 100 * (v.argmax(1) == y).mean(),
+             "agree_vs_fp32_%": 100 * (v.argmax(1) == ref.argmax(1)).mean() if ref is not None else None,
+             "mean_|logit-fp32|": float(np.abs(v - ref).mean()) if ref is not None else None} for k, v in L.items()]
+    display(Markdown(f"**{a}** ({len(y)} gambar uji)"))
+    display(pd.DataFrame(rows).round(3))
+qp = sorted((RES / "qparams").glob("*.json"))
+print(len(qp), "file qparams, contoh:", [f.name for f in qp[:4]])
+if qp:
+    d = json.loads(qp[0].read_text(encoding="utf-8"))
+    display(pd.DataFrame(d.get("layers", d.get("tensors", {}))).T.head(8))
+san = load("sanity.json", {})
+print("sanity summary:", san.get("summary"))
+display(pd.DataFrame([r for r in san.get("checks", []) if r["status"] in ("WARN", "FAIL")]))
+man = load("manifest.json", {})
+print("manifest:", man.get("n_files"), "file;", man.get("totals"), "| git", man.get("git_commit"))
+""")
+
+md("## 12. Log error (bukti friction point)")
 code(r"""
 for f in sorted((RES / "errors").glob("*.txt")):
     txt = f.read_text(encoding="utf-8").splitlines()
@@ -286,10 +407,11 @@ for f in sorted((RES / "errors").glob("*.txt")):
 """)
 
 md(r"""
-## 10. Ringkasan
+## 13. Ringkasan
 
 Isi ringkasan ini dari tabel di atas setelah full run (angka jangan diketik ulang dari ingatan; ambil dari
-`results/summary_table.csv`, `results/ptq_*.json`, `results/qat_*.json`, `results/sensitivity_*.json`).
+`results/summary_table.csv`, `results/ptq_*.json`, `results/qat_*.json`, `results/sensitivity_*.json`,
+`results/saturation_*.json`, `results/bitwidth_*.json`, `results/stats.json`).
 """)
 
 nb = nbf.v4.new_notebook()

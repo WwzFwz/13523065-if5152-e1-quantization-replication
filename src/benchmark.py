@@ -175,7 +175,7 @@ def main():
         if fp32_p.exists():
             torch_models["torch_fp32"] = (lambda: load_fp32(fp32_p, args.arch, args.act),
                                           ptq.get("fp32", {}).get("test_top1"), fp32_p)
-        for scheme in ("perchannel", "pertensor"):
+        for scheme in ("perchannel", "pertensor", "paper"):
             pp = ckpt_dir / f"{tag}_ptq_{scheme}_int8.pth"
             if pp.exists():
                 torch_models[f"torch_ptq_{scheme}"] = (
@@ -259,11 +259,15 @@ def main():
             print(f"  cuda INT8 probe: returncode {rc} crashed={crashed}")
 
     add_speedups(variants, raw_dir, tag, args.seed)
+    env_now = common.power_info()
     cfg = {"bootstrap": f"{N_BOOT} percentile-bootstrap resamples of the per-iteration latencies (seed {args.seed})",
            "threads": args.threads, "warmup": args.warmup, "iters_b1": args.iters, "batch": args.batch,
            "iters_batch": args.iters_batch, "engine": engine, "input": "CIFAR-10 test images, 3x32x32",
            "timer": "time.perf_counter around one sess.run / model(x) call", "smoke": args.smoke}
-    common.update_json(res_dir / "benchmark.json", tag, {"config": cfg, "variants": variants, "gpu_context": gpu})
+    common.update_json(res_dir / "benchmark.json", tag, {"config": cfg, "variants": variants, "gpu_context": gpu,
+                                                         "env_at_run": {k: env_now.get(k) for k in
+                                                                        ("ac_power", "battery_percent", "power_plan")},
+                                                         "provenance": common.provenance(args)})
     write_csv(res_dir)
     common.write_env(args.results_dir, engine)
     print(f"[benchmark] wrote {res_dir / 'benchmark.json'} and benchmark.csv")

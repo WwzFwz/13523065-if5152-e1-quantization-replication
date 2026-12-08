@@ -9,7 +9,10 @@ fuse (QAT fusion: Conv+BN kept as ConvBn modules with BN folding simulated in tr
 Outputs
     checkpoints/{arch}_qat_{scheme}_fq.pth    prepared (fake-quant) state_dict  -> ONNX QDQ export
     checkpoints/{arch}_qat_{scheme}_int8.pth  converted INT8 state_dict
+    checkpoints/{arch}_qat_{scheme}_last.pth  resumable state after the latest epoch (--resume)
     results/qat_{arch}_{scheme}.csv / .json   per-epoch log and final test accuracy
+    results/qparams/{arch}_torch_qat_{scheme}.json/.npz  learned scales / zero-points / observer ranges
+    results/preds|logits/{arch}_torch_qat[_fq|_float]_{scheme}.npy   test predictions / float16 logits
 
 Example:
     python src/qat.py --arch resnet18 --scheme perchannel --epochs 10 --lr 1e-3
@@ -28,6 +31,7 @@ import torch.ao.quantization as tq
 from torch.ao.nn.intrinsic import qat as nniqat
 
 import common
+import qparams
 from data import accuracy, accuracy_and_logits, get_eval_splits, get_train_loader
 from models import convert_int8, load_fp32, prepare_qat_model, qat_to_float_folded
 
@@ -54,7 +58,10 @@ def eval_fake_quant(model, split, device, bs):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     common.add_common_args(p)
-    p.add_argument("--scheme", choices=("perchannel", "pertensor"), default="perchannel")
+    p.add_argument("--scheme", choices=list(common.QAT_SCHEMES), default="perchannel")
+    p.add_argument("--stop-after-epoch", type=int, default=None,
+                   help="exit cleanly after this epoch (its *_last.pth is saved; finish later with --resume)")
+    p.add_argument("--resume", action="store_true", help="continue from checkpoints/{arch}_qat_{scheme}_last.pth")
     p.add_argument("--epochs", type=int, default=None, help="default 10 (2 with --smoke)")
     p.add_argument("--batch-size", type=int, default=128)
     p.add_argument("--lr", type=float, default=1e-3)
@@ -79,7 +86,9 @@ def main():
     device = common.get_device(args.device)
 
     ckpt_dir, res_dir = Path(args.ckpt_dir), Path(args.results_dir)
-    fp32 = load_fp32(ckpt_dir / f"{tag}_fp32.pth", args.arch, args.act)
+    fp32_path = ckpt_dir / f"{tag}_fp32.pth"
+    fp32 = load_fp32(fp32_path, args.arch, args.act)
+    fp32_sha = common.file_sha256(fp32_path)
     train_loader = get_train_loader(args.data_dir, args.batch_size, args.num_workers, args.seed, args.train_subset)
     val, test = get_eval_splits(args.data_dir, args.val_subset, args.test_subset)
 
@@ -89,14 +98,38 @@ def main():
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: 0.5 * (1 + math.cos(math.pi * min(1.0, s / total))))
     crit = nn.CrossEntropyLoss()
 
-    log, best = [], -1.0
-    if device.type == "cuda":
-        torch.cuda.reset_peak_memory_stats()
+    log, best, start_ep, prior_s, resumed_from = [], -1.0, 1, 0.0, None
     fq_path = ckpt_dir / f"{tag}_qat_{args.scheme}_fq.pth"
     int8_path = ckpt_dir / f"{tag}_qat_{args.scheme}_int8.pth"
+    last_path = ckpt_dir / f"{tag}_qat_{args.scheme}_last.pth"
     csv_path = res_dir / f"qat_{tag}_{args.scheme}.csv"
+    resume_keys = ("epochs", "batch_size", "lr", "wd", "freeze_bn_epoch", "freeze_observer_epoch", "seed",
+                   "train_subset", "arch", "act", "scheme")
+    st = common.load_resume_checkpoint(last_path) if args.resume and last_path.exists() else None
+    if st is not None and st.get("fp32_sha256") != fp32_sha:
+        # the FP32 model was re-trained (or replaced) after this QAT state was saved: resuming would
+        # continue fine-tuning from the OLD FP32 weights, so start from epoch 1 instead
+        print(f"[qat] WARN --resume: {last_path} was started from a different FP32 checkpoint "
+              f"(sha {str(st.get('fp32_sha256'))[:12]} vs {fp32_sha[:12]}); ignoring it, starting from epoch 1")
+        st = None
+    if st is not None:
+        diff = {k: (st["args"].get(k), getattr(args, k)) for k in resume_keys if st["args"].get(k) != getattr(args, k)}
+        if diff:
+            raise SystemExit(f"[qat] cannot resume {last_path}: settings differ {diff}")
+        model.load_state_dict(st["model"])
+        opt.load_state_dict(st["optimizer"])
+        sched.load_state_dict(st["scheduler"])
+        common.set_rng_state(st["rng"])
+        train_loader.generator.set_state(st["loader_generator"])
+        log, best, prior_s = st["log"], st["best"], st["elapsed_s"]
+        start_ep = resumed_from = st["epoch"] + 1
+        print(f"[qat] resumed from {last_path} at epoch {start_ep} (best INT8 val so far {best:.2f}%)")
+    elif args.resume and not last_path.exists():
+        print(f"[qat] --resume: no {last_path}; starting from epoch 1")
+    if device.type == "cuda":
+        torch.cuda.reset_peak_memory_stats()
     t_start = time.perf_counter()
-    for ep in range(1, args.epochs + 1):
+    for ep in range(start_ep, args.epochs + 1):
         if ep > args.freeze_bn_epoch:
             model.apply(nniqat.freeze_bn_stats)
         if ep > args.freeze_observer_epoch:
@@ -139,8 +172,19 @@ def main():
             w = csv.DictWriter(f, fieldnames=list(row.keys()))
             w.writeheader()
             w.writerows(log)
+        # BN-freeze / observer flags are re-applied from the epoch number at the start of every epoch,
+        # and observer_enabled / fake_quant_enabled are buffers inside the state_dict
+        common.atomic_torch_save({"model": model.state_dict(), "optimizer": opt.state_dict(),
+                                  "scheduler": sched.state_dict(), "epoch": ep, "best": best, "log": log,
+                                  "rng": common.rng_state(), "loader_generator": train_loader.generator.get_state(),
+                                  "elapsed_s": prior_s + time.perf_counter() - t_start,
+                                  "args": {k: getattr(args, k) for k in resume_keys},
+                                  "fp32_sha256": fp32_sha}, last_path)
+        if args.stop_after_epoch and args.stop_after_epoch <= ep < args.epochs:
+            print(f"[qat] --stop-after-epoch {ep}: state saved to {last_path}; continue with --resume")
+            return
 
-    train_time = time.perf_counter() - t_start
+    train_time = prior_s + time.perf_counter() - t_start
     peak_mb = torch.cuda.max_memory_allocated() / 2 ** 20 if device.type == "cuda" else None
     from models import load_int8, load_qat_fq
     q_best = load_int8(int8_path, args.arch, args.act, args.scheme, kind="qat")
@@ -151,6 +195,8 @@ def main():
     for vname, lg in ((f"torch_qat_{args.scheme}", lg_i8), (f"torch_qat_fq_{args.scheme}", lg_fq),
                       (f"torch_qat_float_{args.scheme}", lg_fl)):
         common.save_preds(res_dir, tag, vname, lg, test.y)
+    qparams.save_torch(res_dir, tag, f"torch_qat_{args.scheme}", q_best, fq_best,
+                       {"scheme": args.scheme, "checkpoint": str(int8_path)})
     fp32_test = accuracy(fp32, test, "cpu", args.eval_batch_size)
     best_ep = max(log, key=lambda r: r["val_acc_int8"])["epoch"]
     summary = {"arch": tag, "scheme": args.scheme, "engine": engine, "epochs": args.epochs, "best_epoch": best_ep,
@@ -166,8 +212,9 @@ def main():
                "hparams": {k: getattr(args, k) for k in ("batch_size", "lr", "wd", "freeze_bn_epoch",
                                                           "freeze_observer_epoch", "seed")},
                "qconfig": str(fq_best.qconfig), "n_train": len(train_loader.dataset), "n_val": len(val),
-               "n_test": len(test), "checkpoints": {"fq": str(fq_path), "int8": str(int8_path)}, "log": log,
-               "smoke": args.smoke}
+               "n_test": len(test), "checkpoints": {"fq": str(fq_path), "int8": str(int8_path), "last": str(last_path)},
+               "resumed_from_epoch": resumed_from, "fp32_checkpoint_sha256": fp32_sha, "log": log, "smoke": args.smoke,
+               "provenance": common.provenance(args)}
     common.save_json(summary, res_dir / f"qat_{tag}_{args.scheme}.json")
     print(f"[qat] {tag}/{args.scheme}: INT8 test {int8_test:.2f}% (FP32 {fp32_test:.2f}%, fake-quant {fq_test:.2f}%, "
           f"QAT weights in float {float_test:.2f}%) train {train_time/60:.1f} min")

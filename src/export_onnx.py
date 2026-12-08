@@ -11,6 +11,10 @@ Variants written to checkpoints/onnx/{arch}_{variant}.onnx
     qat_ort_static_{scheme}    FALLBACK/CONTROL: ORT quantize_static applied to the BN-folded QAT float weights
                                (QAT-learned ranges discarded, re-calibrated by ORT MinMax)
 
+For the ``paper`` scheme only ptq_torch_paper and qat_torch_paper are produced (the fake-quant / ORT-static
+controls add nothing scheme-specific). Every exported INT8 graph's scales / zero-points are dumped to
+results/qparams/{arch}_{variant}.json/.npz.
+
 The naive export of the prepared QAT model (with FusedMovingAvgObsFakeQuantize) is also attempted and its
 exact error is logged to results/errors/ (expected failure, documented friction point).
 
@@ -34,6 +38,7 @@ from onnxruntime.quantization.shape_inference import quant_pre_process
 
 import common
 import onnx_utils as ou
+import qparams
 from data import calibration_batches, get_eval_splits, predict_logits
 from models import load_fp32, load_int8, load_qat_fq, qat_to_float_folded, swap_fake_quant_for_export
 
@@ -69,8 +74,10 @@ def main():
     p.add_argument("--calib-batches", type=int, default=None, help="default 16 (2 with --smoke); same images as ptq.py")
     p.add_argument("--calib-batch-size", type=int, default=32)
     p.add_argument("--ort-calib-method", choices=("minmax", "entropy", "percentile"), default="minmax")
-    p.add_argument("--ptq-schemes", nargs="*", default=["perchannel", "pertensor"])
-    p.add_argument("--qat-schemes", nargs="*", default=["perchannel", "pertensor"])
+    p.add_argument("--ptq-schemes", nargs="*", default=["perchannel", "pertensor", "paper"])
+    p.add_argument("--qat-schemes", nargs="*", default=["perchannel", "pertensor", "paper"])
+    p.add_argument("--control-schemes", nargs="*", default=["perchannel", "pertensor"],
+                   help="QAT schemes that also get the qat_fq_raw / qat_fakequant / qat_ort_static controls")
     p.add_argument("--no-rr-variant", action="store_true", help="skip the reduce_range ORT diagnostic variant")
     p.add_argument("--engine", default="x86")
     args = p.parse_args()
@@ -109,6 +116,11 @@ def main():
         rec["verify_time_s"] = time.perf_counter() - t0
         if extra:
             rec.update(extra)
+        if variant != "fp32":
+            try:
+                rec["qparams_path"] = str(qparams.save_onnx(res_dir, tag, variant, path))
+            except Exception as e:  # noqa: BLE001
+                common.log_error(res_dir, f"{tag}_{variant}_qparams", e)
         ver[variant] = rec
         print(f"  {variant:28s} top1 {rec['onnx_top1']:6.2f}% | vs {ref_name}: max|d| {rec['max_abs_diff']:.4g} "
               f"agree {rec['top1_agreement']:.2f}% | int8 nodes {rec['int8_kernel_nodes']} float Conv "
@@ -177,6 +189,15 @@ def main():
         fq_fn = lambda fq_p=fq_p, scheme=scheme: load_qat_fq(fq_p, args.arch, args.act, scheme)  # noqa: E731
         i8_fn = lambda i8_p=i8_p, scheme=scheme: load_int8(i8_p, args.arch, args.act, scheme, "qat")  # noqa: E731
 
+        # c1: converted QAT INT8 -> QDQ (primary QAT ONNX model)
+        def _qt(scheme=scheme, i8_fn=i8_fn):
+            out = onnx_dir / f"{tag}_qat_torch_{scheme}.onnx"
+            ou.export_torch(i8_fn(), out, args.opset)
+            verify(f"qat_torch_{scheme}", out, f"torch_qat_{scheme}", i8_fn)
+        attempt(f"qat_torch_{scheme}", _qt)
+        if scheme not in args.control_schemes:
+            continue
+
         # c0: naive export of the prepared fake-quant model, exactly as produced by prepare_qat (expected to fail)
         raw = onnx_dir / f"{tag}_qat_{scheme}_fq_raw.onnx"
         try:
@@ -190,13 +211,6 @@ def main():
                                            "error_log": str(log)}
             print(f"  qat_fq_raw_{scheme:18s} failed as expected: {type(e).__name__}: {str(e)[:120]}")
             raw.unlink(missing_ok=True)
-
-        # c1: converted QAT INT8 -> QDQ (primary QAT ONNX model)
-        def _qt(scheme=scheme, i8_fn=i8_fn):
-            out = onnx_dir / f"{tag}_qat_torch_{scheme}.onnx"
-            ou.export_torch(i8_fn(), out, args.opset)
-            verify(f"qat_torch_{scheme}", out, f"torch_qat_{scheme}", i8_fn)
-        attempt(f"qat_torch_{scheme}", _qt)
 
         # c2: fake-quant graph with export-friendly FakeQuantize (BN folding stays in-graph)
         def _qfq(scheme=scheme, fq_fn=fq_fn):
@@ -218,7 +232,7 @@ def main():
 
     common.update_json(res_dir / "onnx_verification.json", tag,
                        {"opset": args.opset, "engine": engine, "n_test": len(test), "variants": ver,
-                        "smoke": args.smoke})
+                        "smoke": args.smoke, "provenance": common.provenance(args)})
     print(f"[export_onnx] wrote {res_dir / 'onnx_verification.json'} ({len(ver)} entries for {tag})")
 
 

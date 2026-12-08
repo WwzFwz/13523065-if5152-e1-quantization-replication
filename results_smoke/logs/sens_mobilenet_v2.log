@@ -1,3 +1,5 @@
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sensitivity.py --arch mobilenet_v2 --seed 42 --act relu --smoke
+
 ================================================================================
 [sensitivity] mobilenet_v2
   arch=mobilenet_v2  seed=42  device=cuda  smoke=True  results_dir=C:\Users\ASUS\comvis\final-project-2\results_smoke  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke
@@ -25,5 +27,14 @@ C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantizati
    3 features.2.conv.0.0          pointwise actSQNR  32.88 dB  wSQNR pt/pc  41.42/ 45.93  keep-FP32 acc 11.33% (+0.00)
    4 features.2.conv.1.0          depthwise actSQNR  32.04 dB  wSQNR pt/pc  40.62/ 46.50  keep-FP32 acc 11.33% (+0.00)
    5 features.2.conv.2            pointwise actSQNR  29.79 dB  wSQNR pt/pc  39.70/ 44.05  keep-FP32 acc 10.94% (-0.39)
-[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\sensitivity_mobilenet_v2.png
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\utils.py:408: UserWarning: must run observer before calling calculate_qparams. Returning default values.
+  warnings.warn(
+[paper] all-INT8 acc 10.55% (FP32 9.77%)
+   0 features.0.0                 conv      actSQNR  29.23 dB  wSQNR pt/pc  42.65/ 46.31  keep-FP32 acc 10.55% (+0.00)
+   1 features.1.conv.0.0          depthwise actSQNR  28.96 dB  wSQNR pt/pc  42.93/ 46.39  keep-FP32 acc 10.55% (+0.00)
+   2 features.1.conv.1            pointwise actSQNR  28.11 dB  wSQNR pt/pc  40.93/ 44.14  keep-FP32 acc 11.33% (+0.78)
+   3 features.2.conv.0.0          pointwise actSQNR  27.68 dB  wSQNR pt/pc  41.42/ 45.93  keep-FP32 acc 10.55% (+0.00)
+   4 features.2.conv.1.0          depthwise actSQNR  27.08 dB  wSQNR pt/pc  40.62/ 46.50  keep-FP32 acc 10.16% (-0.39)
+   5 features.2.conv.2            pointwise actSQNR  26.74 dB  wSQNR pt/pc  39.70/ 44.05  keep-FP32 acc 10.16% (-0.39)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\sensitivity_mobilenet_v2.png (+ .pdf)
 [sensitivity] wrote sensitivity_mobilenet_v2.json / csv

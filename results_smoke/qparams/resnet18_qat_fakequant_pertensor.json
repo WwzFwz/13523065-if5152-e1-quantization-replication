@@ -1,0 +1,825 @@
+{
+  "arch": "resnet18",
+  "variant": "qat_fakequant_pertensor",
+  "kind": "onnx_qdq",
+  "onnx_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\onnx\\resnet18_qat_fakequant_pertensor.onnx",
+  "n_qdq": 102,
+  "tensors": {
+    "input|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "input",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.03240915387868881,
+      "zero_point": 61
+    },
+    "/activation_post_process/Clip_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/activation_post_process/Clip_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.03240915387868881,
+      "zero_point": 61
+    },
+    "onnx::QuantizeLinear_887|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "onnx::QuantizeLinear_887",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": 0.0033339341171085835,
+      "zero_point": -2
+    },
+    "/conv1/weight_fake_quant/QuantizeLinear_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/conv1/weight_fake_quant/QuantizeLinear_output_0",
+      "zp_dtype": "int8",
+      "is_initializer_input": false,
+      "scale": 0.0033339341171085835,
+      "zero_point": -2
+    },
+    "/conv1/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/conv1/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.03815612196922302,
+      "zero_point": 0
+    },
+    "/activation_post_process_1/Clip_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/activation_post_process_1/Clip_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.03815612196922302,
+      "zero_point": 0
+    },
+    "onnx::QuantizeLinear_897|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "onnx::QuantizeLinear_897",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": 0.0023092241026461124,
+      "zero_point": 10
+    },
+    "/layer1/layer1.0/conv1/weight_fake_quant/QuantizeLinear_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer1/layer1.0/conv1/weight_fake_quant/QuantizeLinear_output_0",
+      "zp_dtype": "int8",
+      "is_initializer_input": false,
+      "scale": 0.0023092241026461124,
+      "zero_point": 10
+    },
+    "/layer1/layer1.0/conv1/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/layer1/layer1.0/conv1/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.05976997688412666,
+      "zero_point": 0
+    },
+    "/layer1/layer1.0/activation_post_process/Clip_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer1/layer1.0/activation_post_process/Clip_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.05976997688412666,
+      "zero_point": 0
+    },
+    "onnx::QuantizeLinear_907|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "onnx::QuantizeLinear_907",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": 0.002233282895758748,
+      "zero_point": -1
+    },
+    "/layer1/layer1.0/conv2/weight_fake_quant/QuantizeLinear_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer1/layer1.0/conv2/weight_fake_quant/QuantizeLinear_output_0",
+      "zp_dtype": "int8",
+      "is_initializer_input": false,
+      "scale": 0.002233282895758748,
+      "zero_point": -1
+    },
+    "/layer1/layer1.0/conv2/bn/BatchNormalization_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/layer1/layer1.0/conv2/bn/BatchNormalization_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.13315260410308838,
+      "zero_point": 56
+    },
+    "/layer1/layer1.0/activation_post_process_1/Clip_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer1/layer1.0/activation_post_process_1/Clip_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.13315260410308838,
+      "zero_point": 56
+    },
+    "/layer1/layer1.0/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/layer1/layer1.0/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.08262979239225388,
+      "zero_point": 0
+    },
+    "/layer1/layer1.0/activation_post_process_2/Clip_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer1/layer1.0/activation_post_process_2/Clip_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.08262979239225388,
+      "zero_point": 0
+    },
+    "onnx::QuantizeLinear_919|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "onnx::QuantizeLinear_919",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": 0.0014907756121829152,
+      "zero_point": 0
+    },
+    "/layer1/layer1.1/conv1/weight_fake_quant/QuantizeLinear_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer1/layer1.1/conv1/weight_fake_quant/QuantizeLinear_output_0",
+      "zp_dtype": "int8",
+      "is_initializer_input": false,
+      "scale": 0.0014907756121829152,
+      "zero_point": 0
+    },
+    "/layer1/layer1.1/conv1/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/layer1/layer1.1/conv1/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.07916243374347687,
+      "zero_point": 0
+    },
+    "/layer1/layer1.1/activation_post_process/Clip_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer1/layer1.1/activation_post_process/Clip_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.07916243374347687,
+      "zero_point": 0
+    },
+    "onnx::QuantizeLinear_929|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "onnx::QuantizeLinear_929",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": 0.002268074778839946,
+      "zero_point": -11
+    },
+    "/layer1/layer1.1/conv2/weight_fake_quant/QuantizeLinear_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer1/layer1.1/conv2/weight_fake_quant/QuantizeLinear_output_0",
+      "zp_dtype": "int8",
+      "is_initializer_input": false,
+      "scale": 0.002268074778839946,
+      "zero_point": -11
+    },
+    "/layer1/layer1.1/conv2/bn/BatchNormalization_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/layer1/layer1.1/conv2/bn/BatchNormalization_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.17440569400787354,
+      "zero_point": 63
+    },
+    "/layer1/layer1.1/activation_post_process_1/Clip_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer1/layer1.1/activation_post_process_1/Clip_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.17440569400787354,
+      "zero_point": 63
+    },
+    "/layer1/layer1.1/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/layer1/layer1.1/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.15634097158908844,
+      "zero_point": 0
+    },
+    "/layer1/layer1.1/activation_post_process_2/Clip_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer1/layer1.1/activation_post_process_2/Clip_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.15634097158908844,
+      "zero_point": 0
+    },
+    "onnx::QuantizeLinear_941|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "onnx::QuantizeLinear_941",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": 0.0012374445796012878,
+      "zero_point": -1
+    },
+    "/layer2/layer2.0/conv1/weight_fake_quant/QuantizeLinear_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer2/layer2.0/conv1/weight_fake_quant/QuantizeLinear_output_0",
+      "zp_dtype": "int8",
+      "is_initializer_input": false,
+      "scale": 0.0012374445796012878,
+      "zero_point": -1
+    },
+    "/layer2/layer2.0/conv1/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/layer2/layer2.0/conv1/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.08208255469799042,
+      "zero_point": 0
+    },
+    "/layer2/layer2.0/activation_post_process/Clip_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer2/layer2.0/activation_post_process/Clip_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.08208255469799042,
+      "zero_point": 0
+    },
+    "onnx::QuantizeLinear_951|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "onnx::QuantizeLinear_951",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": 0.0017841701628640294,
+      "zero_point": -14
+    },
+    "/layer2/layer2.0/conv2/weight_fake_quant/QuantizeLinear_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer2/layer2.0/conv2/weight_fake_quant/QuantizeLinear_output_0",
+      "zp_dtype": "int8",
+      "is_initializer_input": false,
+      "scale": 0.0017841701628640294,
+      "zero_point": -14
+    },
+    "/layer2/layer2.0/conv2/bn/BatchNormalization_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/layer2/layer2.0/conv2/bn/BatchNormalization_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.17950007319450378,
+      "zero_point": 62
+    },
+    "/layer2/layer2.0/activation_post_process_1/Clip_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer2/layer2.0/activation_post_process_1/Clip_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.17950007319450378,
+      "zero_point": 62
+    },
+    "onnx::QuantizeLinear_961|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "onnx::QuantizeLinear_961",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": 0.004383447580039501,
+      "zero_point": -26
+    },
+    "/layer2/layer2.0/downsample/downsample.0/weight_fake_quant/QuantizeLinear_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer2/layer2.0/downsample/downsample.0/weight_fake_quant/QuantizeLinear_output_0",
+      "zp_dtype": "int8",
+      "is_initializer_input": false,
+      "scale": 0.004383447580039501,
+      "zero_point": -26
+    },
+    "/layer2/layer2.0/downsample/downsample.0/bn/BatchNormalization_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/layer2/layer2.0/downsample/downsample.0/bn/BatchNormalization_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.16271156072616577,
+      "zero_point": 65
+    },
+    "/layer2/layer2.0/downsample/activation_post_process/Clip_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer2/layer2.0/downsample/activation_post_process/Clip_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.16271156072616577,
+      "zero_point": 65
+    },
+    "/layer2/layer2.0/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/layer2/layer2.0/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.15830156207084656,
+      "zero_point": 0
+    },
+    "/layer2/layer2.0/activation_post_process_2/Clip_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer2/layer2.0/activation_post_process_2/Clip_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.15830156207084656,
+      "zero_point": 0
+    },
+    "onnx::QuantizeLinear_973|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "onnx::QuantizeLinear_973",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": 0.0011364922393113375,
+      "zero_point": 1
+    },
+    "/layer2/layer2.1/conv1/weight_fake_quant/QuantizeLinear_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer2/layer2.1/conv1/weight_fake_quant/QuantizeLinear_output_0",
+      "zp_dtype": "int8",
+      "is_initializer_input": false,
+      "scale": 0.0011364922393113375,
+      "zero_point": 1
+    },
+    "/layer2/layer2.1/conv1/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/layer2/layer2.1/conv1/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.10250202566385269,
+      "zero_point": 0
+    },
+    "/layer2/layer2.1/activation_post_process/Clip_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer2/layer2.1/activation_post_process/Clip_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.10250202566385269,
+      "zero_point": 0
+    },
+    "onnx::QuantizeLinear_983|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "onnx::QuantizeLinear_983",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": 0.0017954451031982899,
+      "zero_point": -9
+    },
+    "/layer2/layer2.1/conv2/weight_fake_quant/QuantizeLinear_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer2/layer2.1/conv2/weight_fake_quant/QuantizeLinear_output_0",
+      "zp_dtype": "int8",
+      "is_initializer_input": false,
+      "scale": 0.0017954451031982899,
+      "zero_point": -9
+    },
+    "/layer2/layer2.1/conv2/bn/BatchNormalization_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/layer2/layer2.1/conv2/bn/BatchNormalization_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.20812004804611206,
+      "zero_point": 61
+    },
+    "/layer2/layer2.1/activation_post_process_1/Clip_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer2/layer2.1/activation_post_process_1/Clip_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.20812004804611206,
+      "zero_point": 61
+    },
+    "/layer2/layer2.1/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/layer2/layer2.1/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.2551412582397461,
+      "zero_point": 0
+    },
+    "/layer2/layer2.1/activation_post_process_2/Clip_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer2/layer2.1/activation_post_process_2/Clip_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.2551412582397461,
+      "zero_point": 0
+    },
+    "onnx::QuantizeLinear_995|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "onnx::QuantizeLinear_995",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": 0.0009812554344534874,
+      "zero_point": -17
+    },
+    "/layer3/layer3.0/conv1/weight_fake_quant/QuantizeLinear_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer3/layer3.0/conv1/weight_fake_quant/QuantizeLinear_output_0",
+      "zp_dtype": "int8",
+      "is_initializer_input": false,
+      "scale": 0.0009812554344534874,
+      "zero_point": -17
+    },
+    "/layer3/layer3.0/conv1/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/layer3/layer3.0/conv1/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.10815013200044632,
+      "zero_point": 0
+    },
+    "/layer3/layer3.0/activation_post_process/Clip_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer3/layer3.0/activation_post_process/Clip_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.10815013200044632,
+      "zero_point": 0
+    },
+    "onnx::QuantizeLinear_1005|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "onnx::QuantizeLinear_1005",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": 0.0013632237678393722,
+      "zero_point": 2
+    },
+    "/layer3/layer3.0/conv2/weight_fake_quant/QuantizeLinear_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer3/layer3.0/conv2/weight_fake_quant/QuantizeLinear_output_0",
+      "zp_dtype": "int8",
+      "is_initializer_input": false,
+      "scale": 0.0013632237678393722,
+      "zero_point": 2
+    },
+    "/layer3/layer3.0/conv2/bn/BatchNormalization_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/layer3/layer3.0/conv2/bn/BatchNormalization_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.242246612906456,
+      "zero_point": 65
+    },
+    "/layer3/layer3.0/activation_post_process_1/Clip_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer3/layer3.0/activation_post_process_1/Clip_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.242246612906456,
+      "zero_point": 65
+    },
+    "onnx::QuantizeLinear_1015|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "onnx::QuantizeLinear_1015",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": 0.003221204737201333,
+      "zero_point": 12
+    },
+    "/layer3/layer3.0/downsample/downsample.0/weight_fake_quant/QuantizeLinear_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer3/layer3.0/downsample/downsample.0/weight_fake_quant/QuantizeLinear_output_0",
+      "zp_dtype": "int8",
+      "is_initializer_input": false,
+      "scale": 0.003221204737201333,
+      "zero_point": 12
+    },
+    "/layer3/layer3.0/downsample/downsample.0/bn/BatchNormalization_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/layer3/layer3.0/downsample/downsample.0/bn/BatchNormalization_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.19828501343727112,
+      "zero_point": 63
+    },
+    "/layer3/layer3.0/downsample/activation_post_process/Clip_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer3/layer3.0/downsample/activation_post_process/Clip_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.19828501343727112,
+      "zero_point": 63
+    },
+    "/layer3/layer3.0/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/layer3/layer3.0/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.20110690593719482,
+      "zero_point": 0
+    },
+    "/layer3/layer3.0/activation_post_process_2/Clip_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer3/layer3.0/activation_post_process_2/Clip_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.20110690593719482,
+      "zero_point": 0
+    },
+    "onnx::QuantizeLinear_1027|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "onnx::QuantizeLinear_1027",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": 0.0008133448427543044,
+      "zero_point": -4
+    },
+    "/layer3/layer3.1/conv1/weight_fake_quant/QuantizeLinear_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer3/layer3.1/conv1/weight_fake_quant/QuantizeLinear_output_0",
+      "zp_dtype": "int8",
+      "is_initializer_input": false,
+      "scale": 0.0008133448427543044,
+      "zero_point": -4
+    },
+    "/layer3/layer3.1/conv1/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/layer3/layer3.1/conv1/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.14021173119544983,
+      "zero_point": 0
+    },
+    "/layer3/layer3.1/activation_post_process/Clip_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer3/layer3.1/activation_post_process/Clip_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.14021173119544983,
+      "zero_point": 0
+    },
+    "onnx::QuantizeLinear_1037|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "onnx::QuantizeLinear_1037",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": 0.0012138817692175508,
+      "zero_point": -3
+    },
+    "/layer3/layer3.1/conv2/weight_fake_quant/QuantizeLinear_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer3/layer3.1/conv2/weight_fake_quant/QuantizeLinear_output_0",
+      "zp_dtype": "int8",
+      "is_initializer_input": false,
+      "scale": 0.0012138817692175508,
+      "zero_point": -3
+    },
+    "/layer3/layer3.1/conv2/bn/BatchNormalization_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/layer3/layer3.1/conv2/bn/BatchNormalization_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.2960701584815979,
+      "zero_point": 62
+    },
+    "/layer3/layer3.1/activation_post_process_1/Clip_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer3/layer3.1/activation_post_process_1/Clip_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.2960701584815979,
+      "zero_point": 62
+    },
+    "/layer3/layer3.1/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/layer3/layer3.1/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.31028714776039124,
+      "zero_point": 0
+    },
+    "/layer3/layer3.1/activation_post_process_2/Clip_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer3/layer3.1/activation_post_process_2/Clip_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.31028714776039124,
+      "zero_point": 0
+    },
+    "onnx::QuantizeLinear_1049|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "onnx::QuantizeLinear_1049",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": 0.0005955639644525945,
+      "zero_point": 4
+    },
+    "/layer4/layer4.0/conv1/weight_fake_quant/QuantizeLinear_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer4/layer4.0/conv1/weight_fake_quant/QuantizeLinear_output_0",
+      "zp_dtype": "int8",
+      "is_initializer_input": false,
+      "scale": 0.0005955639644525945,
+      "zero_point": 4
+    },
+    "/layer4/layer4.0/conv1/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/layer4/layer4.0/conv1/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.13765713572502136,
+      "zero_point": 0
+    },
+    "/layer4/layer4.0/activation_post_process/Clip_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer4/layer4.0/activation_post_process/Clip_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.13765713572502136,
+      "zero_point": 0
+    },
+    "onnx::QuantizeLinear_1059|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "onnx::QuantizeLinear_1059",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": 0.0007165342685766518,
+      "zero_point": -5
+    },
+    "/layer4/layer4.0/conv2/weight_fake_quant/QuantizeLinear_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer4/layer4.0/conv2/weight_fake_quant/QuantizeLinear_output_0",
+      "zp_dtype": "int8",
+      "is_initializer_input": false,
+      "scale": 0.0007165342685766518,
+      "zero_point": -5
+    },
+    "/layer4/layer4.0/conv2/bn/BatchNormalization_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/layer4/layer4.0/conv2/bn/BatchNormalization_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.28588590025901794,
+      "zero_point": 63
+    },
+    "/layer4/layer4.0/activation_post_process_1/Clip_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer4/layer4.0/activation_post_process_1/Clip_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.28588590025901794,
+      "zero_point": 63
+    },
+    "onnx::QuantizeLinear_1069|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "onnx::QuantizeLinear_1069",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": 0.0021991929970681667,
+      "zero_point": 0
+    },
+    "/layer4/layer4.0/downsample/downsample.0/weight_fake_quant/QuantizeLinear_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer4/layer4.0/downsample/downsample.0/weight_fake_quant/QuantizeLinear_output_0",
+      "zp_dtype": "int8",
+      "is_initializer_input": false,
+      "scale": 0.0021991929970681667,
+      "zero_point": 0
+    },
+    "/layer4/layer4.0/downsample/downsample.0/bn/BatchNormalization_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/layer4/layer4.0/downsample/downsample.0/bn/BatchNormalization_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.25351041555404663,
+      "zero_point": 60
+    },
+    "/layer4/layer4.0/downsample/activation_post_process/Clip_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer4/layer4.0/downsample/activation_post_process/Clip_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.25351041555404663,
+      "zero_point": 60
+    },
+    "/layer4/layer4.0/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/layer4/layer4.0/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.22441703081130981,
+      "zero_point": 0
+    },
+    "/layer4/layer4.0/activation_post_process_2/Clip_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer4/layer4.0/activation_post_process_2/Clip_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.22441703081130981,
+      "zero_point": 0
+    },
+    "onnx::QuantizeLinear_1081|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "onnx::QuantizeLinear_1081",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": 0.0009075875277630985,
+      "zero_point": -1
+    },
+    "/layer4/layer4.1/conv1/weight_fake_quant/QuantizeLinear_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer4/layer4.1/conv1/weight_fake_quant/QuantizeLinear_output_0",
+      "zp_dtype": "int8",
+      "is_initializer_input": false,
+      "scale": 0.0009075875277630985,
+      "zero_point": -1
+    },
+    "/layer4/layer4.1/conv1/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/layer4/layer4.1/conv1/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.15133030712604523,
+      "zero_point": 0
+    },
+    "/layer4/layer4.1/activation_post_process/Clip_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer4/layer4.1/activation_post_process/Clip_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.15133030712604523,
+      "zero_point": 0
+    },
+    "onnx::QuantizeLinear_1091|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "onnx::QuantizeLinear_1091",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": 0.0007335824775509536,
+      "zero_point": 2
+    },
+    "/layer4/layer4.1/conv2/weight_fake_quant/QuantizeLinear_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer4/layer4.1/conv2/weight_fake_quant/QuantizeLinear_output_0",
+      "zp_dtype": "int8",
+      "is_initializer_input": false,
+      "scale": 0.0007335824775509536,
+      "zero_point": 2
+    },
+    "/layer4/layer4.1/conv2/bn/BatchNormalization_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/layer4/layer4.1/conv2/bn/BatchNormalization_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.276167631149292,
+      "zero_point": 60
+    },
+    "/layer4/layer4.1/activation_post_process_1/Clip_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer4/layer4.1/activation_post_process_1/Clip_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.276167631149292,
+      "zero_point": 60
+    },
+    "/layer4/layer4.1/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/layer4/layer4.1/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.17659275233745575,
+      "zero_point": 0
+    },
+    "/layer4/layer4.1/activation_post_process_2/Clip_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/layer4/layer4.1/activation_post_process_2/Clip_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.17659275233745575,
+      "zero_point": 0
+    },
+    "fc.weight|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "fc.weight",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": 0.0012039659777656198,
+      "zero_point": 2
+    },
+    "/fc/weight_fake_quant/QuantizeLinear_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/fc/weight_fake_quant/QuantizeLinear_output_0",
+      "zp_dtype": "int8",
+      "is_initializer_input": false,
+      "scale": 0.0012039659777656198,
+      "zero_point": 2
+    },
+    "/fc/Gemm_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/fc/Gemm_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.4823554456233978,
+      "zero_point": 80
+    },
+    "/activation_post_process_2/Clip_output_0|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/activation_post_process_2/Clip_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.4823554456233978,
+      "zero_point": 80
+    }
+  }
+}

@@ -5,9 +5,12 @@
   arch=resnet18  seed=42  device=cuda  smoke=True  results_dir=C:\Users\ASUS\comvis\final-project-2\results_smoke  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke
 ================================================================================
 train=4096 val=1024 test=1000 amp=True
-ep   1/1 loss 3.0375 train 16.50% val 9.96% (best 9.96%) 17.7s
-[train_fp32] best val 9.96% @ep1  test(CPU) 8.90%  total 0.3 min
-<<< [train:resnet18] returncode 0  (0.6 min)
+ep   1/1 loss 3.0375 train 16.50% val 9.96% (best 9.96%) 28.0s
+[train_fp32] best val 9.96% @ep1  test(CPU) 8.90%  total 0.5 min
+<<< [train:resnet18] returncode 0  (0.9 min)
+
+>>> [sanity:train:resnet18] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sanity_check.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke --arch resnet18 --stage train --strict --smoke
+[sanity] PASS 3, WARN 0, FAIL 0, SKIP 1, INFO 0 (this call; stages ['train'], archs ['resnet18']) -> C:\Users\ASUS\comvis\final-project-2\results_smoke\sanity.json
 
 >>> [ptq:resnet18] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\ptq.py --arch resnet18 --seed 42 --act relu --smoke
 ================================================================================
@@ -16,36 +19,61 @@ ep   1/1 loss 3.0375 train 16.50% val 9.96% (best 9.96%) 17.7s
 ================================================================================
 quantized engine: x86
 FP32 (CPU) val 9.96%  test 8.90%
-PTQ perchannel      test 9.10% (drop -0.20)  val 9.96%  calib 0.6s
-PTQ pertensor       test 9.20% (drop -0.30)  val 10.06%  calib 0.3s
-PTQ pertensor_hist  test 9.00% (drop -0.10)  val 9.96%  calib 0.4s
+PTQ perchannel      test 9.10% (drop -0.20)  val 9.96%  calib 0.9s
+PTQ pertensor       test 9.20% (drop -0.30)  val 10.06%  calib 0.4s
+PTQ pertensor_hist  test 9.00% (drop -0.10)  val 9.96%  calib 0.7s
+PTQ paper           test 9.00% (drop -0.10)  val 9.86%  calib 0.4s
   ablation perchannel   batches=  1 (32 img) -> 9.58%
   ablation perchannel   batches=  2 (64 img) -> 9.69%
   ablation pertensor    batches=  1 (32 img) -> 9.69%
   ablation pertensor    batches=  2 (64 img) -> 9.79%
-<<< [ptq:resnet18] returncode 0  (0.7 min)
+  ablation paper        batches=  1 (32 img) -> 9.69%
+  ablation paper        batches=  2 (64 img) -> 9.58%
+<<< [ptq:resnet18] returncode 0  (1.4 min)
+
+>>> [sanity:ptq:resnet18] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sanity_check.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke --arch resnet18 --stage ptq --strict --smoke
+[sanity] PASS 10, WARN 0, FAIL 0, SKIP 4, INFO 0 (this call; stages ['ptq'], archs ['resnet18']) -> C:\Users\ASUS\comvis\final-project-2\results_smoke\sanity.json
 
 >>> [qat_perchannel:resnet18] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\qat.py --arch resnet18 --seed 42 --act relu --smoke --scheme perchannel
 ================================================================================
 [qat] resnet18 scheme=perchannel
   arch=resnet18  seed=42  device=cuda  smoke=True  results_dir=C:\Users\ASUS\comvis\final-project-2\results_smoke  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke
 ================================================================================
-ep 1/2 loss 2.3063 val(fq) 17.29% val(int8) 18.07% bn_frozen=False obs_frozen=False 20.0s
-ep 2/2 loss 2.1494 val(fq) 18.55% val(int8) 19.04% bn_frozen=True obs_frozen=True 4.5s
-[qat] resnet18/perchannel: INT8 test 21.00% (FP32 8.90%, fake-quant 20.40%, QAT weights in float 23.00%) train 0.5 min
-<<< [qat_perchannel:resnet18] returncode 0  (0.9 min)
+ep 1/2 loss 2.3063 val(fq) 17.29% val(int8) 18.07% bn_frozen=False obs_frozen=False 24.6s
+ep 2/2 loss 2.1494 val(fq) 18.55% val(int8) 19.04% bn_frozen=True obs_frozen=True 4.1s
+[qat] resnet18/perchannel: INT8 test 21.00% (FP32 8.90%, fake-quant 20.40%, QAT weights in float 23.00%) train 0.6 min
+<<< [qat_perchannel:resnet18] returncode 0  (1.3 min)
+
+>>> [sanity:qat_perchannel:resnet18] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sanity_check.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke --arch resnet18 --stage qat_perchannel --strict --smoke
+[sanity] PASS 4, WARN 0, FAIL 0, SKIP 1, INFO 0 (this call; stages ['qat_perchannel'], archs ['resnet18']) -> C:\Users\ASUS\comvis\final-project-2\results_smoke\sanity.json
 
 >>> [qat_pertensor:resnet18] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\qat.py --arch resnet18 --seed 42 --act relu --smoke --scheme pertensor
 ================================================================================
 [qat] resnet18 scheme=pertensor
   arch=resnet18  seed=42  device=cuda  smoke=True  results_dir=C:\Users\ASUS\comvis\final-project-2\results_smoke  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke
 ================================================================================
-ep 1/2 loss 2.3049 val(fq) 17.09% val(int8) 17.97% bn_frozen=False obs_frozen=False 18.4s
-ep 2/2 loss 2.1499 val(fq) 18.07% val(int8) 19.04% bn_frozen=True obs_frozen=True 4.2s
-[qat] resnet18/pertensor: INT8 test 21.10% (FP32 8.90%, fake-quant 21.30%, QAT weights in float 23.20%) train 0.5 min
-<<< [qat_pertensor:resnet18] returncode 0  (0.9 min)
+ep 1/2 loss 2.3049 val(fq) 17.09% val(int8) 17.97% bn_frozen=False obs_frozen=False 25.4s
+ep 2/2 loss 2.1499 val(fq) 18.07% val(int8) 19.04% bn_frozen=True obs_frozen=True 3.8s
+[qat] resnet18/pertensor: INT8 test 21.10% (FP32 8.90%, fake-quant 21.30%, QAT weights in float 23.20%) train 0.6 min
+<<< [qat_pertensor:resnet18] returncode 0  (1.3 min)
 
->>> [export:resnet18] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\export_onnx.py --arch resnet18 --seed 42 --act relu --smoke --qat-schemes perchannel pertensor
+>>> [sanity:qat_pertensor:resnet18] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sanity_check.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke --arch resnet18 --stage qat_pertensor --strict --smoke
+[sanity] PASS 4, WARN 0, FAIL 0, SKIP 1, INFO 0 (this call; stages ['qat_pertensor'], archs ['resnet18']) -> C:\Users\ASUS\comvis\final-project-2\results_smoke\sanity.json
+
+>>> [qat_paper:resnet18] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\qat.py --arch resnet18 --seed 42 --act relu --smoke --scheme paper
+================================================================================
+[qat] resnet18 scheme=paper
+  arch=resnet18  seed=42  device=cuda  smoke=True  results_dir=C:\Users\ASUS\comvis\final-project-2\results_smoke  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke
+================================================================================
+ep 1/2 loss 2.2931 val(fq) 18.36% val(int8) 18.16% bn_frozen=False obs_frozen=False 20.2s
+ep 2/2 loss 2.1419 val(fq) 18.36% val(int8) 18.95% bn_frozen=True obs_frozen=True 3.7s
+[qat] resnet18/paper: INT8 test 21.00% (FP32 8.90%, fake-quant 20.70%, QAT weights in float 24.20%) train 0.5 min
+<<< [qat_paper:resnet18] returncode 0  (1.2 min)
+
+>>> [sanity:qat_paper:resnet18] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sanity_check.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke --arch resnet18 --stage qat_paper --strict --smoke
+[sanity] PASS 4, WARN 0, FAIL 0, SKIP 1, INFO 0 (this call; stages ['qat_paper'], archs ['resnet18']) -> C:\Users\ASUS\comvis\final-project-2\results_smoke\sanity.json
+
+>>> [export:resnet18] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\export_onnx.py --arch resnet18 --seed 42 --act relu --smoke --qat-schemes perchannel pertensor paper
 ================================================================================
 [export_onnx] resnet18
   arch=resnet18  seed=42  device=cuda  smoke=True  results_dir=C:\Users\ASUS\comvis\final-project-2\results_smoke  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke
@@ -56,6 +84,8 @@ ep 2/2 loss 2.1499 val(fq) 18.07% val(int8) 19.04% bn_frozen=True obs_frozen=Tru
   ptq_ort_perchannel_rr        top1   8.90% | vs torch_fp32: max|d| 1.674e+04 agree 97.90% | int8 nodes 30 float Conv 0 | 11.29 MB
   ptq_torch_perchannel         top1   9.10% | vs torch_ptq_perchannel: max|d| 146.7 agree 99.70% | int8 nodes 30 float Conv 0 | 11.29 MB
   ptq_torch_pertensor          top1   9.20% | vs torch_ptq_pertensor: max|d| 146.8 agree 99.50% | int8 nodes 30 float Conv 0 | 11.25 MB
+  ptq_torch_paper              top1   9.00% | vs torch_ptq_paper: max|d| 73.12 agree 99.80% | int8 nodes 30 float Conv 0 | 11.25 MB
+  qat_torch_perchannel         top1  20.80% | vs torch_qat_perchannel: max|d| 0.4806 agree 85.90% | int8 nodes 30 float Conv 0 | 11.29 MB
 Torch IR graph at exception: graph(%0 : Float(*, 3, 32, 32, strides=[3072, 1024, 32, 1], requires_grad=0, device=cpu),
       %conv1.weight : Float(64, 3, 3, 3, strides=[27, 9, 3, 1], requires_grad=1, device=cpu),
       %conv1.bn.weight : Float(64, strides=[1], requires_grad=1, device=cpu),
@@ -837,9 +867,9 @@ Torch IR graph at exception: graph(%0 : Float(*, 3, 32, 32, strides=[3072, 1024,
 
 [error-log] C:\Users\ASUS\comvis\final-project-2\results_smoke\errors\resnet18_qat_fq_raw_perchannel_export.txt
   qat_fq_raw_perchannel         failed as expected: UnsupportedOperatorError: Exporting the operator 'aten::fused_moving_avg_obs_fake_quant' to ONNX opset version 17 is not supported. Please feel fr
-  qat_torch_perchannel         top1  20.80% | vs torch_qat_perchannel: max|d| 0.4806 agree 85.90% | int8 nodes 30 float Conv 0 | 11.29 MB
   qat_fakequant_perchannel     top1  20.50% | vs torch_qat_fq_perchannel: max|d| 0.4806 agree 94.80% | int8 nodes 8 float Conv 20 | 44.87 MB
   qat_ort_static_perchannel    top1  23.00% | vs torch_qat_perchannel: max|d| 46.88 agree 57.00% | int8 nodes 30 float Conv 0 | 11.29 MB
+  qat_torch_pertensor          top1  20.70% | vs torch_qat_pertensor: max|d| 0.4824 agree 86.60% | int8 nodes 30 float Conv 0 | 11.25 MB
 Torch IR graph at exception: graph(%0 : Float(*, 3, 32, 32, strides=[3072, 1024, 32, 1], requires_grad=0, device=cpu),
       %conv1.weight : Float(64, 3, 3, 3, strides=[27, 9, 3, 1], requires_grad=1, device=cpu),
       %conv1.bn.weight : Float(64, strides=[1], requires_grad=1, device=cpu),
@@ -1621,57 +1651,75 @@ Torch IR graph at exception: graph(%0 : Float(*, 3, 32, 32, strides=[3072, 1024,
 
 [error-log] C:\Users\ASUS\comvis\final-project-2\results_smoke\errors\resnet18_qat_fq_raw_pertensor_export.txt
   qat_fq_raw_pertensor          failed as expected: UnsupportedOperatorError: Exporting the operator 'aten::fused_moving_avg_obs_fake_quant' to ONNX opset version 17 is not supported. Please feel fr
-  qat_torch_pertensor          top1  20.70% | vs torch_qat_pertensor: max|d| 0.4824 agree 86.60% | int8 nodes 30 float Conv 0 | 11.25 MB
   qat_fakequant_pertensor      top1  21.30% | vs torch_qat_fq_pertensor: max|d| 0.4824 agree 99.20% | int8 nodes 8 float Conv 20 | 44.86 MB
   qat_ort_static_pertensor     top1  22.40% | vs torch_qat_pertensor: max|d| 47.39 agree 56.60% | int8 nodes 30 float Conv 0 | 11.23 MB
-[export_onnx] wrote C:\Users\ASUS\comvis\final-project-2\results_smoke\onnx_verification.json (14 entries for resnet18)
-<<< [export:resnet18] returncode 0  (1.7 min)
+  qat_torch_paper              top1  20.90% | vs torch_qat_paper: max|d| 0.2383 agree 91.40% | int8 nodes 30 float Conv 0 | 11.25 MB
+[export_onnx] wrote C:\Users\ASUS\comvis\final-project-2\results_smoke\onnx_verification.json (16 entries for resnet18)
+<<< [export:resnet18] returncode 0  (2.8 min)
+
+>>> [sanity:export:resnet18] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sanity_check.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke --arch resnet18 --stage export --strict --smoke
+!!! SANITY WARN [resnet18/export] agreement_qat_torch_perchannel: ONNX vs torch_qat_perchannel top-1 agreement 85.90% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [resnet18/export] agreement_qat_fakequant_perchannel: ONNX vs torch_qat_fq_perchannel top-1 agreement 94.80% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [resnet18/export] agreement_qat_torch_pertensor: ONNX vs torch_qat_pertensor top-1 agreement 86.60% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [resnet18/export] agreement_qat_torch_paper: ONNX vs torch_qat_paper top-1 agreement 91.40% (smoke: untrained models have many exact logit ties; FAIL disabled)
+[sanity] PASS 30, WARN 4, FAIL 0, SKIP 5, INFO 2 (this call; stages ['export'], archs ['resnet18']) -> C:\Users\ASUS\comvis\final-project-2\results_smoke\sanity.json
 
 >>> [bench:resnet18] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\benchmark.py --arch resnet18 --seed 42 --act relu --smoke
 ================================================================================
 [benchmark] resnet18
   arch=resnet18  seed=42  device=cuda  smoke=True  results_dir=C:\Users\ASUS\comvis\final-project-2\results_smoke  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke
 ================================================================================
-  ort  fp32                         t=1 b1 median 10.312 ms | b32 94 img/s
-  ort  fp32                         t=4 b1 median 3.666 ms | b32 315 img/s
-  ort  ptq_ort_perchannel           t=1 b1 median 4.637 ms | b32 219 img/s
-  ort  ptq_ort_perchannel           t=4 b1 median 1.724 ms | b32 637 img/s
-  ort  ptq_ort_pertensor            t=1 b1 median 5.033 ms | b32 200 img/s
-  ort  ptq_ort_pertensor            t=4 b1 median 2.199 ms | b32 555 img/s
-  ort  ptq_ort_perchannel_rr        t=1 b1 median 5.461 ms | b32 210 img/s
-  ort  ptq_ort_perchannel_rr        t=4 b1 median 2.092 ms | b32 581 img/s
-  ort  ptq_torch_perchannel         t=1 b1 median 4.630 ms | b32 218 img/s
-  ort  ptq_torch_perchannel         t=4 b1 median 2.418 ms | b32 638 img/s
-  ort  ptq_torch_pertensor          t=1 b1 median 5.302 ms | b32 172 img/s
-  ort  ptq_torch_pertensor          t=4 b1 median 2.277 ms | b32 482 img/s
-  ort  qat_torch_perchannel         t=1 b1 median 4.988 ms | b32 219 img/s
-  ort  qat_torch_perchannel         t=4 b1 median 1.818 ms | b32 644 img/s
-  ort  qat_fakequant_perchannel     t=1 b1 median 15.396 ms | b32 76 img/s
-  ort  qat_fakequant_perchannel     t=4 b1 median 9.797 ms | b32 184 img/s
-  ort  qat_ort_static_perchannel    t=1 b1 median 4.826 ms | b32 205 img/s
-  ort  qat_ort_static_perchannel    t=4 b1 median 2.091 ms | b32 618 img/s
-  ort  qat_torch_pertensor          t=1 b1 median 7.086 ms | b32 199 img/s
-  ort  qat_torch_pertensor          t=4 b1 median 2.317 ms | b32 472 img/s
-  ort  qat_fakequant_pertensor      t=1 b1 median 16.511 ms | b32 74 img/s
-  ort  qat_fakequant_pertensor      t=4 b1 median 14.721 ms | b32 176 img/s
-  ort  qat_ort_static_pertensor     t=1 b1 median 4.954 ms | b32 193 img/s
-  ort  qat_ort_static_pertensor     t=4 b1 median 1.771 ms | b32 621 img/s
-  torch torch_fp32                  t=1 b1 median 15.526 ms | b32 74 img/s
-  torch torch_fp32                  t=4 b1 median 14.944 ms | b32 133 img/s
-  torch torch_ptq_perchannel        t=1 b1 median 7.240 ms | b32 158 img/s
-  torch torch_ptq_perchannel        t=4 b1 median 7.005 ms | b32 467 img/s
-  torch torch_qat_perchannel        t=1 b1 median 7.704 ms | b32 177 img/s
-  torch torch_qat_perchannel        t=4 b1 median 3.942 ms | b32 493 img/s
-  torch torch_ptq_pertensor         t=1 b1 median 8.062 ms | b32 182 img/s
-  torch torch_ptq_pertensor         t=4 b1 median 4.194 ms | b32 423 img/s
-  torch torch_qat_pertensor         t=1 b1 median 8.229 ms | b32 157 img/s
-  torch torch_qat_pertensor         t=4 b1 median 4.166 ms | b32 432 img/s
-  cuda fp32 b1 median 2.965 ms | b32 4217 img/s
-  cuda fp16 b1 median 4.327 ms | b32 6476 img/s
+  ort  fp32                         t=1 b1 median 12.967 ms | b32 90 img/s
+  ort  fp32                         t=4 b1 median 6.371 ms | b32 170 img/s
+  ort  ptq_ort_perchannel           t=1 b1 median 9.692 ms | b32 154 img/s
+  ort  ptq_ort_perchannel           t=4 b1 median 3.514 ms | b32 344 img/s
+  ort  ptq_ort_pertensor            t=1 b1 median 5.786 ms | b32 184 img/s
+  ort  ptq_ort_pertensor            t=4 b1 median 3.801 ms | b32 314 img/s
+  ort  ptq_ort_perchannel_rr        t=1 b1 median 6.349 ms | b32 176 img/s
+  ort  ptq_ort_perchannel_rr        t=4 b1 median 3.594 ms | b32 350 img/s
+  ort  ptq_torch_perchannel         t=1 b1 median 6.219 ms | b32 174 img/s
+  ort  ptq_torch_perchannel         t=4 b1 median 3.302 ms | b32 331 img/s
+  ort  ptq_torch_pertensor          t=1 b1 median 11.816 ms | b32 136 img/s
+  ort  ptq_torch_pertensor          t=4 b1 median 2.986 ms | b32 256 img/s
+  ort  ptq_torch_paper              t=1 b1 median 8.004 ms | b32 173 img/s
+  ort  ptq_torch_paper              t=4 b1 median 3.129 ms | b32 264 img/s
+  ort  qat_torch_perchannel         t=1 b1 median 10.009 ms | b32 138 img/s
+  ort  qat_torch_perchannel         t=4 b1 median 3.262 ms | b32 362 img/s
+  ort  qat_fakequant_perchannel     t=1 b1 median 18.358 ms | b32 50 img/s
+  ort  qat_fakequant_perchannel     t=4 b1 median 16.013 ms | b32 99 img/s
+  ort  qat_ort_static_perchannel    t=1 b1 median 5.666 ms | b32 177 img/s
+  ort  qat_ort_static_perchannel    t=4 b1 median 3.294 ms | b32 328 img/s
+  ort  qat_torch_pertensor          t=1 b1 median 7.407 ms | b32 93 img/s
+  ort  qat_torch_pertensor          t=4 b1 median 4.129 ms | b32 240 img/s
+  ort  qat_fakequant_pertensor      t=1 b1 median 18.811 ms | b32 54 img/s
+  ort  qat_fakequant_pertensor      t=4 b1 median 17.012 ms | b32 99 img/s
+  ort  qat_ort_static_pertensor     t=1 b1 median 6.211 ms | b32 171 img/s
+  ort  qat_ort_static_pertensor     t=4 b1 median 3.556 ms | b32 321 img/s
+  ort  qat_torch_paper              t=1 b1 median 6.598 ms | b32 171 img/s
+  ort  qat_torch_paper              t=4 b1 median 4.826 ms | b32 247 img/s
+  torch torch_fp32                  t=1 b1 median 22.769 ms | b32 53 img/s
+  torch torch_fp32                  t=4 b1 median 17.551 ms | b32 124 img/s
+  torch torch_ptq_perchannel        t=1 b1 median 8.436 ms | b32 152 img/s
+  torch torch_ptq_perchannel        t=4 b1 median 6.759 ms | b32 238 img/s
+  torch torch_qat_perchannel        t=1 b1 median 9.879 ms | b32 138 img/s
+  torch torch_qat_perchannel        t=4 b1 median 7.579 ms | b32 247 img/s
+  torch torch_ptq_pertensor         t=1 b1 median 8.402 ms | b32 146 img/s
+  torch torch_ptq_pertensor         t=4 b1 median 7.298 ms | b32 261 img/s
+  torch torch_qat_pertensor         t=1 b1 median 10.918 ms | b32 149 img/s
+  torch torch_qat_pertensor         t=4 b1 median 7.317 ms | b32 253 img/s
+  torch torch_ptq_paper             t=1 b1 median 8.376 ms | b32 149 img/s
+  torch torch_ptq_paper             t=4 b1 median 6.967 ms | b32 262 img/s
+  torch torch_qat_paper             t=1 b1 median 20.585 ms | b32 118 img/s
+  torch torch_qat_paper             t=4 b1 median 5.772 ms | b32 265 img/s
+  cuda fp32 b1 median 4.047 ms | b32 4329 img/s
+  cuda fp16 b1 median 4.892 ms | b32 6510 img/s
 [error-log] C:\Users\ASUS\comvis\final-project-2\results_smoke\errors\resnet18_cuda_int8_probe.txt
   cuda INT8 probe: returncode 3221225477 crashed=True
 [benchmark] wrote C:\Users\ASUS\comvis\final-project-2\results_smoke\benchmark.json and benchmark.csv
-<<< [bench:resnet18] returncode 0  (0.9 min)
+<<< [bench:resnet18] returncode 0  (1.4 min)
+
+>>> [sanity:bench:resnet18] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sanity_check.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke --arch resnet18 --stage bench --strict --smoke
+[sanity] PASS 2, WARN 0, FAIL 0, SKIP 0, INFO 0 (this call; stages ['bench'], archs ['resnet18']) -> C:\Users\ASUS\comvis\final-project-2\results_smoke\sanity.json
 
 >>> [sens:resnet18] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sensitivity.py --arch resnet18 --seed 42 --act relu --smoke
 ================================================================================
@@ -1693,9 +1741,19 @@ Torch IR graph at exception: graph(%0 : Float(*, 3, 32, 32, strides=[3072, 1024,
    3 layer1.1.conv1               conv      actSQNR  33.22 dB  wSQNR pt/pc  38.33/ 42.69  keep-FP32 acc 8.98% (+0.00)
    4 layer1.1.conv2               conv      actSQNR  28.50 dB  wSQNR pt/pc  39.24/ 42.52  keep-FP32 acc 8.98% (+0.00)
    5 layer2.0.conv1               conv      actSQNR  32.96 dB  wSQNR pt/pc  38.24/ 42.53  keep-FP32 acc 8.98% (+0.00)
-[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\sensitivity_resnet18.png
+[paper] all-INT8 acc 8.98% (FP32 8.98%)
+   0 conv1                        conv      actSQNR  32.55 dB  wSQNR pt/pc  41.32/ 45.97  keep-FP32 acc 8.98% (+0.00)
+   1 layer1.0.conv1               conv      actSQNR  36.94 dB  wSQNR pt/pc  36.84/ 42.49  keep-FP32 acc 8.98% (+0.00)
+   2 layer1.0.conv2               conv      actSQNR  33.12 dB  wSQNR pt/pc  38.83/ 42.17  keep-FP32 acc 8.98% (+0.00)
+   3 layer1.1.conv1               conv      actSQNR  36.34 dB  wSQNR pt/pc  38.33/ 42.69  keep-FP32 acc 8.98% (+0.00)
+   4 layer1.1.conv2               conv      actSQNR  32.18 dB  wSQNR pt/pc  39.24/ 42.52  keep-FP32 acc 8.98% (+0.00)
+   5 layer2.0.conv1               conv      actSQNR  36.23 dB  wSQNR pt/pc  38.24/ 42.53  keep-FP32 acc 8.98% (+0.00)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\sensitivity_resnet18.png (+ .pdf)
 [sensitivity] wrote sensitivity_resnet18.json / csv
-<<< [sens:resnet18] returncode 0  (0.4 min)
+<<< [sens:resnet18] returncode 0  (1.0 min)
+
+>>> [sanity:sens:resnet18] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sanity_check.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke --arch resnet18 --stage sens --strict --smoke
+[sanity] PASS 2, WARN 0, FAIL 0, SKIP 0, INFO 0 (this call; stages ['sens'], archs ['resnet18']) -> C:\Users\ASUS\comvis\final-project-2\results_smoke\sanity.json
 
 >>> [intarith:resnet18] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\intarith_check.py --arch resnet18 --seed 42 --act relu --smoke
 ================================================================================
@@ -1704,10 +1762,109 @@ Torch IR graph at exception: graph(%0 : Float(*, 3, 32, 32, strides=[3072, 1024,
 ================================================================================
   [pertensor] layer1.0.conv1           ConvReLU2d   eq7 ok=True int-only exact 99.97% (max 1 LSB) | float-requant exact 100.00% | M=1.044e-03 -> M0=1147681113, n=9
   [pertensor] fc                       Linear       eq7 ok=True int-only exact 100.00% (max 0 LSB) | float-requant exact 100.00% | M=4.554e-04 -> M0=2002864645, n=11
+  [pertensor] residual adds: 8 (add_relu), int-only exact 100.00% (max 0 LSB) | float32 ref exact 100.00%
   [perchannel] layer1.0.conv1           ConvReLU2d   eq7 ok=True int-only exact 99.98% (max 1 LSB) | float-requant exact 100.00% | M=5.993e-04 -> M0=1317976786, n=10
   [perchannel] fc                       Linear       eq7 ok=True int-only exact 100.00% (max 0 LSB) | float-requant exact 100.00% | M=3.008e-04 -> M0=1323038558, n=11
+  [perchannel] residual adds: 8 (add_relu), int-only exact 100.00% (max 0 LSB) | float32 ref exact 100.00%
+  [paper] layer1.0.conv1           ConvReLU2d   eq7 ok=True int-only exact 99.95% (max 1 LSB) | float-requant exact 100.00% | M=1.048e-03 -> M0=1152199597, n=9
+  [paper] fc                       Linear       eq7 ok=True int-only exact 100.00% (max 0 LSB) | float-requant exact 100.00% | M=4.572e-04 -> M0=2010749778, n=11
+  [paper] residual adds: 8 (add_relu), int-only exact 100.00% (max 0 LSB) | float32 ref exact 100.00%
 [intarith_check] wrote C:\Users\ASUS\comvis\final-project-2\results_smoke\intarith_check.json
-<<< [intarith:resnet18] returncode 0  (0.2 min)
+<<< [intarith:resnet18] returncode 0  (0.4 min)
+
+>>> [sanity:intarith:resnet18] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sanity_check.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke --arch resnet18 --stage intarith --strict --smoke
+[sanity] PASS 9, WARN 0, FAIL 0, SKIP 0, INFO 0 (this call; stages ['intarith'], archs ['resnet18']) -> C:\Users\ASUS\comvis\final-project-2\results_smoke\sanity.json
+
+>>> [sat:resnet18] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\saturation_check.py --arch resnet18 --seed 42 --act relu --smoke
+================================================================================
+[saturation_check] resnet18
+  arch=resnet18  seed=42  device=cuda  smoke=True  results_dir=C:\Users\ASUS\comvis\final-project-2\results_smoke  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke
+================================================================================
+[paper] top-1 PyTorch 7.00% | exact kernels 7.00% (gap +0.00 pp) | outputs >1 LSB off: 0.0247% in 14/21 layers, max 39 LSB (worst conv1) | pair-overflow est. 0.0003%  [12s]
+[pertensor] top-1 PyTorch 7.00% | exact kernels 7.00% (gap +0.00 pp) | outputs >1 LSB off: 0.0000% in 4/21 layers, max 29 LSB (worst layer4.0.downsample.0) | pair-overflow est. 0.0000%  [12s]
+[saturation_check] wrote C:\Users\ASUS\comvis\final-project-2\results_smoke\saturation_resnet18.json
+<<< [sat:resnet18] returncode 0  (0.6 min)
+
+>>> [sanity:sat:resnet18] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sanity_check.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke --arch resnet18 --stage sat --strict --smoke
+[sanity] PASS 2, WARN 0, FAIL 0, SKIP 0, INFO 1 (this call; stages ['sat'], archs ['resnet18']) -> C:\Users\ASUS\comvis\final-project-2\results_smoke\sanity.json
+
+>>> [bitwidth:resnet18] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\bitwidth_sweep.py --arch resnet18 --seed 42 --act relu --smoke
+================================================================================
+[bitwidth_sweep] resnet18
+  arch=resnet18  seed=42  device=cuda  smoke=True  results_dir=C:\Users\ASUS\comvis\final-project-2\results_smoke  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke
+================================================================================
+FP32 (BN folded) on val[128:384] = 7.42% (256 images); calibration val[0:64]
+  pertensor  W 4 A 4 ->   9.38% (drop -1.95)
+  pertensor  W 4 A 5 ->   8.59% (drop -1.17)
+  pertensor  W 4 A 6 ->   7.42% (drop +0.00)
+  pertensor  W 4 A 7 ->   7.42% (drop +0.00)
+  pertensor  W 4 A 8 ->   7.42% (drop +0.00)
+  pertensor  W 5 A 4 ->   9.38% (drop -1.95)
+  pertensor  W 5 A 5 ->   8.59% (drop -1.17)
+  pertensor  W 5 A 6 ->   7.81% (drop -0.39)
+  pertensor  W 5 A 7 ->   7.42% (drop +0.00)
+  pertensor  W 5 A 8 ->   7.03% (drop +0.39)
+  pertensor  W 6 A 4 ->   9.38% (drop -1.95)
+  pertensor  W 6 A 5 ->   8.59% (drop -1.17)
+  pertensor  W 6 A 6 ->   7.42% (drop +0.00)
+  pertensor  W 6 A 7 ->   7.42% (drop +0.00)
+  pertensor  W 6 A 8 ->   7.42% (drop +0.00)
+  pertensor  W 7 A 4 ->   9.38% (drop -1.95)
+  pertensor  W 7 A 5 ->   8.59% (drop -1.17)
+  pertensor  W 7 A 6 ->   7.42% (drop +0.00)
+  pertensor  W 7 A 7 ->   7.42% (drop +0.00)
+  pertensor  W 7 A 8 ->   7.42% (drop +0.00)
+  pertensor  W 8 A 4 ->   9.38% (drop -1.95)
+  pertensor  W 8 A 5 ->   8.59% (drop -1.17)
+  pertensor  W 8 A 6 ->   7.42% (drop +0.00)
+  pertensor  W 8 A 7 ->   7.42% (drop +0.00)
+  pertensor  W 8 A 8 ->   7.42% (drop +0.00)
+  pertensor  W 4 Afp ->   7.42% (drop +0.00)
+  pertensor  W 5 Afp ->   8.20% (drop -0.78)
+  pertensor  W 6 Afp ->   7.42% (drop +0.00)
+  pertensor  W 7 Afp ->   7.42% (drop +0.00)
+  pertensor  W 8 Afp ->   7.42% (drop +0.00)
+  perchannel W 4 A 4 ->   8.98% (drop -1.56)
+  perchannel W 4 A 5 ->   8.98% (drop -1.56)
+  perchannel W 4 A 6 ->   7.81% (drop -0.39)
+  perchannel W 4 A 7 ->   7.81% (drop -0.39)
+  perchannel W 4 A 8 ->   7.42% (drop +0.00)
+  perchannel W 5 A 4 ->   9.38% (drop -1.95)
+  perchannel W 5 A 5 ->   8.59% (drop -1.17)
+  perchannel W 5 A 6 ->   7.42% (drop +0.00)
+  perchannel W 5 A 7 ->   7.81% (drop -0.39)
+  perchannel W 5 A 8 ->   7.42% (drop +0.00)
+  perchannel W 6 A 4 ->   9.38% (drop -1.95)
+  perchannel W 6 A 5 ->   8.98% (drop -1.56)
+  perchannel W 6 A 6 ->   7.42% (drop +0.00)
+  perchannel W 6 A 7 ->   7.42% (drop +0.00)
+  perchannel W 6 A 8 ->   7.42% (drop +0.00)
+  perchannel W 7 A 4 ->   9.38% (drop -1.95)
+  perchannel W 7 A 5 ->   8.98% (drop -1.56)
+  perchannel W 7 A 6 ->   7.42% (drop +0.00)
+  perchannel W 7 A 7 ->   7.42% (drop +0.00)
+  perchannel W 7 A 8 ->   7.42% (drop +0.00)
+  perchannel W 8 A 4 ->   9.38% (drop -1.95)
+  perchannel W 8 A 5 ->   8.59% (drop -1.17)
+  perchannel W 8 A 6 ->   7.42% (drop +0.00)
+  perchannel W 8 A 7 ->   7.42% (drop +0.00)
+  perchannel W 8 A 8 ->   7.42% (drop +0.00)
+  perchannel W 4 Afp ->   7.81% (drop -0.39)
+  perchannel W 5 Afp ->   8.98% (drop -1.56)
+  perchannel W 6 Afp ->   7.42% (drop +0.00)
+  perchannel W 7 Afp ->   7.42% (drop +0.00)
+  perchannel W 8 Afp ->   7.42% (drop +0.00)
+  pertensor  Wfp A 4 ->   9.38% (drop -1.95)
+  pertensor  Wfp A 5 ->   8.98% (drop -1.56)
+  pertensor  Wfp A 6 ->   7.42% (drop +0.00)
+  pertensor  Wfp A 7 ->   7.42% (drop +0.00)
+  pertensor  Wfp A 8 ->   7.42% (drop +0.00)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\bitwidth_resnet18.png (+ .pdf)
+[bitwidth_sweep] 65 configs in 28s -> C:\Users\ASUS\comvis\final-project-2\results_smoke\bitwidth_resnet18.json
+<<< [bitwidth:resnet18] returncode 0  (0.7 min)
+
+>>> [sanity:bitwidth:resnet18] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sanity_check.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke --arch resnet18 --stage bitwidth --strict --smoke
+[sanity] PASS 2, WARN 0, FAIL 0, SKIP 1, INFO 0 (this call; stages ['bitwidth'], archs ['resnet18']) -> C:\Users\ASUS\comvis\final-project-2\results_smoke\sanity.json
 
 >>> [train:mobilenet_v2] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\train_fp32.py --arch mobilenet_v2 --seed 42 --act relu --smoke
 ================================================================================
@@ -1715,9 +1872,12 @@ Torch IR graph at exception: graph(%0 : Float(*, 3, 32, 32, strides=[3072, 1024,
   arch=mobilenet_v2  seed=42  device=cuda  smoke=True  results_dir=C:\Users\ASUS\comvis\final-project-2\results_smoke  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke
 ================================================================================
 train=4096 val=1024 test=1000 amp=True
-ep   1/1 loss 2.6846 train 13.57% val 12.50% (best 12.50%) 16.6s
-[train_fp32] best val 12.50% @ep1  test(CPU) 11.40%  total 0.3 min
-<<< [train:mobilenet_v2] returncode 0  (0.5 min)
+ep   1/1 loss 2.6846 train 13.57% val 12.50% (best 12.50%) 20.7s
+[train_fp32] best val 12.50% @ep1  test(CPU) 11.40%  total 0.4 min
+<<< [train:mobilenet_v2] returncode 0  (0.7 min)
+
+>>> [sanity:train:mobilenet_v2] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sanity_check.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke --arch mobilenet_v2 --stage train --strict --smoke
+[sanity] PASS 3, WARN 0, FAIL 0, SKIP 1, INFO 0 (this call; stages ['train'], archs ['mobilenet_v2']) -> C:\Users\ASUS\comvis\final-project-2\results_smoke\sanity.json
 
 >>> [ptq:mobilenet_v2] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\ptq.py --arch mobilenet_v2 --seed 42 --act relu --smoke
 ================================================================================
@@ -1726,36 +1886,61 @@ ep   1/1 loss 2.6846 train 13.57% val 12.50% (best 12.50%) 16.6s
 ================================================================================
 quantized engine: x86
 FP32 (CPU) val 12.50%  test 11.40%
-PTQ perchannel      test 10.80% (drop +0.60)  val 12.11%  calib 0.7s
-PTQ pertensor       test 11.30% (drop +0.10)  val 12.40%  calib 0.2s
-PTQ pertensor_hist  test 10.90% (drop +0.50)  val 12.01%  calib 0.7s
+PTQ perchannel      test 10.80% (drop +0.60)  val 12.11%  calib 1.2s
+PTQ pertensor       test 11.30% (drop +0.10)  val 12.40%  calib 0.4s
+PTQ pertensor_hist  test 10.90% (drop +0.50)  val 12.01%  calib 1.2s
+PTQ paper           test 11.40% (drop +0.00)  val 12.40%  calib 0.4s
   ablation perchannel   batches=  1 (32 img) -> 11.87%
   ablation perchannel   batches=  2 (64 img) -> 11.98%
   ablation pertensor    batches=  1 (32 img) -> 11.77%
   ablation pertensor    batches=  2 (64 img) -> 12.08%
-<<< [ptq:mobilenet_v2] returncode 0  (0.5 min)
+  ablation paper        batches=  1 (32 img) -> 12.71%
+  ablation paper        batches=  2 (64 img) -> 12.19%
+<<< [ptq:mobilenet_v2] returncode 0  (0.9 min)
+
+>>> [sanity:ptq:mobilenet_v2] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sanity_check.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke --arch mobilenet_v2 --stage ptq --strict --smoke
+[sanity] PASS 10, WARN 0, FAIL 0, SKIP 4, INFO 0 (this call; stages ['ptq'], archs ['mobilenet_v2']) -> C:\Users\ASUS\comvis\final-project-2\results_smoke\sanity.json
 
 >>> [qat_perchannel:mobilenet_v2] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\qat.py --arch mobilenet_v2 --seed 42 --act relu --smoke --scheme perchannel
 ================================================================================
 [qat] mobilenet_v2 scheme=perchannel
   arch=mobilenet_v2  seed=42  device=cuda  smoke=True  results_dir=C:\Users\ASUS\comvis\final-project-2\results_smoke  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke
 ================================================================================
-ep 1/2 loss 2.7070 val(fq) 12.50% val(int8) 12.01% bn_frozen=False obs_frozen=False 21.7s
-ep 2/2 loss 2.4103 val(fq) 18.75% val(int8) 17.68% bn_frozen=True obs_frozen=True 6.8s
-[qat] mobilenet_v2/perchannel: INT8 test 17.20% (FP32 11.40%, fake-quant 16.70%, QAT weights in float 16.20%) train 0.5 min
-<<< [qat_perchannel:mobilenet_v2] returncode 0  (1.0 min)
+ep 1/2 loss 2.7070 val(fq) 12.50% val(int8) 12.01% bn_frozen=False obs_frozen=False 25.5s
+ep 2/2 loss 2.4103 val(fq) 18.75% val(int8) 17.68% bn_frozen=True obs_frozen=True 7.4s
+[qat] mobilenet_v2/perchannel: INT8 test 17.20% (FP32 11.40%, fake-quant 16.70%, QAT weights in float 16.20%) train 0.7 min
+<<< [qat_perchannel:mobilenet_v2] returncode 0  (1.3 min)
+
+>>> [sanity:qat_perchannel:mobilenet_v2] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sanity_check.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke --arch mobilenet_v2 --stage qat_perchannel --strict --smoke
+[sanity] PASS 4, WARN 0, FAIL 0, SKIP 1, INFO 0 (this call; stages ['qat_perchannel'], archs ['mobilenet_v2']) -> C:\Users\ASUS\comvis\final-project-2\results_smoke\sanity.json
 
 >>> [qat_pertensor:mobilenet_v2] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\qat.py --arch mobilenet_v2 --seed 42 --act relu --smoke --scheme pertensor
 ================================================================================
 [qat] mobilenet_v2 scheme=pertensor
   arch=mobilenet_v2  seed=42  device=cuda  smoke=True  results_dir=C:\Users\ASUS\comvis\final-project-2\results_smoke  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke
 ================================================================================
-ep 1/2 loss 2.6916 val(fq) 15.43% val(int8) 16.60% bn_frozen=False obs_frozen=False 21.5s
-ep 2/2 loss 2.2795 val(fq) 21.09% val(int8) 20.21% bn_frozen=True obs_frozen=True 5.9s
+ep 1/2 loss 2.6916 val(fq) 15.43% val(int8) 16.60% bn_frozen=False obs_frozen=False 22.0s
+ep 2/2 loss 2.2795 val(fq) 21.09% val(int8) 20.21% bn_frozen=True obs_frozen=True 5.3s
 [qat] mobilenet_v2/pertensor: INT8 test 20.70% (FP32 11.40%, fake-quant 20.40%, QAT weights in float 22.50%) train 0.5 min
-<<< [qat_pertensor:mobilenet_v2] returncode 0  (1.0 min)
+<<< [qat_pertensor:mobilenet_v2] returncode 0  (1.1 min)
 
->>> [export:mobilenet_v2] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\export_onnx.py --arch mobilenet_v2 --seed 42 --act relu --smoke --qat-schemes perchannel pertensor
+>>> [sanity:qat_pertensor:mobilenet_v2] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sanity_check.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke --arch mobilenet_v2 --stage qat_pertensor --strict --smoke
+[sanity] PASS 4, WARN 0, FAIL 0, SKIP 1, INFO 0 (this call; stages ['qat_pertensor'], archs ['mobilenet_v2']) -> C:\Users\ASUS\comvis\final-project-2\results_smoke\sanity.json
+
+>>> [qat_paper:mobilenet_v2] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\qat.py --arch mobilenet_v2 --seed 42 --act relu --smoke --scheme paper
+================================================================================
+[qat] mobilenet_v2 scheme=paper
+  arch=mobilenet_v2  seed=42  device=cuda  smoke=True  results_dir=C:\Users\ASUS\comvis\final-project-2\results_smoke  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke
+================================================================================
+ep 1/2 loss 2.6877 val(fq) 16.60% val(int8) 17.38% bn_frozen=False obs_frozen=False 21.7s
+ep 2/2 loss 2.2736 val(fq) 20.51% val(int8) 21.88% bn_frozen=True obs_frozen=True 5.4s
+[qat] mobilenet_v2/paper: INT8 test 19.80% (FP32 11.40%, fake-quant 21.10%, QAT weights in float 23.20%) train 0.5 min
+<<< [qat_paper:mobilenet_v2] returncode 0  (1.1 min)
+
+>>> [sanity:qat_paper:mobilenet_v2] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sanity_check.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke --arch mobilenet_v2 --stage qat_paper --strict --smoke
+[sanity] PASS 4, WARN 0, FAIL 0, SKIP 1, INFO 0 (this call; stages ['qat_paper'], archs ['mobilenet_v2']) -> C:\Users\ASUS\comvis\final-project-2\results_smoke\sanity.json
+
+>>> [export:mobilenet_v2] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\export_onnx.py --arch mobilenet_v2 --seed 42 --act relu --smoke --qat-schemes perchannel pertensor paper
 ================================================================================
 [export_onnx] mobilenet_v2
   arch=mobilenet_v2  seed=42  device=cuda  smoke=True  results_dir=C:\Users\ASUS\comvis\final-project-2\results_smoke  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke
@@ -1766,6 +1951,8 @@ ep 2/2 loss 2.2795 val(fq) 21.09% val(int8) 20.21% bn_frozen=True obs_frozen=Tru
   ptq_ort_perchannel_rr        top1  11.10% | vs torch_fp32: max|d| 20.77 agree 88.60% | int8 nodes 64 float Conv 0 | 2.61 MB
   ptq_torch_perchannel         top1  10.80% | vs torch_ptq_perchannel: max|d| 2.371 agree 90.40% | int8 nodes 64 float Conv 0 | 2.59 MB
   ptq_torch_pertensor          top1  10.90% | vs torch_ptq_pertensor: max|d| 2.373 agree 90.70% | int8 nodes 64 float Conv 0 | 2.44 MB
+  ptq_torch_paper              top1  11.10% | vs torch_ptq_paper: max|d| 1.773 agree 92.80% | int8 nodes 64 float Conv 0 | 2.44 MB
+  qat_torch_perchannel         top1  17.00% | vs torch_qat_perchannel: max|d| 0.246 agree 79.20% | int8 nodes 64 float Conv 0 | 2.59 MB
 Torch IR graph at exception: graph(%0 : Float(*, 3, 32, 32, strides=[3072, 1024, 32, 1], requires_grad=0, device=cpu),
       %features.0.0.weight : Float(32, 3, 3, 3, strides=[27, 9, 3, 1], requires_grad=1, device=cpu),
       %features.0.0.bn.weight : Float(32, strides=[1], requires_grad=1, device=cpu),
@@ -3674,9 +3861,9 @@ Torch IR graph at exception: graph(%0 : Float(*, 3, 32, 32, strides=[3072, 1024,
 
 [error-log] C:\Users\ASUS\comvis\final-project-2\results_smoke\errors\mobilenet_v2_qat_fq_raw_perchannel_export.txt
   qat_fq_raw_perchannel         failed as expected: UnsupportedOperatorError: Exporting the operator 'aten::fused_moving_avg_obs_fake_quant' to ONNX opset version 17 is not supported. Please feel fr
-  qat_torch_perchannel         top1  17.00% | vs torch_qat_perchannel: max|d| 0.246 agree 79.20% | int8 nodes 64 float Conv 0 | 2.59 MB
   qat_fakequant_perchannel     top1  16.50% | vs torch_qat_fq_perchannel: max|d| 0.246 agree 92.30% | int8 nodes 10 float Conv 52 | 9.52 MB
   qat_ort_static_perchannel    top1  17.40% | vs torch_qat_perchannel: max|d| 58.12 agree 14.10% | int8 nodes 64 float Conv 0 | 2.62 MB
+  qat_torch_pertensor          top1  19.80% | vs torch_qat_pertensor: max|d| 0.4898 agree 80.50% | int8 nodes 64 float Conv 0 | 2.44 MB
 Torch IR graph at exception: graph(%0 : Float(*, 3, 32, 32, strides=[3072, 1024, 32, 1], requires_grad=0, device=cpu),
       %features.0.0.weight : Float(32, 3, 3, 3, strides=[27, 9, 3, 1], requires_grad=1, device=cpu),
       %features.0.0.bn.weight : Float(32, strides=[1], requires_grad=1, device=cpu),
@@ -5585,57 +5772,78 @@ Torch IR graph at exception: graph(%0 : Float(*, 3, 32, 32, strides=[3072, 1024,
 
 [error-log] C:\Users\ASUS\comvis\final-project-2\results_smoke\errors\mobilenet_v2_qat_fq_raw_pertensor_export.txt
   qat_fq_raw_pertensor          failed as expected: UnsupportedOperatorError: Exporting the operator 'aten::fused_moving_avg_obs_fake_quant' to ONNX opset version 17 is not supported. Please feel fr
-  qat_torch_pertensor          top1  19.80% | vs torch_qat_pertensor: max|d| 0.4898 agree 80.50% | int8 nodes 64 float Conv 0 | 2.44 MB
   qat_fakequant_pertensor      top1  20.60% | vs torch_qat_fq_pertensor: max|d| 0.2449 agree 99.20% | int8 nodes 10 float Conv 52 | 9.46 MB
   qat_ort_static_pertensor     top1  23.00% | vs torch_qat_pertensor: max|d| 4.582 agree 39.60% | int8 nodes 64 float Conv 0 | 2.40 MB
-[export_onnx] wrote C:\Users\ASUS\comvis\final-project-2\results_smoke\onnx_verification.json (14 entries for mobilenet_v2)
-<<< [export:mobilenet_v2] returncode 0  (1.4 min)
+  qat_torch_paper              top1  20.40% | vs torch_qat_paper: max|d| 0.2464 agree 87.00% | int8 nodes 64 float Conv 0 | 2.44 MB
+[export_onnx] wrote C:\Users\ASUS\comvis\final-project-2\results_smoke\onnx_verification.json (16 entries for mobilenet_v2)
+<<< [export:mobilenet_v2] returncode 0  (2.2 min)
+
+>>> [sanity:export:mobilenet_v2] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sanity_check.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke --arch mobilenet_v2 --stage export --strict --smoke
+!!! SANITY WARN [mobilenet_v2/export] agreement_ptq_torch_perchannel: ONNX vs torch_ptq_perchannel top-1 agreement 90.40% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [mobilenet_v2/export] agreement_ptq_torch_pertensor: ONNX vs torch_ptq_pertensor top-1 agreement 90.70% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [mobilenet_v2/export] agreement_ptq_torch_paper: ONNX vs torch_ptq_paper top-1 agreement 92.80% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [mobilenet_v2/export] agreement_qat_torch_perchannel: ONNX vs torch_qat_perchannel top-1 agreement 79.20% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [mobilenet_v2/export] agreement_qat_fakequant_perchannel: ONNX vs torch_qat_fq_perchannel top-1 agreement 92.30% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [mobilenet_v2/export] agreement_qat_torch_pertensor: ONNX vs torch_qat_pertensor top-1 agreement 80.50% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [mobilenet_v2/export] agreement_qat_torch_paper: ONNX vs torch_qat_paper top-1 agreement 87.00% (smoke: untrained models have many exact logit ties; FAIL disabled)
+[sanity] PASS 27, WARN 7, FAIL 0, SKIP 5, INFO 2 (this call; stages ['export'], archs ['mobilenet_v2']) -> C:\Users\ASUS\comvis\final-project-2\results_smoke\sanity.json
 
 >>> [bench:mobilenet_v2] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\benchmark.py --arch mobilenet_v2 --seed 42 --act relu --smoke
 ================================================================================
 [benchmark] mobilenet_v2
   arch=mobilenet_v2  seed=42  device=cuda  smoke=True  results_dir=C:\Users\ASUS\comvis\final-project-2\results_smoke  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke
 ================================================================================
-  ort  fp32                         t=1 b1 median 2.066 ms | b32 521 img/s
-  ort  fp32                         t=4 b1 median 0.644 ms | b32 1392 img/s
-  ort  ptq_ort_perchannel           t=1 b1 median 1.348 ms | b32 792 img/s
-  ort  ptq_ort_perchannel           t=4 b1 median 0.609 ms | b32 2292 img/s
-  ort  ptq_ort_pertensor            t=1 b1 median 1.433 ms | b32 866 img/s
-  ort  ptq_ort_pertensor            t=4 b1 median 0.581 ms | b32 2372 img/s
-  ort  ptq_ort_perchannel_rr        t=1 b1 median 1.242 ms | b32 849 img/s
-  ort  ptq_ort_perchannel_rr        t=4 b1 median 0.764 ms | b32 1853 img/s
-  ort  ptq_torch_perchannel         t=1 b1 median 1.481 ms | b32 816 img/s
-  ort  ptq_torch_perchannel         t=4 b1 median 0.524 ms | b32 2181 img/s
-  ort  ptq_torch_pertensor          t=1 b1 median 1.429 ms | b32 732 img/s
-  ort  ptq_torch_pertensor          t=4 b1 median 0.599 ms | b32 1546 img/s
-  ort  qat_torch_perchannel         t=1 b1 median 1.236 ms | b32 856 img/s
-  ort  qat_torch_perchannel         t=4 b1 median 0.523 ms | b32 2302 img/s
-  ort  qat_fakequant_perchannel     t=1 b1 median 7.643 ms | b32 137 img/s
-  ort  qat_fakequant_perchannel     t=4 b1 median 5.582 ms | b32 280 img/s
-  ort  qat_ort_static_perchannel    t=1 b1 median 1.236 ms | b32 769 img/s
-  ort  qat_ort_static_perchannel    t=4 b1 median 0.617 ms | b32 2341 img/s
-  ort  qat_torch_pertensor          t=1 b1 median 1.525 ms | b32 725 img/s
-  ort  qat_torch_pertensor          t=4 b1 median 0.658 ms | b32 1584 img/s
-  ort  qat_fakequant_pertensor      t=1 b1 median 7.655 ms | b32 129 img/s
-  ort  qat_fakequant_pertensor      t=4 b1 median 5.793 ms | b32 271 img/s
-  ort  qat_ort_static_pertensor     t=1 b1 median 1.400 ms | b32 869 img/s
-  ort  qat_ort_static_pertensor     t=4 b1 median 0.585 ms | b32 2359 img/s
-  torch torch_fp32                  t=1 b1 median 7.755 ms | b32 215 img/s
-  torch torch_fp32                  t=4 b1 median 8.581 ms | b32 444 img/s
-  torch torch_ptq_perchannel        t=1 b1 median 5.501 ms | b32 486 img/s
-  torch torch_ptq_perchannel        t=4 b1 median 5.230 ms | b32 1113 img/s
-  torch torch_qat_perchannel        t=1 b1 median 7.367 ms | b32 483 img/s
-  torch torch_qat_perchannel        t=4 b1 median 5.410 ms | b32 1060 img/s
-  torch torch_ptq_pertensor         t=1 b1 median 5.964 ms | b32 506 img/s
-  torch torch_ptq_pertensor         t=4 b1 median 5.006 ms | b32 971 img/s
-  torch torch_qat_pertensor         t=1 b1 median 5.812 ms | b32 508 img/s
-  torch torch_qat_pertensor         t=4 b1 median 5.589 ms | b32 1117 img/s
-  cuda fp32 b1 median 6.750 ms | b32 4278 img/s
-  cuda fp16 b1 median 8.211 ms | b32 3980 img/s
+  ort  fp32                         t=1 b1 median 4.565 ms | b32 430 img/s
+  ort  fp32                         t=4 b1 median 1.891 ms | b32 707 img/s
+  ort  ptq_ort_perchannel           t=1 b1 median 1.810 ms | b32 590 img/s
+  ort  ptq_ort_perchannel           t=4 b1 median 1.218 ms | b32 1167 img/s
+  ort  ptq_ort_pertensor            t=1 b1 median 2.524 ms | b32 693 img/s
+  ort  ptq_ort_pertensor            t=4 b1 median 1.245 ms | b32 1215 img/s
+  ort  ptq_ort_perchannel_rr        t=1 b1 median 2.352 ms | b32 724 img/s
+  ort  ptq_ort_perchannel_rr        t=4 b1 median 1.050 ms | b32 1049 img/s
+  ort  ptq_torch_perchannel         t=1 b1 median 1.634 ms | b32 725 img/s
+  ort  ptq_torch_perchannel         t=4 b1 median 0.876 ms | b32 997 img/s
+  ort  ptq_torch_pertensor          t=1 b1 median 2.272 ms | b32 617 img/s
+  ort  ptq_torch_pertensor          t=4 b1 median 1.689 ms | b32 735 img/s
+  ort  ptq_torch_paper              t=1 b1 median 3.364 ms | b32 562 img/s
+  ort  ptq_torch_paper              t=4 b1 median 1.026 ms | b32 658 img/s
+  ort  qat_torch_perchannel         t=1 b1 median 1.681 ms | b32 705 img/s
+  ort  qat_torch_perchannel         t=4 b1 median 1.443 ms | b32 1052 img/s
+  ort  qat_fakequant_perchannel     t=1 b1 median 9.699 ms | b32 89 img/s
+  ort  qat_fakequant_perchannel     t=4 b1 median 12.211 ms | b32 156 img/s
+  ort  qat_ort_static_perchannel    t=1 b1 median 2.274 ms | b32 578 img/s
+  ort  qat_ort_static_perchannel    t=4 b1 median 1.566 ms | b32 1165 img/s
+  ort  qat_torch_pertensor          t=1 b1 median 2.810 ms | b32 452 img/s
+  ort  qat_torch_pertensor          t=4 b1 median 1.785 ms | b32 821 img/s
+  ort  qat_fakequant_pertensor      t=1 b1 median 17.760 ms | b32 108 img/s
+  ort  qat_fakequant_pertensor      t=4 b1 median 10.816 ms | b32 155 img/s
+  ort  qat_ort_static_pertensor     t=1 b1 median 2.181 ms | b32 727 img/s
+  ort  qat_ort_static_pertensor     t=4 b1 median 1.111 ms | b32 1092 img/s
+  ort  qat_torch_paper              t=1 b1 median 1.838 ms | b32 485 img/s
+  ort  qat_torch_paper              t=4 b1 median 0.919 ms | b32 754 img/s
+  torch torch_fp32                  t=1 b1 median 14.659 ms | b32 171 img/s
+  torch torch_fp32                  t=4 b1 median 12.507 ms | b32 321 img/s
+  torch torch_ptq_perchannel        t=1 b1 median 13.055 ms | b32 293 img/s
+  torch torch_ptq_perchannel        t=4 b1 median 7.908 ms | b32 579 img/s
+  torch torch_qat_perchannel        t=1 b1 median 6.641 ms | b32 358 img/s
+  torch torch_qat_perchannel        t=4 b1 median 9.199 ms | b32 589 img/s
+  torch torch_ptq_pertensor         t=1 b1 median 10.086 ms | b32 411 img/s
+  torch torch_ptq_pertensor         t=4 b1 median 8.748 ms | b32 620 img/s
+  torch torch_qat_pertensor         t=1 b1 median 9.093 ms | b32 406 img/s
+  torch torch_qat_pertensor         t=4 b1 median 9.109 ms | b32 619 img/s
+  torch torch_ptq_paper             t=1 b1 median 10.013 ms | b32 372 img/s
+  torch torch_ptq_paper             t=4 b1 median 8.390 ms | b32 587 img/s
+  torch torch_qat_paper             t=1 b1 median 9.992 ms | b32 403 img/s
+  torch torch_qat_paper             t=4 b1 median 7.671 ms | b32 597 img/s
+  cuda fp32 b1 median 11.169 ms | b32 3437 img/s
+  cuda fp16 b1 median 13.189 ms | b32 3194 img/s
 [error-log] C:\Users\ASUS\comvis\final-project-2\results_smoke\errors\mobilenet_v2_cuda_int8_probe.txt
   cuda INT8 probe: returncode 3221225477 crashed=True
 [benchmark] wrote C:\Users\ASUS\comvis\final-project-2\results_smoke\benchmark.json and benchmark.csv
-<<< [bench:mobilenet_v2] returncode 0  (0.6 min)
+<<< [bench:mobilenet_v2] returncode 0  (1.0 min)
+
+>>> [sanity:bench:mobilenet_v2] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sanity_check.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke --arch mobilenet_v2 --stage bench --strict --smoke
+[sanity] PASS 2, WARN 0, FAIL 0, SKIP 0, INFO 0 (this call; stages ['bench'], archs ['mobilenet_v2']) -> C:\Users\ASUS\comvis\final-project-2\results_smoke\sanity.json
 
 >>> [sens:mobilenet_v2] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sensitivity.py --arch mobilenet_v2 --seed 42 --act relu --smoke
 ================================================================================
@@ -5657,9 +5865,19 @@ Torch IR graph at exception: graph(%0 : Float(*, 3, 32, 32, strides=[3072, 1024,
    3 features.2.conv.0.0          pointwise actSQNR  32.88 dB  wSQNR pt/pc  41.42/ 45.93  keep-FP32 acc 11.33% (+0.00)
    4 features.2.conv.1.0          depthwise actSQNR  32.04 dB  wSQNR pt/pc  40.62/ 46.50  keep-FP32 acc 11.33% (+0.00)
    5 features.2.conv.2            pointwise actSQNR  29.79 dB  wSQNR pt/pc  39.70/ 44.05  keep-FP32 acc 10.94% (-0.39)
-[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\sensitivity_mobilenet_v2.png
+[paper] all-INT8 acc 10.55% (FP32 9.77%)
+   0 features.0.0                 conv      actSQNR  29.23 dB  wSQNR pt/pc  42.65/ 46.31  keep-FP32 acc 10.55% (+0.00)
+   1 features.1.conv.0.0          depthwise actSQNR  28.96 dB  wSQNR pt/pc  42.93/ 46.39  keep-FP32 acc 10.55% (+0.00)
+   2 features.1.conv.1            pointwise actSQNR  28.11 dB  wSQNR pt/pc  40.93/ 44.14  keep-FP32 acc 11.33% (+0.78)
+   3 features.2.conv.0.0          pointwise actSQNR  27.68 dB  wSQNR pt/pc  41.42/ 45.93  keep-FP32 acc 10.55% (+0.00)
+   4 features.2.conv.1.0          depthwise actSQNR  27.08 dB  wSQNR pt/pc  40.62/ 46.50  keep-FP32 acc 10.16% (-0.39)
+   5 features.2.conv.2            pointwise actSQNR  26.74 dB  wSQNR pt/pc  39.70/ 44.05  keep-FP32 acc 10.16% (-0.39)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\sensitivity_mobilenet_v2.png (+ .pdf)
 [sensitivity] wrote sensitivity_mobilenet_v2.json / csv
-<<< [sens:mobilenet_v2] returncode 0  (0.3 min)
+<<< [sens:mobilenet_v2] returncode 0  (0.8 min)
+
+>>> [sanity:sens:mobilenet_v2] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sanity_check.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke --arch mobilenet_v2 --stage sens --strict --smoke
+[sanity] PASS 2, WARN 0, FAIL 0, SKIP 0, INFO 0 (this call; stages ['sens'], archs ['mobilenet_v2']) -> C:\Users\ASUS\comvis\final-project-2\results_smoke\sanity.json
 
 >>> [intarith:mobilenet_v2] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\intarith_check.py --arch mobilenet_v2 --seed 42 --act relu --smoke
 ================================================================================
@@ -5669,57 +5887,265 @@ Torch IR graph at exception: graph(%0 : Float(*, 3, 32, 32, strides=[3072, 1024,
   [pertensor] features.1.conv.0.0      ConvReLU2d   eq7 ok=True int-only exact 99.95% (max 1 LSB) | float-requant exact 100.00% | M=3.817e-03 -> M0=2098367167, n=8
   [pertensor] features.2.conv.1.0      ConvReLU2d   eq7 ok=True int-only exact 99.89% (max 1 LSB) | float-requant exact 100.00% | M=6.092e-03 -> M0=1674509517, n=7
   [pertensor] classifier.1             Linear       eq7 ok=True int-only exact 100.00% (max 0 LSB) | float-requant exact 100.00% | M=5.868e-04 -> M0=1290414462, n=10
+  [pertensor] residual adds: 10 (add), int-only exact 100.00% (max 0 LSB) | float32 ref exact 100.00%
   [perchannel] features.1.conv.0.0      ConvReLU2d   eq7 ok=True int-only exact 99.94% (max 1 LSB) | float-requant exact 100.00% | M=1.920e-03 -> M0=2110979741, n=9
   [perchannel] features.2.conv.1.0      ConvReLU2d   eq7 ok=True int-only exact 99.93% (max 1 LSB) | float-requant exact 100.00% | M=2.137e-03 -> M0=1174718063, n=8
   [perchannel] classifier.1             Linear       eq7 ok=True int-only exact 100.00% (max 0 LSB) | float-requant exact 100.00% | M=3.582e-04 -> M0=1575207479, n=11
+  [perchannel] residual adds: 10 (add), int-only exact 100.00% (max 0 LSB) | float32 ref exact 100.00%
+  [paper] features.1.conv.0.0      ConvReLU2d   eq7 ok=True int-only exact 99.92% (max 1 LSB) | float-requant exact 100.00% | M=3.832e-03 -> M0=2106628732, n=8
+  [paper] features.2.conv.1.0      ConvReLU2d   eq7 ok=True int-only exact 99.89% (max 1 LSB) | float-requant exact 100.00% | M=6.116e-03 -> M0=1681101991, n=7
+  [paper] classifier.1             Linear       eq7 ok=True int-only exact 100.00% (max 0 LSB) | float-requant exact 100.00% | M=5.891e-04 -> M0=1295494710, n=10
+  [paper] residual adds: 10 (add), int-only exact 100.00% (max 0 LSB) | float32 ref exact 100.00%
 [intarith_check] wrote C:\Users\ASUS\comvis\final-project-2\results_smoke\intarith_check.json
-<<< [intarith:mobilenet_v2] returncode 0  (0.2 min)
+<<< [intarith:mobilenet_v2] returncode 0  (0.3 min)
+
+>>> [sanity:intarith:mobilenet_v2] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sanity_check.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke --arch mobilenet_v2 --stage intarith --strict --smoke
+[sanity] PASS 12, WARN 0, FAIL 0, SKIP 0, INFO 0 (this call; stages ['intarith'], archs ['mobilenet_v2']) -> C:\Users\ASUS\comvis\final-project-2\results_smoke\sanity.json
+
+>>> [sat:mobilenet_v2] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\saturation_check.py --arch mobilenet_v2 --seed 42 --act relu --smoke
+================================================================================
+[saturation_check] mobilenet_v2
+  arch=mobilenet_v2  seed=42  device=cuda  smoke=True  results_dir=C:\Users\ASUS\comvis\final-project-2\results_smoke  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke
+================================================================================
+[paper] top-1 PyTorch 8.50% | exact kernels 9.00% (gap +0.50 pp) | outputs >1 LSB off: 0.0430% in 10/53 layers, max 68 LSB (worst features.0.0) | pair-overflow est. 0.0092%  [18s]
+[pertensor] top-1 PyTorch 9.00% | exact kernels 9.00% (gap +0.00 pp) | outputs >1 LSB off: 0.0000% in 0/53 layers, max 1 LSB (worst features.2.conv.1.0) | pair-overflow est. 0.0000%  [19s]
+[saturation_check] wrote C:\Users\ASUS\comvis\final-project-2\results_smoke\saturation_mobilenet_v2.json
+<<< [sat:mobilenet_v2] returncode 0  (0.8 min)
+
+>>> [sanity:sat:mobilenet_v2] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sanity_check.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke --arch mobilenet_v2 --stage sat --strict --smoke
+[sanity] PASS 2, WARN 0, FAIL 0, SKIP 0, INFO 1 (this call; stages ['sat'], archs ['mobilenet_v2']) -> C:\Users\ASUS\comvis\final-project-2\results_smoke\sanity.json
+
+>>> [bitwidth:mobilenet_v2] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\bitwidth_sweep.py --arch mobilenet_v2 --seed 42 --act relu --smoke
+================================================================================
+[bitwidth_sweep] mobilenet_v2
+  arch=mobilenet_v2  seed=42  device=cuda  smoke=True  results_dir=C:\Users\ASUS\comvis\final-project-2\results_smoke  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke
+================================================================================
+FP32 (BN folded) on val[128:384] = 8.59% (256 images); calibration val[0:64]
+  pertensor  W 4 A 4 ->   8.59% (drop +0.00)
+  pertensor  W 4 A 5 ->   8.20% (drop +0.39)
+  pertensor  W 4 A 6 ->   9.77% (drop -1.17)
+  pertensor  W 4 A 7 ->  10.94% (drop -2.34)
+  pertensor  W 4 A 8 ->  10.55% (drop -1.95)
+  pertensor  W 5 A 4 ->   7.42% (drop +1.17)
+  pertensor  W 5 A 5 ->   7.81% (drop +0.78)
+  pertensor  W 5 A 6 ->   8.98% (drop -0.39)
+  pertensor  W 5 A 7 ->   8.59% (drop +0.00)
+  pertensor  W 5 A 8 ->   8.98% (drop -0.39)
+  pertensor  W 6 A 4 ->   7.42% (drop +1.17)
+  pertensor  W 6 A 5 ->   7.42% (drop +1.17)
+  pertensor  W 6 A 6 ->   8.20% (drop +0.39)
+  pertensor  W 6 A 7 ->   8.98% (drop -0.39)
+  pertensor  W 6 A 8 ->   9.38% (drop -0.78)
+  pertensor  W 7 A 4 ->   7.42% (drop +1.17)
+  pertensor  W 7 A 5 ->   7.42% (drop +1.17)
+  pertensor  W 7 A 6 ->   8.59% (drop +0.00)
+  pertensor  W 7 A 7 ->   9.77% (drop -1.17)
+  pertensor  W 7 A 8 ->   9.38% (drop -0.78)
+  pertensor  W 8 A 4 ->   7.03% (drop +1.56)
+  pertensor  W 8 A 5 ->   7.42% (drop +1.17)
+  pertensor  W 8 A 6 ->   7.81% (drop +0.78)
+  pertensor  W 8 A 7 ->   9.38% (drop -0.78)
+  pertensor  W 8 A 8 ->   8.98% (drop -0.39)
+  pertensor  W 4 Afp ->  10.16% (drop -1.56)
+  pertensor  W 5 Afp ->   9.77% (drop -1.17)
+  pertensor  W 6 Afp ->   8.98% (drop -0.39)
+  pertensor  W 7 Afp ->   8.98% (drop -0.39)
+  pertensor  W 8 Afp ->   8.59% (drop +0.00)
+  perchannel W 4 A 4 ->   7.03% (drop +1.56)
+  perchannel W 4 A 5 ->   8.98% (drop -0.39)
+  perchannel W 4 A 6 ->  10.16% (drop -1.56)
+  perchannel W 4 A 7 ->  11.72% (drop -3.12)
+  perchannel W 4 A 8 ->  12.50% (drop -3.91)
+  perchannel W 5 A 4 ->   7.81% (drop +0.78)
+  perchannel W 5 A 5 ->   8.20% (drop +0.39)
+  perchannel W 5 A 6 ->   8.59% (drop +0.00)
+  perchannel W 5 A 7 ->   9.38% (drop -0.78)
+  perchannel W 5 A 8 ->   9.77% (drop -1.17)
+  perchannel W 6 A 4 ->   7.81% (drop +0.78)
+  perchannel W 6 A 5 ->   7.42% (drop +1.17)
+  perchannel W 6 A 6 ->   8.59% (drop +0.00)
+  perchannel W 6 A 7 ->  10.16% (drop -1.56)
+  perchannel W 6 A 8 ->   9.38% (drop -0.78)
+  perchannel W 7 A 4 ->   7.81% (drop +0.78)
+  perchannel W 7 A 5 ->   8.20% (drop +0.39)
+  perchannel W 7 A 6 ->   8.20% (drop +0.39)
+  perchannel W 7 A 7 ->   9.77% (drop -1.17)
+  perchannel W 7 A 8 ->   9.77% (drop -1.17)
+  perchannel W 8 A 4 ->   8.20% (drop +0.39)
+  perchannel W 8 A 5 ->   7.81% (drop +0.78)
+  perchannel W 8 A 6 ->   8.20% (drop +0.39)
+  perchannel W 8 A 7 ->   8.98% (drop -0.39)
+  perchannel W 8 A 8 ->   9.38% (drop -0.78)
+  perchannel W 4 Afp ->  12.50% (drop -3.91)
+  perchannel W 5 Afp ->   9.38% (drop -0.78)
+  perchannel W 6 Afp ->   9.38% (drop -0.78)
+  perchannel W 7 Afp ->   9.38% (drop -0.78)
+  perchannel W 8 Afp ->   8.59% (drop +0.00)
+  pertensor  Wfp A 4 ->   7.81% (drop +0.78)
+  pertensor  Wfp A 5 ->   8.20% (drop +0.39)
+  pertensor  Wfp A 6 ->   8.20% (drop +0.39)
+  pertensor  Wfp A 7 ->   9.77% (drop -1.17)
+  pertensor  Wfp A 8 ->   9.77% (drop -1.17)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\bitwidth_mobilenet_v2.png (+ .pdf)
+[bitwidth_sweep] 65 configs in 45s -> C:\Users\ASUS\comvis\final-project-2\results_smoke\bitwidth_mobilenet_v2.json
+<<< [bitwidth:mobilenet_v2] returncode 0  (1.0 min)
+
+>>> [sanity:bitwidth:mobilenet_v2] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sanity_check.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke --arch mobilenet_v2 --stage bitwidth --strict --smoke
+[sanity] PASS 2, WARN 0, FAIL 0, SKIP 1, INFO 0 (this call; stages ['bitwidth'], archs ['mobilenet_v2']) -> C:\Users\ASUS\comvis\final-project-2\results_smoke\sanity.json
 
 >>> [figures] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\make_figures.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke
-[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\accuracy_vs_latency.png
-[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\model_size.png
-[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\speedup.png
-[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\calibration_ablation.png
-[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\training_curves.png
-[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\sensitivity_mobilenet_v2.png
-[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\sensitivity_resnet18.png
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\accuracy_vs_latency.png (+ .pdf)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\variant_overview.png (+ .pdf)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\model_size.png (+ .pdf)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\speedup.png (+ .pdf)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\calibration_ablation.png (+ .pdf)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\training_curves.png (+ .pdf)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\saturation.png (+ .pdf)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\sensitivity_mobilenet_v2.png (+ .pdf)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\sensitivity_resnet18.png (+ .pdf)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\bitwidth_mobilenet_v2.png (+ .pdf)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\bitwidth_resnet18.png (+ .pdf)
 ======================================================================================
 arch           variant                         top1      MB  t1 b1 ms  t4 b1 ms  int8?
 --------------------------------------------------------------------------------------
-resnet18       fp32                            8.90   44.69    10.312     3.666  False
-resnet18       ptq_ort_perchannel              8.90   11.29     4.637     1.724   True
-resnet18       ptq_ort_pertensor               8.90   11.23     5.033     2.199   True
-resnet18       ptq_ort_perchannel_rr           8.90   11.29     5.461     2.092   True
-resnet18       ptq_torch_perchannel            9.10   11.29     4.630     2.418   True
-resnet18       ptq_torch_pertensor             9.20   11.25     5.302     2.277   True
-resnet18       qat_torch_perchannel           20.80   11.29     4.988     1.818   True
-resnet18       qat_fakequant_perchannel       20.50   44.87    15.396     9.797  False
-resnet18       qat_ort_static_perchannel      23.00   11.29     4.826     2.091   True
-resnet18       qat_torch_pertensor            20.70   11.25     7.086     2.317   True
-resnet18       qat_fakequant_pertensor        21.30   44.86    16.511    14.721  False
-resnet18       qat_ort_static_pertensor       22.40   11.23     4.954     1.771   True
-resnet18       torch_fp32                      8.90   44.77    15.526    14.944  False
-resnet18       torch_ptq_perchannel            9.10   11.30     7.240     7.005   True
-resnet18       torch_qat_perchannel           21.00   11.30     7.704     3.942   True
-resnet18       torch_ptq_pertensor             9.20   11.22     8.062     4.194   True
-resnet18       torch_qat_pertensor            21.10   11.22     8.229     4.166   True
-mobilenet_v2   fp32                           11.40    8.90     2.066     0.644  False
-mobilenet_v2   ptq_ort_perchannel             11.80    2.61     1.348     0.609   True
-mobilenet_v2   ptq_ort_pertensor              11.10    2.38     1.433     0.581   True
-mobilenet_v2   ptq_ort_perchannel_rr          11.10    2.61     1.242     0.764   True
-mobilenet_v2   ptq_torch_perchannel           10.80    2.59     1.481     0.524   True
-mobilenet_v2   ptq_torch_pertensor            10.90    2.44     1.429     0.599   True
-mobilenet_v2   qat_torch_perchannel           17.00    2.59     1.236     0.523   True
-mobilenet_v2   qat_fakequant_perchannel       16.50    9.52     7.643     5.582  False
-mobilenet_v2   qat_ort_static_perchannel      17.40    2.62     1.236     0.617   True
-mobilenet_v2   qat_torch_pertensor            19.80    2.44     1.525     0.658   True
-mobilenet_v2   qat_fakequant_pertensor        20.60    9.46     7.655     5.793  False
-mobilenet_v2   qat_ort_static_pertensor       23.00    2.40     1.400     0.585   True
-mobilenet_v2   torch_fp32                     11.40    9.19     7.755     8.581  False
-mobilenet_v2   torch_ptq_perchannel           10.80    2.66     5.501     5.230   True
-mobilenet_v2   torch_qat_perchannel           17.20    2.66     7.367     5.410   True
-mobilenet_v2   torch_ptq_pertensor            11.30    2.36     5.964     5.006   True
-mobilenet_v2   torch_qat_pertensor            20.70    2.36     5.812     5.589   True
+resnet18       fp32                            8.90   44.69    12.967     6.371  False
+resnet18       ptq_ort_perchannel              8.90   11.29     9.692     3.514   True
+resnet18       ptq_ort_pertensor               8.90   11.23     5.786     3.801   True
+resnet18       ptq_ort_perchannel_rr           8.90   11.29     6.349     3.594   True
+resnet18       ptq_torch_perchannel            9.10   11.29     6.219     3.302   True
+resnet18       ptq_torch_pertensor             9.20   11.25    11.816     2.986   True
+resnet18       ptq_torch_paper                 9.00   11.25     8.004     3.129   True
+resnet18       qat_torch_perchannel           20.80   11.29    10.009     3.262   True
+resnet18       qat_fakequant_perchannel       20.50   44.87    18.358    16.013  False
+resnet18       qat_ort_static_perchannel      23.00   11.29     5.666     3.294   True
+resnet18       qat_torch_pertensor            20.70   11.25     7.407     4.129   True
+resnet18       qat_fakequant_pertensor        21.30   44.86    18.811    17.012  False
+resnet18       qat_ort_static_pertensor       22.40   11.23     6.211     3.556   True
+resnet18       qat_torch_paper                20.90   11.25     6.598     4.826   True
+resnet18       torch_fp32                      8.90   44.77    22.769    17.551  False
+resnet18       torch_ptq_perchannel            9.10   11.30     8.436     6.759   True
+resnet18       torch_qat_perchannel           21.00   11.30     9.879     7.579   True
+resnet18       torch_ptq_pertensor             9.20   11.22     8.402     7.298   True
+resnet18       torch_qat_pertensor            21.10   11.22    10.918     7.317   True
+resnet18       torch_ptq_paper                 9.00   11.22     8.376     6.967   True
+resnet18       torch_qat_paper                21.00   11.22    20.585     5.772   True
+mobilenet_v2   fp32                           11.40    8.90     4.565     1.891  False
+mobilenet_v2   ptq_ort_perchannel             11.80    2.61     1.810     1.218   True
+mobilenet_v2   ptq_ort_pertensor              11.10    2.38     2.524     1.245   True
+mobilenet_v2   ptq_ort_perchannel_rr          11.10    2.61     2.352     1.050   True
+mobilenet_v2   ptq_torch_perchannel           10.80    2.59     1.634     0.876   True
+mobilenet_v2   ptq_torch_pertensor            10.90    2.44     2.272     1.689   True
+mobilenet_v2   ptq_torch_paper                11.10    2.44     3.364     1.026   True
+mobilenet_v2   qat_torch_perchannel           17.00    2.59     1.681     1.443   True
+mobilenet_v2   qat_fakequant_perchannel       16.50    9.52     9.699    12.211  False
+mobilenet_v2   qat_ort_static_perchannel      17.40    2.62     2.274     1.566   True
+mobilenet_v2   qat_torch_pertensor            19.80    2.44     2.810     1.785   True
+mobilenet_v2   qat_fakequant_pertensor        20.60    9.46    17.760    10.816  False
+mobilenet_v2   qat_ort_static_pertensor       23.00    2.40     2.181     1.111   True
+mobilenet_v2   qat_torch_paper                20.40    2.44     1.838     0.919   True
+mobilenet_v2   torch_fp32                     11.40    9.19    14.659    12.507  False
+mobilenet_v2   torch_ptq_perchannel           10.80    2.66    13.055     7.908   True
+mobilenet_v2   torch_qat_perchannel           17.20    2.66     6.641     9.199   True
+mobilenet_v2   torch_ptq_pertensor            11.30    2.36    10.086     8.748   True
+mobilenet_v2   torch_qat_pertensor            20.70    2.36     9.093     9.109   True
+mobilenet_v2   torch_ptq_paper                11.40    2.36    10.013     8.390   True
+mobilenet_v2   torch_qat_paper                19.80    2.36     9.992     7.671   True
 ======================================================================================
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke contains SMOKE results -> not copying figures to C:\Users\ASUS\comvis\final-project-2\report\figures
 
-[run_all] total 12.0 min; failures: none
+>>> [stats] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\stats.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke
+  mobilenet_v2   fp32__vs__ptq_ort_perchannel                     diff  -0.40 pp  b=   8 c=  12  p=0.5034
+  mobilenet_v2   fp32__vs__ptq_ort_perchannel_rr                  diff  +0.30 pp  b=  10 c=   7  p=0.6291
+  mobilenet_v2   fp32__vs__ptq_ort_pertensor                      diff  +0.30 pp  b=  10 c=   7  p=0.6291
+  mobilenet_v2   fp32__vs__ptq_torch_paper                        diff  +0.30 pp  b=   8 c=   5  p=0.5811
+  mobilenet_v2   fp32__vs__ptq_torch_perchannel                   diff  +0.60 pp  b=  16 c=  10  p=0.3269
+  mobilenet_v2   fp32__vs__ptq_torch_pertensor                    diff  +0.50 pp  b=  18 c=  13  p=0.4731
+  mobilenet_v2   fp32__vs__qat_fakequant_perchannel               diff  -5.10 pp  b= 101 c= 152  p=0.001617
+  mobilenet_v2   fp32__vs__qat_fakequant_pertensor                diff  -9.20 pp  b=  79 c= 171  p=5.88e-09
+  mobilenet_v2   fp32__vs__qat_ort_static_perchannel              diff  -6.00 pp  b=  94 c= 154  p=0.0001677
+  mobilenet_v2   fp32__vs__qat_ort_static_pertensor               diff -11.60 pp  b=  67 c= 183  p=1.264e-13
+  mobilenet_v2   fp32__vs__qat_torch_paper                        diff  -9.00 pp  b=  81 c= 171  p=1.465e-08
+  mobilenet_v2   fp32__vs__qat_torch_perchannel                   diff  -5.60 pp  b= 100 c= 156  p=0.000561
+  mobilenet_v2   fp32__vs__qat_torch_pertensor                    diff  -8.40 pp  b=  82 c= 166  p=1.038e-07
+  mobilenet_v2   torch_fp32__vs__torch_ptq_paper                  diff  +0.00 pp  b=   7 c=   7  p=1
+  mobilenet_v2   torch_fp32__vs__torch_ptq_perchannel             diff  +0.60 pp  b=  11 c=   5  p=0.2101
+  mobilenet_v2   torch_fp32__vs__torch_ptq_pertensor              diff  +0.10 pp  b=  15 c=  14  p=1
+  mobilenet_v2   torch_fp32__vs__torch_ptq_pertensor_hist         diff  +0.50 pp  b=  15 c=  10  p=0.4244
+  mobilenet_v2   torch_fp32__vs__torch_qat_float_paper            diff -11.80 pp  b=  65 c= 183  p=3.534e-14
+  mobilenet_v2   torch_fp32__vs__torch_qat_float_perchannel       diff  -4.80 pp  b=  96 c= 144  p=0.002345
+  mobilenet_v2   torch_fp32__vs__torch_qat_float_pertensor        diff -11.10 pp  b=  65 c= 176  p=5.336e-13
+  mobilenet_v2   torch_fp32__vs__torch_qat_fq_paper               diff  -9.70 pp  b=  83 c= 180  p=2.141e-09
+  mobilenet_v2   torch_fp32__vs__torch_qat_fq_perchannel          diff  -5.30 pp  b= 101 c= 154  p=0.001088
+  mobilenet_v2   torch_fp32__vs__torch_qat_fq_pertensor           diff  -9.00 pp  b=  79 c= 169  p=1.109e-08
+  mobilenet_v2   torch_fp32__vs__torch_qat_paper                  diff  -8.40 pp  b=  81 c= 165  p=9.172e-08
+  mobilenet_v2   torch_fp32__vs__torch_qat_perchannel             diff  -5.80 pp  b= 101 c= 159  p=0.0003878
+  mobilenet_v2   torch_fp32__vs__torch_qat_pertensor              diff  -9.30 pp  b=  80 c= 173  p=4.946e-09
+  mobilenet_v2   torch_ptq_perchannel__vs__torch_qat_perchannel   diff  -6.40 pp  b=  94 c= 158  p=6.651e-05
+  mobilenet_v2   ptq_torch_perchannel__vs__qat_torch_perchannel   diff  -6.20 pp  b=  94 c= 156  p=0.0001061
+  mobilenet_v2   ptq_ort_perchannel__vs__qat_torch_perchannel     diff  -5.20 pp  b= 103 c= 155  p=0.00145
+  mobilenet_v2   torch_ptq_pertensor__vs__torch_qat_pertensor     diff  -9.40 pp  b=  77 c= 171  p=2.281e-09
+  mobilenet_v2   ptq_torch_pertensor__vs__qat_torch_pertensor     diff  -8.90 pp  b=  76 c= 165  p=9.881e-09
+  mobilenet_v2   ptq_ort_pertensor__vs__qat_torch_pertensor       diff  -8.70 pp  b=  77 c= 164  p=2.151e-08
+  mobilenet_v2   torch_ptq_paper__vs__torch_qat_paper             diff  -8.40 pp  b=  82 c= 166  p=1.038e-07
+  mobilenet_v2   ptq_torch_paper__vs__qat_torch_paper             diff  -9.30 pp  b=  78 c= 171  p=3.678e-09
+  mobilenet_v2   torch_ptq_pertensor__vs__torch_ptq_paper         diff  -0.10 pp  b=  12 c=  13  p=1
+  mobilenet_v2   torch_qat_pertensor__vs__torch_qat_paper         diff  +0.90 pp  b=  50 c=  41  p=0.4018
+  mobilenet_v2   ptq_torch_pertensor__vs__ptq_torch_paper         diff  -0.20 pp  b=  10 c=  12  p=0.8318
+  resnet18       fp32__vs__ptq_ort_perchannel                     diff  +0.00 pp  b=   0 c=   0  p=1
+  resnet18       fp32__vs__ptq_ort_perchannel_rr                  diff  +0.00 pp  b=   0 c=   0  p=1
+  resnet18       fp32__vs__ptq_ort_pertensor                      diff  +0.00 pp  b=   0 c=   0  p=1
+  resnet18       fp32__vs__ptq_torch_paper                        diff  -0.10 pp  b=   0 c=   1  p=1
+  resnet18       fp32__vs__ptq_torch_perchannel                   diff  -0.20 pp  b=   0 c=   2  p=0.5
+  resnet18       fp32__vs__ptq_torch_pertensor                    diff  -0.30 pp  b=   1 c=   4  p=0.375
+  resnet18       fp32__vs__qat_fakequant_perchannel               diff -11.60 pp  b=  87 c= 203  p=7.651e-12
+  resnet18       fp32__vs__qat_fakequant_pertensor                diff -12.40 pp  b=  85 c= 209  p=3.259e-13
+  resnet18       fp32__vs__qat_ort_static_perchannel              diff -14.10 pp  b=  79 c= 220  p=1.518e-16
+  resnet18       fp32__vs__qat_ort_static_pertensor               diff -13.50 pp  b=  80 c= 215  p=1.946e-15
+  resnet18       fp32__vs__qat_torch_paper                        diff -12.00 pp  b=  85 c= 205  p=1.338e-12
+  resnet18       fp32__vs__qat_torch_perchannel                   diff -11.90 pp  b=  87 c= 206  p=2.736e-12
+  resnet18       fp32__vs__qat_torch_pertensor                    diff -11.80 pp  b=  86 c= 204  p=3.225e-12
+  resnet18       torch_fp32__vs__torch_ptq_paper                  diff  -0.10 pp  b=   0 c=   1  p=1
+  resnet18       torch_fp32__vs__torch_ptq_perchannel             diff  -0.20 pp  b=   0 c=   2  p=0.5
+  resnet18       torch_fp32__vs__torch_ptq_pertensor              diff  -0.30 pp  b=   1 c=   4  p=0.375
+  resnet18       torch_fp32__vs__torch_ptq_pertensor_hist         diff  -0.10 pp  b=   0 c=   1  p=1
+  resnet18       torch_fp32__vs__torch_qat_float_paper            diff -15.30 pp  b=  82 c= 235  p=2.942e-18
+  resnet18       torch_fp32__vs__torch_qat_float_perchannel       diff -14.10 pp  b=  79 c= 220  p=1.518e-16
+  resnet18       torch_fp32__vs__torch_qat_float_pertensor        diff -14.30 pp  b=  79 c= 222  p=6.952e-17
+  resnet18       torch_fp32__vs__torch_qat_fq_paper               diff -11.80 pp  b=  85 c= 203  p=2.688e-12
+  resnet18       torch_fp32__vs__torch_qat_fq_perchannel          diff -11.50 pp  b=  86 c= 201  p=9.035e-12
+  resnet18       torch_fp32__vs__torch_qat_fq_pertensor           diff -12.40 pp  b=  84 c= 208  p=2.676e-13
+  resnet18       torch_fp32__vs__torch_qat_paper                  diff -12.10 pp  b=  85 c= 206  p=9.417e-13
+  resnet18       torch_fp32__vs__torch_qat_perchannel             diff -12.10 pp  b=  86 c= 207  p=1.137e-12
+  resnet18       torch_fp32__vs__torch_qat_pertensor              diff -12.20 pp  b=  86 c= 208  p=8.008e-13
+  resnet18       torch_ptq_perchannel__vs__torch_qat_perchannel   diff -11.90 pp  b=  87 c= 206  p=2.736e-12
+  resnet18       ptq_torch_perchannel__vs__qat_torch_perchannel   diff -11.70 pp  b=  88 c= 205  p=6.479e-12
+  resnet18       ptq_ort_perchannel__vs__qat_torch_perchannel     diff -11.90 pp  b=  87 c= 206  p=2.736e-12
+  resnet18       torch_ptq_pertensor__vs__torch_qat_pertensor     diff -11.90 pp  b=  88 c= 207  p=3.272e-12
+  resnet18       ptq_torch_pertensor__vs__qat_torch_pertensor     diff -11.50 pp  b=  87 c= 202  p=1.075e-11
+  resnet18       ptq_ort_pertensor__vs__qat_torch_pertensor       diff -11.80 pp  b=  86 c= 204  p=3.225e-12
+  resnet18       torch_ptq_paper__vs__torch_qat_paper             diff -12.00 pp  b=  86 c= 206  p=1.612e-12
+  resnet18       ptq_torch_paper__vs__qat_torch_paper             diff -11.90 pp  b=  86 c= 205  p=2.281e-12
+  resnet18       torch_ptq_pertensor__vs__torch_ptq_paper         diff  +0.20 pp  b=   4 c=   2  p=0.6875
+  resnet18       torch_qat_pertensor__vs__torch_qat_paper         diff  +0.10 pp  b=  65 c=  64  p=1
+  resnet18       ptq_torch_pertensor__vs__ptq_torch_paper         diff  +0.20 pp  b=   4 c=   2  p=0.6875
+[stats] wrote C:\Users\ASUS\comvis\final-project-2\results_smoke\stats.json
+
+>>> [sanity:all] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sanity_check.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke --arch resnet18 mobilenet_v2 --stage train ptq qat export bench sens intarith sat bitwidth final --qat-schemes perchannel pertensor paper --smoke
+!!! SANITY WARN [resnet18/export] agreement_qat_torch_perchannel: ONNX vs torch_qat_perchannel top-1 agreement 85.90% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [resnet18/export] agreement_qat_fakequant_perchannel: ONNX vs torch_qat_fq_perchannel top-1 agreement 94.80% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [resnet18/export] agreement_qat_torch_pertensor: ONNX vs torch_qat_pertensor top-1 agreement 86.60% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [resnet18/export] agreement_qat_torch_paper: ONNX vs torch_qat_paper top-1 agreement 91.40% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [mobilenet_v2/export] agreement_ptq_torch_perchannel: ONNX vs torch_ptq_perchannel top-1 agreement 90.40% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [mobilenet_v2/export] agreement_ptq_torch_pertensor: ONNX vs torch_ptq_pertensor top-1 agreement 90.70% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [mobilenet_v2/export] agreement_ptq_torch_paper: ONNX vs torch_ptq_paper top-1 agreement 92.80% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [mobilenet_v2/export] agreement_qat_torch_perchannel: ONNX vs torch_qat_perchannel top-1 agreement 79.20% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [mobilenet_v2/export] agreement_qat_fakequant_perchannel: ONNX vs torch_qat_fq_perchannel top-1 agreement 92.30% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [mobilenet_v2/export] agreement_qat_torch_pertensor: ONNX vs torch_qat_pertensor top-1 agreement 80.50% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [mobilenet_v2/export] agreement_qat_torch_paper: ONNX vs torch_qat_paper top-1 agreement 87.00% (smoke: untrained models have many exact logit ties; FAIL disabled)
+[sanity] PASS 155, WARN 11, FAIL 0, SKIP 28, INFO 7 (this call; stages ['train', 'ptq', 'qat', 'export', 'bench', 'sens', 'intarith', 'sat', 'bitwidth', 'final'], archs ['resnet18', 'mobilenet_v2']) -> C:\Users\ASUS\comvis\final-project-2\results_smoke\sanity.json
+
+>>> [manifest] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\manifest.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke
+[manifest] 563 files checkpoint: 30 (746.3 MB), onnx: 28 (313.8 MB), result: 87 (3.2 MB), log: 56 (3.3 MB), figure: 22 (3.1 MB), array: 340 (4.0 MB) -> C:\Users\ASUS\comvis\final-project-2\results_smoke\manifest.json
+
+[run_all] total 26.8 min; stage failures: none; hard sanity failures: none
+[run_all] sanity report: C:\Users\ASUS\comvis\final-project-2\results_smoke\sanity.json

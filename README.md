@@ -11,8 +11,10 @@ FP32, lalu dikuantisasi ke INT8 dengan **PTQ** (post-training static quantizatio
 `quantize_static`) dan **QAT** (quantization-aware training, PyTorch eager). Semua varian diekspor ke ONNX
 (opset 17), diverifikasi terhadap PyTorch, dan di-benchmark di **CPU ONNX Runtime** (latensi, throughput, ukuran,
 akurasi). Ablasi wajib (FP32 vs PTQ vs QAT, akurasi dan latensi CPU ORT) dilengkapi diagnosis layer yang sensitif
-terhadap kuantisasi (SQNR, ablasi satu-layer-FP32, statistik rentang bobot per-channel) dan replikasi aritmetika
-integer murni paper (Sec. 2) dengan NumPy.
+terhadap kuantisasi (SQNR, ablasi satu-layer-FP32, statistik rentang bobot per-channel), replikasi aritmetika
+integer murni paper (Sec. 2: conv, linear, dan penjumlahan residual) dengan NumPy, skema `paper` dengan rentang
+persis paper (aktivasi uint8 penuh, bobot [-127, 127]) beserta pengukuran saturasi kernel INT8 di CPU AVX2, dan
+sweep bit depth bobot x aktivasi (4-8 bit) untuk menguji Table 4.7/4.8 paper.
 
 > Status: kode sudah diuji end-to-end dengan `--smoke` (lihat `results_smoke/`). Angka di `results_smoke/`
 > **tidak bermakna** (model dilatih 1 epoch pada 4 096 citra). Angka laporan berasal dari full run di `results/`.
@@ -45,34 +47,71 @@ pip install -r requirements.txt --extra-index-url https://download.pytorch.org/w
 Semua skrip memakai `--seed 42` (default), split CIFAR-10 tetap 45k/5k/10k (train/val/test), dan mengunduh CIFAR-10
 otomatis ke `./data` bila belum ada. Validasi dipakai untuk kalibrasi dan pemilihan model; test 10k hanya untuk angka akhir.
 
-### 2.1 Smoke test (cek bahwa semua tahap berjalan; terukur 12,0 menit untuk kedua arsitektur)
+### 2.1 Smoke test (cek bahwa semua tahap berjalan; durasi terukur ada di `results_smoke/run_all_timing.json`)
 ```powershell
 python src/run_all.py --smoke
+python src/run_all.py --smoke --resume     # semua tahap harus ditandai SKIPPED (uji --resume)
+# uji alur bertahap: FP32 dilatih ulang, lalu --resume menjalankan ulang semua tahap hilir arsitektur itu saja
+python src/run_all.py --smoke --archs resnet18 --stages train_fp32 --stop-on-fail
+python src/run_all.py --smoke --resume --stop-on-fail
 ```
-Hasil ke `results_smoke/` dan `checkpoints_smoke/`.
+Hasil ke `results_smoke/` dan `checkpoints_smoke/`. Durasi smoke tidak representatif untuk full run (subset kecil;
+laptop bisa sedang memakai baterai).
 
-### 2.2 Full run (satu perintah, kedua arsitektur)
+### 2.2 Full run: alur bertahap yang disarankan
 ```powershell
-python src/run_all.py
-python tools/fill_numbers.py          # isi report/numbers_filled.tex dari results/*.json
+# (1) FP32 saja (~1 jam), lalu periksa results/sanity.json dan results/train_fp32_<arch>.json
+python src/run_all.py --stages train_fp32 --stop-on-fail
+# (2) sisanya; tahap FP32 dilewati karena hasil dan konfigurasinya cocok
+python src/run_all.py --resume --stop-on-fail
+# (3) angka laporan (ke report/numbers_filled.tex) dan arsip artefak
+python tools/fill_numbers.py
+python tools/pack_artifacts.py
 ```
 `run_all.py` menjalankan tahap-tahap di bawah ini untuk `resnet18` lalu `mobilenet_v2`, menyimpan log lengkap ke
-`results/logs/` dan durasi tiap tahap ke `results/run_all_timing.json`, lalu membuat gambar dan `results/summary_table.csv`.
+`results/logs/` dan durasi tiap tahap ke `results/run_all_timing.json`, lalu membuat gambar, `results/summary_table.csv`,
+`results/stats.json`, `results/sanity.json`, dan `results/manifest.json`.
+
+* **Sanity check** (`src/sanity_check.py`) berjalan otomatis setelah setiap tahap dan mencetak baris
+  `!!! SANITY WARN/FAIL ...` (tidak pernah lolos diam-diam): FP32 test top-1 masuk akal (ResNet-18 >= 90 %,
+  MobileNetV2 >= 88 %), loss turun dan tidak NaN, penurunan INT8 > 5 pp ("investigate") atau > 20 pp ("likely bug",
+  kecuali diagnosis saturasi yang sudah diketahui dan diberi label), kesepakatan ONNX vs PyTorch >= 99 % (FAIL < 95 %),
+  ukuran ONNX INT8 sekitar 1/4 FP32, statistik latensi konsisten, intarith >= 99 % identik, sweep bit 8/8 dekat PTQ,
+  semua file/kunci hasil ada, dan semua placeholder laporan bisa diisi (dry run `fill_numbers` ke file sementara).
+  Bisa juga dijalankan sendiri: `python src/sanity_check.py --results-dir results`.
+* `--stop-on-fail` menghentikan seluruh run setelah tahap yang crash atau gagal cek keras (NaN, file hilang,
+  kesepakatan < 95 %). `--stages` memilih sebagian tahap (nama: `train`/`train_fp32`, `ptq`, `qat`, `export`, `bench`,
+  `sens`, `intarith`, `sat`, `bitwidth`).
+* `--resume` melewati tahap bila JSON hasilnya sudah ada **dan** provenance di dalamnya cocok (argumen tahap yang sama
+  dan hash kode yang sama: skrip tahap + modul `src/` yang di-import). Tahap juga dijalankan ulang bila tahap hulunya
+  dijalankan ulang pada pemanggilan ini atau punya hasil tersimpan yang lebih baru (misalnya FP32 dilatih ulang
+  dengan `--stages train_fp32`). Training FP32/QAT yang terputus dilanjutkan dari `checkpoints/<arch>_*_last.pth` (model,
+  optimizer, scheduler, scaler, epoch, RNG, generator DataLoader). Hasil resume setara secara statistik, tetapi tidak
+  bit-identik dengan run tanpa putus bila `--num-workers > 0` (worker augmentasi dibuat ulang); dengan
+  `--num-workers 0` hasilnya identik (diuji). `--resume-ignore-code` hanya membandingkan argumen. Checkpoint
+  `*_last.pth` QAT tidak pernah dilanjutkan bila tahap hulunya berubah: `run_all` tidak meneruskan `--resume` dalam
+  kasus itu, dan `qat.py` sendiri menolak `*_last.pth` yang sha256 checkpoint FP32-nya berbeda (pesan `WARN`, mulai
+  dari epoch 1).
 
 ### 2.3 Perintah per tahap (setara dengan full run)
 ```powershell
 foreach ($a in "resnet18", "mobilenet_v2") {
-  python src/train_fp32.py     --arch $a --epochs 60                 # FP32 baseline (GPU, AMP)
-  python src/ptq.py            --arch $a --calib-batches 16          # PTQ 3 skema + ablasi kalibrasi 1/4/16/64 batch
-  python src/qat.py            --arch $a --scheme perchannel --epochs 10
-  python src/qat.py            --arch $a --scheme pertensor  --epochs 10
-  python src/export_onnx.py    --arch $a                             # ONNX + ORT quantize_static + verifikasi
-  python src/benchmark.py      --arch $a --threads 1 4               # latensi/throughput/ukuran (+ konteks GPU)
-  python src/sensitivity.py    --arch $a --schemes pertensor perchannel --subset 2000
-  python src/intarith_check.py --arch $a                             # aritmetika integer murni (paper Sec. 2)
+  python src/train_fp32.py       --arch $a --epochs 60               # FP32 baseline (GPU, AMP); --resume tersedia
+  python src/ptq.py              --arch $a --calib-batches 16        # PTQ 4 skema + ablasi kalibrasi 1/4/16/64 batch
+  python src/qat.py              --arch $a --scheme perchannel --epochs 10
+  python src/qat.py              --arch $a --scheme pertensor  --epochs 10
+  python src/qat.py              --arch $a --scheme paper      --epochs 10
+  python src/export_onnx.py      --arch $a                           # ONNX + ORT quantize_static + verifikasi
+  python src/benchmark.py        --arch $a --threads 1 4             # latensi/throughput/ukuran (+ konteks GPU)
+  python src/sensitivity.py      --arch $a --subset 2000             # skema pertensor, perchannel, paper
+  python src/intarith_check.py   --arch $a                           # integer murni: conv, linear, residual add
+  python src/saturation_check.py --arch $a --n-images 2000           # saturasi kernel: paper vs pertensor
+  python src/bitwidth_sweep.py   --arch $a                           # W x A = {4..8} x {4..8} bit, fake-quant PTQ
+  python src/sanity_check.py     --arch $a                           # cek kewajaran semua hasil arsitektur ini
 }
 python src/make_figures.py                                           # + PDF copies to report/figures/ (non-smoke only)
 python src/stats.py                                                  # Clopper-Pearson CIs + McNemar -> results/stats.json
+python src/manifest.py                                               # sha256 semua checkpoint/ONNX/hasil -> results/manifest.json
 python tools/build_notebook.py                                       # (re)generate notebooks/E1_quantization_replication.ipynb
 ```
 Opsi umum semua skrip: `--seed`, `--device`, `--smoke`, `--num-workers` (default 2; 4 lebih cepat bila CPU longgar),
@@ -85,25 +124,56 @@ gambar tersimpan di dalam `.ipynb` (beberapa detik, tidak melatih ulang):
 python -m nbconvert --to notebook --execute --inplace notebooks/E1_quantization_replication.ipynb
 ```
 
-### 2.3c Bobot model (tidak di-commit)
-`checkpoints/*.pth` dan `*.onnx` di-`.gitignore` (batas 100 MB GitHub). Setelah full run, unggah folder `checkpoints/`
-ke Google Drive atau Hugging Face lalu isi tautannya di sini: **TODO: tautan bobot**.
+### 2.3c Bobot model dan arsip artefak (tidak di-commit)
+`checkpoints/*.pth`, `*.onnx`, dan `dist/` di-`.gitignore` (batas 100 MB GitHub). Setelah full run:
+```powershell
+python tools/pack_artifacts.py                 # dist/E1_artifacts_<YYYYMMDD>.zip = checkpoints/ + results/ (+ manifest)
+python tools/pack_artifacts.py --results-only  # arsip kecil: hanya results/ (cukup untuk laporan dan notebook)
+```
+Skrip mencetak sha256 arsip (juga ditulis ke `dist/<zip>.sha256`). Unggah zip secara manual ke Google Drive atau
+Hugging Face (skrip tidak mengunggah apa pun), lalu isi tabel ini:
 
-### 2.4 Perkiraan durasi full run (RTX 3060 Laptop + Ryzen 9 6900HS)
+| Arsip | Ukuran | sha256 | Tautan |
+|---|---|---|---|
+| TODO `E1_artifacts_<tanggal>.zip` | TODO | TODO | TODO |
+
+Checkpoint resumable `*_last.pth` (berisi state optimizer) tidak ikut kecuali `--include-last`. Setelah diunduh,
+ekstrak di folder proyek (path di dalam zip relatif terhadap root proyek) dan cek dengan `results/manifest.json`.
+
+### 2.3d Analisis ulang dari output tersimpan (tanpa menjalankan model)
+Setiap angka dan gambar bisa dibuat ulang dari `results/` saja, tanpa checkpoint dan tanpa GPU:
+```powershell
+python src/make_figures.py --results-dir results      # semua gambar + summary_table.csv
+python src/stats.py --results-dir results             # CI + McNemar dari results/preds/
+python src/sanity_check.py --results-dir results --results-only   # cek kewajaran; checkpoint yang tidak ada -> SKIP
+python tools/fill_numbers.py --results-dir results    # angka laporan
+$env:E1_RESULTS_DIR = "results"; python -m nbconvert --to notebook --execute notebooks/E1_quantization_replication.ipynb --output-dir $env:TEMP
+```
+(Diverifikasi pada `results_smoke/` dengan `checkpoints_smoke/` sengaja di-rename: semua gambar, `stats.py`, `fill_numbers.py` dan notebook (35 sel, 0 error) jalan; `sanity_check.py --results-only` 0 FAIL.) Bahan mentah yang tersimpan:
+logit uji float16 setiap varian (`results/logits/<arch>_<varian>.npy`, label di `<arch>_labels.npy`), prediksi per
+gambar (`results/preds/`), parameter kuantisasi per layer setiap model INT8 (`results/qparams/<arch>_<varian>.json`
+ringkas + `.npz` array lengkap: scale, zero-point, rentang observer, dtype, qscheme), latensi per iterasi
+(`results/latency_raw/`), CSV per layer (sensitivitas, saturasi, sweep bit), dan provenance (perintah, argumen, hash
+kode, commit git) di setiap JSON hasil. Contoh analisis ada di bagian 11 notebook.
+
+### 2.4 Perkiraan durasi full run (RTX 3060 Laptop + Ryzen 9 6900HS, di charger)
 Perkiraan dari pengukuran throughput (training GPU-only: ResNet-18 ~2 650 citra/s, MobileNetV2 ~2 780 citra/s dengan AMP;
-DataLoader 2 worker ~7 300 citra/s) dan dari run diagnostik 3 epoch (QAT ResNet-18 ~60 s/epoch). Durasi sebenarnya
-tercatat di `results/run_all_timing.json`.
+DataLoader 2 worker ~7 300 citra/s), dari run diagnostik 3 epoch (QAT ResNet-18 ~60 s/epoch), dan dari rasio durasi
+tahap pada smoke run. Durasi sebenarnya tercatat di `results/run_all_timing.json`.
 
 | Tahap | ResNet-18 | MobileNetV2 |
 |---|---|---|
 | train_fp32 (60 epoch) | ~25-30 min | ~25-30 min |
-| ptq (3 skema + ablasi) | ~4-6 min | ~4-6 min |
-| qat (10 epoch) x 2 skema | ~25-30 min | ~30-40 min |
-| export_onnx + verifikasi | ~5-8 min | ~5-8 min |
-| benchmark (1 & 4 thread) | ~12-15 min | ~8-12 min |
-| sensitivity (2 skema) | ~3 min | ~6-8 min |
-| intarith_check | <1 min | <1 min |
-| **Total** | | **~3-3,5 jam** |
+| ptq (4 skema + ablasi 3 skema) | ~5-8 min | ~5-8 min |
+| qat (10 epoch) x 3 skema | ~40-45 min | ~45-60 min |
+| export_onnx + verifikasi | ~6-10 min | ~6-10 min |
+| benchmark (1 & 4 thread) | ~15-20 min | ~10-15 min |
+| sensitivity (3 skema) | ~4-5 min | ~9-12 min |
+| intarith_check | ~1 min | ~1 min |
+| saturation_check (2 skema, 2 000 citra) | ~4-6 min | ~3-5 min |
+| bitwidth_sweep (65 konfigurasi, GPU) | ~2-4 min | ~2-4 min |
+| sanity check + gambar + stats + manifest | ~3 min total | |
+| **Total** | | **~4,5-5,5 jam** |
 
 Benchmark latensi sebaiknya dijalankan saat laptop terhubung ke charger, mode daya "Best performance", tanpa beban lain.
 
@@ -120,12 +190,18 @@ Benchmark latensi sebaiknya dijalankan saat laptop terhubung ke charger, mode da
 | Layer sensitif: depthwise conv di bawah per-tensor (motivasi per-channel pada praktik modern) | `sensitivity.py` | `sensitivity_<arch>.json/.csv`, `weight_stats_<arch>.csv`, `figures/sensitivity_<arch>.png` |
 | Friction: backend x86 (fbgemm) vs ARM (qnnpack); `reduce_range` di AVX2 tanpa VNNI | `common.set_quant_engine`, `export_onnx.py` (`ptq_ort_perchannel_rr`) | `env.json`, `onnx_verification.json` |
 | Ringkasan semua varian (akurasi + latensi, tanpa label bertumpuk) | `make_figures.py` | `figures/variant_overview.png`, `summary_table.csv` |
+| Skema persis paper: aktivasi uint8 penuh, bobot [-127, 127] (Sec. 3.1, Appendix B) | `models.py` (`paper`), `ptq.py`, `qat.py` | `ptq_<arch>.json: schemes/paper`, `qat_<arch>_paper.json` |
+| Batasan instruksi SIMD (Appendix B) di CPU modern: saturasi int16 `vpmaddubsw` tanpa `reduce_range` | `saturation_check.py` | `saturation_<arch>.json/.csv`, `figures/saturation.png` |
+| Penjumlahan integer murni (residual add) dengan pengali fixed-point | `intarith_check.py` | `intarith_check.json: <arch>/residual_add`, `headline_add` |
+| Bobot lebih sensitif terhadap bit depth daripada aktivasi; 7 vs 8 bit (Table 4.3, 4.7, 4.8) | `bitwidth_sweep.py` | `bitwidth_<arch>.json/.csv`, `figures/bitwidth_<arch>.png` |
 | Friction: INT8 tidak lebih cepat di GPU tanpa TensorRT | `benchmark.py` (FP32 vs FP16 CUDA, probe INT8-CUDA) | `benchmark.json: <arch>/gpu_context`, `errors/<arch>_cuda_int8_probe.txt` |
 | Ekspor QAT ke ONNX (QuantizeLinear/DequantizeLinear) | `export_onnx.py` | `onnx_verification.json`, `errors/<arch>_qat_fq_raw_*_export.txt` |
 
 Catatan penting: paper **tidak** memiliki eksperimen PTQ; PTQ di sini adalah baseline pembanding. Skema paper adalah
-uint8 asimetris dengan satu scale per tensor; skema `pertensor` adalah yang paling dekat (bobot qint8 affine per-tensor,
-karena kernel x86 PyTorch membutuhkan bobot int8), sedangkan `perchannel` adalah default PyTorch modern.
+uint8 asimetris dengan satu scale per tensor dan bobot dibatasi ke [-127, 127]; skema `paper` mereproduksinya
+(bobot qint8 affine per-tensor [-127, 127], setara uint8 [1, 255]; aktivasi quint8 [0, 255] tanpa `reduce_range`).
+Skema `pertensor` sama tetapi memakai `reduce_range` (aktivasi 7-bit) seperti default PyTorch di x86, sehingga
+perbandingan `pertensor` vs `paper` mengisolasi efek saturasi kernel. `perchannel` adalah default PyTorch modern.
 
 ## 4. Varian yang diukur
 
@@ -134,10 +210,20 @@ karena kernel x86 PyTorch membutuhkan bobot int8), sedangkan `perchannel` adalah
 | `fp32` / `torch_fp32` | model FP32 di ONNX Runtime / PyTorch eager CPU |
 | `ptq_ort_perchannel`, `ptq_ort_pertensor` | ORT `quantize_static`, format QDQ, aktivasi QUInt8 (asimetris), bobot QInt8 (simetris, default ORT), kalibrasi MinMax 512 citra val |
 | `ptq_ort_perchannel_rr` | sama + `reduce_range=True` (diagnosis saturasi U8S8 `vpmaddubsw` di AVX2) |
-| `ptq_torch_<s>` / `torch_ptq_<s>` | PTQ eager PyTorch (fbgemm), diekspor ke ONNX QDQ / dijalankan native |
-| `qat_torch_<s>` / `torch_qat_<s>` | QAT PyTorch setelah `convert()`, diekspor ke ONNX QDQ / native |
-| `qat_fakequant_<s>` | graf fake-quant QAT (Q/DQ + Conv float): menunjukkan bahwa Q/DQ di graf belum tentu = eksekusi INT8 |
-| `qat_ort_static_<s>` | *fallback/kontrol*: ORT `quantize_static` pada bobot float hasil QAT (rentang QAT dibuang) |
+| `ptq_torch_<s>` / `torch_ptq_<s>` | PTQ eager PyTorch (fbgemm), diekspor ke ONNX QDQ / dijalankan native; `<s>` = `perchannel`, `pertensor`, `paper` (ONNX/benchmark), plus `pertensor_hist` (hanya `ptq_<arch>.json`) |
+| `qat_torch_<s>` / `torch_qat_<s>` | QAT PyTorch setelah `convert()`, diekspor ke ONNX QDQ / native; `<s>` = `perchannel`, `pertensor`, `paper` |
+| `qat_fakequant_<s>` | graf fake-quant QAT (Q/DQ + Conv float): menunjukkan bahwa Q/DQ di graf belum tentu = eksekusi INT8 (hanya `perchannel`, `pertensor`) |
+| `qat_ort_static_<s>` | *fallback/kontrol*: ORT `quantize_static` pada bobot float hasil QAT (rentang QAT dibuang; hanya `perchannel`, `pertensor`) |
+| `satcheck_<s>_exact` (hanya `saturation_<arch>.json`, `logits/`) | model PTQ `<s>` dengan semua Conv/Linear diganti referensi eksak tanpa saturasi (2 000 citra uji pertama) |
+
+Skema kuantisasi (`models.py`):
+
+| Skema | Aktivasi | Bobot | Dipakai di |
+|---|---|---|---|
+| `perchannel` | HistogramObserver, quint8, `reduce_range` (7-bit) | per-channel simetris qint8 | PTQ, QAT, ONNX, benchmark |
+| `pertensor` | MinMax, quint8, `reduce_range` (7-bit) | per-tensor affine qint8 [-128, 127] | PTQ, QAT, ONNX, benchmark |
+| `pertensor_hist` | HistogramObserver, quint8, `reduce_range` | per-tensor affine qint8 | PTQ saja |
+| `paper` | MinMax, quint8 penuh [0, 255] | per-tensor affine qint8 [-127, 127] | PTQ, QAT, ONNX, benchmark, saturasi |
 
 Ekspor naif model QAT hasil `prepare_qat` selalu dicoba dan gagal (`aten::fused_moving_avg_obs_fake_quant` tidak
 didukung exporter); pesan error persisnya disimpan di `results/errors/`.
@@ -146,12 +232,15 @@ didukung exporter); pesan error persisnya disimpan di `results/errors/`.
 
 ```
 README.md  requirements.txt  .gitignore
-src/        common.py data.py models.py onnx_utils.py train_fp32.py ptq.py qat.py export_onnx.py
-            benchmark.py sensitivity.py intarith_check.py make_figures.py run_all.py
-tools/      build_notebook.py (membuat notebook), fill_numbers.py (mengisi angka laporan)
+src/        common.py data.py models.py onnx_utils.py qparams.py train_fp32.py ptq.py qat.py export_onnx.py
+            benchmark.py sensitivity.py intarith_check.py saturation_check.py bitwidth_sweep.py stats.py
+            sanity_check.py manifest.py make_figures.py run_all.py
+tools/      build_notebook.py (membuat notebook), fill_numbers.py (mengisi angka laporan),
+            pack_artifacts.py (zip checkpoints/ + results/ untuk diunggah)
 notebooks/  E1_quantization_replication.ipynb (front-end: menjalankan src/ via subprocess dan menampilkan hasil)
 docs/       RESULTS_SCHEMA.md (semua file/kunci hasil), AI_AUDIT_LOG.md (audit penggunaan AI)
-results/        hasil full run: *.json, *.csv, figures/, errors/, logs/   (dibuat oleh full run)
+results/        hasil full run: *.json, *.csv, figures/, errors/, logs/, preds/, logits/, qparams/, latency_raw/
+dist/           arsip artefak dari tools/pack_artifacts.py (di-.gitignore)
 results_smoke/  hasil smoke run (format sama, angka tidak bermakna)
 data/, checkpoints/, checkpoints_smoke/   (di-.gitignore: dataset, *.pth, *.onnx)
 ```

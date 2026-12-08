@@ -8,10 +8,13 @@ quantized engine: x86
 FP32 (CPU) val 9.96%  test 8.90%
 C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\observer.py:229: UserWarning: Please use quant_min and quant_max to specify the range for observers.                     reduce_range will be deprecated in a future release of PyTorch.
   warnings.warn(
-PTQ perchannel      test 9.10% (drop -0.20)  val 9.96%  calib 0.8s
+PTQ perchannel      test 9.10% (drop -0.20)  val 9.96%  calib 0.9s
 PTQ pertensor       test 9.20% (drop -0.30)  val 10.06%  calib 0.4s
-PTQ pertensor_hist  test 9.00% (drop -0.10)  val 9.96%  calib 0.6s
+PTQ pertensor_hist  test 9.00% (drop -0.10)  val 9.96%  calib 0.7s
+PTQ paper           test 9.00% (drop -0.10)  val 9.86%  calib 0.4s
   ablation perchannel   batches=  1 (32 img) -> 9.58%
   ablation perchannel   batches=  2 (64 img) -> 9.69%
   ablation pertensor    batches=  1 (32 img) -> 9.69%
   ablation pertensor    batches=  2 (64 img) -> 9.79%
+  ablation paper        batches=  1 (32 img) -> 9.69%
+  ablation paper        batches=  2 (64 img) -> 9.58%

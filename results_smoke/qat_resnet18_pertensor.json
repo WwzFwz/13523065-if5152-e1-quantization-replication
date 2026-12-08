@@ -10,9 +10,9 @@
   "test_top1_qat_weights_float": 23.19999933242798,
   "fp32_test_top1": 8.900000154972076,
   "drop_vs_fp32": -12.199999392032623,
-  "train_time_s": 33.98639499998535,
-  "mean_epoch_time_s": 13.816952150009456,
-  "mean_step_time_ms": 431.7797546877955,
+  "train_time_s": 33.17415810000966,
+  "mean_epoch_time_s": 12.628181150008459,
+  "mean_step_time_ms": 394.63066093776433,
   "peak_gpu_mem_allocated_mb": 1518.52978515625,
   "max_memory_allocated_gb": 1.4829392433166504,
   "train_time_note": "train_time_s includes per-epoch CPU INT8 conversion + val evaluation",
@@ -25,14 +25,17 @@
     "freeze_observer_epoch": 1,
     "seed": 42
   },
-  "qconfig": "QConfig(activation=functools.partial(<class 'torch.ao.quantization.fake_quantize.FusedMovingAvgObsFakeQuantize'>, observer=<class 'torch.ao.quantization.observer.MovingAverageMinMaxObserver'>, quant_min=0, quant_max=255, dtype=torch.quint8, reduce_range=True){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x00000203FD0920C0>}, weight=functools.partial(<class 'torch.ao.quantization.fake_quantize.FusedMovingAvgObsFakeQuantize'>, observer=<class 'torch.ao.quantization.observer.MovingAverageMinMaxObserver'>, quant_min=-128, quant_max=127, dtype=torch.qint8, qscheme=torch.per_tensor_affine){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x00000203FD0920C0>})",
+  "qconfig": "QConfig(activation=functools.partial(<class 'torch.ao.quantization.fake_quantize.FusedMovingAvgObsFakeQuantize'>, observer=<class 'torch.ao.quantization.observer.MovingAverageMinMaxObserver'>, quant_min=0, quant_max=255, dtype=torch.quint8, reduce_range=True){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x000001887BAACE00>}, weight=functools.partial(<class 'torch.ao.quantization.fake_quantize.FusedMovingAvgObsFakeQuantize'>, observer=<class 'torch.ao.quantization.observer.MovingAverageMinMaxObserver'>, quant_min=-128, quant_max=127, dtype=torch.qint8, qscheme=torch.per_tensor_affine){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x000001887BAACE00>})",
   "n_train": 4096,
   "n_val": 1024,
   "n_test": 1000,
   "checkpoints": {
     "fq": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\resnet18_qat_pertensor_fq.pth",
-    "int8": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\resnet18_qat_pertensor_int8.pth"
+    "int8": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\resnet18_qat_pertensor_int8.pth",
+    "last": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\resnet18_qat_pertensor_last.pth"
   },
+  "resumed_from_epoch": null,
+  "fp32_checkpoint_sha256": "fabbd618faf6f6fbf110ac7fc05c10b4c58045d9cf451734fb7e61f7eb26f96a",
   "log": [
     {
       "epoch": 1,
@@ -43,8 +46,8 @@
       "val_acc_int8": 17.96875,
       "bn_frozen": false,
       "observers_frozen": false,
-      "epoch_time_s": 23.05731140001444,
-      "step_time_ms": 720.5409812504513
+      "epoch_time_s": 21.54189620001125,
+      "step_time_ms": 673.1842562503516
     },
     {
       "epoch": 2,
@@ -55,9 +58,54 @@
       "val_acc_int8": 19.04296875,
       "bn_frozen": true,
       "observers_frozen": true,
-      "epoch_time_s": 4.576592900004471,
-      "step_time_ms": 143.0185281251397
+      "epoch_time_s": 3.714466100005666,
+      "step_time_ms": 116.07706562517706
     }
   ],
-  "smoke": true
+  "smoke": true,
+  "provenance": {
+    "script": "qat.py",
+    "argv": [
+      "--arch",
+      "resnet18",
+      "--seed",
+      "42",
+      "--act",
+      "relu",
+      "--smoke",
+      "--scheme",
+      "pertensor",
+      "--resume"
+    ],
+    "args": {
+      "arch": "resnet18",
+      "act": "relu",
+      "seed": 42,
+      "device": "cuda",
+      "smoke": true,
+      "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+      "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+      "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke",
+      "num_workers": 2,
+      "train_subset": 4096,
+      "val_subset": 1024,
+      "test_subset": 1000,
+      "eval_batch_size": 256,
+      "scheme": "pertensor",
+      "stop_after_epoch": null,
+      "resume": true,
+      "epochs": 2,
+      "batch_size": 128,
+      "lr": 0.001,
+      "wd": 0.0005,
+      "freeze_bn_epoch": 1,
+      "freeze_observer_epoch": 1,
+      "engine": "x86"
+    },
+    "code_hash": "ce8b89de97715442",
+    "src_hash": "c92572c790c8b027",
+    "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+    "git_dirty": true,
+    "created": "2026-12-08T07:37:15"
+  }
 }

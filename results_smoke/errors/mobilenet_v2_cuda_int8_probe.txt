@@ -1,5 +1,5 @@
 # mobilenet_v2_cuda_int8_probe
-# time: 2026-12-08T06:15:56
+# time: 2026-12-08T07:54:05
 # python: 3.12.4  torch: 2.6.0+cu124
 
 command: C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\benchmark.py --probe-cuda-int8 --arch mobilenet_v2 --act relu --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke --engine x86

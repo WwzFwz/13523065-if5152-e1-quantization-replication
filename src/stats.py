@@ -3,7 +3,8 @@
 * Top-1 of every variant with an exact (Clopper-Pearson) binomial 95% confidence interval.
 * McNemar's exact test (two-sided binomial test on the discordant pairs b, c with p = 0.5) for:
     - every variant vs the FP32 model of the same runtime (torch_* vs torch_fp32, ONNX variants vs fp32);
-    - PTQ vs QAT of the same scheme (torch_ptq_s vs torch_qat_s, ptq_torch_s vs qat_torch_s, ptq_ort_s vs qat_torch_s).
+    - PTQ vs QAT of the same scheme (torch_ptq_s vs torch_qat_s, ptq_torch_s vs qat_torch_s, ptq_ort_s vs qat_torch_s);
+    - pertensor vs paper (same granularity; paper = full 8-bit activations, weights [-127, 127]).
   b = images only the first model gets right, c = images only the second gets right.
 
 Input : results/preds/<arch>_<variant>.npy (int8 (N, 2): predicted class, correct flag), <arch>_labels.npy
@@ -85,11 +86,15 @@ def _pairs(variants: list[str]) -> list[tuple[str, str]]:
             out.append(("torch_fp32", v))
         elif not v.startswith("torch_") and v != "fp32" and "fp32" in variants:
             out.append(("fp32", v))
-    for s in ("perchannel", "pertensor"):
+    for s in ("perchannel", "pertensor", "paper"):
         for a, b in ((f"torch_ptq_{s}", f"torch_qat_{s}"), (f"ptq_torch_{s}", f"qat_torch_{s}"),
                      (f"ptq_ort_{s}", f"qat_torch_{s}")):
             if a in variants and b in variants:
                 out.append((a, b))
+    for a, b in (("torch_ptq_pertensor", "torch_ptq_paper"), ("torch_qat_pertensor", "torch_qat_paper"),
+                 ("ptq_torch_pertensor", "ptq_torch_paper")):
+        if a in variants and b in variants:
+            out.append((a, b))
     return out
 
 
@@ -111,6 +116,7 @@ def compute(res_dir: Path) -> dict:
                 print(f"[stats] skip {f.name}: shape {arr.shape} vs {n_lab} labels (stale file from another run?)")
                 continue
             preds[v] = arr
+
         acc = {}
         for v, arr in preds.items():
             k, n = int(arr[:, 1].sum()), len(arr)
@@ -136,9 +142,10 @@ def main():
         return
     smoke = any(bool((common.load_json(f, {}) or {}).get("smoke")) for f in res.glob("ptq_*.json"))
     data["smoke"] = smoke
+    data["provenance"] = common.provenance(args)
     common.save_json(data, res / "stats.json")
     for tag, d in data.items():
-        if not isinstance(d, dict):
+        if not isinstance(d, dict) or "mcnemar" not in d:
             continue
         for k, t in d["mcnemar"].items():
             print(f"  {tag:14s} {k:48s} diff {t['acc_diff_pp']:+6.2f} pp  b={t['only_a_correct']:4d} "

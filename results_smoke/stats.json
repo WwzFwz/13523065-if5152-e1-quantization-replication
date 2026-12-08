@@ -42,6 +42,16 @@
         ],
         "ci_method": "Clopper-Pearson exact binomial"
       },
+      "ptq_torch_paper": {
+        "top1": 11.1,
+        "n": 1000,
+        "n_correct": 111,
+        "ci95_top1": [
+          9.219790720470911,
+          13.212606175871056
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
       "ptq_torch_perchannel": {
         "top1": 10.8,
         "n": 1000,
@@ -102,6 +112,16 @@
         ],
         "ci_method": "Clopper-Pearson exact binomial"
       },
+      "qat_torch_paper": {
+        "top1": 20.4,
+        "n": 1000,
+        "n_correct": 204,
+        "ci95_top1": [
+          17.942505436470256,
+          23.03308317601739
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
       "qat_torch_perchannel": {
         "top1": 17.0,
         "n": 1000,
@@ -123,6 +143,16 @@
         "ci_method": "Clopper-Pearson exact binomial"
       },
       "torch_fp32": {
+        "top1": 11.4,
+        "n": 1000,
+        "n_correct": 114,
+        "ci95_top1": [
+          9.496128197383072,
+          13.534391307162553
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_ptq_paper": {
         "top1": 11.4,
         "n": 1000,
         "n_correct": 114,
@@ -162,6 +192,16 @@
         ],
         "ci_method": "Clopper-Pearson exact binomial"
       },
+      "torch_qat_float_paper": {
+        "top1": 23.2,
+        "n": 1000,
+        "n_correct": 232,
+        "ci95_top1": [
+          20.615813782947278,
+          25.942983045369605
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
       "torch_qat_float_perchannel": {
         "top1": 16.2,
         "n": 1000,
@@ -182,6 +222,16 @@
         ],
         "ci_method": "Clopper-Pearson exact binomial"
       },
+      "torch_qat_fq_paper": {
+        "top1": 21.1,
+        "n": 1000,
+        "n_correct": 211,
+        "ci95_top1": [
+          18.60919540114344,
+          23.76218722356188
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
       "torch_qat_fq_perchannel": {
         "top1": 16.7,
         "n": 1000,
@@ -199,6 +249,16 @@
         "ci95_top1": [
           17.942505436470256,
           23.03308317601739
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_qat_paper": {
+        "top1": 19.8,
+        "n": 1000,
+        "n_correct": 198,
+        "ci95_top1": [
+          17.37197811047405,
+          22.407220517163744
         ],
         "ci_method": "Clopper-Pearson exact binomial"
       },
@@ -251,6 +311,16 @@
         "only_b_correct": 7,
         "n_discordant": 17,
         "p_value": 0.6290588378906257,
+        "acc_diff_pp": 0.30000000000000027,
+        "significant_0.05": false
+      },
+      "fp32__vs__ptq_torch_paper": {
+        "a": "fp32",
+        "b": "ptq_torch_paper",
+        "only_a_correct": 8,
+        "only_b_correct": 5,
+        "n_discordant": 13,
+        "p_value": 0.5810546875000009,
         "acc_diff_pp": 0.30000000000000027,
         "significant_0.05": false
       },
@@ -314,6 +384,16 @@
         "acc_diff_pp": -11.600000000000001,
         "significant_0.05": true
       },
+      "fp32__vs__qat_torch_paper": {
+        "a": "fp32",
+        "b": "qat_torch_paper",
+        "only_a_correct": 81,
+        "only_b_correct": 171,
+        "n_discordant": 252,
+        "p_value": 1.465015126198438e-08,
+        "acc_diff_pp": -8.999999999999998,
+        "significant_0.05": true
+      },
       "fp32__vs__qat_torch_perchannel": {
         "a": "fp32",
         "b": "qat_torch_perchannel",
@@ -333,6 +413,16 @@
         "p_value": 1.0378669452697904e-07,
         "acc_diff_pp": -8.4,
         "significant_0.05": true
+      },
+      "torch_fp32__vs__torch_ptq_paper": {
+        "a": "torch_fp32",
+        "b": "torch_ptq_paper",
+        "only_a_correct": 7,
+        "only_b_correct": 7,
+        "n_discordant": 14,
+        "p_value": 1.0,
+        "acc_diff_pp": 0.0,
+        "significant_0.05": false
       },
       "torch_fp32__vs__torch_ptq_perchannel": {
         "a": "torch_fp32",
@@ -364,6 +454,16 @@
         "acc_diff_pp": 0.5000000000000004,
         "significant_0.05": false
       },
+      "torch_fp32__vs__torch_qat_float_paper": {
+        "a": "torch_fp32",
+        "b": "torch_qat_float_paper",
+        "only_a_correct": 65,
+        "only_b_correct": 183,
+        "n_discordant": 248,
+        "p_value": 3.5337222207226994e-14,
+        "acc_diff_pp": -11.8,
+        "significant_0.05": true
+      },
       "torch_fp32__vs__torch_qat_float_perchannel": {
         "a": "torch_fp32",
         "b": "torch_qat_float_perchannel",
@@ -384,6 +484,16 @@
         "acc_diff_pp": -11.1,
         "significant_0.05": true
       },
+      "torch_fp32__vs__torch_qat_fq_paper": {
+        "a": "torch_fp32",
+        "b": "torch_qat_fq_paper",
+        "only_a_correct": 83,
+        "only_b_correct": 180,
+        "n_discordant": 263,
+        "p_value": 2.140580847333441e-09,
+        "acc_diff_pp": -9.7,
+        "significant_0.05": true
+      },
       "torch_fp32__vs__torch_qat_fq_perchannel": {
         "a": "torch_fp32",
         "b": "torch_qat_fq_perchannel",
@@ -402,6 +512,16 @@
         "n_discordant": 248,
         "p_value": 1.108791705971311e-08,
         "acc_diff_pp": -8.999999999999998,
+        "significant_0.05": true
+      },
+      "torch_fp32__vs__torch_qat_paper": {
+        "a": "torch_fp32",
+        "b": "torch_qat_paper",
+        "only_a_correct": 81,
+        "only_b_correct": 165,
+        "n_discordant": 246,
+        "p_value": 9.171888498741538e-08,
+        "acc_diff_pp": -8.4,
         "significant_0.05": true
       },
       "torch_fp32__vs__torch_qat_perchannel": {
@@ -483,6 +603,56 @@
         "p_value": 2.1507442617053944e-08,
         "acc_diff_pp": -8.700000000000001,
         "significant_0.05": true
+      },
+      "torch_ptq_paper__vs__torch_qat_paper": {
+        "a": "torch_ptq_paper",
+        "b": "torch_qat_paper",
+        "only_a_correct": 82,
+        "only_b_correct": 166,
+        "n_discordant": 248,
+        "p_value": 1.0378669452697904e-07,
+        "acc_diff_pp": -8.4,
+        "significant_0.05": true
+      },
+      "ptq_torch_paper__vs__qat_torch_paper": {
+        "a": "ptq_torch_paper",
+        "b": "qat_torch_paper",
+        "only_a_correct": 78,
+        "only_b_correct": 171,
+        "n_discordant": 249,
+        "p_value": 3.678186642368164e-09,
+        "acc_diff_pp": -9.299999999999999,
+        "significant_0.05": true
+      },
+      "torch_ptq_pertensor__vs__torch_ptq_paper": {
+        "a": "torch_ptq_pertensor",
+        "b": "torch_ptq_paper",
+        "only_a_correct": 12,
+        "only_b_correct": 13,
+        "n_discordant": 25,
+        "p_value": 1.0,
+        "acc_diff_pp": -0.10000000000000009,
+        "significant_0.05": false
+      },
+      "torch_qat_pertensor__vs__torch_qat_paper": {
+        "a": "torch_qat_pertensor",
+        "b": "torch_qat_paper",
+        "only_a_correct": 50,
+        "only_b_correct": 41,
+        "n_discordant": 91,
+        "p_value": 0.401812796069881,
+        "acc_diff_pp": 0.899999999999998,
+        "significant_0.05": false
+      },
+      "ptq_torch_pertensor__vs__ptq_torch_paper": {
+        "a": "ptq_torch_pertensor",
+        "b": "ptq_torch_paper",
+        "only_a_correct": 10,
+        "only_b_correct": 12,
+        "n_discordant": 22,
+        "p_value": 0.8318119049072265,
+        "acc_diff_pp": -0.20000000000000018,
+        "significant_0.05": false
       }
     },
     "mcnemar_note": "exact two-sided binomial test on discordant pairs (p=0.5); acc_diff_pp = a - b"
@@ -527,6 +697,16 @@
         "ci95_top1": [
           7.208246454009681,
           10.838100006001481
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "ptq_torch_paper": {
+        "top1": 9.0,
+        "n": 1000,
+        "n_correct": 90,
+        "ci95_top1": [
+          7.299046645696605,
+          10.946657313835265
         ],
         "ci_method": "Clopper-Pearson exact binomial"
       },
@@ -590,6 +770,16 @@
         ],
         "ci_method": "Clopper-Pearson exact binomial"
       },
+      "qat_torch_paper": {
+        "top1": 20.9,
+        "n": 1000,
+        "n_correct": 209,
+        "ci95_top1": [
+          18.41859678200436,
+          23.5539869554099
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
       "qat_torch_perchannel": {
         "top1": 20.8,
         "n": 1000,
@@ -617,6 +807,16 @@
         "ci95_top1": [
           7.208246454009681,
           10.838100006001481
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_ptq_paper": {
+        "top1": 9.0,
+        "n": 1000,
+        "n_correct": 90,
+        "ci95_top1": [
+          7.299046645696605,
+          10.946657313835265
         ],
         "ci_method": "Clopper-Pearson exact binomial"
       },
@@ -650,6 +850,16 @@
         ],
         "ci_method": "Clopper-Pearson exact binomial"
       },
+      "torch_qat_float_paper": {
+        "top1": 24.2,
+        "n": 1000,
+        "n_correct": 242,
+        "ci95_top1": [
+          21.57459378690591,
+          26.97822445473953
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
       "torch_qat_float_perchannel": {
         "top1": 23.0,
         "n": 1000,
@@ -670,6 +880,16 @@
         ],
         "ci_method": "Clopper-Pearson exact binomial"
       },
+      "torch_qat_fq_paper": {
+        "top1": 20.7,
+        "n": 1000,
+        "n_correct": 207,
+        "ci95_top1": [
+          18.228090285798892,
+          23.345695036927953
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
       "torch_qat_fq_perchannel": {
         "top1": 20.4,
         "n": 1000,
@@ -687,6 +907,16 @@
         "ci95_top1": [
           18.799885180675354,
           23.970296792614942
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_qat_paper": {
+        "top1": 21.0,
+        "n": 1000,
+        "n_correct": 210,
+        "ci95_top1": [
+          18.513884636916224,
+          23.658098485783547
         ],
         "ci_method": "Clopper-Pearson exact binomial"
       },
@@ -740,6 +970,16 @@
         "n_discordant": 0,
         "p_value": 1.0,
         "acc_diff_pp": 0.0,
+        "significant_0.05": false
+      },
+      "fp32__vs__ptq_torch_paper": {
+        "a": "fp32",
+        "b": "ptq_torch_paper",
+        "only_a_correct": 0,
+        "only_b_correct": 1,
+        "n_discordant": 1,
+        "p_value": 1.0,
+        "acc_diff_pp": -0.10000000000000009,
         "significant_0.05": false
       },
       "fp32__vs__ptq_torch_perchannel": {
@@ -802,6 +1042,16 @@
         "acc_diff_pp": -13.5,
         "significant_0.05": true
       },
+      "fp32__vs__qat_torch_paper": {
+        "a": "fp32",
+        "b": "qat_torch_paper",
+        "only_a_correct": 85,
+        "only_b_correct": 205,
+        "n_discordant": 290,
+        "p_value": 1.3376631203852221e-12,
+        "acc_diff_pp": -12.0,
+        "significant_0.05": true
+      },
       "fp32__vs__qat_torch_perchannel": {
         "a": "fp32",
         "b": "qat_torch_perchannel",
@@ -821,6 +1071,16 @@
         "p_value": 3.225224143212548e-12,
         "acc_diff_pp": -11.799999999999999,
         "significant_0.05": true
+      },
+      "torch_fp32__vs__torch_ptq_paper": {
+        "a": "torch_fp32",
+        "b": "torch_ptq_paper",
+        "only_a_correct": 0,
+        "only_b_correct": 1,
+        "n_discordant": 1,
+        "p_value": 1.0,
+        "acc_diff_pp": -0.10000000000000009,
+        "significant_0.05": false
       },
       "torch_fp32__vs__torch_ptq_perchannel": {
         "a": "torch_fp32",
@@ -852,6 +1112,16 @@
         "acc_diff_pp": -0.10000000000000009,
         "significant_0.05": false
       },
+      "torch_fp32__vs__torch_qat_float_paper": {
+        "a": "torch_fp32",
+        "b": "torch_qat_float_paper",
+        "only_a_correct": 82,
+        "only_b_correct": 235,
+        "n_discordant": 317,
+        "p_value": 2.941587006060629e-18,
+        "acc_diff_pp": -15.299999999999999,
+        "significant_0.05": true
+      },
       "torch_fp32__vs__torch_qat_float_perchannel": {
         "a": "torch_fp32",
         "b": "torch_qat_float_perchannel",
@@ -872,6 +1142,16 @@
         "acc_diff_pp": -14.3,
         "significant_0.05": true
       },
+      "torch_fp32__vs__torch_qat_fq_paper": {
+        "a": "torch_fp32",
+        "b": "torch_qat_fq_paper",
+        "only_a_correct": 85,
+        "only_b_correct": 203,
+        "n_discordant": 288,
+        "p_value": 2.687671267746005e-12,
+        "acc_diff_pp": -11.799999999999999,
+        "significant_0.05": true
+      },
       "torch_fp32__vs__torch_qat_fq_perchannel": {
         "a": "torch_fp32",
         "b": "torch_qat_fq_perchannel",
@@ -890,6 +1170,16 @@
         "n_discordant": 292,
         "p_value": 2.676089243111288e-13,
         "acc_diff_pp": -12.4,
+        "significant_0.05": true
+      },
+      "torch_fp32__vs__torch_qat_paper": {
+        "a": "torch_fp32",
+        "b": "torch_qat_paper",
+        "only_a_correct": 85,
+        "only_b_correct": 206,
+        "n_discordant": 291,
+        "p_value": 9.41735686328732e-13,
+        "acc_diff_pp": -12.1,
         "significant_0.05": true
       },
       "torch_fp32__vs__torch_qat_perchannel": {
@@ -971,9 +1261,74 @@
         "p_value": 3.225224143212548e-12,
         "acc_diff_pp": -11.799999999999999,
         "significant_0.05": true
+      },
+      "torch_ptq_paper__vs__torch_qat_paper": {
+        "a": "torch_ptq_paper",
+        "b": "torch_qat_paper",
+        "only_a_correct": 86,
+        "only_b_correct": 206,
+        "n_discordant": 292,
+        "p_value": 1.6115896590637154e-12,
+        "acc_diff_pp": -12.0,
+        "significant_0.05": true
+      },
+      "ptq_torch_paper__vs__qat_torch_paper": {
+        "a": "ptq_torch_paper",
+        "b": "qat_torch_paper",
+        "only_a_correct": 86,
+        "only_b_correct": 205,
+        "n_discordant": 291,
+        "p_value": 2.281443631798924e-12,
+        "acc_diff_pp": -11.899999999999999,
+        "significant_0.05": true
+      },
+      "torch_ptq_pertensor__vs__torch_ptq_paper": {
+        "a": "torch_ptq_pertensor",
+        "b": "torch_ptq_paper",
+        "only_a_correct": 4,
+        "only_b_correct": 2,
+        "n_discordant": 6,
+        "p_value": 0.6875000000000003,
+        "acc_diff_pp": 0.20000000000000018,
+        "significant_0.05": false
+      },
+      "torch_qat_pertensor__vs__torch_qat_paper": {
+        "a": "torch_qat_pertensor",
+        "b": "torch_qat_paper",
+        "only_a_correct": 65,
+        "only_b_correct": 64,
+        "n_discordant": 129,
+        "p_value": 1.0,
+        "acc_diff_pp": 0.10000000000000009,
+        "significant_0.05": false
+      },
+      "ptq_torch_pertensor__vs__ptq_torch_paper": {
+        "a": "ptq_torch_pertensor",
+        "b": "ptq_torch_paper",
+        "only_a_correct": 4,
+        "only_b_correct": 2,
+        "n_discordant": 6,
+        "p_value": 0.6875000000000003,
+        "acc_diff_pp": 0.20000000000000018,
+        "significant_0.05": false
       }
     },
     "mcnemar_note": "exact two-sided binomial test on discordant pairs (p=0.5); acc_diff_pp = a - b"
   },
-  "smoke": true
+  "smoke": true,
+  "provenance": {
+    "script": "stats.py",
+    "argv": [
+      "--smoke"
+    ],
+    "args": {
+      "smoke": true,
+      "results_dir": null
+    },
+    "code_hash": "d9dee4cc61bdd9a3",
+    "src_hash": "c92572c790c8b027",
+    "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+    "git_dirty": true,
+    "created": "2026-12-08T07:59:36"
+  }
 }

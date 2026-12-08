@@ -1,0 +1,60 @@
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\make_figures.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke
+
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\accuracy_vs_latency.png (+ .pdf)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\variant_overview.png (+ .pdf)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\model_size.png (+ .pdf)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\speedup.png (+ .pdf)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\calibration_ablation.png (+ .pdf)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\training_curves.png (+ .pdf)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\saturation.png (+ .pdf)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\sensitivity_mobilenet_v2.png (+ .pdf)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\sensitivity_resnet18.png (+ .pdf)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\bitwidth_mobilenet_v2.png (+ .pdf)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\bitwidth_resnet18.png (+ .pdf)
+======================================================================================
+arch           variant                         top1      MB  t1 b1 ms  t4 b1 ms  int8?
+--------------------------------------------------------------------------------------
+resnet18       fp32                            8.90   44.69    12.548     7.054  False
+resnet18       ptq_ort_perchannel              8.90   11.29     5.915     3.501   True
+resnet18       ptq_ort_pertensor               8.90   11.23     6.229     4.159   True
+resnet18       ptq_ort_perchannel_rr           8.90   11.29     5.888     4.032   True
+resnet18       ptq_torch_perchannel            9.10   11.29     5.914     4.879   True
+resnet18       ptq_torch_pertensor             9.20   11.25    12.922     4.441   True
+resnet18       ptq_torch_paper                 9.00   11.25     7.546     5.640   True
+resnet18       qat_torch_perchannel           20.80   11.29     6.288     3.396   True
+resnet18       qat_fakequant_perchannel       20.50   44.87    19.251    18.230  False
+resnet18       qat_ort_static_perchannel      23.00   11.29     6.163     3.810   True
+resnet18       qat_torch_pertensor            20.70   11.25    13.306     4.651   True
+resnet18       qat_fakequant_pertensor        21.30   44.86    19.965    16.609  False
+resnet18       qat_ort_static_pertensor       22.40   11.23     5.860     3.517   True
+resnet18       qat_torch_paper                20.90   11.25     6.272     4.739   True
+resnet18       torch_fp32                      8.90   44.77    18.242    21.124  False
+resnet18       torch_ptq_perchannel            9.10   11.30     9.801     5.318   True
+resnet18       torch_qat_perchannel           21.00   11.30     8.135     7.982   True
+resnet18       torch_ptq_pertensor             9.20   11.22     8.968     7.863   True
+resnet18       torch_qat_pertensor            21.10   11.22     8.534     7.991   True
+resnet18       torch_ptq_paper                 9.00   11.22    10.532     5.465   True
+resnet18       torch_qat_paper                21.00   11.22     8.162     5.700   True
+mobilenet_v2   fp32                           11.40    8.90     3.728     1.116  False
+mobilenet_v2   ptq_ort_perchannel             11.80    2.61     2.061     1.502   True
+mobilenet_v2   ptq_ort_pertensor              11.10    2.38     1.898     1.328   True
+mobilenet_v2   ptq_ort_perchannel_rr          11.10    2.61     2.072     1.315   True
+mobilenet_v2   ptq_torch_perchannel           10.80    2.59     1.584     0.748   True
+mobilenet_v2   ptq_torch_pertensor            10.90    2.44     1.737     0.974   True
+mobilenet_v2   ptq_torch_paper                11.10    2.44     1.872     1.167   True
+mobilenet_v2   qat_torch_perchannel           17.00    2.59     1.563     0.906   True
+mobilenet_v2   qat_fakequant_perchannel       16.50    9.52     9.715    10.550  False
+mobilenet_v2   qat_ort_static_perchannel      17.40    2.62     2.390     1.082   True
+mobilenet_v2   qat_torch_pertensor            19.80    2.44     2.329     1.085   True
+mobilenet_v2   qat_fakequant_pertensor        20.60    9.46     9.886     8.928  False
+mobilenet_v2   qat_ort_static_pertensor       23.00    2.40     1.934     1.061   True
+mobilenet_v2   qat_torch_paper                20.40    2.44     1.786     1.301   True
+mobilenet_v2   torch_fp32                     11.40    9.19    12.651    13.432  False
+mobilenet_v2   torch_ptq_perchannel           10.80    2.66     7.003     8.677   True
+mobilenet_v2   torch_qat_perchannel           17.20    2.66     6.815     8.389   True
+mobilenet_v2   torch_ptq_pertensor            11.30    2.36    11.390     7.324   True
+mobilenet_v2   torch_qat_pertensor            20.70    2.36     8.795     9.040   True
+mobilenet_v2   torch_ptq_paper                11.40    2.36     9.008     7.392   True
+mobilenet_v2   torch_qat_paper                19.80    2.36     9.501     8.825   True
+======================================================================================
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke contains SMOKE results -> not copying figures to C:\Users\ASUS\comvis\final-project-2\report\figures

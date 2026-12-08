@@ -1,4 +1,4 @@
-C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\export_onnx.py --arch mobilenet_v2 --seed 42 --act relu --smoke --qat-schemes perchannel pertensor
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\export_onnx.py --arch mobilenet_v2 --seed 42 --act relu --smoke --qat-schemes perchannel pertensor paper
 
 ================================================================================
 [export_onnx] mobilenet_v2
@@ -18,6 +18,8 @@ C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantizati
   ptq_ort_perchannel_rr        top1  11.10% | vs torch_fp32: max|d| 20.77 agree 88.60% | int8 nodes 64 float Conv 0 | 2.61 MB
   ptq_torch_perchannel         top1  10.80% | vs torch_ptq_perchannel: max|d| 2.371 agree 90.40% | int8 nodes 64 float Conv 0 | 2.59 MB
   ptq_torch_pertensor          top1  10.90% | vs torch_ptq_pertensor: max|d| 2.373 agree 90.70% | int8 nodes 64 float Conv 0 | 2.44 MB
+  ptq_torch_paper              top1  11.10% | vs torch_ptq_paper: max|d| 1.773 agree 92.80% | int8 nodes 64 float Conv 0 | 2.44 MB
+  qat_torch_perchannel         top1  17.00% | vs torch_qat_perchannel: max|d| 0.246 agree 79.20% | int8 nodes 64 float Conv 0 | 2.59 MB
 Torch IR graph at exception: graph(%0 : Float(*, 3, 32, 32, strides=[3072, 1024, 32, 1], requires_grad=0, device=cpu),
       %features.0.0.weight : Float(32, 3, 3, 3, strides=[27, 9, 3, 1], requires_grad=1, device=cpu),
       %features.0.0.bn.weight : Float(32, strides=[1], requires_grad=1, device=cpu),
@@ -1927,11 +1929,11 @@ Torch IR graph at exception: graph(%0 : Float(*, 3, 32, 32, strides=[3072, 1024,
 
 [error-log] C:\Users\ASUS\comvis\final-project-2\results_smoke\errors\mobilenet_v2_qat_fq_raw_perchannel_export.txt
   qat_fq_raw_perchannel         failed as expected: UnsupportedOperatorError: Exporting the operator 'aten::fused_moving_avg_obs_fake_quant' to ONNX opset version 17 is not supported. Please feel fr
-  qat_torch_perchannel         top1  17.00% | vs torch_qat_perchannel: max|d| 0.246 agree 79.20% | int8 nodes 64 float Conv 0 | 2.59 MB
-C:\Users\ASUS\comvis\final-project-2\src\models.py:289: TracerWarning: Converting a tensor to a Python number might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+C:\Users\ASUS\comvis\final-project-2\src\models.py:306: TracerWarning: Converting a tensor to a Python number might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
   return torch.fake_quantize_per_tensor_affine(x, float(self.scale.item()), int(self.zero_point.item()),
   qat_fakequant_perchannel     top1  16.50% | vs torch_qat_fq_perchannel: max|d| 0.246 agree 92.30% | int8 nodes 10 float Conv 52 | 9.52 MB
   qat_ort_static_perchannel    top1  17.40% | vs torch_qat_perchannel: max|d| 58.12 agree 14.10% | int8 nodes 64 float Conv 0 | 2.62 MB
+  qat_torch_pertensor          top1  19.80% | vs torch_qat_pertensor: max|d| 0.4898 agree 80.50% | int8 nodes 64 float Conv 0 | 2.44 MB
 Torch IR graph at exception: graph(%0 : Float(*, 3, 32, 32, strides=[3072, 1024, 32, 1], requires_grad=0, device=cpu),
       %features.0.0.weight : Float(32, 3, 3, 3, strides=[27, 9, 3, 1], requires_grad=1, device=cpu),
       %features.0.0.bn.weight : Float(32, strides=[1], requires_grad=1, device=cpu),
@@ -3841,7 +3843,7 @@ Torch IR graph at exception: graph(%0 : Float(*, 3, 32, 32, strides=[3072, 1024,
 
 [error-log] C:\Users\ASUS\comvis\final-project-2\results_smoke\errors\mobilenet_v2_qat_fq_raw_pertensor_export.txt
   qat_fq_raw_pertensor          failed as expected: UnsupportedOperatorError: Exporting the operator 'aten::fused_moving_avg_obs_fake_quant' to ONNX opset version 17 is not supported. Please feel fr
-  qat_torch_pertensor          top1  19.80% | vs torch_qat_pertensor: max|d| 0.4898 agree 80.50% | int8 nodes 64 float Conv 0 | 2.44 MB
   qat_fakequant_pertensor      top1  20.60% | vs torch_qat_fq_pertensor: max|d| 0.2449 agree 99.20% | int8 nodes 10 float Conv 52 | 9.46 MB
   qat_ort_static_pertensor     top1  23.00% | vs torch_qat_pertensor: max|d| 4.582 agree 39.60% | int8 nodes 64 float Conv 0 | 2.40 MB
-[export_onnx] wrote C:\Users\ASUS\comvis\final-project-2\results_smoke\onnx_verification.json (14 entries for mobilenet_v2)
+  qat_torch_paper              top1  20.40% | vs torch_qat_paper: max|d| 0.2464 agree 87.00% | int8 nodes 64 float Conv 0 | 2.44 MB
+[export_onnx] wrote C:\Users\ASUS\comvis\final-project-2\results_smoke\onnx_verification.json (16 entries for mobilenet_v2)

@@ -1,0 +1,12 @@
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\qat.py --arch resnet18 --seed 42 --act relu --smoke --scheme paper --resume
+
+================================================================================
+[qat] resnet18 scheme=paper
+  arch=resnet18  seed=42  device=cuda  smoke=True  results_dir=C:\Users\ASUS\comvis\final-project-2\results_smoke  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke
+================================================================================
+[qat] WARN --resume: C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke\resnet18_qat_paper_last.pth was started from a different FP32 checkpoint (sha None vs fabbd618faf6); ignoring it, starting from epoch 1
+ep 1/2 loss 2.2931 val(fq) 18.36% val(int8) 18.16% bn_frozen=False obs_frozen=False 20.1s
+ep 2/2 loss 2.1419 val(fq) 18.36% val(int8) 18.95% bn_frozen=True obs_frozen=True 3.8s
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\_utils.py:410: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  device=storage.device,
+[qat] resnet18/paper: INT8 test 21.00% (FP32 8.90%, fake-quant 20.70%, QAT weights in float 24.20%) train 0.5 min

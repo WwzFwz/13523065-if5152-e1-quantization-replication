@@ -4,6 +4,11 @@ SGD(momentum 0.9, nesterov, wd 5e-4), cosine LR (per iteration) with linear warm
 Best-validation checkpoint -> checkpoints/{arch}_fp32.pth; per-epoch log -> results/train_fp32_{arch}.csv/.json.
 The test set is evaluated once, with the best checkpoint, at the end.
 
+Resumable: after every epoch checkpoints/{arch}_fp32_last.pth holds model, optimizer, LR scheduler, AMP scaler,
+epoch, best accuracy, log, RNG states and the DataLoader shuffling generator. ``--resume`` continues from it.
+A resumed run is statistically equivalent but not bit-identical to an uninterrupted one: the DataLoader
+workers (augmentation RNG) are re-created and re-seeded.
+
 Example:
     python src/train_fp32.py --arch resnet18 --epochs 60
 """
@@ -43,6 +48,9 @@ def main():
     p.add_argument("--warmup-epochs", type=float, default=1.0)
     p.add_argument("--label-smoothing", type=float, default=0.0)
     p.add_argument("--no-amp", action="store_true")
+    p.add_argument("--stop-after-epoch", type=int, default=None,
+                   help="exit cleanly after this epoch (its *_last.pth is saved; finish later with --resume)")
+    p.add_argument("--resume", action="store_true", help="continue from checkpoints/{arch}_fp32_last.pth if it exists")
     p.add_argument("--channels-last", action="store_true",
                    help="opt-in; measured 3.5x (ResNet-18) / 8.7x (MobileNetV2) SLOWER at 32x32 on RTX 3060 Laptop")
     args = p.parse_args()
@@ -71,11 +79,30 @@ def main():
 
     ckpt = Path(args.ckpt_dir) / f"{tag}_fp32.pth"
     csv_path = Path(args.results_dir) / f"train_fp32_{tag}.csv"
-    log, best = [], -1.0
+    last_path = Path(args.ckpt_dir) / f"{tag}_fp32_last.pth"
+    resume_keys = ("epochs", "batch_size", "lr", "momentum", "wd", "warmup_epochs", "label_smoothing", "seed",
+                   "train_subset", "arch", "act")
+    log, best, start_ep, prior_s, resumed_from = [], -1.0, 1, 0.0, None
+    if args.resume and last_path.exists():
+        st = common.load_resume_checkpoint(last_path)
+        diff = {k: (st["args"].get(k), getattr(args, k)) for k in resume_keys if st["args"].get(k) != getattr(args, k)}
+        if diff:
+            raise SystemExit(f"[train_fp32] cannot resume {last_path}: settings differ {diff}")
+        model.load_state_dict(st["model"])
+        opt.load_state_dict(st["optimizer"])
+        sched.load_state_dict(st["scheduler"])
+        scaler.load_state_dict(st["scaler"])
+        common.set_rng_state(st["rng"])
+        train_loader.generator.set_state(st["loader_generator"])
+        log, best, prior_s = st["log"], st["best"], st["elapsed_s"]
+        start_ep = resumed_from = st["epoch"] + 1
+        print(f"[train_fp32] resumed from {last_path} at epoch {start_ep} (best val so far {best:.2f}%)")
+    elif args.resume:
+        print(f"[train_fp32] --resume: no {last_path}; starting from epoch 1")
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats()
     t_start = time.perf_counter()
-    for ep in range(1, args.epochs + 1):
+    for ep in range(start_ep, args.epochs + 1):
         model.train()
         t0 = time.perf_counter()
         tot_loss, tot_correct, seen, n_steps = 0.0, 0, 0, 0
@@ -113,8 +140,17 @@ def main():
             w = csv.DictWriter(f, fieldnames=list(row.keys()))
             w.writeheader()
             w.writerows(log)
+        common.atomic_torch_save({"model": model.state_dict(), "optimizer": opt.state_dict(),
+                                  "scheduler": sched.state_dict(), "scaler": scaler.state_dict(), "epoch": ep,
+                                  "best": best, "log": log, "rng": common.rng_state(),
+                                  "loader_generator": train_loader.generator.get_state(),
+                                  "elapsed_s": prior_s + time.perf_counter() - t_start,
+                                  "args": {k: getattr(args, k) for k in resume_keys}}, last_path)
+        if args.stop_after_epoch and args.stop_after_epoch <= ep < args.epochs:
+            print(f"[train_fp32] --stop-after-epoch {ep}: state saved to {last_path}; continue with --resume")
+            return
 
-    total = time.perf_counter() - t_start
+    total = prior_s + time.perf_counter() - t_start
     peak_mb = torch.cuda.max_memory_allocated() / 2 ** 20 if device.type == "cuda" else None
     peak_res_mb = torch.cuda.max_memory_reserved() / 2 ** 20 if device.type == "cuda" else None
     common.set_deterministic_algorithms(False)  # CPU evaluation below
@@ -137,7 +173,10 @@ def main():
                                                    "label_smoothing", "seed", "num_workers")},
         "amp": use_amp, "channels_last": mem_fmt == torch.channels_last,
         "device": torch.cuda.get_device_name(0) if device.type == "cuda" else "cpu",
-        "checkpoint": str(ckpt), "log": log, "smoke": args.smoke,
+        "checkpoint": str(ckpt), "last_checkpoint": str(last_path), "resumed_from_epoch": resumed_from,
+        "resume_note": ("peak GPU memory and step times of epochs before the resume come from the stored log; "
+                        "peak_gpu_mem_* covers only the resumed session") if resumed_from else None,
+        "log": log, "smoke": args.smoke, "provenance": common.provenance(args),
     }
     common.save_json(summary, Path(args.results_dir) / f"train_fp32_{tag}.json")
     common.write_env(args.results_dir)

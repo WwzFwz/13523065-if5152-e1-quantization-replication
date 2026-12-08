@@ -17,3 +17,5 @@ report/*.blg
 report/*.out
 report/*.synctex.gz
 report/numbers_filled_smoke.tex
+dist/
+*.tmp

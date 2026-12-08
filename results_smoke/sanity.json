@@ -1,0 +1,2140 @@
+{
+  "updated": "2026-12-08T08:00:51",
+  "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+  "smoke": true,
+  "thresholds": {
+    "min_fp32": {
+      "resnet18": 90.0,
+      "mobilenet_v2": 88.0
+    },
+    "drop_investigate": 5.0,
+    "drop_bug": 20.0,
+    "agree_warn": 99.0,
+    "agree_fail": 95.0,
+    "size_ratio": [
+      0.2,
+      0.35
+    ],
+    "intarith_min": 99.0,
+    "bitwidth_tol": 3.0,
+    "mono_tol": 1.5
+  },
+  "summary": {
+    "PASS": 155,
+    "WARN": 11,
+    "FAIL": 0,
+    "SKIP": 28,
+    "INFO": 7
+  },
+  "by_stage": {
+    "mobilenet_v2": {
+      "train": "PASS",
+      "ptq": "PASS",
+      "qat_perchannel": "PASS",
+      "qat_pertensor": "PASS",
+      "qat_paper": "PASS",
+      "export": "WARN",
+      "bench": "PASS",
+      "sens": "PASS",
+      "intarith": "PASS",
+      "sat": "INFO",
+      "bitwidth": "PASS",
+      "final": "PASS"
+    },
+    "resnet18": {
+      "train": "PASS",
+      "ptq": "PASS",
+      "qat_perchannel": "PASS",
+      "qat_pertensor": "PASS",
+      "qat_paper": "PASS",
+      "export": "WARN",
+      "bench": "PASS",
+      "sens": "PASS",
+      "intarith": "PASS",
+      "sat": "INFO",
+      "bitwidth": "PASS",
+      "final": "PASS"
+    },
+    "_all": {
+      "final": "INFO"
+    }
+  },
+  "checks": [
+    {
+      "arch": "mobilenet_v2",
+      "stage": "train",
+      "check": "file:train_fp32_mobilenet_v2.json",
+      "status": "PASS",
+      "message": "present with expected keys",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "train",
+      "check": "checkpoint",
+      "status": "PASS",
+      "message": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\mobilenet_v2_fp32.pth",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "train",
+      "check": "loss_finite",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "train",
+      "check": "fp32_test_top1",
+      "status": "SKIP",
+      "message": "smoke run (11.40%)",
+      "value": 11.400000005960464,
+      "threshold": 88.0,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "train",
+      "check": "file:train_fp32_resnet18.json",
+      "status": "PASS",
+      "message": "present with expected keys",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "train",
+      "check": "checkpoint",
+      "status": "PASS",
+      "message": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\resnet18_fp32.pth",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "train",
+      "check": "loss_finite",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "train",
+      "check": "fp32_test_top1",
+      "status": "SKIP",
+      "message": "smoke run (8.90%)",
+      "value": 8.900000154972076,
+      "threshold": 90.0,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "ptq",
+      "check": "file:ptq_mobilenet_v2.json",
+      "status": "PASS",
+      "message": "present with expected keys",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "ptq",
+      "check": "file:ablation_calibration_mobilenet_v2.json",
+      "status": "PASS",
+      "message": "present with expected keys",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "ptq",
+      "check": "checkpoint_perchannel",
+      "status": "PASS",
+      "message": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\mobilenet_v2_ptq_perchannel_int8.pth",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "ptq",
+      "check": "acc_finite_perchannel",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "ptq",
+      "check": "drop_torch_ptq_perchannel",
+      "status": "SKIP",
+      "message": "smoke run (drop 0.60 pp not meaningful)",
+      "value": 0.599999725818634,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "ptq",
+      "check": "checkpoint_pertensor",
+      "status": "PASS",
+      "message": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\mobilenet_v2_ptq_pertensor_int8.pth",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "ptq",
+      "check": "acc_finite_pertensor",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "ptq",
+      "check": "drop_torch_ptq_pertensor",
+      "status": "SKIP",
+      "message": "smoke run (drop 0.10 pp not meaningful)",
+      "value": 0.10000020265579224,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "ptq",
+      "check": "checkpoint_pertensor_hist",
+      "status": "PASS",
+      "message": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\mobilenet_v2_ptq_pertensor_hist_int8.pth",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "ptq",
+      "check": "acc_finite_pertensor_hist",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "ptq",
+      "check": "drop_torch_ptq_pertensor_hist",
+      "status": "SKIP",
+      "message": "smoke run (drop 0.50 pp not meaningful)",
+      "value": 0.5000002682209015,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "ptq",
+      "check": "checkpoint_paper",
+      "status": "PASS",
+      "message": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\mobilenet_v2_ptq_paper_int8.pth",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "ptq",
+      "check": "acc_finite_paper",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "ptq",
+      "check": "drop_torch_ptq_paper",
+      "status": "SKIP",
+      "message": "smoke run (drop 0.00 pp not meaningful)",
+      "value": 0.0,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "ptq",
+      "check": "file:ptq_resnet18.json",
+      "status": "PASS",
+      "message": "present with expected keys",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "ptq",
+      "check": "file:ablation_calibration_resnet18.json",
+      "status": "PASS",
+      "message": "present with expected keys",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "ptq",
+      "check": "checkpoint_perchannel",
+      "status": "PASS",
+      "message": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\resnet18_ptq_perchannel_int8.pth",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "ptq",
+      "check": "acc_finite_perchannel",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "ptq",
+      "check": "drop_torch_ptq_perchannel",
+      "status": "SKIP",
+      "message": "smoke run (drop -0.20 pp not meaningful)",
+      "value": -0.19999966025352478,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "ptq",
+      "check": "checkpoint_pertensor",
+      "status": "PASS",
+      "message": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\resnet18_ptq_pertensor_int8.pth",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "ptq",
+      "check": "acc_finite_pertensor",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "ptq",
+      "check": "drop_torch_ptq_pertensor",
+      "status": "SKIP",
+      "message": "smoke run (drop -0.30 pp not meaningful)",
+      "value": -0.299999862909317,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "ptq",
+      "check": "checkpoint_pertensor_hist",
+      "status": "PASS",
+      "message": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\resnet18_ptq_pertensor_hist_int8.pth",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "ptq",
+      "check": "acc_finite_pertensor_hist",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "ptq",
+      "check": "drop_torch_ptq_pertensor_hist",
+      "status": "SKIP",
+      "message": "smoke run (drop -0.10 pp not meaningful)",
+      "value": -0.10000020265579224,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "ptq",
+      "check": "checkpoint_paper",
+      "status": "PASS",
+      "message": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\resnet18_ptq_paper_int8.pth",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "ptq",
+      "check": "acc_finite_paper",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "ptq",
+      "check": "drop_torch_ptq_paper",
+      "status": "SKIP",
+      "message": "smoke run (drop -0.10 pp not meaningful)",
+      "value": -0.10000020265579224,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "qat_perchannel",
+      "check": "file:qat_mobilenet_v2_perchannel.json",
+      "status": "PASS",
+      "message": "present with expected keys",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "qat_perchannel",
+      "check": "checkpoint_fq",
+      "status": "PASS",
+      "message": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\mobilenet_v2_qat_perchannel_fq.pth",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "qat_perchannel",
+      "check": "checkpoint_int8",
+      "status": "PASS",
+      "message": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\mobilenet_v2_qat_perchannel_int8.pth",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "qat_perchannel",
+      "check": "loss_finite",
+      "status": "PASS",
+      "message": "3 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "qat_perchannel",
+      "check": "drop_torch_qat_perchannel",
+      "status": "SKIP",
+      "message": "smoke run (drop -5.80 pp not meaningful)",
+      "value": -5.800000578165054,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "qat_pertensor",
+      "check": "file:qat_mobilenet_v2_pertensor.json",
+      "status": "PASS",
+      "message": "present with expected keys",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "qat_pertensor",
+      "check": "checkpoint_fq",
+      "status": "PASS",
+      "message": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\mobilenet_v2_qat_pertensor_fq.pth",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "qat_pertensor",
+      "check": "checkpoint_int8",
+      "status": "PASS",
+      "message": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\mobilenet_v2_qat_pertensor_int8.pth",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "qat_pertensor",
+      "check": "loss_finite",
+      "status": "PASS",
+      "message": "3 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "qat_pertensor",
+      "check": "drop_torch_qat_pertensor",
+      "status": "SKIP",
+      "message": "smoke run (drop -9.30 pp not meaningful)",
+      "value": -9.300000220537186,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "qat_paper",
+      "check": "file:qat_mobilenet_v2_paper.json",
+      "status": "PASS",
+      "message": "present with expected keys",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "qat_paper",
+      "check": "checkpoint_fq",
+      "status": "PASS",
+      "message": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\mobilenet_v2_qat_paper_fq.pth",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "qat_paper",
+      "check": "checkpoint_int8",
+      "status": "PASS",
+      "message": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\mobilenet_v2_qat_paper_int8.pth",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "qat_paper",
+      "check": "loss_finite",
+      "status": "PASS",
+      "message": "3 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "qat_paper",
+      "check": "drop_torch_qat_paper",
+      "status": "SKIP",
+      "message": "smoke run (drop -8.40 pp not meaningful)",
+      "value": -8.399999886751175,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "qat_perchannel",
+      "check": "file:qat_resnet18_perchannel.json",
+      "status": "PASS",
+      "message": "present with expected keys",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "qat_perchannel",
+      "check": "checkpoint_fq",
+      "status": "PASS",
+      "message": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\resnet18_qat_perchannel_fq.pth",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "qat_perchannel",
+      "check": "checkpoint_int8",
+      "status": "PASS",
+      "message": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\resnet18_qat_perchannel_int8.pth",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "qat_perchannel",
+      "check": "loss_finite",
+      "status": "PASS",
+      "message": "3 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "qat_perchannel",
+      "check": "drop_torch_qat_perchannel",
+      "status": "SKIP",
+      "message": "smoke run (drop -12.10 pp not meaningful)",
+      "value": -12.099999189376831,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "qat_pertensor",
+      "check": "file:qat_resnet18_pertensor.json",
+      "status": "PASS",
+      "message": "present with expected keys",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "qat_pertensor",
+      "check": "checkpoint_fq",
+      "status": "PASS",
+      "message": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\resnet18_qat_pertensor_fq.pth",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "qat_pertensor",
+      "check": "checkpoint_int8",
+      "status": "PASS",
+      "message": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\resnet18_qat_pertensor_int8.pth",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "qat_pertensor",
+      "check": "loss_finite",
+      "status": "PASS",
+      "message": "3 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "qat_pertensor",
+      "check": "drop_torch_qat_pertensor",
+      "status": "SKIP",
+      "message": "smoke run (drop -12.20 pp not meaningful)",
+      "value": -12.199999392032623,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "qat_paper",
+      "check": "file:qat_resnet18_paper.json",
+      "status": "PASS",
+      "message": "present with expected keys",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "qat_paper",
+      "check": "checkpoint_fq",
+      "status": "PASS",
+      "message": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\resnet18_qat_paper_fq.pth",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "qat_paper",
+      "check": "checkpoint_int8",
+      "status": "PASS",
+      "message": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\resnet18_qat_paper_int8.pth",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "qat_paper",
+      "check": "loss_finite",
+      "status": "PASS",
+      "message": "3 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "qat_paper",
+      "check": "drop_torch_qat_paper",
+      "status": "SKIP",
+      "message": "smoke run (drop -12.10 pp not meaningful)",
+      "value": -12.099999189376831,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "finite_fp32",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "agreement_fp32",
+      "status": "PASS",
+      "message": "ONNX vs torch_fp32 top-1 agreement 100.00% (smoke: untrained models have many exact logit ties; FAIL disabled)",
+      "value": 100.0,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "finite_ptq_ort_perchannel",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "drop_ptq_ort_perchannel",
+      "status": "SKIP",
+      "message": "smoke run (drop -0.40 pp not meaningful)",
+      "value": -0.3999999999999986,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "size_ratio_ptq_ort_perchannel",
+      "status": "PASS",
+      "message": "INT8 ONNX 2.61 MB / FP32 8.90 MB = 0.293",
+      "value": 0.2926338157441544,
+      "threshold": [
+        0.2,
+        0.35
+      ],
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "finite_ptq_ort_pertensor",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "drop_ptq_ort_pertensor",
+      "status": "SKIP",
+      "message": "smoke run (drop 0.30 pp not meaningful)",
+      "value": 0.3000000000000007,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "size_ratio_ptq_ort_pertensor",
+      "status": "PASS",
+      "message": "INT8 ONNX 2.38 MB / FP32 8.90 MB = 0.268",
+      "value": 0.26753041753124296,
+      "threshold": [
+        0.2,
+        0.35
+      ],
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "finite_ptq_ort_perchannel_rr",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "drop_ptq_ort_perchannel_rr",
+      "status": "SKIP",
+      "message": "smoke run (drop 0.30 pp not meaningful)",
+      "value": 0.3000000000000007,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "size_ratio_ptq_ort_perchannel_rr",
+      "status": "PASS",
+      "message": "INT8 ONNX 2.61 MB / FP32 8.90 MB = 0.293",
+      "value": 0.2926338157441544,
+      "threshold": [
+        0.2,
+        0.35
+      ],
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "finite_ptq_torch_perchannel",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "agreement_ptq_torch_perchannel",
+      "status": "WARN",
+      "message": "ONNX vs torch_ptq_perchannel top-1 agreement 90.40% (smoke: untrained models have many exact logit ties; FAIL disabled)",
+      "value": 90.4,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "size_ratio_ptq_torch_perchannel",
+      "status": "PASS",
+      "message": "INT8 ONNX 2.59 MB / FP32 8.90 MB = 0.291",
+      "value": 0.2909837791509179,
+      "threshold": [
+        0.2,
+        0.35
+      ],
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "finite_ptq_torch_pertensor",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "agreement_ptq_torch_pertensor",
+      "status": "WARN",
+      "message": "ONNX vs torch_ptq_pertensor top-1 agreement 90.70% (smoke: untrained models have many exact logit ties; FAIL disabled)",
+      "value": 90.7,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "size_ratio_ptq_torch_pertensor",
+      "status": "PASS",
+      "message": "INT8 ONNX 2.44 MB / FP32 8.90 MB = 0.274",
+      "value": 0.27355996321472903,
+      "threshold": [
+        0.2,
+        0.35
+      ],
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "finite_ptq_torch_paper",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "agreement_ptq_torch_paper",
+      "status": "WARN",
+      "message": "ONNX vs torch_ptq_paper top-1 agreement 92.80% (smoke: untrained models have many exact logit ties; FAIL disabled)",
+      "value": 92.80000000000001,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "size_ratio_ptq_torch_paper",
+      "status": "PASS",
+      "message": "INT8 ONNX 2.44 MB / FP32 8.90 MB = 0.274",
+      "value": 0.27355996321472903,
+      "threshold": [
+        0.2,
+        0.35
+      ],
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "finite_qat_torch_perchannel",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "agreement_qat_torch_perchannel",
+      "status": "WARN",
+      "message": "ONNX vs torch_qat_perchannel top-1 agreement 79.20% (smoke: untrained models have many exact logit ties; FAIL disabled)",
+      "value": 79.2,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "size_ratio_qat_torch_perchannel",
+      "status": "PASS",
+      "message": "INT8 ONNX 2.59 MB / FP32 8.90 MB = 0.291",
+      "value": 0.2909837791509179,
+      "threshold": [
+        0.2,
+        0.35
+      ],
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "status_qat_fq_raw_perchannel",
+      "status": "INFO",
+      "message": "failed_expected (documented friction point)",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "finite_qat_fakequant_perchannel",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "agreement_qat_fakequant_perchannel",
+      "status": "WARN",
+      "message": "ONNX vs torch_qat_fq_perchannel top-1 agreement 92.30% (smoke: untrained models have many exact logit ties; FAIL disabled)",
+      "value": 92.30000000000001,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "finite_qat_ort_static_perchannel",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "drop_qat_ort_static_perchannel",
+      "status": "SKIP",
+      "message": "smoke run (drop -6.00 pp not meaningful)",
+      "value": -5.999999999999998,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "size_ratio_qat_ort_static_perchannel",
+      "status": "PASS",
+      "message": "INT8 ONNX 2.62 MB / FP32 8.90 MB = 0.295",
+      "value": 0.29463804926212156,
+      "threshold": [
+        0.2,
+        0.35
+      ],
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "finite_qat_torch_pertensor",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "agreement_qat_torch_pertensor",
+      "status": "WARN",
+      "message": "ONNX vs torch_qat_pertensor top-1 agreement 80.50% (smoke: untrained models have many exact logit ties; FAIL disabled)",
+      "value": 80.5,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "size_ratio_qat_torch_pertensor",
+      "status": "PASS",
+      "message": "INT8 ONNX 2.44 MB / FP32 8.90 MB = 0.274",
+      "value": 0.27355996321472903,
+      "threshold": [
+        0.2,
+        0.35
+      ],
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "status_qat_fq_raw_pertensor",
+      "status": "INFO",
+      "message": "failed_expected (documented friction point)",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "finite_qat_fakequant_pertensor",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "agreement_qat_fakequant_pertensor",
+      "status": "PASS",
+      "message": "ONNX vs torch_qat_fq_pertensor top-1 agreement 99.20% (smoke: untrained models have many exact logit ties; FAIL disabled)",
+      "value": 99.2,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "finite_qat_ort_static_pertensor",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "drop_qat_ort_static_pertensor",
+      "status": "SKIP",
+      "message": "smoke run (drop -11.60 pp not meaningful)",
+      "value": -11.6,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "size_ratio_qat_ort_static_pertensor",
+      "status": "PASS",
+      "message": "INT8 ONNX 2.40 MB / FP32 8.90 MB = 0.270",
+      "value": 0.26953465104921015,
+      "threshold": [
+        0.2,
+        0.35
+      ],
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "finite_qat_torch_paper",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "agreement_qat_torch_paper",
+      "status": "WARN",
+      "message": "ONNX vs torch_qat_paper top-1 agreement 87.00% (smoke: untrained models have many exact logit ties; FAIL disabled)",
+      "value": 87.0,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "export",
+      "check": "size_ratio_qat_torch_paper",
+      "status": "PASS",
+      "message": "INT8 ONNX 2.44 MB / FP32 8.90 MB = 0.274",
+      "value": 0.27355996321472903,
+      "threshold": [
+        0.2,
+        0.35
+      ],
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "finite_fp32",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "agreement_fp32",
+      "status": "PASS",
+      "message": "ONNX vs torch_fp32 top-1 agreement 100.00% (smoke: untrained models have many exact logit ties; FAIL disabled)",
+      "value": 100.0,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "finite_ptq_ort_perchannel",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "drop_ptq_ort_perchannel",
+      "status": "SKIP",
+      "message": "smoke run (drop 0.00 pp not meaningful)",
+      "value": 0.0,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "size_ratio_ptq_ort_perchannel",
+      "status": "PASS",
+      "message": "INT8 ONNX 11.29 MB / FP32 44.69 MB = 0.253",
+      "value": 0.25265019565659413,
+      "threshold": [
+        0.2,
+        0.35
+      ],
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "finite_ptq_ort_pertensor",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "drop_ptq_ort_pertensor",
+      "status": "SKIP",
+      "message": "smoke run (drop 0.00 pp not meaningful)",
+      "value": 0.0,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "size_ratio_ptq_ort_pertensor",
+      "status": "PASS",
+      "message": "INT8 ONNX 11.23 MB / FP32 44.69 MB = 0.251",
+      "value": 0.2512358136045727,
+      "threshold": [
+        0.2,
+        0.35
+      ],
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "finite_ptq_ort_perchannel_rr",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "drop_ptq_ort_perchannel_rr",
+      "status": "SKIP",
+      "message": "smoke run (drop 0.00 pp not meaningful)",
+      "value": 0.0,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "size_ratio_ptq_ort_perchannel_rr",
+      "status": "PASS",
+      "message": "INT8 ONNX 11.29 MB / FP32 44.69 MB = 0.253",
+      "value": 0.25265019565659413,
+      "threshold": [
+        0.2,
+        0.35
+      ],
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "finite_ptq_torch_perchannel",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "agreement_ptq_torch_perchannel",
+      "status": "PASS",
+      "message": "ONNX vs torch_ptq_perchannel top-1 agreement 99.70% (smoke: untrained models have many exact logit ties; FAIL disabled)",
+      "value": 99.7,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "size_ratio_ptq_torch_perchannel",
+      "status": "PASS",
+      "message": "INT8 ONNX 11.29 MB / FP32 44.69 MB = 0.253",
+      "value": 0.25274454299345034,
+      "threshold": [
+        0.2,
+        0.35
+      ],
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "finite_ptq_torch_pertensor",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "agreement_ptq_torch_pertensor",
+      "status": "PASS",
+      "message": "ONNX vs torch_ptq_pertensor top-1 agreement 99.50% (smoke: untrained models have many exact logit ties; FAIL disabled)",
+      "value": 99.5,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "size_ratio_ptq_torch_pertensor",
+      "status": "PASS",
+      "message": "INT8 ONNX 11.25 MB / FP32 44.69 MB = 0.252",
+      "value": 0.2517617507750647,
+      "threshold": [
+        0.2,
+        0.35
+      ],
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "finite_ptq_torch_paper",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "agreement_ptq_torch_paper",
+      "status": "PASS",
+      "message": "ONNX vs torch_ptq_paper top-1 agreement 99.80% (smoke: untrained models have many exact logit ties; FAIL disabled)",
+      "value": 99.8,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "size_ratio_ptq_torch_paper",
+      "status": "PASS",
+      "message": "INT8 ONNX 11.25 MB / FP32 44.69 MB = 0.252",
+      "value": 0.2517617507750647,
+      "threshold": [
+        0.2,
+        0.35
+      ],
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "finite_qat_torch_perchannel",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "agreement_qat_torch_perchannel",
+      "status": "WARN",
+      "message": "ONNX vs torch_qat_perchannel top-1 agreement 85.90% (smoke: untrained models have many exact logit ties; FAIL disabled)",
+      "value": 85.9,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "size_ratio_qat_torch_perchannel",
+      "status": "PASS",
+      "message": "INT8 ONNX 11.29 MB / FP32 44.69 MB = 0.253",
+      "value": 0.25274454299345034,
+      "threshold": [
+        0.2,
+        0.35
+      ],
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "status_qat_fq_raw_perchannel",
+      "status": "INFO",
+      "message": "failed_expected (documented friction point)",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "finite_qat_fakequant_perchannel",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "agreement_qat_fakequant_perchannel",
+      "status": "WARN",
+      "message": "ONNX vs torch_qat_fq_perchannel top-1 agreement 94.80% (smoke: untrained models have many exact logit ties; FAIL disabled)",
+      "value": 94.8,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "finite_qat_ort_static_perchannel",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "drop_qat_ort_static_perchannel",
+      "status": "SKIP",
+      "message": "smoke run (drop -14.10 pp not meaningful)",
+      "value": -14.1,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "size_ratio_qat_ort_static_perchannel",
+      "status": "PASS",
+      "message": "INT8 ONNX 11.29 MB / FP32 44.69 MB = 0.253",
+      "value": 0.2527412086117635,
+      "threshold": [
+        0.2,
+        0.35
+      ],
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "finite_qat_torch_pertensor",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "agreement_qat_torch_pertensor",
+      "status": "WARN",
+      "message": "ONNX vs torch_qat_pertensor top-1 agreement 86.60% (smoke: untrained models have many exact logit ties; FAIL disabled)",
+      "value": 86.6,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "size_ratio_qat_torch_pertensor",
+      "status": "PASS",
+      "message": "INT8 ONNX 11.25 MB / FP32 44.69 MB = 0.252",
+      "value": 0.2517617507750647,
+      "threshold": [
+        0.2,
+        0.35
+      ],
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "status_qat_fq_raw_pertensor",
+      "status": "INFO",
+      "message": "failed_expected (documented friction point)",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "finite_qat_fakequant_pertensor",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "agreement_qat_fakequant_pertensor",
+      "status": "PASS",
+      "message": "ONNX vs torch_qat_fq_pertensor top-1 agreement 99.20% (smoke: untrained models have many exact logit ties; FAIL disabled)",
+      "value": 99.2,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "finite_qat_ort_static_pertensor",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "drop_qat_ort_static_pertensor",
+      "status": "SKIP",
+      "message": "smoke run (drop -13.50 pp not meaningful)",
+      "value": -13.500000000000002,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "size_ratio_qat_ort_static_pertensor",
+      "status": "PASS",
+      "message": "INT8 ONNX 11.23 MB / FP32 44.69 MB = 0.251",
+      "value": 0.25132684893814267,
+      "threshold": [
+        0.2,
+        0.35
+      ],
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "finite_qat_torch_paper",
+      "status": "PASS",
+      "message": "2 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "agreement_qat_torch_paper",
+      "status": "WARN",
+      "message": "ONNX vs torch_qat_paper top-1 agreement 91.40% (smoke: untrained models have many exact logit ties; FAIL disabled)",
+      "value": 91.4,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "export",
+      "check": "size_ratio_qat_torch_paper",
+      "status": "PASS",
+      "message": "INT8 ONNX 11.25 MB / FP32 44.69 MB = 0.252",
+      "value": 0.2517617507750647,
+      "threshold": [
+        0.2,
+        0.35
+      ],
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "bench",
+      "check": "latency_stats",
+      "status": "PASS",
+      "message": "all latency records consistent",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "bench",
+      "check": "ac_power",
+      "status": "PASS",
+      "message": "AC power, plan Performance",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "bench",
+      "check": "latency_stats",
+      "status": "PASS",
+      "message": "all latency records consistent",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "bench",
+      "check": "ac_power",
+      "status": "PASS",
+      "message": "AC power, plan Performance",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "sens",
+      "check": "file:sensitivity_mobilenet_v2.json",
+      "status": "PASS",
+      "message": "present with expected keys",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "sens",
+      "check": "acc_finite",
+      "status": "PASS",
+      "message": "4 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "sens",
+      "check": "file:sensitivity_resnet18.json",
+      "status": "PASS",
+      "message": "present with expected keys",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "sens",
+      "check": "acc_finite",
+      "status": "PASS",
+      "message": "4 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "intarith",
+      "check": "exact_pertensor_features.1.conv.0.0",
+      "status": "PASS",
+      "message": "integer-only == PyTorch on 99.949% of outputs (max 1 LSB), eq7 identity True",
+      "value": 99.94850158691406,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "intarith",
+      "check": "exact_pertensor_features.2.conv.1.0",
+      "status": "PASS",
+      "message": "integer-only == PyTorch on 99.887% of outputs (max 1 LSB), eq7 identity True",
+      "value": 99.88695780436197,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "intarith",
+      "check": "exact_pertensor_classifier.1",
+      "status": "PASS",
+      "message": "integer-only == PyTorch on 100.000% of outputs (max 0 LSB), eq7 identity True",
+      "value": 100.0,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "intarith",
+      "check": "exact_perchannel_features.1.conv.0.0",
+      "status": "PASS",
+      "message": "integer-only == PyTorch on 99.940% of outputs (max 1 LSB), eq7 identity True",
+      "value": 99.94010925292969,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "intarith",
+      "check": "exact_perchannel_features.2.conv.1.0",
+      "status": "PASS",
+      "message": "integer-only == PyTorch on 99.927% of outputs (max 1 LSB), eq7 identity True",
+      "value": 99.92713928222656,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "intarith",
+      "check": "exact_perchannel_classifier.1",
+      "status": "PASS",
+      "message": "integer-only == PyTorch on 100.000% of outputs (max 0 LSB), eq7 identity True",
+      "value": 100.0,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "intarith",
+      "check": "exact_paper_features.1.conv.0.0",
+      "status": "PASS",
+      "message": "integer-only == PyTorch on 99.916% of outputs (max 1 LSB), eq7 identity True",
+      "value": 99.91607666015625,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "intarith",
+      "check": "exact_paper_features.2.conv.1.0",
+      "status": "PASS",
+      "message": "integer-only == PyTorch on 99.886% of outputs (max 1 LSB), eq7 identity True",
+      "value": 99.88606770833334,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "intarith",
+      "check": "exact_paper_classifier.1",
+      "status": "PASS",
+      "message": "integer-only == PyTorch on 100.000% of outputs (max 0 LSB), eq7 identity True",
+      "value": 100.0,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "intarith",
+      "check": "residual_add_pertensor",
+      "status": "PASS",
+      "message": "integer-only residual add == PyTorch on 100.000% (10 adds, max 0 LSB)",
+      "value": 100.0,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "intarith",
+      "check": "residual_add_perchannel",
+      "status": "PASS",
+      "message": "integer-only residual add == PyTorch on 100.000% (10 adds, max 0 LSB)",
+      "value": 100.0,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "intarith",
+      "check": "residual_add_paper",
+      "status": "PASS",
+      "message": "integer-only residual add == PyTorch on 100.000% (10 adds, max 0 LSB)",
+      "value": 100.0,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "intarith",
+      "check": "exact_pertensor_layer1.0.conv1",
+      "status": "PASS",
+      "message": "integer-only == PyTorch on 99.967% of outputs (max 1 LSB), eq7 identity True",
+      "value": 99.96662139892578,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "intarith",
+      "check": "exact_pertensor_fc",
+      "status": "PASS",
+      "message": "integer-only == PyTorch on 100.000% of outputs (max 0 LSB), eq7 identity True",
+      "value": 100.0,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "intarith",
+      "check": "exact_perchannel_layer1.0.conv1",
+      "status": "PASS",
+      "message": "integer-only == PyTorch on 99.979% of outputs (max 1 LSB), eq7 identity True",
+      "value": 99.97901916503906,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "intarith",
+      "check": "exact_perchannel_fc",
+      "status": "PASS",
+      "message": "integer-only == PyTorch on 100.000% of outputs (max 0 LSB), eq7 identity True",
+      "value": 100.0,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "intarith",
+      "check": "exact_paper_layer1.0.conv1",
+      "status": "PASS",
+      "message": "integer-only == PyTorch on 99.955% of outputs (max 1 LSB), eq7 identity True",
+      "value": 99.95498657226562,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "intarith",
+      "check": "exact_paper_fc",
+      "status": "PASS",
+      "message": "integer-only == PyTorch on 100.000% of outputs (max 0 LSB), eq7 identity True",
+      "value": 100.0,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "intarith",
+      "check": "residual_add_pertensor",
+      "status": "PASS",
+      "message": "integer-only residual add == PyTorch on 100.000% (8 adds, max 0 LSB)",
+      "value": 100.0,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "intarith",
+      "check": "residual_add_perchannel",
+      "status": "PASS",
+      "message": "integer-only residual add == PyTorch on 100.000% (8 adds, max 0 LSB)",
+      "value": 100.0,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "intarith",
+      "check": "residual_add_paper",
+      "status": "PASS",
+      "message": "integer-only residual add == PyTorch on 100.000% (8 adds, max 0 LSB)",
+      "value": 100.0,
+      "threshold": 99.0,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "sat",
+      "check": "file:saturation_mobilenet_v2.json",
+      "status": "PASS",
+      "message": "present with expected keys",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "sat",
+      "check": "saturation_paper",
+      "status": "INFO",
+      "message": "0.0430% of conv/linear outputs > 1 LSB off (10/53 layers, max 68 LSB); top-1 PyTorch 8.50% vs exact kernels 9.00%",
+      "value": 0.04299043992911962,
+      "threshold": null,
+      "label": "paper scheme: full 8-bit activations on AVX2 fbgemm (int16 saturation risk, see saturation_<arch>.json)"
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "sat",
+      "check": "saturation_pertensor",
+      "status": "PASS",
+      "message": "0.0000% of conv/linear outputs > 1 LSB off (0/53 layers, max 1 LSB); top-1 PyTorch 9.00% vs exact kernels 9.00%",
+      "value": 0.0,
+      "threshold": 0.1,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "sat",
+      "check": "file:saturation_resnet18.json",
+      "status": "PASS",
+      "message": "present with expected keys",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "sat",
+      "check": "saturation_paper",
+      "status": "INFO",
+      "message": "0.0247% of conv/linear outputs > 1 LSB off (14/21 layers, max 39 LSB); top-1 PyTorch 7.00% vs exact kernels 7.00%",
+      "value": 0.024666753470809395,
+      "threshold": null,
+      "label": "paper scheme: full 8-bit activations on AVX2 fbgemm (int16 saturation risk, see saturation_<arch>.json)"
+    },
+    {
+      "arch": "resnet18",
+      "stage": "sat",
+      "check": "saturation_pertensor",
+      "status": "PASS",
+      "message": "0.0000% of conv/linear outputs > 1 LSB off (4/21 layers, max 29 LSB); top-1 PyTorch 7.00% vs exact kernels 7.00%",
+      "value": 3.3365342360964173e-05,
+      "threshold": 0.1,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "bitwidth",
+      "check": "file:bitwidth_mobilenet_v2.json",
+      "status": "PASS",
+      "message": "present with expected keys",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "bitwidth",
+      "check": "finite",
+      "status": "PASS",
+      "message": "50 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "bitwidth",
+      "check": "monotone",
+      "status": "SKIP",
+      "message": "smoke run",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "bitwidth",
+      "check": "file:bitwidth_resnet18.json",
+      "status": "PASS",
+      "message": "present with expected keys",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "bitwidth",
+      "check": "finite",
+      "status": "PASS",
+      "message": "50 values finite",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "bitwidth",
+      "check": "monotone",
+      "status": "SKIP",
+      "message": "smoke run",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "_all",
+      "stage": "final",
+      "check": "file:env.json",
+      "status": "PASS",
+      "message": "present with expected keys",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "_all",
+      "stage": "final",
+      "check": "file:stats.json",
+      "status": "PASS",
+      "message": "present with expected keys",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "_all",
+      "stage": "final",
+      "check": "file:summary_table.csv",
+      "status": "PASS",
+      "message": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\summary_table.csv",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "_all",
+      "stage": "final",
+      "check": "file:benchmark.csv",
+      "status": "PASS",
+      "message": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke\\benchmark.csv",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "final",
+      "check": "dir:preds",
+      "status": "PASS",
+      "message": "29 file(s) in preds/",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "final",
+      "check": "dir:logits",
+      "status": "PASS",
+      "message": "33 file(s) in logits/",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "mobilenet_v2",
+      "stage": "final",
+      "check": "dir:qparams",
+      "status": "PASS",
+      "message": "40 file(s) in qparams/",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "final",
+      "check": "dir:preds",
+      "status": "PASS",
+      "message": "29 file(s) in preds/",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "final",
+      "check": "dir:logits",
+      "status": "PASS",
+      "message": "33 file(s) in logits/",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "resnet18",
+      "stage": "final",
+      "check": "dir:qparams",
+      "status": "PASS",
+      "message": "40 file(s) in qparams/",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "_all",
+      "stage": "final",
+      "check": "figures",
+      "status": "PASS",
+      "message": "11 figures present",
+      "value": null,
+      "threshold": null,
+      "label": null
+    },
+    {
+      "arch": "_all",
+      "stage": "final",
+      "check": "report_placeholders",
+      "status": "INFO",
+      "message": "[fill_numbers] 368 macros filled, 8 unresolved -> C:\\Users\\ASUS\\AppData\\Local\\Temp\\tmpwq7583v6\\numbers_dryrun.tex  (SMOKE results!); unresolved: ['mbCalSixteenPc', 'mbCalSixteenPt', 'mbCalSixtyfourPc', 'mbCalSixtyfourPt', 'rnCalSixteenPc', 'rnCalSixteenPt', 'rnCalSixtyfourPc', 'rnCalSixtyfourPt']",
+      "value": 8,
+      "threshold": 0,
+      "label": null
+    }
+  ]
+}

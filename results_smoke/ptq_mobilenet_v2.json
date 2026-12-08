@@ -17,8 +17,8 @@
       "test_top1": 10.80000028014183,
       "val_top1": 12.109375,
       "drop_vs_fp32": 0.599999725818634,
-      "calib_time_s": 1.1801363000122365,
-      "test_eval_time_s": 1.232804400002351,
+      "calib_time_s": 1.0867046999919694,
+      "test_eval_time_s": 1.2235356000019237,
       "state_dict_mb": 2.657006,
       "checkpoint": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\mobilenet_v2_ptq_perchannel_int8.pth",
       "qconfig": null
@@ -27,8 +27,8 @@
       "test_top1": 11.299999803304672,
       "val_top1": 12.40234375,
       "drop_vs_fp32": 0.10000020265579224,
-      "calib_time_s": 0.3592132999910973,
-      "test_eval_time_s": 1.2459858999936841,
+      "calib_time_s": 0.3319142000109423,
+      "test_eval_time_s": 1.1434837999986485,
       "state_dict_mb": 2.35661,
       "checkpoint": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\mobilenet_v2_ptq_pertensor_int8.pth",
       "qconfig": null
@@ -37,12 +37,73 @@
       "test_top1": 10.899999737739563,
       "val_top1": 12.01171875,
       "drop_vs_fp32": 0.5000002682209015,
-      "calib_time_s": 1.08694840001408,
-      "test_eval_time_s": 1.157674300018698,
+      "calib_time_s": 1.0652108000067528,
+      "test_eval_time_s": 1.1331085999845527,
       "state_dict_mb": 2.35661,
       "checkpoint": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\mobilenet_v2_ptq_pertensor_hist_int8.pth",
       "qconfig": null
+    },
+    "paper": {
+      "test_top1": 11.400000005960464,
+      "val_top1": 12.40234375,
+      "drop_vs_fp32": 0.0,
+      "calib_time_s": 0.37823309999657795,
+      "test_eval_time_s": 1.1242538999940734,
+      "state_dict_mb": 2.35661,
+      "checkpoint": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\mobilenet_v2_ptq_paper_int8.pth",
+      "qconfig": null
     }
   },
-  "smoke": true
+  "smoke": true,
+  "provenance": {
+    "script": "ptq.py",
+    "argv": [
+      "--arch",
+      "mobilenet_v2",
+      "--seed",
+      "42",
+      "--act",
+      "relu",
+      "--smoke"
+    ],
+    "args": {
+      "arch": "mobilenet_v2",
+      "act": "relu",
+      "seed": 42,
+      "device": "cuda",
+      "smoke": true,
+      "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+      "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+      "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke",
+      "num_workers": 2,
+      "train_subset": 4096,
+      "val_subset": 1024,
+      "test_subset": 1000,
+      "eval_batch_size": 256,
+      "schemes": [
+        "perchannel",
+        "pertensor",
+        "pertensor_hist",
+        "paper"
+      ],
+      "calib_batches": 2,
+      "calib_batch_size": 32,
+      "ablation_batches": [
+        1,
+        2
+      ],
+      "ablation_schemes": [
+        "perchannel",
+        "pertensor",
+        "paper"
+      ],
+      "ablation_eval": "val",
+      "engine": "x86"
+    },
+    "code_hash": "bc06479311e9e941",
+    "src_hash": "c92572c790c8b027",
+    "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+    "git_dirty": true,
+    "created": "2026-12-08T07:46:37"
+  }
 }

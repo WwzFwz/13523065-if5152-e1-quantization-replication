@@ -1,0 +1,201 @@
+
+=== [train:resnet18] SKIPPED (--resume): up to date (code f9db35a149b04f46, 2026-12-08T07:32:26)
+
+=== [ptq:resnet18] SKIPPED (--resume): up to date (code bc06479311e9e941, 2026-12-08T07:33:38)
+
+=== [qat_perchannel:resnet18] SKIPPED (--resume): up to date (code ce8b89de97715442, 2026-12-08T07:35:58)
+
+=== [qat_pertensor:resnet18] SKIPPED (--resume): up to date (code ce8b89de97715442, 2026-12-08T07:37:15)
+
+=== [qat_paper:resnet18] SKIPPED (--resume): up to date (code ce8b89de97715442, 2026-12-08T07:38:33)
+
+=== [export:resnet18] SKIPPED (--resume): up to date (code aa04e1e7bf981d41, 2026-12-08T07:41:23)
+
+=== [bench:resnet18] SKIPPED (--resume): up to date (code ed14d68fc431a7d7, 2026-12-08T07:42:53)
+
+=== [sens:resnet18] SKIPPED (--resume): up to date (code d0c5573275012db3, 2026-12-08T07:43:11)
+
+=== [intarith:resnet18] SKIPPED (--resume): up to date (code 70241f50e58ea977, 2026-12-08T07:44:16)
+
+=== [sat:resnet18] SKIPPED (--resume): up to date (code 7a0b28fa9f2be8bd, 2026-12-08T07:44:42)
+
+=== [bitwidth:resnet18] SKIPPED (--resume): up to date (code 9ad374e64c8d5f3d, 2026-12-08T07:45:51)
+
+=== [train:mobilenet_v2] SKIPPED (--resume): up to date (code f9db35a149b04f46, 2026-12-08T07:46:14)
+
+=== [ptq:mobilenet_v2] SKIPPED (--resume): up to date (code bc06479311e9e941, 2026-12-08T07:46:37)
+
+=== [qat_perchannel:mobilenet_v2] SKIPPED (--resume): up to date (code ce8b89de97715442, 2026-12-08T07:48:26)
+
+=== [qat_pertensor:mobilenet_v2] SKIPPED (--resume): up to date (code ce8b89de97715442, 2026-12-08T07:49:36)
+
+=== [qat_paper:mobilenet_v2] SKIPPED (--resume): up to date (code ce8b89de97715442, 2026-12-08T07:50:47)
+
+=== [export:mobilenet_v2] SKIPPED (--resume): up to date (code aa04e1e7bf981d41, 2026-12-08T07:52:59)
+
+=== [bench:mobilenet_v2] SKIPPED (--resume): up to date (code ed14d68fc431a7d7, 2026-12-08T07:54:06)
+
+=== [sens:mobilenet_v2] SKIPPED (--resume): up to date (code d0c5573275012db3, 2026-12-08T07:54:22)
+
+=== [intarith:mobilenet_v2] SKIPPED (--resume): up to date (code 70241f50e58ea977, 2026-12-08T07:55:17)
+
+=== [sat:mobilenet_v2] SKIPPED (--resume): up to date (code 7a0b28fa9f2be8bd, 2026-12-08T07:55:40)
+
+=== [bitwidth:mobilenet_v2] SKIPPED (--resume): up to date (code 9ad374e64c8d5f3d, 2026-12-08T07:57:19)
+
+>>> [figures] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\make_figures.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\accuracy_vs_latency.png (+ .pdf)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\variant_overview.png (+ .pdf)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\model_size.png (+ .pdf)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\speedup.png (+ .pdf)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\calibration_ablation.png (+ .pdf)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\training_curves.png (+ .pdf)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\saturation.png (+ .pdf)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\sensitivity_mobilenet_v2.png (+ .pdf)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\sensitivity_resnet18.png (+ .pdf)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\bitwidth_mobilenet_v2.png (+ .pdf)
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke\figures\bitwidth_resnet18.png (+ .pdf)
+======================================================================================
+arch           variant                         top1      MB  t1 b1 ms  t4 b1 ms  int8?
+--------------------------------------------------------------------------------------
+resnet18       fp32                            8.90   44.69    12.548     7.054  False
+resnet18       ptq_ort_perchannel              8.90   11.29     5.915     3.501   True
+resnet18       ptq_ort_pertensor               8.90   11.23     6.229     4.159   True
+resnet18       ptq_ort_perchannel_rr           8.90   11.29     5.888     4.032   True
+resnet18       ptq_torch_perchannel            9.10   11.29     5.914     4.879   True
+resnet18       ptq_torch_pertensor             9.20   11.25    12.922     4.441   True
+resnet18       ptq_torch_paper                 9.00   11.25     7.546     5.640   True
+resnet18       qat_torch_perchannel           20.80   11.29     6.288     3.396   True
+resnet18       qat_fakequant_perchannel       20.50   44.87    19.251    18.230  False
+resnet18       qat_ort_static_perchannel      23.00   11.29     6.163     3.810   True
+resnet18       qat_torch_pertensor            20.70   11.25    13.306     4.651   True
+resnet18       qat_fakequant_pertensor        21.30   44.86    19.965    16.609  False
+resnet18       qat_ort_static_pertensor       22.40   11.23     5.860     3.517   True
+resnet18       qat_torch_paper                20.90   11.25     6.272     4.739   True
+resnet18       torch_fp32                      8.90   44.77    18.242    21.124  False
+resnet18       torch_ptq_perchannel            9.10   11.30     9.801     5.318   True
+resnet18       torch_qat_perchannel           21.00   11.30     8.135     7.982   True
+resnet18       torch_ptq_pertensor             9.20   11.22     8.968     7.863   True
+resnet18       torch_qat_pertensor            21.10   11.22     8.534     7.991   True
+resnet18       torch_ptq_paper                 9.00   11.22    10.532     5.465   True
+resnet18       torch_qat_paper                21.00   11.22     8.162     5.700   True
+mobilenet_v2   fp32                           11.40    8.90     3.728     1.116  False
+mobilenet_v2   ptq_ort_perchannel             11.80    2.61     2.061     1.502   True
+mobilenet_v2   ptq_ort_pertensor              11.10    2.38     1.898     1.328   True
+mobilenet_v2   ptq_ort_perchannel_rr          11.10    2.61     2.072     1.315   True
+mobilenet_v2   ptq_torch_perchannel           10.80    2.59     1.584     0.748   True
+mobilenet_v2   ptq_torch_pertensor            10.90    2.44     1.737     0.974   True
+mobilenet_v2   ptq_torch_paper                11.10    2.44     1.872     1.167   True
+mobilenet_v2   qat_torch_perchannel           17.00    2.59     1.563     0.906   True
+mobilenet_v2   qat_fakequant_perchannel       16.50    9.52     9.715    10.550  False
+mobilenet_v2   qat_ort_static_perchannel      17.40    2.62     2.390     1.082   True
+mobilenet_v2   qat_torch_pertensor            19.80    2.44     2.329     1.085   True
+mobilenet_v2   qat_fakequant_pertensor        20.60    9.46     9.886     8.928  False
+mobilenet_v2   qat_ort_static_pertensor       23.00    2.40     1.934     1.061   True
+mobilenet_v2   qat_torch_paper                20.40    2.44     1.786     1.301   True
+mobilenet_v2   torch_fp32                     11.40    9.19    12.651    13.432  False
+mobilenet_v2   torch_ptq_perchannel           10.80    2.66     7.003     8.677   True
+mobilenet_v2   torch_qat_perchannel           17.20    2.66     6.815     8.389   True
+mobilenet_v2   torch_ptq_pertensor            11.30    2.36    11.390     7.324   True
+mobilenet_v2   torch_qat_pertensor            20.70    2.36     8.795     9.040   True
+mobilenet_v2   torch_ptq_paper                11.40    2.36     9.008     7.392   True
+mobilenet_v2   torch_qat_paper                19.80    2.36     9.501     8.825   True
+======================================================================================
+[fig] C:\Users\ASUS\comvis\final-project-2\results_smoke contains SMOKE results -> not copying figures to C:\Users\ASUS\comvis\final-project-2\report\figures
+
+>>> [stats] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\stats.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke
+  mobilenet_v2   fp32__vs__ptq_ort_perchannel                     diff  -0.40 pp  b=   8 c=  12  p=0.5034
+  mobilenet_v2   fp32__vs__ptq_ort_perchannel_rr                  diff  +0.30 pp  b=  10 c=   7  p=0.6291
+  mobilenet_v2   fp32__vs__ptq_ort_pertensor                      diff  +0.30 pp  b=  10 c=   7  p=0.6291
+  mobilenet_v2   fp32__vs__ptq_torch_paper                        diff  +0.30 pp  b=   8 c=   5  p=0.5811
+  mobilenet_v2   fp32__vs__ptq_torch_perchannel                   diff  +0.60 pp  b=  16 c=  10  p=0.3269
+  mobilenet_v2   fp32__vs__ptq_torch_pertensor                    diff  +0.50 pp  b=  18 c=  13  p=0.4731
+  mobilenet_v2   fp32__vs__qat_fakequant_perchannel               diff  -5.10 pp  b= 101 c= 152  p=0.001617
+  mobilenet_v2   fp32__vs__qat_fakequant_pertensor                diff  -9.20 pp  b=  79 c= 171  p=5.88e-09
+  mobilenet_v2   fp32__vs__qat_ort_static_perchannel              diff  -6.00 pp  b=  94 c= 154  p=0.0001677
+  mobilenet_v2   fp32__vs__qat_ort_static_pertensor               diff -11.60 pp  b=  67 c= 183  p=1.264e-13
+  mobilenet_v2   fp32__vs__qat_torch_paper                        diff  -9.00 pp  b=  81 c= 171  p=1.465e-08
+  mobilenet_v2   fp32__vs__qat_torch_perchannel                   diff  -5.60 pp  b= 100 c= 156  p=0.000561
+  mobilenet_v2   fp32__vs__qat_torch_pertensor                    diff  -8.40 pp  b=  82 c= 166  p=1.038e-07
+  mobilenet_v2   torch_fp32__vs__torch_ptq_paper                  diff  +0.00 pp  b=   7 c=   7  p=1
+  mobilenet_v2   torch_fp32__vs__torch_ptq_perchannel             diff  +0.60 pp  b=  11 c=   5  p=0.2101
+  mobilenet_v2   torch_fp32__vs__torch_ptq_pertensor              diff  +0.10 pp  b=  15 c=  14  p=1
+  mobilenet_v2   torch_fp32__vs__torch_ptq_pertensor_hist         diff  +0.50 pp  b=  15 c=  10  p=0.4244
+  mobilenet_v2   torch_fp32__vs__torch_qat_float_paper            diff -11.80 pp  b=  65 c= 183  p=3.534e-14
+  mobilenet_v2   torch_fp32__vs__torch_qat_float_perchannel       diff  -4.80 pp  b=  96 c= 144  p=0.002345
+  mobilenet_v2   torch_fp32__vs__torch_qat_float_pertensor        diff -11.10 pp  b=  65 c= 176  p=5.336e-13
+  mobilenet_v2   torch_fp32__vs__torch_qat_fq_paper               diff  -9.70 pp  b=  83 c= 180  p=2.141e-09
+  mobilenet_v2   torch_fp32__vs__torch_qat_fq_perchannel          diff  -5.30 pp  b= 101 c= 154  p=0.001088
+  mobilenet_v2   torch_fp32__vs__torch_qat_fq_pertensor           diff  -9.00 pp  b=  79 c= 169  p=1.109e-08
+  mobilenet_v2   torch_fp32__vs__torch_qat_paper                  diff  -8.40 pp  b=  81 c= 165  p=9.172e-08
+  mobilenet_v2   torch_fp32__vs__torch_qat_perchannel             diff  -5.80 pp  b= 101 c= 159  p=0.0003878
+  mobilenet_v2   torch_fp32__vs__torch_qat_pertensor              diff  -9.30 pp  b=  80 c= 173  p=4.946e-09
+  mobilenet_v2   torch_ptq_perchannel__vs__torch_qat_perchannel   diff  -6.40 pp  b=  94 c= 158  p=6.651e-05
+  mobilenet_v2   ptq_torch_perchannel__vs__qat_torch_perchannel   diff  -6.20 pp  b=  94 c= 156  p=0.0001061
+  mobilenet_v2   ptq_ort_perchannel__vs__qat_torch_perchannel     diff  -5.20 pp  b= 103 c= 155  p=0.00145
+  mobilenet_v2   torch_ptq_pertensor__vs__torch_qat_pertensor     diff  -9.40 pp  b=  77 c= 171  p=2.281e-09
+  mobilenet_v2   ptq_torch_pertensor__vs__qat_torch_pertensor     diff  -8.90 pp  b=  76 c= 165  p=9.881e-09
+  mobilenet_v2   ptq_ort_pertensor__vs__qat_torch_pertensor       diff  -8.70 pp  b=  77 c= 164  p=2.151e-08
+  mobilenet_v2   torch_ptq_paper__vs__torch_qat_paper             diff  -8.40 pp  b=  82 c= 166  p=1.038e-07
+  mobilenet_v2   ptq_torch_paper__vs__qat_torch_paper             diff  -9.30 pp  b=  78 c= 171  p=3.678e-09
+  mobilenet_v2   torch_ptq_pertensor__vs__torch_ptq_paper         diff  -0.10 pp  b=  12 c=  13  p=1
+  mobilenet_v2   torch_qat_pertensor__vs__torch_qat_paper         diff  +0.90 pp  b=  50 c=  41  p=0.4018
+  mobilenet_v2   ptq_torch_pertensor__vs__ptq_torch_paper         diff  -0.20 pp  b=  10 c=  12  p=0.8318
+  resnet18       fp32__vs__ptq_ort_perchannel                     diff  +0.00 pp  b=   0 c=   0  p=1
+  resnet18       fp32__vs__ptq_ort_perchannel_rr                  diff  +0.00 pp  b=   0 c=   0  p=1
+  resnet18       fp32__vs__ptq_ort_pertensor                      diff  +0.00 pp  b=   0 c=   0  p=1
+  resnet18       fp32__vs__ptq_torch_paper                        diff  -0.10 pp  b=   0 c=   1  p=1
+  resnet18       fp32__vs__ptq_torch_perchannel                   diff  -0.20 pp  b=   0 c=   2  p=0.5
+  resnet18       fp32__vs__ptq_torch_pertensor                    diff  -0.30 pp  b=   1 c=   4  p=0.375
+  resnet18       fp32__vs__qat_fakequant_perchannel               diff -11.60 pp  b=  87 c= 203  p=7.651e-12
+  resnet18       fp32__vs__qat_fakequant_pertensor                diff -12.40 pp  b=  85 c= 209  p=3.259e-13
+  resnet18       fp32__vs__qat_ort_static_perchannel              diff -14.10 pp  b=  79 c= 220  p=1.518e-16
+  resnet18       fp32__vs__qat_ort_static_pertensor               diff -13.50 pp  b=  80 c= 215  p=1.946e-15
+  resnet18       fp32__vs__qat_torch_paper                        diff -12.00 pp  b=  85 c= 205  p=1.338e-12
+  resnet18       fp32__vs__qat_torch_perchannel                   diff -11.90 pp  b=  87 c= 206  p=2.736e-12
+  resnet18       fp32__vs__qat_torch_pertensor                    diff -11.80 pp  b=  86 c= 204  p=3.225e-12
+  resnet18       torch_fp32__vs__torch_ptq_paper                  diff  -0.10 pp  b=   0 c=   1  p=1
+  resnet18       torch_fp32__vs__torch_ptq_perchannel             diff  -0.20 pp  b=   0 c=   2  p=0.5
+  resnet18       torch_fp32__vs__torch_ptq_pertensor              diff  -0.30 pp  b=   1 c=   4  p=0.375
+  resnet18       torch_fp32__vs__torch_ptq_pertensor_hist         diff  -0.10 pp  b=   0 c=   1  p=1
+  resnet18       torch_fp32__vs__torch_qat_float_paper            diff -15.30 pp  b=  82 c= 235  p=2.942e-18
+  resnet18       torch_fp32__vs__torch_qat_float_perchannel       diff -14.10 pp  b=  79 c= 220  p=1.518e-16
+  resnet18       torch_fp32__vs__torch_qat_float_pertensor        diff -14.30 pp  b=  79 c= 222  p=6.952e-17
+  resnet18       torch_fp32__vs__torch_qat_fq_paper               diff -11.80 pp  b=  85 c= 203  p=2.688e-12
+  resnet18       torch_fp32__vs__torch_qat_fq_perchannel          diff -11.50 pp  b=  86 c= 201  p=9.035e-12
+  resnet18       torch_fp32__vs__torch_qat_fq_pertensor           diff -12.40 pp  b=  84 c= 208  p=2.676e-13
+  resnet18       torch_fp32__vs__torch_qat_paper                  diff -12.10 pp  b=  85 c= 206  p=9.417e-13
+  resnet18       torch_fp32__vs__torch_qat_perchannel             diff -12.10 pp  b=  86 c= 207  p=1.137e-12
+  resnet18       torch_fp32__vs__torch_qat_pertensor              diff -12.20 pp  b=  86 c= 208  p=8.008e-13
+  resnet18       torch_ptq_perchannel__vs__torch_qat_perchannel   diff -11.90 pp  b=  87 c= 206  p=2.736e-12
+  resnet18       ptq_torch_perchannel__vs__qat_torch_perchannel   diff -11.70 pp  b=  88 c= 205  p=6.479e-12
+  resnet18       ptq_ort_perchannel__vs__qat_torch_perchannel     diff -11.90 pp  b=  87 c= 206  p=2.736e-12
+  resnet18       torch_ptq_pertensor__vs__torch_qat_pertensor     diff -11.90 pp  b=  88 c= 207  p=3.272e-12
+  resnet18       ptq_torch_pertensor__vs__qat_torch_pertensor     diff -11.50 pp  b=  87 c= 202  p=1.075e-11
+  resnet18       ptq_ort_pertensor__vs__qat_torch_pertensor       diff -11.80 pp  b=  86 c= 204  p=3.225e-12
+  resnet18       torch_ptq_paper__vs__torch_qat_paper             diff -12.00 pp  b=  86 c= 206  p=1.612e-12
+  resnet18       ptq_torch_paper__vs__qat_torch_paper             diff -11.90 pp  b=  86 c= 205  p=2.281e-12
+  resnet18       torch_ptq_pertensor__vs__torch_ptq_paper         diff  +0.20 pp  b=   4 c=   2  p=0.6875
+  resnet18       torch_qat_pertensor__vs__torch_qat_paper         diff  +0.10 pp  b=  65 c=  64  p=1
+  resnet18       ptq_torch_pertensor__vs__ptq_torch_paper         diff  +0.20 pp  b=   4 c=   2  p=0.6875
+[stats] wrote C:\Users\ASUS\comvis\final-project-2\results_smoke\stats.json
+
+>>> [sanity:all] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sanity_check.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke --arch resnet18 mobilenet_v2 --stage train ptq qat export bench sens intarith sat bitwidth final --qat-schemes perchannel pertensor paper --smoke
+!!! SANITY WARN [resnet18/export] agreement_qat_torch_perchannel: ONNX vs torch_qat_perchannel top-1 agreement 85.90% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [resnet18/export] agreement_qat_fakequant_perchannel: ONNX vs torch_qat_fq_perchannel top-1 agreement 94.80% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [resnet18/export] agreement_qat_torch_pertensor: ONNX vs torch_qat_pertensor top-1 agreement 86.60% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [resnet18/export] agreement_qat_torch_paper: ONNX vs torch_qat_paper top-1 agreement 91.40% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [mobilenet_v2/export] agreement_ptq_torch_perchannel: ONNX vs torch_ptq_perchannel top-1 agreement 90.40% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [mobilenet_v2/export] agreement_ptq_torch_pertensor: ONNX vs torch_ptq_pertensor top-1 agreement 90.70% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [mobilenet_v2/export] agreement_ptq_torch_paper: ONNX vs torch_ptq_paper top-1 agreement 92.80% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [mobilenet_v2/export] agreement_qat_torch_perchannel: ONNX vs torch_qat_perchannel top-1 agreement 79.20% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [mobilenet_v2/export] agreement_qat_fakequant_perchannel: ONNX vs torch_qat_fq_perchannel top-1 agreement 92.30% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [mobilenet_v2/export] agreement_qat_torch_pertensor: ONNX vs torch_qat_pertensor top-1 agreement 80.50% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [mobilenet_v2/export] agreement_qat_torch_paper: ONNX vs torch_qat_paper top-1 agreement 87.00% (smoke: untrained models have many exact logit ties; FAIL disabled)
+[sanity] PASS 155, WARN 11, FAIL 0, SKIP 28, INFO 7 (this call; stages ['train', 'ptq', 'qat', 'export', 'bench', 'sens', 'intarith', 'sat', 'bitwidth', 'final'], archs ['resnet18', 'mobilenet_v2']) -> C:\Users\ASUS\comvis\final-project-2\results_smoke\sanity.json
+
+>>> [manifest] C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\manifest.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke
+[manifest] 566 files checkpoint: 30 (746.3 MB), onnx: 28 (313.8 MB), result: 87 (3.2 MB), log: 59 (5.0 MB), figure: 22 (3.1 MB), array: 340 (4.0 MB) -> C:\Users\ASUS\comvis\final-project-2\results_smoke\manifest.json
+
+[run_all] total 0.7 min; stage failures: none; hard sanity failures: none
+[run_all] sanity report: C:\Users\ASUS\comvis\final-project-2\results_smoke\sanity.json

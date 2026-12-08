@@ -1,0 +1,10 @@
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sanity_check.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke --arch mobilenet_v2 --stage export --strict --smoke
+
+!!! SANITY WARN [mobilenet_v2/export] agreement_ptq_torch_perchannel: ONNX vs torch_ptq_perchannel top-1 agreement 90.40% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [mobilenet_v2/export] agreement_ptq_torch_pertensor: ONNX vs torch_ptq_pertensor top-1 agreement 90.70% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [mobilenet_v2/export] agreement_ptq_torch_paper: ONNX vs torch_ptq_paper top-1 agreement 92.80% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [mobilenet_v2/export] agreement_qat_torch_perchannel: ONNX vs torch_qat_perchannel top-1 agreement 79.20% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [mobilenet_v2/export] agreement_qat_fakequant_perchannel: ONNX vs torch_qat_fq_perchannel top-1 agreement 92.30% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [mobilenet_v2/export] agreement_qat_torch_pertensor: ONNX vs torch_qat_pertensor top-1 agreement 80.50% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [mobilenet_v2/export] agreement_qat_torch_paper: ONNX vs torch_qat_paper top-1 agreement 87.00% (smoke: untrained models have many exact logit ties; FAIL disabled)
+[sanity] PASS 27, WARN 7, FAIL 0, SKIP 5, INFO 2 (this call; stages ['export'], archs ['mobilenet_v2']) -> C:\Users\ASUS\comvis\final-project-2\results_smoke\sanity.json

@@ -1,4 +1,4 @@
-C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\qat.py --arch resnet18 --seed 42 --act relu --smoke --scheme pertensor
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\qat.py --arch resnet18 --seed 42 --act relu --smoke --scheme pertensor --resume
 
 ================================================================================
 [qat] resnet18 scheme=pertensor
@@ -6,8 +6,9 @@ C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\qat.py --arch r
 ================================================================================
 C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\observer.py:229: UserWarning: Please use quant_min and quant_max to specify the range for observers.                     reduce_range will be deprecated in a future release of PyTorch.
   warnings.warn(
-ep 1/2 loss 2.3049 val(fq) 17.09% val(int8) 17.97% bn_frozen=False obs_frozen=False 23.1s
-ep 2/2 loss 2.1499 val(fq) 18.07% val(int8) 19.04% bn_frozen=True obs_frozen=True 4.6s
+[qat] WARN --resume: C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke\resnet18_qat_pertensor_last.pth was started from a different FP32 checkpoint (sha None vs fabbd618faf6); ignoring it, starting from epoch 1
+ep 1/2 loss 2.3049 val(fq) 17.09% val(int8) 17.97% bn_frozen=False obs_frozen=False 21.5s
+ep 2/2 loss 2.1499 val(fq) 18.07% val(int8) 19.04% bn_frozen=True obs_frozen=True 3.7s
 C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\_utils.py:410: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
   device=storage.device,
 [qat] resnet18/pertensor: INT8 test 21.10% (FP32 8.90%, fake-quant 21.30%, QAT weights in float 23.20%) train 0.6 min

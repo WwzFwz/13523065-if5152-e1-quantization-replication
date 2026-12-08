@@ -22,8 +22,13 @@ Quantization schemes (``scheme``)
                       min/max) - MinMaxObserver activations, per-tensor *affine* qint8 weights.
 * ``pertensor_hist``: HistogramObserver activations + per-tensor affine weights; differs from
                       ``perchannel`` only in weight granularity (isolates that factor).
-On x86/fbgemm the activation observers use reduce_range=True (7-bit activations) because fbgemm's
-AVX2 u8*s8 kernels (vpmaddubsw) can saturate int16 intermediates on CPUs without VNNI.
+* ``paper``         : the paper's exact ranges - per-tensor affine everywhere, MinMax ranges, activations
+                      full 8-bit uint8 [0, 255] (reduce_range=False) and weights restricted to [-127, 127]
+                      (Sec. 3.1 / Appendix B: the int8 weight value -128 is never used).
+On x86/fbgemm the activation observers of perchannel/pertensor/pertensor_hist use reduce_range=True (7-bit
+activations) because fbgemm's AVX2 u8*s8 kernels (vpmaddubsw) add pairs of u8*s8 products in int16 and can
+saturate on CPUs without VNNI (255*128*2 = 65280 > 32767; with 7-bit activations 127*128*2 = 32512 fits).
+``paper`` deliberately keeps full-range activations; src/saturation_check.py measures what that costs.
 """
 from __future__ import annotations
 
@@ -121,6 +126,11 @@ def ptq_qconfig(scheme: str) -> QConfig:
                                                            reduce_range=rr), weight=w_pt)
     if scheme == "pertensor_hist":
         return QConfig(activation=HistogramObserver.with_args(reduce_range=rr), weight=w_pt)
+    if scheme == "paper":
+        return QConfig(activation=MinMaxObserver.with_args(dtype=torch.quint8, qscheme=torch.per_tensor_affine,
+                                                           reduce_range=False),
+                       weight=MinMaxObserver.with_args(dtype=torch.qint8, qscheme=torch.per_tensor_affine,
+                                                       quant_min=-127, quant_max=127))
     raise ValueError(scheme)
 
 
@@ -135,7 +145,14 @@ def qat_qconfig(scheme: str) -> QConfig:
                                                      quant_max=127, dtype=torch.qint8,
                                                      qscheme=torch.per_tensor_affine)
         return QConfig(activation=act, weight=wt)
-    raise ValueError(f"QAT scheme {scheme} not supported (use perchannel|pertensor)")
+    if scheme == "paper":  # same ranges as the PTQ "paper" scheme: uint8 [0,255] activations, weights [-127,127]
+        act = FusedMovingAvgObsFakeQuantize.with_args(observer=MovingAverageMinMaxObserver, quant_min=0,
+                                                      quant_max=255, dtype=torch.quint8, reduce_range=False)
+        wt = FusedMovingAvgObsFakeQuantize.with_args(observer=MovingAverageMinMaxObserver, quant_min=-127,
+                                                     quant_max=127, dtype=torch.qint8,
+                                                     qscheme=torch.per_tensor_affine)
+        return QConfig(activation=act, weight=wt)
+    raise ValueError(f"QAT scheme {scheme} not supported (use perchannel|pertensor|paper)")
 
 
 # --------------------------------------------------------------------------------------

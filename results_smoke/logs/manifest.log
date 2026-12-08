@@ -1,0 +1,3 @@
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\manifest.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke
+
+[manifest] 566 files checkpoint: 30 (746.3 MB), onnx: 28 (313.8 MB), result: 87 (3.2 MB), log: 59 (5.0 MB), figure: 22 (3.1 MB), array: 340 (4.0 MB) -> C:\Users\ASUS\comvis\final-project-2\results_smoke\manifest.json

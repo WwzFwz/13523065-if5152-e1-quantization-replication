@@ -5,9 +5,9 @@
   "best_epoch": 1,
   "best_val_acc": 9.9609375,
   "test_acc_fp32_cpu": 8.900000154972076,
-  "train_time_s": 18.123299800005043,
-  "mean_epoch_time_s": 17.65326510000159,
-  "mean_step_time_ms": 551.6645343750497,
+  "train_time_s": 22.113062200020067,
+  "mean_epoch_time_s": 21.556234000017866,
+  "mean_step_time_ms": 673.6323125005583,
   "steps_per_epoch": 32,
   "peak_gpu_mem_allocated_mb": 521.21484375,
   "peak_gpu_mem_reserved_mb": 864.0,
@@ -30,6 +30,9 @@
   "channels_last": false,
   "device": "NVIDIA GeForce RTX 3060 Laptop GPU",
   "checkpoint": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\resnet18_fp32.pth",
+  "last_checkpoint": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke\\resnet18_fp32_last.pth",
+  "resumed_from_epoch": null,
+  "resume_note": null,
   "log": [
     {
       "epoch": 1,
@@ -37,10 +40,53 @@
       "train_loss": 3.0375259816646576,
       "train_acc": 16.50390625,
       "val_acc": 9.9609375,
-      "epoch_time_s": 17.65326510000159,
-      "step_time_ms": 551.6645343750497,
+      "epoch_time_s": 21.556234000017866,
+      "step_time_ms": 673.6323125005583,
       "steps": 32
     }
   ],
-  "smoke": true
+  "smoke": true,
+  "provenance": {
+    "script": "train_fp32.py",
+    "argv": [
+      "--arch",
+      "resnet18",
+      "--seed",
+      "42",
+      "--act",
+      "relu",
+      "--smoke"
+    ],
+    "args": {
+      "arch": "resnet18",
+      "act": "relu",
+      "seed": 42,
+      "device": "cuda",
+      "smoke": true,
+      "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+      "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+      "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke",
+      "num_workers": 2,
+      "train_subset": 4096,
+      "val_subset": 1024,
+      "test_subset": 1000,
+      "eval_batch_size": 256,
+      "epochs": 1,
+      "batch_size": 128,
+      "lr": 0.1,
+      "momentum": 0.9,
+      "wd": 0.0005,
+      "warmup_epochs": 1.0,
+      "label_smoothing": 0.0,
+      "no_amp": false,
+      "stop_after_epoch": null,
+      "resume": false,
+      "channels_last": false
+    },
+    "code_hash": "f9db35a149b04f46",
+    "src_hash": "4ec052a2bff04a59",
+    "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+    "git_dirty": true,
+    "created": "2026-12-08T07:32:26"
+  }
 }

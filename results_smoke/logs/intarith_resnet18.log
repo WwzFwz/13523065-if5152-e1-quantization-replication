@@ -10,6 +10,11 @@ C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\_utils.py:410
   device=storage.device,
   [pertensor] layer1.0.conv1           ConvReLU2d   eq7 ok=True int-only exact 99.97% (max 1 LSB) | float-requant exact 100.00% | M=1.044e-03 -> M0=1147681113, n=9
   [pertensor] fc                       Linear       eq7 ok=True int-only exact 100.00% (max 0 LSB) | float-requant exact 100.00% | M=4.554e-04 -> M0=2002864645, n=11
+  [pertensor] residual adds: 8 (add_relu), int-only exact 100.00% (max 0 LSB) | float32 ref exact 100.00%
   [perchannel] layer1.0.conv1           ConvReLU2d   eq7 ok=True int-only exact 99.98% (max 1 LSB) | float-requant exact 100.00% | M=5.993e-04 -> M0=1317976786, n=10
   [perchannel] fc                       Linear       eq7 ok=True int-only exact 100.00% (max 0 LSB) | float-requant exact 100.00% | M=3.008e-04 -> M0=1323038558, n=11
+  [perchannel] residual adds: 8 (add_relu), int-only exact 100.00% (max 0 LSB) | float32 ref exact 100.00%
+  [paper] layer1.0.conv1           ConvReLU2d   eq7 ok=True int-only exact 99.95% (max 1 LSB) | float-requant exact 100.00% | M=1.048e-03 -> M0=1152199597, n=9
+  [paper] fc                       Linear       eq7 ok=True int-only exact 100.00% (max 0 LSB) | float-requant exact 100.00% | M=4.572e-04 -> M0=2010749778, n=11
+  [paper] residual adds: 8 (add_relu), int-only exact 100.00% (max 0 LSB) | float32 ref exact 100.00%
 [intarith_check] wrote C:\Users\ASUS\comvis\final-project-2\results_smoke\intarith_check.json

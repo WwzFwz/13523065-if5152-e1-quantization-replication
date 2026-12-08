@@ -13,9 +13,15 @@ C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\_utils.py:410
   [pertensor] features.1.conv.0.0      ConvReLU2d   eq7 ok=True int-only exact 99.95% (max 1 LSB) | float-requant exact 100.00% | M=3.817e-03 -> M0=2098367167, n=8
   [pertensor] features.2.conv.1.0      ConvReLU2d   eq7 ok=True int-only exact 99.89% (max 1 LSB) | float-requant exact 100.00% | M=6.092e-03 -> M0=1674509517, n=7
   [pertensor] classifier.1             Linear       eq7 ok=True int-only exact 100.00% (max 0 LSB) | float-requant exact 100.00% | M=5.868e-04 -> M0=1290414462, n=10
+  [pertensor] residual adds: 10 (add), int-only exact 100.00% (max 0 LSB) | float32 ref exact 100.00%
 C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\observer.py:1318: UserWarning: must run observer before calling calculate_qparams.                                    Returning default scale and zero point 
   warnings.warn(
   [perchannel] features.1.conv.0.0      ConvReLU2d   eq7 ok=True int-only exact 99.94% (max 1 LSB) | float-requant exact 100.00% | M=1.920e-03 -> M0=2110979741, n=9
   [perchannel] features.2.conv.1.0      ConvReLU2d   eq7 ok=True int-only exact 99.93% (max 1 LSB) | float-requant exact 100.00% | M=2.137e-03 -> M0=1174718063, n=8
   [perchannel] classifier.1             Linear       eq7 ok=True int-only exact 100.00% (max 0 LSB) | float-requant exact 100.00% | M=3.582e-04 -> M0=1575207479, n=11
+  [perchannel] residual adds: 10 (add), int-only exact 100.00% (max 0 LSB) | float32 ref exact 100.00%
+  [paper] features.1.conv.0.0      ConvReLU2d   eq7 ok=True int-only exact 99.92% (max 1 LSB) | float-requant exact 100.00% | M=3.832e-03 -> M0=2106628732, n=8
+  [paper] features.2.conv.1.0      ConvReLU2d   eq7 ok=True int-only exact 99.89% (max 1 LSB) | float-requant exact 100.00% | M=6.116e-03 -> M0=1681101991, n=7
+  [paper] classifier.1             Linear       eq7 ok=True int-only exact 100.00% (max 0 LSB) | float-requant exact 100.00% | M=5.891e-04 -> M0=1295494710, n=10
+  [paper] residual adds: 10 (add), int-only exact 100.00% (max 0 LSB) | float32 ref exact 100.00%
 [intarith_check] wrote C:\Users\ASUS\comvis\final-project-2\results_smoke\intarith_check.json

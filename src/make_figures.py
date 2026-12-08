@@ -8,6 +8,11 @@ Figures (results/figures/)
     calibration_ablation.png     PTQ top-1 vs number of calibration images
     training_curves.png          FP32 training and QAT fine-tuning curves
     sensitivity_{arch}.png       per-layer diagnosis (recovery, activation SQNR, weight SQNR)
+    bitwidth_{arch}.png          fake-quant PTQ top-1 for weight x activation bits (heatmaps) + weight-only vs
+                                 activation-only curves
+    saturation.png               per-layer INT8 kernel error vs the exact reference (paper vs pertensor scheme)
+Every figure is also written as a PDF with the same stem. Nothing here loads a checkpoint: all figures can be
+regenerated from results/ alone.
 Table
     results/summary_table.csv    one row per (arch, variant): top1, size, latency t1/t4, throughput, int8 executed
 
@@ -31,7 +36,13 @@ import common  # noqa: E402
 # Reference categorical palette (dataviz skill, light mode), fixed order: FP32, PTQ, QAT.
 C_FP32, C_PTQ, C_QAT = "#257de0", "#f47230", "#00b894"
 TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
-SCHEME_COLOR = {"perchannel": C_FP32, "pertensor": C_PTQ, "pertensor_hist": C_QAT}
+# the three main schemes take the first three (all-pairs CVD-safe) slots; pertensor_hist the 4th (yellow)
+C_SLOT4 = "#f2a600"
+SCHEME_COLOR = {"perchannel": C_FP32, "pertensor": C_PTQ, "paper": C_QAT, "pertensor_hist": C_SLOT4}
+SCHEME_MARKER = {"perchannel": "o", "pertensor": "s", "paper": "D", "pertensor_hist": "^"}
+ARCH_LS = {"resnet18": "-", "mobilenet_v2": "--", "mobilenet_v2_relu6": ":"}
+# sequential blue ramp (dataviz reference palette, steps 100 -> 700)
+SEQ_BLUE = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
 
 plt.rcParams.update({
     "figure.dpi": 150, "savefig.dpi": 200, "font.size": 9, "axes.edgecolor": TEXT2, "axes.labelcolor": TEXT,
@@ -48,6 +59,9 @@ LABELS = {
     "qat_ort_static_pertensor": "QAT w + ORT static per-tensor", "torch_fp32": "FP32 (torch)",
     "torch_ptq_perchannel": "PTQ per-ch (torch)", "torch_ptq_pertensor": "PTQ per-tensor (torch)",
     "torch_qat_perchannel": "QAT per-ch (torch)", "torch_qat_pertensor": "QAT per-tensor (torch)",
+    "ptq_torch_paper": "PTQ torch->ONNX paper", "qat_torch_paper": "QAT ONNX paper",
+    "torch_ptq_paper": "PTQ paper (torch)", "torch_qat_paper": "QAT paper (torch)",
+    "ptq_torch_pertensor_hist": "PTQ torch->ONNX per-tensor hist",
 }
 
 
@@ -71,7 +85,7 @@ def _save(fig, path: Path):
 
 # figure stems used by report/main.tex (igfile{<stem>}); copied as <stem>.pdf into report/figures/
 REPORT_FIGURES = ("accuracy_vs_latency", "sensitivity_resnet18", "sensitivity_mobilenet_v2", "calibration_ablation",
-                  "training_curves", "model_size")
+                  "training_curves", "model_size", "bitwidth_resnet18", "bitwidth_mobilenet_v2", "saturation")
 
 
 def _results_are_smoke(res: Path) -> bool:
@@ -272,8 +286,8 @@ def fig_calibration(res: Path):
         d = common.load_json(f)
         ax = axes[0][i]
         for scheme, rows in d["results"].items():
-            ax.plot([r["calib_images"] for r in rows], [r["top1"] for r in rows], marker="o", ms=6,
-                    color=SCHEME_COLOR.get(scheme, TEXT2), label=f"PTQ {scheme}")
+            ax.plot([r["calib_images"] for r in rows], [r["top1"] for r in rows], marker=SCHEME_MARKER.get(scheme, "o"),
+                    ms=6, color=SCHEME_COLOR.get(scheme, TEXT2), label=f"PTQ {scheme}")
         ax.axhline(d["fp32_top1"], color=TEXT2, ls="--", lw=1.2, label="FP32")
         ax.set_xscale("log", base=2)
         ax.set_xlabel("calibration images (log2)")
@@ -297,11 +311,11 @@ def fig_training(res: Path):
     axes[0].set_xlabel("epoch")
     axes[0].set_ylabel("val top-1 (%)")
     axes[0].legend(fontsize=7)
-    cols = [C_FP32, C_PTQ, C_QAT, "#f2a600"]
-    for f, col in zip(qa, cols):
+    for f in qa:  # colour = scheme, line style = architecture (6+ runs; no colour cycling)
         d = common.load_json(f)
-        axes[1].plot([r["epoch"] for r in d["log"]], [r["val_acc_int8"] for r in d["log"]], color=col, marker="o",
-                     ms=5, label=f"{d['arch']} {d['scheme']} (INT8)")
+        axes[1].plot([r["epoch"] for r in d["log"]], [r["val_acc_int8"] for r in d["log"]],
+                     color=SCHEME_COLOR.get(d["scheme"], TEXT2), ls=ARCH_LS.get(d["arch"], "-"),
+                     marker=SCHEME_MARKER.get(d["scheme"], "o"), ms=5, label=f"{d['arch']} {d['scheme']} (INT8)")
     axes[1].set_title("QAT fine-tuning - validation top-1 of the converted INT8 model", color=TEXT, fontsize=9)
     axes[1].set_xlabel("QAT epoch")
     axes[1].legend(fontsize=7)
@@ -343,6 +357,88 @@ def fig_sensitivity(res: Path, tag: str):
     axes[0].set_title(f"{tag} - per-layer quantization sensitivity (val subset n={d['n_eval']})", color=TEXT, fontsize=9)
     _note_smoke(fig, d.get("smoke", False))
     _save(fig, Path(res) / "figures" / f"sensitivity_{tag}.png")
+
+
+def fig_bitwidth(res: Path, tag: str):
+    d = common.load_json(Path(res) / f"bitwidth_{tag}.json")
+    if not d:
+        return
+    from matplotlib.colors import LinearSegmentedColormap
+    cmap = LinearSegmentedColormap.from_list("seq_blue", SEQ_BLUE)
+    bits, grans = d["bits"], list(d["top1"])
+    vals = [v for g in grans for row in d["top1"][g] for v in row]
+    vmin, vmax = min(vals), max(max(vals), d["fp32_top1"])
+    fig, axes = plt.subplots(1, len(grans) + 1, figsize=(4.0 * (len(grans) + 1), 3.8),
+                             gridspec_kw={"width_ratios": [1] * len(grans) + [1.15]})
+    for ax, g in zip(axes, grans):
+        grid = d["top1"][g]
+        im = ax.imshow(grid, cmap=cmap, vmin=vmin, vmax=vmax, origin="lower", aspect="equal")
+        for i, w in enumerate(bits):
+            for j, a in enumerate(bits):
+                v = grid[i][j]
+                ax.text(j, i, f"{v:.1f}", ha="center", va="center", fontsize=7,
+                        color="white" if (v - vmin) / max(1e-9, vmax - vmin) > 0.55 else TEXT)
+        ax.set_xticks(range(len(bits)), bits)
+        ax.set_yticks(range(len(bits)), bits)
+        ax.set_xlabel("activation bits")
+        ax.set_ylabel("weight bits")
+        ax.grid(False)
+        ax.set_title(f"{tag} - weights {g}", color=TEXT, fontsize=9)
+    cb = fig.colorbar(im, ax=list(axes[:len(grans)]), shrink=0.8, pad=0.02)
+    cb.set_label("val top-1 (%)", color=TEXT)
+    ax = axes[-1]
+    wo = d["weight_only_top1"][grans[0]]
+    ax.plot(bits, [wo[str(b)] for b in bits], marker="o", ms=6, color=C_FP32, label=f"weights only ({grans[0]})")
+    ax.plot(bits, [d["act_only_top1"][str(b)] for b in bits], marker="s", ms=6, color=C_PTQ, label="activations only")
+    ax.axhline(d["fp32_top1"], color=TEXT2, ls="--", lw=1.2, label="FP32")
+    ax.set_xticks(bits)
+    ax.set_xlabel("bits of the quantized tensor (the other stays float)")
+    ax.set_ylabel("val top-1 (%)")
+    ax.set_title("which is more sensitive?", color=TEXT, fontsize=9)
+    ax.legend(fontsize=7)
+    fig.suptitle(f"{tag} - post-training fake quantization, {d['eval_desc']}"
+                 + ("   [SMOKE RUN - numbers not meaningful]" if d.get("smoke") else ""), color=TEXT, fontsize=9)
+    path = Path(res) / "figures" / f"bitwidth_{tag}.png"
+    fig.savefig(path, bbox_inches="tight")
+    fig.savefig(path.with_suffix(".pdf"), bbox_inches="tight")
+    plt.close(fig)
+    print(f"[fig] {path} (+ .pdf)")
+
+
+def fig_saturation(res: Path):
+    files = sorted(Path(res).glob("saturation_*.json"))
+    data = [common.load_json(f) for f in files]
+    data = [d for d in data if d and d.get("schemes")]
+    if not data:
+        return
+    fig, axes = plt.subplots(2, len(data), figsize=(max(6.5, 0.16 * max(len(next(iter(d["schemes"].values()))
+                                                                            ["layers"]) for d in data) + 3) * len(data),
+                                                     6.2), squeeze=False, sharex="col")
+    for c, d in enumerate(data):
+        schemes = list(d["schemes"])
+        layers = [r["layer"] for r in d["schemes"][schemes[0]]["layers"]]
+        x = range(len(layers))
+        width = 0.8 / len(schemes)
+        for j, s in enumerate(schemes):
+            L = {r["layer"]: r for r in d["schemes"][s]["layers"]}
+            r = d["schemes"][s]
+            lab = (f"{s}: top-1 {r['acc_int8_pytorch']:.2f}% PyTorch vs {r['acc_int8_exact_kernels']:.2f}% exact "
+                   f"({r['acc_gap_pp']:+.2f} pp)")
+            xs = [i + j * width for i in x]
+            axes[0][c].bar(xs, [100 * L[n]["frac_gt1lsb"] for n in layers], width=width * 0.9,
+                           color=SCHEME_COLOR.get(s, TEXT2), label=lab)
+            axes[1][c].bar(xs, [L[n]["max_lsb"] for n in layers], width=width * 0.9, color=SCHEME_COLOR.get(s, TEXT2),
+                           label=s)
+        axes[0][c].set_yscale("symlog", linthresh=1e-3)
+        axes[0][c].set_ylabel("outputs off by > 1 LSB (%)")
+        axes[0][c].set_title(f"{d['arch']} - PyTorch INT8 kernel vs exact reference, identical inputs "
+                             f"({d['eval_split']})", color=TEXT, fontsize=9)
+        axes[0][c].legend(fontsize=7)
+        axes[1][c].set_ylabel("max |difference| (LSB)")
+        axes[1][c].set_xticks([i + 0.4 - width / 2 for i in x], layers, rotation=90, fontsize=6)
+        axes[1][c].legend(fontsize=7)
+        _note_smoke(fig, d.get("smoke", False))
+    _save(fig, Path(res) / "figures" / "saturation.png")
 
 
 def summary_table(res: Path) -> list[dict]:
@@ -387,7 +483,8 @@ def main():
     args = p.parse_args()
     res = Path(args.results_dir or (common.ROOT / ("results_smoke" if args.smoke else "results")))
     (res / "figures").mkdir(parents=True, exist_ok=True)
-    for fn in (fig_accuracy_vs_latency, fig_overview, fig_size, fig_speedup, fig_calibration, fig_training):
+    for fn in (fig_accuracy_vs_latency, fig_overview, fig_size, fig_speedup, fig_calibration, fig_training,
+               fig_saturation):
         try:
             fn(res)
         except Exception as e:  # noqa: BLE001
@@ -397,6 +494,11 @@ def main():
             fig_sensitivity(res, f.stem.replace("sensitivity_", ""))
         except Exception as e:  # noqa: BLE001
             common.log_error(res, f"figure_sensitivity_{f.stem}", e)
+    for f in sorted(res.glob("bitwidth_*.json")):
+        try:
+            fig_bitwidth(res, f.stem.replace("bitwidth_", ""))
+        except Exception as e:  # noqa: BLE001
+            common.log_error(res, f"figure_bitwidth_{f.stem}", e)
     summary_table(res)
     if not args.no_report_copy:
         copy_report_figures(res, Path(args.report_figures_dir), args.force_report_copy)

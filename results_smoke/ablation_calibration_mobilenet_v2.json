@@ -12,13 +12,13 @@
         "calib_batches": 1,
         "calib_images": 32,
         "top1": 11.874999850988388,
-        "calib_time_s": 0.6215646000055131
+        "calib_time_s": 0.681819399993401
       },
       {
         "calib_batches": 2,
         "calib_images": 64,
         "top1": 11.97916641831398,
-        "calib_time_s": 1.1227731000108179
+        "calib_time_s": 1.0492364999954589
       }
     ],
     "pertensor": [
@@ -26,15 +26,80 @@
         "calib_batches": 1,
         "calib_images": 32,
         "top1": 11.770833283662796,
-        "calib_time_s": 0.4363319000112824
+        "calib_time_s": 0.261362100020051
       },
       {
         "calib_batches": 2,
         "calib_images": 64,
         "top1": 12.083332985639572,
-        "calib_time_s": 0.35541389998979867
+        "calib_time_s": 0.40737780000199564
+      }
+    ],
+    "paper": [
+      {
+        "calib_batches": 1,
+        "calib_images": 32,
+        "top1": 12.708333134651184,
+        "calib_time_s": 0.26022190001094714
+      },
+      {
+        "calib_batches": 2,
+        "calib_images": 64,
+        "top1": 12.187500298023224,
+        "calib_time_s": 0.4144928000168875
       }
     ]
   },
-  "smoke": true
+  "smoke": true,
+  "provenance": {
+    "script": "ptq.py",
+    "argv": [
+      "--arch",
+      "mobilenet_v2",
+      "--seed",
+      "42",
+      "--act",
+      "relu",
+      "--smoke"
+    ],
+    "args": {
+      "arch": "mobilenet_v2",
+      "act": "relu",
+      "seed": 42,
+      "device": "cuda",
+      "smoke": true,
+      "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+      "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results_smoke",
+      "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints_smoke",
+      "num_workers": 2,
+      "train_subset": 4096,
+      "val_subset": 1024,
+      "test_subset": 1000,
+      "eval_batch_size": 256,
+      "schemes": [
+        "perchannel",
+        "pertensor",
+        "pertensor_hist",
+        "paper"
+      ],
+      "calib_batches": 2,
+      "calib_batch_size": 32,
+      "ablation_batches": [
+        1,
+        2
+      ],
+      "ablation_schemes": [
+        "perchannel",
+        "pertensor",
+        "paper"
+      ],
+      "ablation_eval": "val",
+      "engine": "x86"
+    },
+    "code_hash": "bc06479311e9e941",
+    "src_hash": "c92572c790c8b027",
+    "git_commit": "be63bdf0877b96e8fab1b7420df7007b27138b8f",
+    "git_dirty": true,
+    "created": "2026-12-08T07:46:56"
+  }
 }

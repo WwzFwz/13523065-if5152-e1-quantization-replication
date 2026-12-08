@@ -132,7 +132,7 @@ def keep_layer_float(prepared: nn.Module, fused: nn.Module, name: str, qconfig) 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     common.add_common_args(p)
-    p.add_argument("--schemes", nargs="+", default=["pertensor", "perchannel"], choices=list(common.SCHEMES))
+    p.add_argument("--schemes", nargs="+", default=["pertensor", "perchannel", "paper"], choices=list(common.SCHEMES))
     p.add_argument("--subset", type=int, default=None, help="val images for the ablation; default 2000 (256 smoke)")
     p.add_argument("--calib-batches", type=int, default=None, help="default 8 (2 with --smoke)")
     p.add_argument("--calib-batch-size", type=int, default=32)
@@ -170,7 +170,8 @@ def main():
         w.writeheader()
         w.writerows(wstats)
     out = {"arch": tag, "engine": engine, "n_layers": len(names), "eval_split": "val subset disjoint from calibration",
-           "n_eval": len(ev), "calib_images": n_cal, "acc_fp32": acc_fp32, "schemes": {}, "smoke": args.smoke}
+           "n_eval": len(ev), "calib_images": n_cal, "acc_fp32": acc_fp32, "schemes": {}, "smoke": args.smoke,
+           "provenance": common.provenance(args)}
 
     ablate = names if args.max_layers is None else names[:args.max_layers]
     for scheme in args.schemes:

@@ -1,6 +1,6 @@
 """Stage 2 - PyTorch eager-mode post-training static quantization (PTQ), CPU.
 
-For each scheme (perchannel / pertensor / pertensor_hist, see models.py):
+For each scheme (perchannel / pertensor / pertensor_hist / paper, see models.py):
 fuse Conv+BN(+ReLU) -> attach observers -> calibrate on N validation batches -> convert to INT8
 -> evaluate on the test set (CPU, quantized engine x86/fbgemm).
 Also runs the calibration-size ablation (accuracy vs number of calibration batches).
@@ -9,6 +9,8 @@ Outputs
     checkpoints/{arch}_ptq_{scheme}_int8.pth       INT8 state_dict
     results/ptq_{arch}.json                        accuracy, calibration time, sizes per scheme
     results/ablation_calibration_{arch}.json       accuracy vs #calibration batches per scheme
+    results/qparams/{arch}_torch_ptq_{scheme}.json/.npz   scales, zero-points, observer ranges
+    results/preds|logits/{arch}_torch_ptq_{scheme}.npy    per-image test predictions / float16 logits
 
 Example:
     python src/ptq.py --arch resnet18 --calib-batches 16 --ablation-batches 1 4 16 64
@@ -22,6 +24,7 @@ from pathlib import Path
 import torch
 
 import common
+import qparams
 from data import TensorSplit, accuracy, accuracy_and_logits, calibration_batches, get_eval_splits
 from models import calibrate, convert_int8, load_fp32, prepare_ptq
 
@@ -32,19 +35,19 @@ def run_ptq(fp32, scheme, batches):
     calibrate(prepared, batches)
     t_cal = time.perf_counter() - t0
     q = convert_int8(prepared)
-    return q, t_cal
+    return q, t_cal, prepared
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     common.add_common_args(p)
-    p.add_argument("--schemes", nargs="+", default=["perchannel", "pertensor", "pertensor_hist"],
+    p.add_argument("--schemes", nargs="+", default=["perchannel", "pertensor", "pertensor_hist", "paper"],
                    choices=list(common.SCHEMES))
     p.add_argument("--calib-batches", type=int, default=None, help="default 16 (2 with --smoke)")
     p.add_argument("--calib-batch-size", type=int, default=32)
     p.add_argument("--ablation-batches", type=int, nargs="*", default=None,
                    help="calibration-size ablation; default 1 4 16 64 (1 2 with --smoke); empty list disables")
-    p.add_argument("--ablation-schemes", nargs="+", default=["perchannel", "pertensor"])
+    p.add_argument("--ablation-schemes", nargs="+", default=["perchannel", "pertensor", "paper"])
     p.add_argument("--ablation-eval", choices=("val", "test"), default="val",
                    help="split used to score the calibration ablation. 'val' (default) = the validation images "
                         "AFTER the largest calibration set, so scoring never overlaps calibration; test is kept "
@@ -77,9 +80,9 @@ def main():
            "calib_batch_size": args.calib_batch_size, "calib_images": sum(len(b) for b in batches),
            "n_val": len(val), "n_test": len(test), "fp32": {"val_top1": fp32_val, "test_top1": fp32_test,
                                                            "state_dict_mb": common.state_dict_size_mb(fp32)},
-           "schemes": {}, "smoke": args.smoke}
+           "schemes": {}, "smoke": args.smoke, "provenance": common.provenance(args)}
     for scheme in args.schemes:
-        q, t_cal = run_ptq(fp32, scheme, batches)
+        q, t_cal, prepared = run_ptq(fp32, scheme, batches)
         t0 = time.perf_counter()
         test_acc, lg = accuracy_and_logits(q, test, "cpu", args.eval_batch_size)
         t_eval = time.perf_counter() - t0
@@ -87,6 +90,7 @@ def main():
         path = ckpt_dir / f"{tag}_ptq_{scheme}_int8.pth"
         torch.save(q.state_dict(), path)
         common.save_preds(res_dir, tag, f"torch_ptq_{scheme}", lg, test.y)
+        qparams.save_torch(res_dir, tag, f"torch_ptq_{scheme}", q, prepared, {"scheme": scheme, "checkpoint": str(path)})
         out["schemes"][scheme] = {"test_top1": test_acc, "val_top1": val_acc, "drop_vs_fp32": fp32_test - test_acc,
                                   "calib_time_s": t_cal, "test_eval_time_s": t_eval,
                                   "state_dict_mb": common.state_dict_size_mb(q), "checkpoint": str(path),
@@ -108,12 +112,12 @@ def main():
         fp32_abl = accuracy(fp32, eval_split, "cpu", args.eval_batch_size)
         abl = {"arch": tag, "engine": engine, "eval_split": args.ablation_eval, "eval_desc": eval_desc,
                "n_eval": len(eval_split), "calib_batch_size": args.calib_batch_size,
-               "fp32_top1": fp32_abl, "results": {}, "smoke": args.smoke}
+               "fp32_top1": fp32_abl, "results": {}, "smoke": args.smoke, "provenance": common.provenance(args)}
         for scheme in args.ablation_schemes:
             rows = []
             for nb in args.ablation_batches:
                 b = calibration_batches(val, nb, args.calib_batch_size)
-                q, t_cal = run_ptq(fp32, scheme, b)
+                q, t_cal, _ = run_ptq(fp32, scheme, b)
                 acc = accuracy(q, eval_split, "cpu", args.eval_batch_size)
                 rows.append({"calib_batches": nb, "calib_images": sum(len(x) for x in b), "top1": acc,
                              "calib_time_s": t_cal})

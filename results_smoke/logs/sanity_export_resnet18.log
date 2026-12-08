@@ -1,0 +1,7 @@
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sanity_check.py --results-dir C:\Users\ASUS\comvis\final-project-2\results_smoke --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke --arch resnet18 --stage export --strict --smoke
+
+!!! SANITY WARN [resnet18/export] agreement_qat_torch_perchannel: ONNX vs torch_qat_perchannel top-1 agreement 85.90% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [resnet18/export] agreement_qat_fakequant_perchannel: ONNX vs torch_qat_fq_perchannel top-1 agreement 94.80% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [resnet18/export] agreement_qat_torch_pertensor: ONNX vs torch_qat_pertensor top-1 agreement 86.60% (smoke: untrained models have many exact logit ties; FAIL disabled)
+!!! SANITY WARN [resnet18/export] agreement_qat_torch_paper: ONNX vs torch_qat_paper top-1 agreement 91.40% (smoke: untrained models have many exact logit ties; FAIL disabled)
+[sanity] PASS 30, WARN 4, FAIL 0, SKIP 5, INFO 2 (this call; stages ['export'], archs ['resnet18']) -> C:\Users\ASUS\comvis\final-project-2\results_smoke\sanity.json

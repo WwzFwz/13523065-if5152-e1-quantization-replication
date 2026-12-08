@@ -8,8 +8,8 @@ C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantizati
   warnings.warn(
 C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\utils.py:408: UserWarning: must run observer before calling calculate_qparams. Returning default values.
   warnings.warn(
-ep 1/2 loss 2.6916 val(fq) 15.43% val(int8) 16.60% bn_frozen=False obs_frozen=False 21.6s
-ep 2/2 loss 2.2795 val(fq) 21.09% val(int8) 20.21% bn_frozen=True obs_frozen=True 5.7s
+ep 1/2 loss 2.6916 val(fq) 15.43% val(int8) 16.60% bn_frozen=False obs_frozen=False 21.8s
+ep 2/2 loss 2.2795 val(fq) 21.09% val(int8) 20.21% bn_frozen=True obs_frozen=True 5.4s
 C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\_utils.py:410: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
   device=storage.device,
 [qat] mobilenet_v2/pertensor: INT8 test 20.70% (FP32 11.40%, fake-quant 20.40%, QAT weights in float 22.50%) train 0.5 min

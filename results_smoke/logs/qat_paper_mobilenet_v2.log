@@ -1,0 +1,13 @@
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\qat.py --arch mobilenet_v2 --seed 42 --act relu --smoke --scheme paper
+
+================================================================================
+[qat] mobilenet_v2 scheme=paper
+  arch=mobilenet_v2  seed=42  device=cuda  smoke=True  results_dir=C:\Users\ASUS\comvis\final-project-2\results_smoke  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints_smoke
+================================================================================
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\utils.py:408: UserWarning: must run observer before calling calculate_qparams. Returning default values.
+  warnings.warn(
+ep 1/2 loss 2.6877 val(fq) 16.60% val(int8) 17.38% bn_frozen=False obs_frozen=False 21.4s
+ep 2/2 loss 2.2736 val(fq) 20.51% val(int8) 21.88% bn_frozen=True obs_frozen=True 5.5s
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\_utils.py:410: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  device=storage.device,
+[qat] mobilenet_v2/paper: INT8 test 19.80% (FP32 11.40%, fake-quant 21.10%, QAT weights in float 23.20%) train 0.5 min
