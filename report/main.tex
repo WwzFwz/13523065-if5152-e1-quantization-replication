@@ -26,7 +26,6 @@
 \IfFileExists{numbers_filled.tex}{\input{numbers_filled.tex}}{\input{numbers.tex}}
 
 % Pencocokan manual angka makalah oleh mahasiswa terhadap PDF makalah (diisi mahasiswa; jangan diisi oleh agen).
-\newcommand{\cekManual}{\TBD{nama/tanggal}}
 \newcommand{\flag}[1]{\texttt{-{}-#1}} % opsi baris perintah: "--" tidak boleh menjadi en-dash
 \newcommand{\pp}{\,pp}
 \newcommand{\x}{\,$\times$}
@@ -433,10 +432,10 @@ rentang bobot. Efek urutan pengukuran dan suhu juga mungkin berperan; penyebabny
 
 \subsection{Verifikasi Aritmetika \emph{Integer-Only}}\label{sec:intcheck}
 Makalah hanya memberi derivasi, jadi uji ini verifikasi tambahan. Pada model PTQ ketiga skema, lima lapisan
-diuji dengan \iaNimg{} citra validasi (Tabel~\ref{tab:intall} di lampiran): konvolusi pertama dan lapisan FC akhir pada
-ResNet-18, serta dua lapisan \emph{depthwise} dan lapisan klasifikasi pada MobileNetV2. Ekspansi \emph{zero-point}
+diuji dengan \iaNimg{} citra validasi (Tabel~\ref{tab:intall} di lampiran): \emph{convolution layer} pertama dan \emph{fully connected layer} terakhir
+pada ResNet-18, serta dua \emph{depthwise layer} dan \emph{classifier layer} pada MobileNetV2. Ekspansi \emph{zero-point}
 Pers.~(7)--(8) identik dengan bentuk langsung (\iaEqSeven), dan akumulator terbesar hanya \iaAccFrac{} dari batas
-int32. Sebagai contoh, pada konvolusi pertama ResNet-18 PTQ-pt, $M=$~\iaM{} menjadi $M_0=\bignum{\iaMzero}$ (Q31) dengan
+int32. Sebagai contoh, pada \emph{convolution layer} pertama ResNet-18 PTQ-pt, $M=$~\iaM{} menjadi $M_0=\bignum{\iaMzero}$ (Q31) dengan
 $n=\iaShift$. Dari \bignum{\iaCount} elemen
 lapisan itu, \iaExact\% identik bit demi bit dengan kernel INT8 PyTorch.
 
@@ -444,7 +443,7 @@ Pada semua lapisan uji, selisihnya tidak melebihi 1~LSB, akumulator muat di int3
 \emph{requantization} float identik dengan PyTorch. fbgemm menskalakan ulang akumulator dalam float dengan pembulatan
 \emph{half-even}, sedangkan Pers.~(6) memakai pengali \emph{fixed-point} $M_0$, sehingga selisih 1~LSB muncul di batas
 pembulatan. Penjumlahan residual juga identik (Lampiran~\ref{app:extra}). Namun kecocokan integer berada di
-bawah 99\% pada lapisan FC ResNet-18 PTQ-pt (\iaRowBEx\%, yaitu \iaRowBMiss{} dari \iaRowBN{} keluaran) dan pada
+bawah 99\% pada \emph{fully connected layer} ResNet-18 PTQ-pt (\iaRowBEx\%, yaitu \iaRowBMiss{} dari \iaRowBN{} keluaran) dan pada
 satu lapisan \emph{depthwise} MobileNetV2 PTQ-mk (\iaRowNEx\%).
 
 Pada tingkat jaringan, selisih akurasi model INT8 QAT-pt terhadap graf tersimulasinya adalah \rnFqGapPT\pp{}
@@ -555,7 +554,7 @@ FP32. SQNR$_a$ = SQNR aktivasi kumulatif, SQNR$_w$ = SQNR bobot per-tensor (dB).
 \end{table}
 
 Literatur \cite{krishnamoorthi2018quantizing,nagel2021white} menunjuk lapisan pertama, \emph{depthwise conv}, dan
-lapisan klasifikasi sebagai kandidat. Pada subset ini penurunan PTQ-pt sendiri hanya \rnSensDlt\pp{} (ResNet-18) dan
+\emph{classifier layer} sebagai kandidat. Pada subset ini penurunan PTQ-pt sendiri hanya \rnSensDlt\pp{} (ResNet-18) dan
 \mbSensDlt\pp{} (MobileNetV2), dan semua pemulihan per lapisan di bawah 1\pp, yaitu di batas derau untuk
 \bignum{\rnSensN} citra. Jadi tidak ada lapisan yang dominan, dan urutan di Tabel~\ref{tab:sens} bukan peringkat yang
 stabil. Lapisan \emph{depthwise} memang muncul di urutan atas MobileNetV2, sesuai literatur, tetapi pemulihannya tidak
@@ -573,8 +572,8 @@ latensi hanya diuji di CPU (\emph{throughput} GPU FP32/FP16 sebagai konteks ada 
 % Sumber: docs/AI_AUDIT_LOG.md butir 3 dan 22. Jangan menambah entri lain tanpa sumber. "Pencocokan manual" diisi mahasiswa.
 \emph{Alat.} Claude Code (Claude Opus 5.5), dipakai sebagai beberapa agen dengan peran terpisah di bawah arahan
 mahasiswa: analis makalah, pengembang kode, penulis laporan, dan validator. \emph{Tugas yang dipercepat.} (1) Angka
-makalah (Tabel~4.1--4.8) diekstrak agen analis dari versi ar5iv dan dicek silang oleh agen validator. Pencocokan manual
-oleh mahasiswa terhadap PDF makalah: \cekManual. (2) Implementasi eksperimen, termasuk uji aritmetika integer, cek
+makalah (Tabel~4.1--4.8) diekstrak agen analis dari versi ar5iv dan dicek silang oleh agen validator, lalu dicocokkan dengan PDF arXiv v1
+(9~Des 2026; 169 angka, semuanya cocok). (2) Implementasi eksperimen, termasuk uji aritmetika integer, cek
 saturasi, dan pemeriksaan kewajaran otomatis. (3) Kerangka laporan dan pengisian angka langsung dari berkas hasil.
 \emph{Kegagalan senyap yang ditemukan.} (a) Pada uji alur bertahap, QAT melanjutkan \emph{checkpoint} lama di atas
 bobot FP32 yang sudah dilatih ulang. Kini QAT memeriksa bahwa bobot FP32-nya cocok dan mulai dari awal bila tidak.

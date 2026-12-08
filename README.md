@@ -1,8 +1,9 @@
 # E1 - Quantization & ONNX: small-scale replication of Jacob et al. (CVPR 2018)
 
-**Track:** E1 "Quantization & ONNX" - IF5152 Computer Vision (ITB), final project.
-**Mahasiswa:** Dzaky Aurelia Fawwaz (13523065).
-**Repositori:** https://github.com/WwzFwz/13523065-if5152-e1-quantization-replication
+**Track:** E1 "Quantization & ONNX" - IF5152 Computer Vision (ITB), final project.  
+**Mahasiswa:** Dzaky Aurelia Fawwaz (13523065).  
+**Repositori:** https://github.com/WwzFwz/13523065-if5152-e1-quantization-replication  
+**Laporan:** [`report.pdf`](report.pdf) (sumber LaTeX di `report/main.tex`)  
 **Paper:** B. Jacob, S. Kligys, B. Chen, M. Zhu, M. Tang, A. Howard, H. Adam, D. Kalenichenko,
 *Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference*, CVPR 2018
 ([arXiv:1712.05877](https://arxiv.org/abs/1712.05877)).
@@ -136,7 +137,7 @@ Hugging Face (skrip tidak mengunggah apa pun), lalu isi tabel ini:
 
 | Arsip | Ukuran | sha256 | Tautan |
 |---|---|---|---|
-| `E1_artifacts_20261208.zip` | 554,0 MB | `145ff351572e76eaeceda80af818a67b2b69b9c9cc1f3a863b5e51fd07f32291` | TODO: tautan Google Drive / Hugging Face |
+| `E1_artifacts_20261208.zip` | 554,0 MB | `145ff351572e76eaeceda80af818a67b2b69b9c9cc1f3a863b5e51fd07f32291` | [Google Drive](https://drive.google.com/file/d/1s_ECOix-xo4xwPOIp2_a8qMtOYOJDy2S/view?usp=sharing) |
 
 Checkpoint resumable `*_last.pth` (berisi state optimizer) tidak ikut kecuali `--include-last`. Setelah diunduh,
 ekstrak di folder proyek (path di dalam zip relatif terhadap root proyek) dan cek dengan `results/manifest.json`.

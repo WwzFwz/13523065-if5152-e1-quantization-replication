@@ -282,3 +282,7 @@ hal ini didokumentasikan di README dan docstring.
   graph is inspected (items 1-3, 10).
 * The integer-arithmetic replication is compared bit-for-bit with the PyTorch kernel (item 11).
 * `python -m py_compile src/*.py tools/*.py` passes.
+* Paper numbers (9 Dec 2026): every number in `docs/paper_targets.json` (169 values, Tables 4.1-4.8) was matched
+  against the text of the arXiv v1 PDF, and the per-table layout was compared by eye; all matched. The paper rows
+  in report Tables I-II and the derived ratios (T4.4/4.6 speedups, T4.1 relative error 6.4-9.9%) were recomputed
+  from those values. This check was done by the assistant, not manually by the student.
