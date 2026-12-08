@@ -18,8 +18,37 @@ integer murni paper (Sec. 2: conv, linear, dan penjumlahan residual) dengan NumP
 persis paper (aktivasi uint8 penuh, bobot [-127, 127]) beserta pengukuran saturasi kernel INT8 di CPU AVX2, dan
 sweep bit depth bobot x aktivasi (4-8 bit) untuk menguji Table 4.7/4.8 paper.
 
-> Status: kode sudah diuji end-to-end dengan `--smoke` (lihat `results_smoke/`). Angka di `results_smoke/`
-> **tidak bermakna** (model dilatih 1 epoch pada 4 096 citra). Angka laporan berasal dari full run di `results/`.
+> Status: full run selesai pada 8 Desember 2026. Semua angka laporan berasal dari `results/`. Folder
+> `results_smoke/` hanya berisi uji cepat (1 epoch, 4 096 citra) untuk mengecek bahwa kode berjalan, dan angkanya
+> **tidak bermakna**.
+
+## Mulai cepat
+
+Semua perintah dijalankan di PowerShell dari folder root repositori ini.
+
+```powershell
+# 0. Pasang dependensi (versi terkunci)
+pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu124
+
+# A. Cek cepat dari hasil tersimpan (beberapa menit, tanpa GPU, tanpa melatih model)
+python src/make_figures.py --results-dir results
+python src/stats.py --results-dir results
+python tools/fill_numbers.py --results-dir results
+python -m nbconvert --to notebook --execute --inplace notebooks/E1_quantization_replication.ipynb
+
+# B. Reproduksi penuh dari nol (sekitar 2,7 jam di RTX 3060 Laptop + Ryzen 9 6900HS)
+python src/run_all.py --stages train_fp32 --stop-on-fail
+python src/run_all.py --resume --stop-on-fail
+python tools/fill_numbers.py
+
+# C. Uji cepat bahwa semua tahap berjalan (beberapa menit; hasil ke results_smoke/)
+python src/run_all.py --smoke
+```
+
+CIFAR-10 diunduh otomatis ke `data/`, dan semua seed bernilai 42. Bobot model terlatih dan file ONNX tidak disimpan di
+repositori, tetapi tersedia di arsip artefak ([Google Drive](https://drive.google.com/file/d/1s_ECOix-xo4xwPOIp2_a8qMtOYOJDy2S/view?usp=sharing),
+lihat bagian 2.3c). Ekstrak arsip itu di root repositori bila ingin menjalankan ulang benchmark atau ekspor tanpa
+melatih ulang. Rincian setiap tahap ada di bagian 2, dan isi setiap folder dan file ada di bagian 5.
 
 ---
 
@@ -236,20 +265,114 @@ didukung exporter); pesan error persisnya disimpan di `results/errors/`.
 ## 5. Struktur repositori
 
 ```
-README.md  requirements.txt  .gitignore
-src/        common.py data.py models.py onnx_utils.py qparams.py train_fp32.py ptq.py qat.py export_onnx.py
-            benchmark.py sensitivity.py intarith_check.py saturation_check.py bitwidth_sweep.py stats.py
-            sanity_check.py manifest.py make_figures.py run_all.py
-tools/      build_notebook.py (membuat notebook), fill_numbers.py (mengisi angka laporan),
-            pack_artifacts.py (zip checkpoints/ + results/ untuk diunggah)
-notebooks/  E1_quantization_replication.ipynb (front-end: menjalankan src/ via subprocess dan menampilkan hasil)
-docs/       RESULTS_SCHEMA.md (semua file/kunci hasil), AI_AUDIT_LOG.md (audit penggunaan AI)
-results/        hasil full run: *.json, *.csv, figures/, errors/, logs/, preds/, logits/, qparams/, latency_raw/
-dist/           arsip artefak dari tools/pack_artifacts.py (di-.gitignore)
-results_smoke/  hasil smoke run (format sama, angka tidak bermakna)
-data/, checkpoints/, checkpoints_smoke/   (di-.gitignore: dataset, *.pth, *.onnx)
+.
+├── 13523065_IF5152_Laporan_Kuantisasi_E1.pdf   laporan akhir (salinan report/main.pdf)
+├── README.md            dokumen ini: lingkungan, cara menjalankan, struktur
+├── requirements.txt     versi paket yang dipakai
+├── .gitignore           mengecualikan data/, checkpoints, *.onnx, *.zip, dist/, file build LaTeX
+├── src/                 pipeline eksperimen (satu skrip per tahap)
+├── tools/               utilitas: isi angka laporan, bangun notebook, kemas artefak
+├── notebooks/           notebook dengan output tersimpan
+├── results/             semua hasil full run (JSON, CSV, gambar, log, data mentah)
+├── results_smoke/       hasil uji cepat --smoke (format sama, angka tidak bermakna)
+├── docs/                catatan makalah, target angka makalah, skema hasil, audit AI
+└── report/              sumber LaTeX laporan, gambar, pra-registrasi, review
 ```
-Penjelasan lengkap setiap file hasil dan kunci JSON-nya: `docs/RESULTS_SCHEMA.md`.
+
+Folder `data/`, `checkpoints/`, `checkpoints_smoke/`, dan `dist/` dibuat saat dijalankan dan tidak di-commit.
+
+### 5.1 `src/`: pipeline eksperimen
+
+| File | Isi |
+|---|---|
+| `run_all.py` | Menjalankan semua tahap di bawah untuk kedua arsitektur, termasuk `--stages`, `--resume`, `--smoke`, dan `--stop-on-fail`. Log disimpan ke `results/logs/`, durasi ke `results/run_all_timing.json`. |
+| `common.py` | Fungsi bersama: path, seed, argumen CLI, baca/tulis JSON, pencatatan lingkungan dan provenance (argumen, hash kode, commit). |
+| `data.py` | CIFAR-10: unduh otomatis, split tetap 45k/5k train/val dengan seed 42, test 10k, DataLoader, dan tensor evaluasi. |
+| `models.py` | ResNet-18 dan MobileNetV2 *quantizable* torchvision yang diadaptasi ke 32×32, fusi Conv-BN-ReLU, dan konfigurasi skema kuantisasi `perchannel`, `pertensor`, `pertensor_hist`, `paper`. |
+| `train_fp32.py` | Tahap 1: melatih baseline FP32 (GPU, AMP, 60 epoch), bisa dilanjutkan dengan `--resume`. |
+| `ptq.py` | Tahap 2: PTQ statis PyTorch untuk semua skema, plus ablasi jumlah batch kalibrasi (1/4/16/64). |
+| `qat.py` | Tahap 3: QAT dari checkpoint FP32 (10 epoch, BN dibekukan setelah epoch 4, observer setelah epoch 6). |
+| `export_onnx.py` | Tahap 4: ekspor semua varian ke ONNX (opset 17), PTQ ORT `quantize_static`, verifikasi terhadap PyTorch (selisih logit, kecocokan top-1, histogram operator). |
+| `onnx_utils.py` | Fungsi bantu ONNX/ORT: membuat sesi, menghitung operator, evaluasi akurasi. |
+| `benchmark.py` | Tahap 5: latensi (median, p90, bootstrap CI), throughput, ukuran, dan akurasi semua varian di CPU, ditambah konteks GPU. |
+| `sensitivity.py` | Tahap 6: lapisan yang sensitif terhadap kuantisasi (SQNR, satu lapisan dikembalikan ke FP32, rentang bobot per kanal). |
+| `intarith_check.py` | Tahap 7: aritmetika integer murni makalah (Pers. 1–11) dalam NumPy untuk conv, linear, dan penjumlahan residual, dibandingkan bit demi bit dengan kernel INT8 PyTorch. |
+| `saturation_check.py` | Tahap 8: apakah kernel INT8 CPU mengalami saturasi int16? Output PyTorch dibandingkan dengan referensi eksak tanpa saturasi. |
+| `bitwidth_sweep.py` | Tahap 9: sweep lebar bit bobot × aktivasi (4–8 bit) dengan fake-quant, untuk Tabel 4.7/4.8 makalah. |
+| `qparams.py` | Menyimpan scale, zero-point, dan rentang setiap model INT8 ke `results/qparams/`. |
+| `make_figures.py` | Membuat semua gambar dan `summary_table.csv` hanya dari `results/`, lalu menyalin PDF ke `report/figures/`. |
+| `stats.py` | Uji statistik dari prediksi per citra: Clopper-Pearson CI dan uji McNemar, ke `results/stats.json`. |
+| `sanity_check.py` | Cek kewajaran setiap tahap (akurasi, NaN, kecocokan ONNX, ukuran, file hilang), ke `results/sanity.json`. |
+| `manifest.py` | sha256 dan ukuran semua checkpoint, ONNX, dan file hasil, ke `results/manifest.json`. |
+| `count_macs.py` | Jumlah MAC per citra (model CIFAR vs ImageNet) untuk estimasi biaya, ke `results/macs.json`. Tidak dijalankan oleh `run_all.py`. |
+
+### 5.2 `tools/`
+
+| File | Isi |
+|---|---|
+| `fill_numbers.py` | Membaca `report/placeholders.json` dan `results/*.json`, lalu menulis `report/numbers_filled.tex` sehingga semua angka laporan berasal langsung dari hasil. |
+| `build_notebook.py` | Membuat ulang `notebooks/E1_quantization_replication.ipynb` (tidak mengeksekusinya). |
+| `pack_artifacts.py` | Mengemas `checkpoints/` dan `results/` ke `dist/E1_artifacts_<tanggal>.zip`, beserta sha256-nya. |
+
+### 5.3 `notebooks/`
+
+`E1_quantization_replication.ipynb` adalah notebook dengan output tersimpan. Secara bawaan (`RUN_PIPELINE = False`) notebook
+hanya membaca `results/` dan menampilkan tabel, gambar, dan analisis. Dengan `RUN_PIPELINE = True`, notebook menjalankan
+pipeline `src/` dari awal.
+
+### 5.4 `results/`: hasil full run
+
+| File / folder | Isi |
+|---|---|
+| `env.json` | Lingkungan: OS, CPU, GPU, versi paket, engine kuantisasi. |
+| `train_fp32_<arch>.json/.csv` | Hasil dan kurva latih FP32 per epoch. |
+| `ptq_<arch>.json` | Akurasi PTQ semua skema. |
+| `ablation_calibration_<arch>.json` | Ablasi jumlah batch kalibrasi (dinilai di set validasi). |
+| `qat_<arch>_<skema>.json/.csv` | Hasil dan kurva QAT per skema. |
+| `onnx_verification.json` | Verifikasi ekspor ONNX: selisih logit, kecocokan top-1, histogram operator, dan apakah kernel INT8 benar-benar jalan. |
+| `benchmark.json/.csv` | Latensi, throughput, ukuran, dan akurasi semua varian di ORT dan PyTorch CPU. |
+| `summary_table.csv` | Tabel ringkasan semua varian (sumber tabel ablasi laporan). |
+| `sensitivity_<arch>.json`, `sensitivity_<arch>_<skema>.csv`, `weight_stats_<arch>.csv` | Analisis lapisan sensitif dan statistik bobot per lapisan. |
+| `intarith_check.json` | Uji aritmetika integer murni per lapisan dan penjumlahan residual. |
+| `saturation_<arch>.json/.csv` | Cek saturasi per lapisan dan akurasi dengan kernel eksak. |
+| `bitwidth_<arch>.json/.csv` | Akurasi sweep lebar bit bobot × aktivasi. |
+| `stats.json` | Interval kepercayaan dan uji McNemar antarvarian. |
+| `macs.json` | Jumlah MAC per citra. |
+| `sanity.json` | Hasil cek kewajaran (PASS/WARN/FAIL beserta penjelasannya). |
+| `manifest.json` | sha256 semua file dan provenance setiap tahap. |
+| `run_all_timing.json` | Durasi terukur setiap tahap. |
+| `figures/` | Semua gambar (PNG dan PDF). |
+| `logs/` | Log lengkap setiap tahap. |
+| `errors/` | Pesan galat yang sengaja dicatat (misalnya ekspor QAT langsung yang gagal, probe INT8 di CUDA). |
+| `preds/` | Prediksi per citra uji setiap varian (bahan uji McNemar). |
+| `logits/` | Logit uji float16 setiap varian. |
+| `qparams/` | Parameter kuantisasi per lapisan setiap model INT8 (`.json` ringkas, `.npz` lengkap). |
+| `latency_raw/` | Waktu setiap iterasi benchmark (bahan median, p90, dan bootstrap). |
+
+Penjelasan lengkap setiap kunci JSON ada di `docs/RESULTS_SCHEMA.md`.
+
+### 5.5 `docs/`
+
+| File | Isi |
+|---|---|
+| `PAPER_NOTES_E1.md` | Catatan membaca makalah: klaim, setup, dan detail yang tidak dilaporkan. |
+| `paper_targets.json` | Semua angka Tabel 4.1–4.8 makalah (dicocokkan dengan PDF arXiv v1). |
+| `RESULTS_SCHEMA.md` | Skema setiap file hasil dan kuncinya. |
+| `AI_AUDIT_LOG.md` | Audit penggunaan AI: apa yang dibantu, bug yang ditemukan, dan cara memeriksanya. |
+
+### 5.6 `report/`
+
+| File / folder | Isi |
+|---|---|
+| `main.tex`, `main.pdf` | Sumber LaTeX dan hasil compile laporan. |
+| `numbers.tex`, `numbers_filled.tex` | Makro angka: versi placeholder dan versi terisi dari `tools/fill_numbers.py`. |
+| `placeholders.json`, `PLACEHOLDERS.md` | Peta setiap makro angka ke file dan kunci sumbernya. |
+| `references.bib` | Daftar pustaka. |
+| `figures/` | Gambar PDF yang dipakai laporan (disalin oleh `make_figures.py`). |
+| `PREREG_2026-12-07.md` | Pra-registrasi hipotesis H1–H4 dan kriterianya sebelum full run, beserta perubahannya yang bertanggal. |
+| `reviews/` | Review isi, logika, bahasa, dan final, beserta log integrasinya. |
+
+Compile laporan dari folder `report/`: `pdflatex main.tex`, `bibtex main`, lalu `pdflatex main.tex` dua kali.
 
 ## 6. Catatan kejujuran pengukuran
 
