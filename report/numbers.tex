@@ -26,6 +26,9 @@
 \newcommand{\cfgCalib}{16} % ptq.py/export_onnx.py --calib-batches
 \newcommand{\cfgCalibBS}{32} % ptq.py --calib-batch-size
 \newcommand{\cfgWarm}{20} % benchmark.py --warmup
+\newcommand{\cfgWarmB}{5} % benchmark.py: max(2, warmup // 4) untuk b32
+\newcommand{\cfgBoot}{2000} % benchmark.py: N_BOOT
+\newcommand{\cfgWD}{$5\times10^{-4}$} % train_fp32.py --wd (results: hparams/wd = 0.0005)
 \newcommand{\cfgIters}{200} % benchmark.py --iters
 \newcommand{\cfgItersB}{50} % benchmark.py --iters-batch
 \newcommand{\cfgOpset}{17} % export_onnx.py --opset
@@ -71,7 +74,7 @@
 \newcommand{\mbQATbestMK}{\TBD[mbQATbestMK]{qat\_mobilenet\_v2\_paper.json: best\_epoch}} %  | mobilenet_v2 epoch QAT terbaik paper (val INT8)
 \newcommand{\mbQATfqMK}{\TBD[mbQATfqMK]{qat\_mobilenet\_v2\_paper.json: test\_top1\_fakequant}} % % | mobilenet_v2 akurasi uji graf kuantisasi tersimulasi paper (PyTorch)
 % ---- results/train_fp32_resnet18.json
-\newcommand{\rnExtrapH}{\TBD[rnExtrapH]{train\_fp32\_resnet18.json: rnStepMs * 351 * 93 * 100 / 3600000}} % jam | ekstrapolasi jam GPU: 100 epoch ResNet-18 ImageNet 224 = langkah CIFAR x 351 langkah/epoch x 93 (rasio MAC x citra) x 100 / 3,6e6
+\newcommand{\rnExtrapH}{\TBD[rnExtrapH]{train\_fp32\_resnet18.json: rnStepMs * steps\_per\_epoch * macRnEpoch * 100 / 3600000}} % jam | ekstrapolasi jam GPU: 100 epoch ResNet-18 ImageNet 224 = ms/langkah CIFAR x langkah/epoch x macRnEpoch (rasio MAC per epoch, results/macs.json) x 100 / 3,6e6
 % ---- results/ptq_resnet18.json
 \newcommand{\rnTFPTop}{\TBD[rnTFPTop]{ptq\_resnet18.json: fp32/test\_top1}} % % | resnet18 TFP akurasi uji top-1
 % ---- results/benchmark.json
@@ -780,3 +783,61 @@
 % ---- results/intarith_check.json
 \newcommand{\iaRowBN}{\TBD[iaRowBN]{intarith\_check.json: resnet18/schemes/pertensor/fc/n\_outputs}} %  | resnet18 pt fc: jumlah keluaran yang diuji
 \newcommand{\iaRowBMiss}{\TBD[iaRowBMiss]{intarith\_check.json: 1 - resnet18/schemes/pertensor/fc/intonly\_vs\_pytorch\_exact\_frac * resnet18/schemes/pertensor/fc/n\_outputs}} %  | resnet18 pt fc: jumlah keluaran integer yang berbeda dari PyTorch
+% ---- results/stats.json
+\newcommand{\rnMcSatMK}{\TBD[rnMcSatMK]{stats.json: resnet18/mcnemar/satcheck\_paper\_exact\_\_vs\_\_satcheck\_paper\_pytorch/p\_value}} %  | resnet18 McNemar eksak p: cek saturasi PTQ-mk: kernel eksak vs PyTorch
+\newcommand{\rnMcSatPT}{\TBD[rnMcSatPT]{stats.json: resnet18/mcnemar/satcheck\_pertensor\_exact\_\_vs\_\_satcheck\_pertensor\_pytorch/p\_value}} %  | resnet18 McNemar eksak p: cek saturasi PTQ-pt: kernel eksak vs PyTorch
+\newcommand{\rnMcFqPC}{\TBD[rnMcFqPC]{stats.json: resnet18/mcnemar/torch\_qat\_fq\_perchannel\_\_vs\_\_torch\_qat\_perchannel/p\_value}} %  | resnet18 McNemar eksak p: H4-ii QAT-pc: graf tersimulasi vs INT8 (PyTorch)
+\newcommand{\rnMcFqPT}{\TBD[rnMcFqPT]{stats.json: resnet18/mcnemar/torch\_qat\_fq\_pertensor\_\_vs\_\_torch\_qat\_pertensor/p\_value}} %  | resnet18 McNemar eksak p: H4-ii QAT-pt: graf tersimulasi vs INT8 (PyTorch)
+\newcommand{\rnMcFqMK}{\TBD[rnMcFqMK]{stats.json: resnet18/mcnemar/torch\_qat\_fq\_paper\_\_vs\_\_torch\_qat\_paper/p\_value}} %  | resnet18 McNemar eksak p: H4-ii QAT-mk: graf tersimulasi vs INT8 (PyTorch)
+\newcommand{\rnMcPCvsRR}{\TBD[rnMcPCvsRR]{stats.json: resnet18/mcnemar/ptq\_ort\_perchannel\_\_vs\_\_ptq\_ort\_perchannel\_rr/p\_value}} %  | resnet18 McNemar eksak p: PTQ-pc vs PTQ-pc-rr (ORT)
+\newcommand{\rnMcOPT}{\TBD[rnMcOPT]{stats.json: resnet18/mcnemar/fp32\_\_vs\_\_ptq\_ort\_pertensor/p\_value}} %  | resnet18 McNemar eksak p: FP32 vs PTQ-pt (ORT)
+% ---- results/benchmark.json
+\newcommand{\rnOPTSpLo}{\TBD[rnOPTSpLo]{benchmark.json: resnet18/variants/ptq\_ort\_pertensor/speedup\_vs\_fp32/t1\_b1/ci95[0]}} % x | resnet18 ptq_ort_pertensor: batas bawah IK95 bootstrap speedup b1 1T
+\newcommand{\rnOPTSpHi}{\TBD[rnOPTSpHi]{benchmark.json: resnet18/variants/ptq\_ort\_pertensor/speedup\_vs\_fp32/t1\_b1/ci95[1]}} % x | resnet18 ptq_ort_pertensor: batas atas IK95 bootstrap speedup b1 1T
+\newcommand{\rnOPCRRSpLo}{\TBD[rnOPCRRSpLo]{benchmark.json: resnet18/variants/ptq\_ort\_perchannel\_rr/speedup\_vs\_fp32/t1\_b1/ci95[0]}} % x | resnet18 ptq_ort_perchannel_rr: batas bawah IK95 bootstrap speedup b1 1T
+\newcommand{\rnOPCRRSpHi}{\TBD[rnOPCRRSpHi]{benchmark.json: resnet18/variants/ptq\_ort\_perchannel\_rr/speedup\_vs\_fp32/t1\_b1/ci95[1]}} % x | resnet18 ptq_ort_perchannel_rr: batas atas IK95 bootstrap speedup b1 1T
+\newcommand{\rnOQPCSpLo}{\TBD[rnOQPCSpLo]{benchmark.json: resnet18/variants/qat\_torch\_perchannel/speedup\_vs\_fp32/t1\_b1/ci95[0]}} % x | resnet18 qat_torch_perchannel: batas bawah IK95 bootstrap speedup b1 1T
+\newcommand{\rnOQPCSpHi}{\TBD[rnOQPCSpHi]{benchmark.json: resnet18/variants/qat\_torch\_perchannel/speedup\_vs\_fp32/t1\_b1/ci95[1]}} % x | resnet18 qat_torch_perchannel: batas atas IK95 bootstrap speedup b1 1T
+% ---- results/sensitivity_resnet18.json
+\newcommand{\rnSensN}{\TBD[rnSensN]{sensitivity\_resnet18.json: n\_eval}} %  | resnet18 citra validasi subset sensitivitas
+% ---- results/stats.json
+\newcommand{\mbMcSatMK}{\TBD[mbMcSatMK]{stats.json: mobilenet\_v2/mcnemar/satcheck\_paper\_exact\_\_vs\_\_satcheck\_paper\_pytorch/p\_value}} %  | mobilenet_v2 McNemar eksak p: cek saturasi PTQ-mk: kernel eksak vs PyTorch
+\newcommand{\mbMcSatPT}{\TBD[mbMcSatPT]{stats.json: mobilenet\_v2/mcnemar/satcheck\_pertensor\_exact\_\_vs\_\_satcheck\_pertensor\_pytorch/p\_value}} %  | mobilenet_v2 McNemar eksak p: cek saturasi PTQ-pt: kernel eksak vs PyTorch
+\newcommand{\mbMcFqPC}{\TBD[mbMcFqPC]{stats.json: mobilenet\_v2/mcnemar/torch\_qat\_fq\_perchannel\_\_vs\_\_torch\_qat\_perchannel/p\_value}} %  | mobilenet_v2 McNemar eksak p: H4-ii QAT-pc: graf tersimulasi vs INT8 (PyTorch)
+\newcommand{\mbMcFqPT}{\TBD[mbMcFqPT]{stats.json: mobilenet\_v2/mcnemar/torch\_qat\_fq\_pertensor\_\_vs\_\_torch\_qat\_pertensor/p\_value}} %  | mobilenet_v2 McNemar eksak p: H4-ii QAT-pt: graf tersimulasi vs INT8 (PyTorch)
+\newcommand{\mbMcFqMK}{\TBD[mbMcFqMK]{stats.json: mobilenet\_v2/mcnemar/torch\_qat\_fq\_paper\_\_vs\_\_torch\_qat\_paper/p\_value}} %  | mobilenet_v2 McNemar eksak p: H4-ii QAT-mk: graf tersimulasi vs INT8 (PyTorch)
+\newcommand{\mbMcPCvsRR}{\TBD[mbMcPCvsRR]{stats.json: mobilenet\_v2/mcnemar/ptq\_ort\_perchannel\_\_vs\_\_ptq\_ort\_perchannel\_rr/p\_value}} %  | mobilenet_v2 McNemar eksak p: PTQ-pc vs PTQ-pc-rr (ORT)
+\newcommand{\mbMcOPT}{\TBD[mbMcOPT]{stats.json: mobilenet\_v2/mcnemar/fp32\_\_vs\_\_ptq\_ort\_pertensor/p\_value}} %  | mobilenet_v2 McNemar eksak p: FP32 vs PTQ-pt (ORT)
+% ---- results/benchmark.json
+\newcommand{\mbOPTSpLo}{\TBD[mbOPTSpLo]{benchmark.json: mobilenet\_v2/variants/ptq\_ort\_pertensor/speedup\_vs\_fp32/t1\_b1/ci95[0]}} % x | mobilenet_v2 ptq_ort_pertensor: batas bawah IK95 bootstrap speedup b1 1T
+\newcommand{\mbOPTSpHi}{\TBD[mbOPTSpHi]{benchmark.json: mobilenet\_v2/variants/ptq\_ort\_pertensor/speedup\_vs\_fp32/t1\_b1/ci95[1]}} % x | mobilenet_v2 ptq_ort_pertensor: batas atas IK95 bootstrap speedup b1 1T
+\newcommand{\mbOPCRRSpLo}{\TBD[mbOPCRRSpLo]{benchmark.json: mobilenet\_v2/variants/ptq\_ort\_perchannel\_rr/speedup\_vs\_fp32/t1\_b1/ci95[0]}} % x | mobilenet_v2 ptq_ort_perchannel_rr: batas bawah IK95 bootstrap speedup b1 1T
+\newcommand{\mbOPCRRSpHi}{\TBD[mbOPCRRSpHi]{benchmark.json: mobilenet\_v2/variants/ptq\_ort\_perchannel\_rr/speedup\_vs\_fp32/t1\_b1/ci95[1]}} % x | mobilenet_v2 ptq_ort_perchannel_rr: batas atas IK95 bootstrap speedup b1 1T
+\newcommand{\mbOQPCSpLo}{\TBD[mbOQPCSpLo]{benchmark.json: mobilenet\_v2/variants/qat\_torch\_perchannel/speedup\_vs\_fp32/t1\_b1/ci95[0]}} % x | mobilenet_v2 qat_torch_perchannel: batas bawah IK95 bootstrap speedup b1 1T
+\newcommand{\mbOQPCSpHi}{\TBD[mbOQPCSpHi]{benchmark.json: mobilenet\_v2/variants/qat\_torch\_perchannel/speedup\_vs\_fp32/t1\_b1/ci95[1]}} % x | mobilenet_v2 qat_torch_perchannel: batas atas IK95 bootstrap speedup b1 1T
+% ---- results/sensitivity_mobilenet_v2.json
+\newcommand{\mbSensN}{\TBD[mbSensN]{sensitivity\_mobilenet\_v2.json: n\_eval}} %  | mobilenet_v2 citra validasi subset sensitivitas
+% ---- results/macs.json
+\newcommand{\macRnCifar}{\TBD[macRnCifar]{macs.json: gmac\_per\_image/resnet18\_cifar32}} % GMAC | GMAC per citra ResNet-18 CIFAR 32x32
+\newcommand{\macMbCifar}{\TBD[macMbCifar]{macs.json: gmac\_per\_image/mobilenet\_v2\_cifar32}} % GMAC | GMAC per citra MobileNetV2 CIFAR 32x32
+\newcommand{\macRnImnet}{\TBD[macRnImnet]{macs.json: gmac\_per\_image/resnet18\_imagenet224}} % GMAC | GMAC per citra ResNet-18 ImageNet 224
+\newcommand{\macRfImnet}{\TBD[macRfImnet]{macs.json: gmac\_per\_image/resnet50\_imagenet224}} % GMAC | GMAC per citra ResNet-50 ImageNet 224
+\newcommand{\macImgRatio}{\TBD[macImgRatio]{macs.json: train\_image\_ratio\_imagenet\_over\_cifar}} % kali | rasio citra latih ImageNet / CIFAR-10 (45.000)
+\newcommand{\macRnPerImg}{\TBD[macRnPerImg]{macs.json: resnet18\_imagenet\_over\_cifar\_per\_image}} % kali | rasio MAC per citra ResNet-18 ImageNet / CIFAR
+\newcommand{\macRnEpoch}{\TBD[macRnEpoch]{macs.json: resnet18\_imagenet\_over\_cifar\_per\_epoch}} % kali | rasio MAC per epoch ResNet-18 ImageNet / CIFAR
+\newcommand{\macRfEpoch}{\TBD[macRfEpoch]{macs.json: resnet50\_imagenet\_over\_resnet18\_cifar\_per\_epoch}} % kali | rasio MAC per epoch ResNet-50 ImageNet / ResNet-18 CIFAR
+% ---- results/run_all_timing.json
+\newcommand{\runStageOneMin}{\TBD[runStageOneMin]{run\_all\_timing.json: resnet18/train/seconds + mobilenet\_v2/train/seconds / 60}} % menit | tahap 1 (train_fp32 kedua arsitektur): jumlah seconds / 60
+\newcommand{\runStageTwoMin}{\TBD[runStageTwoMin]{run\_all\_timing.json: resnet18/ptq/seconds + resnet18/qat\_perchannel/seconds + resnet18/qat\_pertensor/seconds + resnet18/qat\_paper/seconds + resnet18/export/seconds + resnet18/bench/seconds + resnet18/sens/seconds + resnet18/intarith/seconds + resnet18/sat/seconds + resnet18/bitwidth/seconds + mobilenet\_v2/ptq/seconds + mobilenet\_v2/qat\_perchannel/seconds + mobilenet\_v2/qat\_pertensor/seconds + mobilenet\_v2/qat\_paper/seconds + mobilenet\_v2/export/seconds + mobilenet\_v2/bench/seconds + mobilenet\_v2/sens/seconds + mobilenet\_v2/intarith/seconds + mobilenet\_v2/sat/seconds + mobilenet\_v2/bitwidth/seconds / 60}} % menit | tahap 2 (semua tahap lain kedua arsitektur): jumlah seconds / 60
+\newcommand{\runTotalH}{\TBD[runTotalH]{run\_all\_timing.json: runStageOneMin + runStageTwoMin / 60}} % jam | durasi run penuh terukur (jumlah seconds semua tahap) dalam jam
+% ---- results/sensitivity_resnet18.json
+\newcommand{\sensCalib}{\TBD[sensCalib]{sensitivity\_resnet18.json: calib\_images}} %  | citra kalibrasi model PTQ untuk analisis sensitivitas
+% ---- results/intarith_check.json
+\newcommand{\iaNimg}{\TBD[iaNimg]{intarith\_check.json: resnet18/n\_images}} %  | citra validasi untuk uji integer per lapisan
+% ---- results/bitwidth_resnet18.json
+\newcommand{\bwCalib}{\TBD[bwCalib]{bitwidth\_resnet18.json: calib\_images}} %  | citra validasi untuk rentang MinMax sweep bit
+% ---- results/saturation_resnet18.json
+\newcommand{\satPairImg}{\TBD[satPairImg]{saturation\_resnet18.json: pair\_images}} %  | citra untuk perkiraan pasangan u8*s8 di luar int16
+% ---- results/train_fp32_resnet18.json
+\newcommand{\cfgMom}{\TBD[cfgMom]{train\_fp32\_resnet18.json: hparams/momentum}} %  | momentum SGD
+\newcommand{\cfgBS}{\TBD[cfgBS]{train\_fp32\_resnet18.json: hparams/batch\_size}} %  | ukuran batch pelatihan FP32

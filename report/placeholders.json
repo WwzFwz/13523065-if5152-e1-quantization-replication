@@ -106,6 +106,21 @@
    "value": "20"
   },
   {
+   "macro": "cfgWarmB",
+   "source": "benchmark.py: max(2, warmup // 4) untuk b32",
+   "value": "5"
+  },
+  {
+   "macro": "cfgBoot",
+   "source": "benchmark.py: N_BOOT",
+   "value": "2000"
+  },
+  {
+   "macro": "cfgWD",
+   "source": "train_fp32.py --wd (results: hparams/wd = 0.0005)",
+   "value": "$5\\times10^{-4}$"
+  },
+  {
    "macro": "cfgIters",
    "source": "benchmark.py --iters",
    "value": "200"
@@ -335,9 +350,9 @@
   {
    "macro": "rnExtrapH",
    "file": "results/train_fp32_resnet18.json",
-   "key": "rnStepMs * 351 * 93 * 100 / 3600000",
+   "key": "rnStepMs * steps_per_epoch * macRnEpoch * 100 / 3600000",
    "unit": "jam",
-   "desc": "ekstrapolasi jam GPU: 100 epoch ResNet-18 ImageNet 224 = langkah CIFAR x 351 langkah/epoch x 93 (rasio MAC x citra) x 100 / 3,6e6"
+   "desc": "ekstrapolasi jam GPU: 100 epoch ResNet-18 ImageNet 224 = ms/langkah CIFAR x langkah/epoch x macRnEpoch (rasio MAC per epoch, results/macs.json) x 100 / 3,6e6"
   },
   {
    "macro": "rnTFPTop",
@@ -4538,6 +4553,321 @@
    "key": "1 - resnet18/schemes/pertensor/fc/intonly_vs_pytorch_exact_frac * resnet18/schemes/pertensor/fc/n_outputs",
    "unit": "",
    "desc": "resnet18 pt fc: jumlah keluaran integer yang berbeda dari PyTorch"
+  },
+  {
+   "macro": "rnMcSatMK",
+   "file": "results/stats.json",
+   "key": "resnet18/mcnemar/satcheck_paper_exact__vs__satcheck_paper_pytorch/p_value",
+   "unit": "",
+   "desc": "resnet18 McNemar eksak p: cek saturasi PTQ-mk: kernel eksak vs PyTorch"
+  },
+  {
+   "macro": "rnMcSatPT",
+   "file": "results/stats.json",
+   "key": "resnet18/mcnemar/satcheck_pertensor_exact__vs__satcheck_pertensor_pytorch/p_value",
+   "unit": "",
+   "desc": "resnet18 McNemar eksak p: cek saturasi PTQ-pt: kernel eksak vs PyTorch"
+  },
+  {
+   "macro": "rnMcFqPC",
+   "file": "results/stats.json",
+   "key": "resnet18/mcnemar/torch_qat_fq_perchannel__vs__torch_qat_perchannel/p_value",
+   "unit": "",
+   "desc": "resnet18 McNemar eksak p: H4-ii QAT-pc: graf tersimulasi vs INT8 (PyTorch)"
+  },
+  {
+   "macro": "rnMcFqPT",
+   "file": "results/stats.json",
+   "key": "resnet18/mcnemar/torch_qat_fq_pertensor__vs__torch_qat_pertensor/p_value",
+   "unit": "",
+   "desc": "resnet18 McNemar eksak p: H4-ii QAT-pt: graf tersimulasi vs INT8 (PyTorch)"
+  },
+  {
+   "macro": "rnMcFqMK",
+   "file": "results/stats.json",
+   "key": "resnet18/mcnemar/torch_qat_fq_paper__vs__torch_qat_paper/p_value",
+   "unit": "",
+   "desc": "resnet18 McNemar eksak p: H4-ii QAT-mk: graf tersimulasi vs INT8 (PyTorch)"
+  },
+  {
+   "macro": "rnMcPCvsRR",
+   "file": "results/stats.json",
+   "key": "resnet18/mcnemar/ptq_ort_perchannel__vs__ptq_ort_perchannel_rr/p_value",
+   "unit": "",
+   "desc": "resnet18 McNemar eksak p: PTQ-pc vs PTQ-pc-rr (ORT)"
+  },
+  {
+   "macro": "rnMcOPT",
+   "file": "results/stats.json",
+   "key": "resnet18/mcnemar/fp32__vs__ptq_ort_pertensor/p_value",
+   "unit": "",
+   "desc": "resnet18 McNemar eksak p: FP32 vs PTQ-pt (ORT)"
+  },
+  {
+   "macro": "rnOPTSpLo",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/ptq_ort_pertensor/speedup_vs_fp32/t1_b1/ci95[0]",
+   "unit": "x",
+   "desc": "resnet18 ptq_ort_pertensor: batas bawah IK95 bootstrap speedup b1 1T"
+  },
+  {
+   "macro": "rnOPTSpHi",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/ptq_ort_pertensor/speedup_vs_fp32/t1_b1/ci95[1]",
+   "unit": "x",
+   "desc": "resnet18 ptq_ort_pertensor: batas atas IK95 bootstrap speedup b1 1T"
+  },
+  {
+   "macro": "rnOPCRRSpLo",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/ptq_ort_perchannel_rr/speedup_vs_fp32/t1_b1/ci95[0]",
+   "unit": "x",
+   "desc": "resnet18 ptq_ort_perchannel_rr: batas bawah IK95 bootstrap speedup b1 1T"
+  },
+  {
+   "macro": "rnOPCRRSpHi",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/ptq_ort_perchannel_rr/speedup_vs_fp32/t1_b1/ci95[1]",
+   "unit": "x",
+   "desc": "resnet18 ptq_ort_perchannel_rr: batas atas IK95 bootstrap speedup b1 1T"
+  },
+  {
+   "macro": "rnOQPCSpLo",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/qat_torch_perchannel/speedup_vs_fp32/t1_b1/ci95[0]",
+   "unit": "x",
+   "desc": "resnet18 qat_torch_perchannel: batas bawah IK95 bootstrap speedup b1 1T"
+  },
+  {
+   "macro": "rnOQPCSpHi",
+   "file": "results/benchmark.json",
+   "key": "resnet18/variants/qat_torch_perchannel/speedup_vs_fp32/t1_b1/ci95[1]",
+   "unit": "x",
+   "desc": "resnet18 qat_torch_perchannel: batas atas IK95 bootstrap speedup b1 1T"
+  },
+  {
+   "macro": "rnSensN",
+   "file": "results/sensitivity_resnet18.json",
+   "key": "n_eval",
+   "unit": "",
+   "desc": "resnet18 citra validasi subset sensitivitas"
+  },
+  {
+   "macro": "mbMcSatMK",
+   "file": "results/stats.json",
+   "key": "mobilenet_v2/mcnemar/satcheck_paper_exact__vs__satcheck_paper_pytorch/p_value",
+   "unit": "",
+   "desc": "mobilenet_v2 McNemar eksak p: cek saturasi PTQ-mk: kernel eksak vs PyTorch"
+  },
+  {
+   "macro": "mbMcSatPT",
+   "file": "results/stats.json",
+   "key": "mobilenet_v2/mcnemar/satcheck_pertensor_exact__vs__satcheck_pertensor_pytorch/p_value",
+   "unit": "",
+   "desc": "mobilenet_v2 McNemar eksak p: cek saturasi PTQ-pt: kernel eksak vs PyTorch"
+  },
+  {
+   "macro": "mbMcFqPC",
+   "file": "results/stats.json",
+   "key": "mobilenet_v2/mcnemar/torch_qat_fq_perchannel__vs__torch_qat_perchannel/p_value",
+   "unit": "",
+   "desc": "mobilenet_v2 McNemar eksak p: H4-ii QAT-pc: graf tersimulasi vs INT8 (PyTorch)"
+  },
+  {
+   "macro": "mbMcFqPT",
+   "file": "results/stats.json",
+   "key": "mobilenet_v2/mcnemar/torch_qat_fq_pertensor__vs__torch_qat_pertensor/p_value",
+   "unit": "",
+   "desc": "mobilenet_v2 McNemar eksak p: H4-ii QAT-pt: graf tersimulasi vs INT8 (PyTorch)"
+  },
+  {
+   "macro": "mbMcFqMK",
+   "file": "results/stats.json",
+   "key": "mobilenet_v2/mcnemar/torch_qat_fq_paper__vs__torch_qat_paper/p_value",
+   "unit": "",
+   "desc": "mobilenet_v2 McNemar eksak p: H4-ii QAT-mk: graf tersimulasi vs INT8 (PyTorch)"
+  },
+  {
+   "macro": "mbMcPCvsRR",
+   "file": "results/stats.json",
+   "key": "mobilenet_v2/mcnemar/ptq_ort_perchannel__vs__ptq_ort_perchannel_rr/p_value",
+   "unit": "",
+   "desc": "mobilenet_v2 McNemar eksak p: PTQ-pc vs PTQ-pc-rr (ORT)"
+  },
+  {
+   "macro": "mbMcOPT",
+   "file": "results/stats.json",
+   "key": "mobilenet_v2/mcnemar/fp32__vs__ptq_ort_pertensor/p_value",
+   "unit": "",
+   "desc": "mobilenet_v2 McNemar eksak p: FP32 vs PTQ-pt (ORT)"
+  },
+  {
+   "macro": "mbOPTSpLo",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/ptq_ort_pertensor/speedup_vs_fp32/t1_b1/ci95[0]",
+   "unit": "x",
+   "desc": "mobilenet_v2 ptq_ort_pertensor: batas bawah IK95 bootstrap speedup b1 1T"
+  },
+  {
+   "macro": "mbOPTSpHi",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/ptq_ort_pertensor/speedup_vs_fp32/t1_b1/ci95[1]",
+   "unit": "x",
+   "desc": "mobilenet_v2 ptq_ort_pertensor: batas atas IK95 bootstrap speedup b1 1T"
+  },
+  {
+   "macro": "mbOPCRRSpLo",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/ptq_ort_perchannel_rr/speedup_vs_fp32/t1_b1/ci95[0]",
+   "unit": "x",
+   "desc": "mobilenet_v2 ptq_ort_perchannel_rr: batas bawah IK95 bootstrap speedup b1 1T"
+  },
+  {
+   "macro": "mbOPCRRSpHi",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/ptq_ort_perchannel_rr/speedup_vs_fp32/t1_b1/ci95[1]",
+   "unit": "x",
+   "desc": "mobilenet_v2 ptq_ort_perchannel_rr: batas atas IK95 bootstrap speedup b1 1T"
+  },
+  {
+   "macro": "mbOQPCSpLo",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/qat_torch_perchannel/speedup_vs_fp32/t1_b1/ci95[0]",
+   "unit": "x",
+   "desc": "mobilenet_v2 qat_torch_perchannel: batas bawah IK95 bootstrap speedup b1 1T"
+  },
+  {
+   "macro": "mbOQPCSpHi",
+   "file": "results/benchmark.json",
+   "key": "mobilenet_v2/variants/qat_torch_perchannel/speedup_vs_fp32/t1_b1/ci95[1]",
+   "unit": "x",
+   "desc": "mobilenet_v2 qat_torch_perchannel: batas atas IK95 bootstrap speedup b1 1T"
+  },
+  {
+   "macro": "mbSensN",
+   "file": "results/sensitivity_mobilenet_v2.json",
+   "key": "n_eval",
+   "unit": "",
+   "desc": "mobilenet_v2 citra validasi subset sensitivitas"
+  },
+  {
+   "macro": "macRnCifar",
+   "file": "results/macs.json",
+   "key": "gmac_per_image/resnet18_cifar32",
+   "unit": "GMAC",
+   "desc": "GMAC per citra ResNet-18 CIFAR 32x32"
+  },
+  {
+   "macro": "macMbCifar",
+   "file": "results/macs.json",
+   "key": "gmac_per_image/mobilenet_v2_cifar32",
+   "unit": "GMAC",
+   "desc": "GMAC per citra MobileNetV2 CIFAR 32x32"
+  },
+  {
+   "macro": "macRnImnet",
+   "file": "results/macs.json",
+   "key": "gmac_per_image/resnet18_imagenet224",
+   "unit": "GMAC",
+   "desc": "GMAC per citra ResNet-18 ImageNet 224"
+  },
+  {
+   "macro": "macRfImnet",
+   "file": "results/macs.json",
+   "key": "gmac_per_image/resnet50_imagenet224",
+   "unit": "GMAC",
+   "desc": "GMAC per citra ResNet-50 ImageNet 224"
+  },
+  {
+   "macro": "macImgRatio",
+   "file": "results/macs.json",
+   "key": "train_image_ratio_imagenet_over_cifar",
+   "unit": "kali",
+   "desc": "rasio citra latih ImageNet / CIFAR-10 (45.000)"
+  },
+  {
+   "macro": "macRnPerImg",
+   "file": "results/macs.json",
+   "key": "resnet18_imagenet_over_cifar_per_image",
+   "unit": "kali",
+   "desc": "rasio MAC per citra ResNet-18 ImageNet / CIFAR"
+  },
+  {
+   "macro": "macRnEpoch",
+   "file": "results/macs.json",
+   "key": "resnet18_imagenet_over_cifar_per_epoch",
+   "unit": "kali",
+   "desc": "rasio MAC per epoch ResNet-18 ImageNet / CIFAR"
+  },
+  {
+   "macro": "macRfEpoch",
+   "file": "results/macs.json",
+   "key": "resnet50_imagenet_over_resnet18_cifar_per_epoch",
+   "unit": "kali",
+   "desc": "rasio MAC per epoch ResNet-50 ImageNet / ResNet-18 CIFAR"
+  },
+  {
+   "macro": "runStageOneMin",
+   "file": "results/run_all_timing.json",
+   "key": "resnet18/train/seconds + mobilenet_v2/train/seconds / 60",
+   "unit": "menit",
+   "desc": "tahap 1 (train_fp32 kedua arsitektur): jumlah seconds / 60"
+  },
+  {
+   "macro": "runStageTwoMin",
+   "file": "results/run_all_timing.json",
+   "key": "resnet18/ptq/seconds + resnet18/qat_perchannel/seconds + resnet18/qat_pertensor/seconds + resnet18/qat_paper/seconds + resnet18/export/seconds + resnet18/bench/seconds + resnet18/sens/seconds + resnet18/intarith/seconds + resnet18/sat/seconds + resnet18/bitwidth/seconds + mobilenet_v2/ptq/seconds + mobilenet_v2/qat_perchannel/seconds + mobilenet_v2/qat_pertensor/seconds + mobilenet_v2/qat_paper/seconds + mobilenet_v2/export/seconds + mobilenet_v2/bench/seconds + mobilenet_v2/sens/seconds + mobilenet_v2/intarith/seconds + mobilenet_v2/sat/seconds + mobilenet_v2/bitwidth/seconds / 60",
+   "unit": "menit",
+   "desc": "tahap 2 (semua tahap lain kedua arsitektur): jumlah seconds / 60"
+  },
+  {
+   "macro": "runTotalH",
+   "file": "results/run_all_timing.json",
+   "key": "runStageOneMin + runStageTwoMin / 60",
+   "unit": "jam",
+   "desc": "durasi run penuh terukur (jumlah seconds semua tahap) dalam jam"
+  },
+  {
+   "macro": "sensCalib",
+   "file": "results/sensitivity_resnet18.json",
+   "key": "calib_images",
+   "unit": "",
+   "desc": "citra kalibrasi model PTQ untuk analisis sensitivitas"
+  },
+  {
+   "macro": "iaNimg",
+   "file": "results/intarith_check.json",
+   "key": "resnet18/n_images",
+   "unit": "",
+   "desc": "citra validasi untuk uji integer per lapisan"
+  },
+  {
+   "macro": "bwCalib",
+   "file": "results/bitwidth_resnet18.json",
+   "key": "calib_images",
+   "unit": "",
+   "desc": "citra validasi untuk rentang MinMax sweep bit"
+  },
+  {
+   "macro": "satPairImg",
+   "file": "results/saturation_resnet18.json",
+   "key": "pair_images",
+   "unit": "",
+   "desc": "citra untuk perkiraan pasangan u8*s8 di luar int16"
+  },
+  {
+   "macro": "cfgMom",
+   "file": "results/train_fp32_resnet18.json",
+   "key": "hparams/momentum",
+   "unit": "",
+   "desc": "momentum SGD"
+  },
+  {
+   "macro": "cfgBS",
+   "file": "results/train_fp32_resnet18.json",
+   "key": "hparams/batch_size",
+   "unit": "",
+   "desc": "ukuran batch pelatihan FP32"
   }
  ]
 }

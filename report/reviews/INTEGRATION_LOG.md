@@ -232,3 +232,58 @@ Badan (I–VIII) berakhir di halaman 6. Referensi mulai di bawah kolom kanan hal
 
 **Sisa masalah:** (a) Referensi mulai di halaman 6, bukan 7. Badan tetap ≤ 6 halaman. Jika "mulai halaman 7" wajib
 persis, tambahkan `\clearpage` sebelum `\bibliography`. (b) 14 kotak underfull. (c) TODO pencocokan manual di Audit AI.
+
+## Putaran 6 (validasi akhir)
+
+Diperbarui oleh agen penulis laporan, 8–9 Des 2026, pada repo 77f5323. Sumber: `reviews/REVIEW_FINAL.md` (2 kritis,
+13 sedang, 22 minor) dan keputusan koordinator. Setiap temuan dicek ulang terhadap `results/*.json` sebelum diterapkan.
+`fill_numbers.py`: 676 terisi, 0 tidak terisi. Compile (pdflatex, bibtex, pdflatex ×2): 0 galat, 0 rujukan tak
+terdefinisi, 0 overfull, 15 underfull kecil. Badan I–VIII berakhir di halaman 6, Referensi mulai halaman 7, total 13
+halaman. Semua halaman dirender ke PNG 100 dpi dan diperiksa.
+
+| ID | Status | Tindakan dan bukti |
+|---|---|---|
+| K1 | applied | Makro `\cekManual` di preamble (sekarang `\TBD{nama/tanggal}`, diisi mahasiswa bersama koordinator). Kalimat audit: angka makalah diekstrak oleh agen analis makalah (AI) dari ar5iv dan dicek silang oleh agen validator (AI); pencocokan manual oleh mahasiswa terhadap PDF = `\cekManual`. |
+| K2 | applied | Abstrak ditulis ulang agar sesuai Kesimpulan: H1/H3 tereplikasi, H2a tidak, H4 tidak terpenuhi secara formal. Penurunan PTQ-pc ORT tanpa `reduce_range` dipisahkan dari saturasi kernel PyTorch (di batas derau). Kalimat terpanjang < 35 kata; 4 angka (makro). |
+| S1 | applied (keputusan koordinator) | Vonis H4 = "tidak terpenuhi secara formal" di Tabel I, V-C, Abstrak, dan Kesimpulan; kata "sebagian" sebagai vonis H4 dihapus (sisa "sebagian" hanya kategori prereg H3). V-C: H4-i gagal pada 2 dari 15 uji lapisan (`iaRowBEx` 98,75 % = `iaRowBMiss` 1 dari `iaRowBN` 80; `iaRowNEx` 98,79 %). Semua ≤ 1 LSB, muat di int32, requant float 100 % identik (`iaRow*Fl`), sehingga selisihnya berasal dari requantization float fbgemm. |
+| S2 | applied | IV-A: "bias kecil" dibatasi ke kernel PyTorch; di ORT saturasi *diduga* menyebabkan penurunan PTQ-pc. |
+| S3 | applied | Kesimpulan: "kemungkinan besar bersifat platform …; CPU dengan VNNI tidak diuji". Cakupan klaim dibatasi pada dua model CIFAR-10 dan satu CPU x86 AVX2 tanpa VNNI. VI-A juga mencatat bahwa cek saturasi untuk kernel ORT tidak dijalankan. |
+| S4 | applied | "PTQ 8-bit PyTorch … sudah cukup; di ORT selama saturasi dihindari". |
+| S5 | applied | III-B dan baris *Hyperparameter* Tabel kesenjangan: hanya "padanan kasar". Makalah menunda kuantisasi **aktivasi** saja (dicek di `docs/PAPER_NOTES_E1.md`, glosarium dan §3.1). |
+| S6 | applied | Dicek di `benchmark.json`. Tiga tercepat: PTQ-pt ORT, PTQ-pc-rr, dan QAT-pc, dengan IK95 saling tumpang tindih (ResNet-18: 2,18 / 2,21 / 2,19; MobileNetV2: 1,44 / 1,42 / 1,43). Ditambahkan bahwa PTQ-pc dan PTQ-pc-rr hanya berbeda pada rentang bobot. Makro baru `*{OPT,OPCRR,OQPC}Sp{Lo,Hi}` ada di `numbers.tex` tetapi tidak dicetak, karena ruang tidak cukup. |
+| S7 | applied | Makro baru dari `stats.json`: `*McPCvsRR` (2,61e-10; 4,45e-3), `*McFq{PT,PC,MK}`, `*McSat{MK,PT}`, dan `*McOPT`. "Belum tersedia" dihapus. Semua rujukan `extra_mcnemar.py` dihapus, dan `report/scripts/extra_mcnemar.py` dihapus. |
+| S8 | applied | Durasi terukur dari `run_all_timing.json`: `runTotalH` 2,72 jam, `runStageOneMin` 40,0 menit, `runStageTwoMin` 122,9 menit (jumlah `seconds` semua tahap). Perkiraan README tidak dikutip. |
+| S9 | applied (sebagian) | Kalimat panjang di III-B, III-C, III-E, dan IV dipecah atau ditulis ulang. Lampiran B (≈39 kata) dan Keterbatasan (daftar) dipertahankan. |
+| S10 | applied | Makro `\flag{…}` = `\texttt{-{}-…}` untuk `--smoke`, `--resume` (Lampiran A dan Audit), `--results-only`, `--results-dir`. Semua perintah di Lampiran A dicocokkan dengan keluaran `python src/<script>.py -h` (run_all, train_fp32, ptq, qat, export_onnx, benchmark, sensitivity, intarith_check, saturation_check, bitwidth_sweep, sanity_check, make_figures, stats, manifest, count_macs) serta `tools/fill_numbers.py` dan `tools/pack_artifacts.py`. `python src/count_macs.py` ditambahkan, karena tidak dijalankan oleh `run_all`. |
+| S11 | applied | Lampiran C: float dua kolom (Tabel kesenjangan, Gambar saturasi) dipindah ke setelah Tabel latensi PyTorch. Dengan begitu, float satu kolom tidak tertahan dan tidak ada kolom teks kosong. Judul Lampiran C diberi paragraf pengantar, jadi tidak yatim. Halaman 10–13 adalah halaman float yang terisi dua kolom. Lampiran A: `\par` sebelum blok `\scriptsize`/`\footnotesize` (sebelumnya jarak baris paragraf ikut menyempit). |
+| S12 + M17 | applied | IV (badan): CPU, GPU + VRAM, PyTorch, CUDA, dan ORT (makro `env*`), ditambah catatan bahwa qnnpack tidak tersedia (`env.json: quantized_engines_supported`). "PyTorch 2.6" di Pendahuluan dihapus. |
+| M1 | applied | "Satu dugaan: …". |
+| M2 | applied | V-A: graf tersimulasi QAT-mk vs QAT-pt (`mbQATfqMK`/`mbQATfqPT`) dan konversi INT8 (`mbFqGapMK`/`mbFqGapPT`). Hanya bagian kedua yang dapat berasal dari saturasi. |
+| M3 | applied | "hampir pasti berasal dari saturasi (rumus requantization fbgemm yang sama)". |
+| M4, M19, M20 | applied | "skema bernama sama … quantizer dan simetri bobot"; catatan Tabel IV untuk kolom ORT/PyTorch; ResNet-18 PTQ-pt/PTQ-mk ORT terbedakan (`rnMcOPT` 0,0184, `rnMcOMK` 0,0222), MobileNetV2 tidak. |
+| M5 | applied | "di hampir semua lebar bit (Hit. di Tabel VI)"; kalimat "Hitungan … kecil" dihapus. Hit. = 0/0/1/0 (`*BwP?Count`). |
+| M6, M7 | applied | `results/macs.json` → `macImgRatio` 28,5, `macRnImnet` 1,81, `macRnPerImg` 3,27, `macRnCifar` 0,555, `macRnEpoch` 93, `macRfEpoch` 210 (+ `macMbCifar`, `macRfImnet`). `rnExtrapH` kini memakai `steps_per_epoch` dan `macRnEpoch` (44,9 jam). `report/scripts/count_macs.py` dihapus karena digantikan `src/count_macs.py`. Konstanta: `cfgMom`, `cfgBS`, `cfgWD`, `cfgWarmB`, `cfgBoot`, `sensCalib` (256), `rnSensN`, `iaNimg`, `bwCalib`, `satPairImg`, dan `cfgCalibBS` di teks Ukuran Kalibrasi. |
+| M8 | applied | "Makalah (Lampiran A)". Catatan makalah menempatkan *addition* di Lampiran A. |
+| M9 | applied | "*qconfig* bawaan PyTorch x86 (fbgemm)". |
+| M10, M12 | applied | menguantisasi, menyimulasikan, bukan nol; interval memakai titik koma (`[0;255]`, `[-127;127]`, `[-128;127]`, rentang bit). |
+| M11 | applied | `\emph{sweep}` di prosa; caption tabel/gambar memakai "Variasi lebar bit". "batch" tetap tegak (konsisten). |
+| M13 | applied (sebagian) | "memuat 0 dan 0", "keempat hipotesis" (sekarang "H1–H4 … sebelum run penuh"), dan "PTQ gagal" (sekarang "PTQ turun berarti") diperbaiki. **Ditunda:** format angka Spearman/Lv/21,51 % membutuhkan aturan desimal per makro di `tools/fill_numbers.py`, yang di luar wilayah agen ini. |
+| M14 | ditolak di wilayah ini | Pembulatan 11,3 vs 11,2 MB berasal dari `src/make_figures.py`. Permintaan untuk pemilik `src/`: samakan pembulatan dengan `fill_numbers.py`. |
+| M15 | applied | `\emph` di caption Tabel III dan Tabel latensi PyTorch dihapus. |
+| M16 | applied | IV-B memakai "operator *fake-quant* gabungan"; nama operator ada di pesan galat Lampiran A. `onnxscript`/`dynamo=False` dan kontrol `quantize_static` pindah ke Lampiran A ("Catatan ekspor"). |
+| M18 | applied | (a) dinyatakan sebagai bug buatan agen AI, didiagnosis dari baris log "resumed … at epoch 3" (audit #22). (b) asumsi awal agen "fake-quant → QDQ" salah (audit #1/#3). |
+| M21 | applied | II-D: commit `29de1f1`; dengan kriteria asli (QAT-pt, Sp_kons) vonis H1/H3 tidak berubah. Dihitung ulang: QAT-pt Δ −0,08/+0,08 pp, galat relatif 1,43/−1,15 %, Sp_kons 1,87/1,17, 0 Conv float. Teks tidak mencetak angka ini. |
+| M22 | di luar wilayah | `extra_mcnemar.py` sudah dihapus. Permintaan untuk pemilik `src/`: `sanity_check.py` juga memeriksa baris uji integer skema `paper`. |
+
+**Ruang badan:** untuk menampung teks baru, beberapa paragraf diringkas: IV pembuka dan IV-B, H1, H3, *speedup*, V-C,
+VI-A, VI-B, VI-C, Audit, dan Keterbatasan. Konteks *throughput* GPU FP16 dipindah ke catatan Tabel latensi PyTorch.
+
+**Angka yang masih diketik tangan:** "2 dari 15 uji lapisan" (hitungan baris Tabel XII), seed 42, angka makalah
+(diverifikasi validator terhadap `PAPER_NOTES_E1.md`), serta label baris tabel kalibrasi (32/128/512/2.048).
+
+**Repositori (permintaan koordinator):** Lampiran A kini diawali paragraf "Repositori" dengan
+`\url{https://github.com/WwzFwz/13523065-if5152-e1-quantization-replication}`. Paragraf itu menjelaskan tata letak
+`src/`, `tools/`, `notebooks/`, `results/`, `report/`, dan `docs/`, serta mencatat bahwa `checkpoints/` (termasuk
+`checkpoints/onnx/`) ada di arsip artefak yang ditautkan di README. `url` diganti dengan `xurl` agar URL panjang
+terpotong rapi, termasuk di daftar referensi. Penyebutan URL di blok penulis sempat dicoba, tetapi mendorong
+Keterbatasan ke halaman 7, jadi dibatalkan. Catatan: tautan arsip di `README.md` masih berstatus "TODO".
