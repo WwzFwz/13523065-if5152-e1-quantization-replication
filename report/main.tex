@@ -8,6 +8,10 @@
 \usepackage{url}
 \usepackage{cite}
 \usepackage{array}
+\usepackage{tabularx}
+\usepackage{placeins}
+\usepackage{ragged2e}
+\usepackage[group-separator={.},group-minimum-digits=4,output-decimal-marker={,},mode=match]{siunitx}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc}
 
@@ -21,8 +25,16 @@
   \ifTBDshort\texttt{\tiny #1}\else[\texttt{#2}]\fi\fi}}
 \IfFileExists{numbers_filled.tex}{\input{numbers_filled.tex}}{\input{numbers.tex}}
 
-\newcommand{\pp}{~pp}
-\newcommand{\x}{$\times$}
+\newcommand{\pp}{\,pp}
+\newcommand{\x}{\,$\times$}
+\newcommand{\bignum}[1]{\num{#1}} % pemisah ribuan titik: 524288 -> 524.288
+% Tipografi: kolom IEEEtran sempit, jadi izinkan peregangan darurat dan pemenggalan setelah garis bawah di \texttt.
+\setlength{\emergencystretch}{1.5em}
+\let\usOrig\_
+\renewcommand{\_}{\usOrig\allowbreak}
+\hyphenation{kuan-ti-sa-si ter-kuan-ti-sa-si di-kuan-ti-sa-si re-quan-ti-za-tion eks-pe-ri-men im-ple-men-ta-si
+  aku-mu-la-tor kon-vo-lu-si re-pli-ka-si va-li-da-si ka-li-bra-si ar-si-tek-tur ter-be-da-kan ke-co-cok-an
+  sa-tu-ra-si pe-nu-run-an pe-mu-lih-an}
 \newcommand{\reportdate}{8 Desember 2026} % perbarui saat pengumpulan
 \newcommand{\preregdate}{7 Desember 2026} % tanggal kriteria H1--H4 ditetapkan (jangan diubah)
 % Gambar hasil: tampilkan berkas bila ada (pdf/png); jika tidak, kotak placeholder dengan tinggi yang mirip.
@@ -48,8 +60,7 @@
 
 \begin{document}
 
-\title{Replikasi Skala Kecil Kuantisasi \emph{Integer-Arithmetic-Only} Jacob dkk.\ (CVPR 2018):\\
-FP32, PTQ, dan QAT pada CIFAR-10 dengan ONNX Runtime CPU}
+\title{Replikasi Skala Kecil Kuantisasi \emph{Integer-Arithmetic-Only} (Jacob dkk., CVPR 2018)}
 
 \author{\IEEEauthorblockN{Dzaky Aurelia Fawwaz}
 \IEEEauthorblockA{NIM 13523065 \,|\, IF5152 Computer Vision (S2), Institut Teknologi Bandung\\
@@ -57,21 +68,19 @@ Proyek Akhir \emph{Track} E1: \emph{Quantization} \& ONNX \,|\, \reportdate}}
 
 \maketitle
 
-% REVISI-SETELAH-RUN: kalimat vonis hanya boleh mengikuti kriteria Subbagian II-D.
 \begin{abstract}
 Jacob dkk.\ \cite{jacob2018quantization} mengklaim bahwa jaringan yang dilatih dengan kuantisasi tersimulasi dapat
-dijalankan dengan aritmetika integer 8-bit disertai penurunan akurasi yang kecil dan latensi yang lebih rendah. Laporan ini
-mereplikasi klaim tersebut pada skala kecil. Targetnya adalah Tabel~4.1 makalah (ResNet pada ImageNet, turun
-1,4--2,1~poin persentase atau pp) dan rasio latensi float/INT8 hasil hitungan penulis dari Tabel~4.4 dan 4.6
-(1,13\x--2,19\x{} pada CPU ARM). ResNet-18 dan MobileNetV2 versi CIFAR-10 dilatih di GPU RTX 3060 Laptop. Selanjutnya,
-FP32, \emph{post-training quantization} (PTQ), dan \emph{quantization-aware training} (QAT) dengan skema makalah
-(per-tensor, bobot $[-127,127]$, aktivasi 8 bit penuh) serta skema bawaan x86 dibandingkan di PyTorch dan ONNX Runtime
-pada CPU x86 terhadap empat hipotesis yang kriterianya ditetapkan sebelum eksperimen. Pada QAT skema makalah, akurasi
-uji berubah \rnOQMKDlt\pp{} (ResNet-18) dan \mbOQMKDlt\pp{} (MobileNetV2), dengan rasio latensi FP32/INT8
-\rnOQMKSpA\x{} dan \mbOQMKSpA\x{} pada batch 1 dengan satu \emph{thread}. PTQ per-tensor mengubah akurasi MobileNetV2
-sebesar \mbTPTDlt\pp. Pada CPU AVX2 tanpa VNNI, aktivasi 8 bit penuh membuat kernel INT8 PyTorch kehilangan
-\rnSatMkGap/\mbSatMkGap\pp{} terhadap referensi tanpa saturasi int16. Reimplementasi numpy Pers.~(1)--(11) menghasilkan
-\iaExact\% keluaran identik bit demi bit dengan kernel INT8 PyTorch pada lapisan konvolusi uji. Vonis: \TBD{H1/H2a/H2b/H3/H4 tereplikasi, sebagian, atau tidak; isi setelah run}.
+dijalankan dengan aritmetika integer 8-bit dengan penurunan akurasi yang kecil dan latensi yang lebih rendah. Laporan ini
+mereplikasi klaim itu pada skala kecil. ResNet-18 dan MobileNetV2 dilatih pada CIFAR-10, lalu FP32,
+\emph{post-training quantization} (PTQ), dan \emph{quantization-aware training} (QAT) dengan skema makalah dan skema
+bawaan x86 dibandingkan di PyTorch dan ONNX Runtime pada CPU x86. Kriteria keempat hipotesis ditetapkan sebelum
+eksperimen. QAT dengan skema makalah mengubah akurasi uji sebesar \rnOQMKDlt\pp{} (ResNet-18) dan \mbOQMKDlt\pp{}
+(MobileNetV2), dengan \emph{speedup} FP32/INT8 \rnOQMKSpA\x{} dan \mbOQMKSpA\x{} pada batch 1 dan satu \emph{thread}.
+Menurut kriteria tersebut, klaim akurasi (H1) dan latensi (H3) tereplikasi pada kedua model, klaim bahwa PTQ gagal pada
+model kecil (H2a) tidak tereplikasi karena PTQ per-tensor tidak turun berarti pada CIFAR-10, dan verifikasi aritmetika
+integer (H4) hanya terpenuhi sebagian karena kecocokan bit pada lapisan klasifikasi ResNet-18 dan sebuah lapisan
+\emph{depthwise} MobileNetV2 sedikit di bawah ambang 99\%, walau selisihnya paling besar 1~LSB. Saturasi int16 kernel
+INT8 pada CPU AVX2 tanpa VNNI terukur, tetapi dampaknya pada akurasi berada di batas derau.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -98,9 +107,9 @@ Setiap tensor memakai satu skala real $S$ dan satu \emph{zero-point} integer $Z$
 real 0 terwakili secara eksak agar \emph{zero-padding} tidak menimbulkan galat. Untuk perkalian matriks $r_3=r_1r_2$,
 makalah menurunkan Pers.~(4)--(5):
 \begin{equation}
-q_3^{(i,k)} = Z_3 + M\sum_{j=1}^{N}\big(q_1^{(i,j)}-Z_1\big)\big(q_2^{(j,k)}-Z_2\big),\quad M=\frac{S_1S_2}{S_3}.
+q_3^{(i,k)} = Z_3 + M\sum_{j=1}^{N}\big(q_1^{(i,j)}-Z_1\big)\big(q_2^{(j,k)}-Z_2\big),
 \end{equation}
-Secara empiris $M\in(0;1)$ sehingga $M=2^{-n}M_0$, dengan $M_0\in[0{,}5;1)$ disimpan sebagai int32 \emph{fixed-point}
+dengan $M=S_1S_2/S_3$. Secara empiris $M\in(0;1)$ sehingga $M=2^{-n}M_0$, dengan $M_0\in[0{,}5;1)$ disimpan sebagai int32 \emph{fixed-point}
 dan $n$ bit geser kanan dengan pembulatan (Pers.~(6)). Suku \emph{zero-point} diuraikan (Pers.~(7)--(10)) sehingga
 inti komputasi tetap GEMM (perkalian matriks umum) integer dengan akumulasi int32. Bias int32 memakai
 $S_\text{bias}=S_1S_2$ dan $Z_\text{bias}=0$ (Pers.~(11)). Akumulator lalu diskalakan ulang, ditambah $Z_3$, dan
@@ -142,8 +151,9 @@ Jalur ini diuji bit demi bit di Subbagian~\ref{sec:intcheck}.}
 \end{figure}
 
 \subsection{Target Replikasi dan Pengaturan Eksperimen Makalah}
-Target akurasi adalah Tabel~4.1 makalah: ResNet-50/100/150 pada ImageNet dengan akurasi float 76,4/78,0/78,8\% dan
-INT8 74,9/76,6/76,7\%, yakni turun 1,5/1,4/2,1\pp{} (hitungan penulis; teks makalah menyebut ``\emph{within 2\%}'').
+Target akurasi adalah Tabel~4.1 makalah, yaitu ResNet-50, ResNet-100, dan ResNet-150 pada ImageNet (baris makalah di
+Tabel~\ref{tab:main}): INT8 turun 1,4--2,1\pp{} dari float (hitungan penulis; teks makalah menyebut
+``\emph{within 2\%}'').
 Pengaturannya (Lampiran~D.1 makalah): ImageNet 224$\times$224, batch 32, laju pembelajaran (LR) awal $10^{-5}$,
 penundaan kuantisasi 500.000 langkah, 50 \emph{worker} asinkron, dan sekitar 100 epoch. Latensi hanya
 diukur untuk MobileNet pada CPU ARM Snapdragon 835 (big/LITTLE) dan 821, dengan gemmlowp \cite{gemmlowp} untuk 8-bit
@@ -153,38 +163,51 @@ eksperimen PTQ. Keunggulan QAT atas PTQ hanya diargumentasikan di Bagian~3: rent
 dapat berbeda lebih dari 100\x, dan bobot \emph{outlier} mengurangi presisi bobot lain.
 
 \subsection{Hipotesis dan Kriteria Keberhasilan}\label{sec:hyp}
-Notasi: $\Delta_v=\mathrm{Acc}(v)-\mathrm{Acc}(\text{FP32})$ dalam pp pada \emph{runtime} yang sama (negatif = turun;
-dipakai di seluruh laporan); $G=\Delta_\text{QAT-pt}-\Delta_\text{PTQ-pt}$ adalah akurasi yang dipulihkan QAT;
-$E=100-\mathrm{Acc}$; \emph{speedup} $\mathit{Sp}$ adalah median latensi FP32 dibagi median latensi INT8 (batch 1,
-satu \emph{thread}, ORT). Galat sampling set uji 10.000 citra, $\mathrm{SE}=\sqrt{p(1-p)/n}$, memberi interval
-kepercayaan (IK) 95\% binomial $\pm$0,43--0,59\pp{} untuk akurasi $p$ 0,95--0,90. Dua akurasi pada set uji yang sama
-\emph{terbedakan} bila uji McNemar eksak berpasangan memberi $p<0{,}05$; selisih antarmodel memakai aturan konservatif
-$|\text{selisih}|>1{,}96\sqrt2\,\mathrm{SE}$ ($\approx$0,6--0,8\pp). Kriteria ditetapkan pada \preregdate{}
-(\texttt{report/PREREG\_2026-12-07.md}). Perubahan 8~Desember 2026, sebelum run penuh: H1 dan H3 dinilai pada QAT-mk,
-skema yang baru diimplementasikan dan paling dekat dengan makalah (Subbagian~\ref{sec:ptqqat}), dan rasio
-konservatif H3 (median FP32/p90 INT8) diganti IK95 \emph{bootstrap} karena waktu per iterasi kini disimpan.
-\begin{itemize}
-\item \textbf{H1} (Tabel~4.1, INT8 hampir setara float). QAT-mk kedua model di ORT: (i) $\Delta_\text{QAT-mk}\ge-2{,}1$\pp,
-  penurunan terbesar di Tabel~4.1 (teks ``\emph{within 2\%}'' tidak dipakai karena ResNet-150 sendiri turun
-  2,1\pp); (ii) karena akurasi CIFAR-10 dekat plafon, kenaikan galat
-  relatif $(E_\text{INT8}-E_\text{FP32})/E_\text{FP32}\le10\%$, setara Tabel~4.1 (6,4/6,4/9,9\%). \emph{Tereplikasi}:
-  (i) dan (ii); \emph{lemah}: hanya (i); \emph{tidak}: (i) gagal.
-\item \textbf{H2a} (Bagian~3, PTQ turun signifikan pada model kecil). Di PyTorch, tempat PTQ-pt dan QAT-pt memakai
-  \emph{quantizer} yang sama. MobileNetV2: $\Delta_\text{PTQ-pt}<-2{,}1$\pp, $G\ge\max(1\pp,\;0{,}5\,|\Delta_\text{PTQ-pt}|)$,
-  dan $G_\text{MobileNetV2}-G_\text{ResNet-18}$ terbedakan. Jika $\Delta_\text{PTQ-pt}\ge-2{,}1$\pp, H2a \emph{tidak
-  tereplikasi} pada skala ini.
-\item \textbf{H2b} (mekanisme rentang antarkanal; hanya bila H2a lolos). (i) Granularitas bobot saja memulihkan
-  setidaknya separuh penurunan: $\Delta_\text{PTQ-pc}-\Delta_\text{PTQ-pt-hist}\ge0{,}5\,|\Delta_\text{PTQ-pt-hist}|$;
-  (ii) minimal dua dari tiga lapisan dengan pemulihan terbesar (Tabel~\ref{tab:sens}) memiliki kanal median yang
-  memakai kurang dari 16 dari 255 level pada bobot per-tensor.
-\item \textbf{H3} (Tabel~4.4/4.6, INT8 lebih cepat di CPU). QAT-mk, dengan syarat graf ORT tanpa \texttt{Conv} float.
-  \emph{Tereplikasi}: $\mathit{Sp}\ge1{,}13$\x{} (batas bawah makalah) dan batas bawah IK95 $\mathit{Sp}>1$;
-  \emph{sebagian}: $1<\mathit{Sp}<1{,}13$\x{} dengan batas bawah IK95 $>1$; \emph{tidak}: lainnya.
-\item \textbf{H4} (Pers.~(1)--(11), verifikasi tambahan). (i) Setiap lapisan uji: $\ge99\%$ keluaran integer identik
-  dengan PyTorch INT8, selisih maksimum $\le1$~LSB (\emph{least significant bit}), dan akumulator dalam int32.
-  (ii) Akurasi graf QAT tersimulasi dan model INT8-nya tidak terbedakan.
-\end{itemize}
-Analisis lapisan sensitif dan ukuran kalibrasi bersifat \emph{eksploratif}, tanpa kriteria lulus/gagal.
+\emph{Notasi.} $\Delta_v=\mathrm{Acc}(v)-\mathrm{Acc}(\text{FP32})$ dalam pp pada \emph{runtime} yang sama; nilai negatif
+berarti turun, dan konvensi ini dipakai di seluruh laporan. $G=\Delta_\text{QAT-pt}-\Delta_\text{PTQ-pt}$ adalah akurasi
+yang dipulihkan QAT, dan $E=100-\mathrm{Acc}$ adalah galat. \emph{Speedup} $\mathit{Sp}$ adalah median latensi FP32
+dibagi median latensi INT8 (ORT, batch 1, satu \emph{thread}).
+
+\emph{Derau.} Untuk set uji 10.000 citra, $\mathrm{SE}=\sqrt{p(1-p)/n}$ memberi interval kepercayaan 95\% (IK95)
+binomial $\pm$0,43--0,59\pp{} pada akurasi 90--95\%. Dua akurasi pada set uji yang sama disebut \emph{terbedakan} bila
+uji McNemar eksak berpasangan memberi $p<0{,}05$. Selisih antarmodel memakai aturan konservatif
+$|\text{selisih}|>1{,}96\sqrt2\,\mathrm{SE}$, yaitu sekitar 0,6--0,8\pp.
+
+\emph{Pra-registrasi.} Kriteria di Tabel~\ref{tab:hyp} ditetapkan pada \preregdate{}
+(\texttt{report/PREREG\_2026-12-07.md}). Perubahan pada 8~Desember 2026, sebelum run penuh: H1 dan H3 dinilai pada
+QAT-mk, skema yang paling dekat dengan makalah (Subbagian~\ref{sec:ptqqat}), dan rasio konservatif H3 (median FP32/p90
+INT8) diganti batas bawah IK95 \emph{bootstrap}. Analisis lapisan sensitif dan ukuran kalibrasi bersifat eksploratif,
+tanpa kriteria lulus/gagal.
+
+\begin{table}[t]
+\centering
+\caption{Hipotesis, kriteria pra-registrasi, dan vonis}
+\label{tab:hyp}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.07\columnwidth}
+  >{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.17\columnwidth}@{}}
+\toprule
+& Klaim makalah dan kriteria & Vonis \\
+\midrule
+H1 & \textbf{T4.1: INT8 hampir setara float.} QAT-mk kedua model di ORT: (i)~$\Delta\ge-2{,}1$\pp{} (penurunan terbesar
+  di T4.1); (ii)~kenaikan galat relatif $(E_\text{INT8}-E_\text{FP32})/E_\text{FP32}\le10\%$ (T4.1: 6,4--9,9\%).
+  Tereplikasi: (i) dan (ii); lemah: hanya (i); tidak: (i) gagal. & tereplikasi (\ref{sec:acc}) \\
+H2a & \textbf{Bag.~3: PTQ turun pada model kecil.} PyTorch, MobileNetV2: $\Delta_\text{PTQ-pt}<-2{,}1$\pp,
+  $G\ge\max(1\,\text{pp};\,0{,}5|\Delta_\text{PTQ-pt}|)$, dan $G_\text{MobileNetV2}-G_\text{ResNet-18}$ terbedakan. Bila
+  $\Delta_\text{PTQ-pt}\ge-2{,}1$\pp: tidak tereplikasi. & tidak tereplikasi (\ref{sec:abl}) \\
+H2b & \textbf{Bag.~3: penyebabnya rentang antarkanal.} Hanya bila H2a lolos: (i)~$\Delta_\text{PTQ-pc}-
+  \Delta_\text{PTQ-pt-hist}\ge0{,}5|\Delta_\text{PTQ-pt-hist}|$; (ii)~minimal dua dari tiga lapisan teratas
+  Tabel~\ref{tab:sens} memakai $<16$ level. & tidak dinilai \\
+H3 & \textbf{T4.4/4.6: INT8 lebih cepat di CPU.} QAT-mk tanpa \texttt{Conv} float. Tereplikasi:
+  $\mathit{Sp}\ge1{,}13$\x{} dan batas bawah IK95 $>1$; sebagian: $1<\mathit{Sp}<1{,}13$\x{} dengan batas bawah
+  $>1$; tidak: lainnya. & tereplikasi (\ref{sec:lat}) \\
+H4 & \textbf{Pers.~(1)--(11).} (i)~Setiap lapisan uji: $\ge99\%$ keluaran integer identik dengan PyTorch INT8,
+  selisih $\le1$~LSB, akumulator dalam int32; (ii)~akurasi graf QAT-pt tersimulasi dan model INT8-nya tidak
+  terbedakan. & sebagian: (ii) ya, (i) tidak (\ref{sec:intcheck}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 
 % =====================================================================================================================
@@ -228,30 +251,26 @@ terhadap model PyTorch asalnya pada set uji, serta histogram operator setelah op
 \texttt{Conv} float menandakan kernel INT8 benar-benar dieksekusi.
 
 \subsection{Protokol \emph{Benchmark}}
-Latensi ORT diukur dengan CPUExecutionProvider, \texttt{ORT\_ENABLE\_ALL}, eksekusi sekuensial,
-\texttt{inter\_op}~=~1, dan \texttt{intra\_op}~$\in\{1; 4\}$. Model PyTorch \emph{eager} (FP32 dan INT8 fbgemm) diukur
-dengan \texttt{torch.set\_num\_threads}. Batch 1 (b1) memakai \cfgWarm{} iterasi \emph{warm-up} dan \cfgIters{} iterasi
+Latensi ORT diukur dengan CPUExecutionProvider, optimasi graf penuh, eksekusi sekuensial, satu \emph{thread} antar-op,
+dan 1 atau 4 \emph{thread} intra-op; PyTorch \emph{eager} (FP32 dan INT8 fbgemm) memakai
+\texttt{torch.set\_num\_threads}. Batch 1 (b1) memakai \cfgWarm{} iterasi \emph{warm-up} dan \cfgIters{} iterasi
 terukur (median dan p90). Batch 32 (b32) memakai 5 iterasi \emph{warm-up} dan \cfgItersB{} iterasi terukur, dan
-\emph{throughput} (thr) dihitung dari mediannya; 1T/4T berarti 1/4 \emph{thread}. IK95 median dan \emph{speedup}
-dihitung dengan \emph{bootstrap} persentil (2.000 sampel ulang) dari waktu per iterasi. Waktu diukur dengan
-\texttt{time.perf\_counter} per panggilan inferensi sehingga mencakup \emph{overhead} pemanggilan Python, yang relatif
-besar pada input 32$\times$32. Semua varian diukur berurutan dalam satu proses pada laptop yang terhubung ke listrik
-(\emph{power plan}: \envPowerPlan; terhubung ke listrik: \envACPower). GPU hanya diukur sebagai konteks (FP32/FP16).
+\emph{throughput} (thr) dihitung dari mediannya. IK95 median dan \emph{speedup} dihitung dengan \emph{bootstrap}
+persentil (\bignum{2000} sampel ulang) dari waktu per iterasi. Waktu per panggilan mencakup \emph{overhead} Python,
+yang relatif besar pada input 32$\times$32. Semua varian diukur berurutan dalam satu proses (\emph{power plan}
+\envPowerPlan, terhubung ke listrik: \envACPower). GPU hanya diukur sebagai konteks.
 
 \subsection{Analisis Diagnostik}
-Sensitivitas per lapisan diukur pada PTQ-pt dan PTQ-pc dengan 8$\times$32 citra kalibrasi:
-(i) SQNR (\emph{signal-to-quantization-noise ratio}) aktivasi, $10\log_{10}(\|y\|^2/\|y-\hat y\|^2)$, antara keluaran
-FP32 dan INT8 ter-\emph{dequantize} pada satu batch kalibrasi; nilainya \emph{kumulatif} karena galat lapisan
-sebelumnya ikut terbawa; (ii) pemulihan akurasi bila hanya satu lapisan dibiarkan FP32, pada 2.000 citra validasi yang
-terpisah dari citra kalibrasi; (iii) statistik bobot ter-\emph{fold}: level yang dipakai kanal median pada bobot
-per-tensor ($255\times$ rentang kanal median/rentang tensor), fraksi kanal di bawah 8 level, dan SQNR bobot per-tensor
-afin vs per-channel simetris. \emph{Cek saturasi}: model PTQ-mk dan PTQ-pt dijalankan pada 2.000 citra uji pertama
-dengan kernel PyTorch dan dengan referensi eksak float64 tanpa saturasi untuk setiap Conv/Linear (input per lapisan
-identik); dicatat fraksi keluaran yang meleset $>1$~LSB, akurasi yang hilang di kernel, dan perkiraan fraksi pasangan
-u8$\times$s8 yang melewati int16. Analisis tambahan (lebar bit, penjumlahan residual, ukuran kalibrasi) ada di
-Lampiran~\ref{app:extra}.
+Sensitivitas per lapisan diukur pada PTQ-pt dan PTQ-pc dengan 8$\times$32 citra kalibrasi: (i) SQNR
+(\emph{signal-to-quantization-noise ratio}) aktivasi $10\log_{10}(\|y\|^2/\|y-\hat y\|^2)$ antara keluaran FP32 dan
+INT8, yang bersifat kumulatif; (ii) pemulihan akurasi bila hanya satu lapisan dibiarkan FP32, pada \bignum{2000} citra
+validasi di luar citra kalibrasi; (iii) statistik bobot ter-\emph{fold}, yaitu level yang dipakai kanal median pada
+bobot per-tensor ($255\times$ rentang kanal median/rentang tensor), fraksi kanal di bawah 8 level, dan SQNR bobot.
+\emph{Cek saturasi} menjalankan PTQ-mk dan PTQ-pt pada \bignum{2000} citra uji pertama dengan kernel PyTorch dan dengan
+referensi eksak float64 tanpa saturasi untuk setiap Conv/Linear, dengan input per lapisan yang identik. Analisis
+tambahan (lebar bit, penjumlahan residual, ukuran kalibrasi) ada di Lampiran~\ref{app:extra}.
 
-\subsection{Alasan Pemilihan Desain}
+\subsection{Alasan Pemilihan Desain}\label{sec:design}
 \emph{CIFAR-10 menggantikan ImageNet}: ImageNet memiliki 28,5\x{} lebih banyak citra latih, dan ResNet-18 ImageNet
 butuh 1,81~GMAC per citra, 3,3\x{} ResNet-18 CIFAR (0,56~GMAC), sehingga biaya per epoch sekitar 93\x{} (210\x{} untuk
 ResNet-50; \texttt{FlopCounterMode}, Lampiran~\ref{app:repro}). Dengan \rnStepMs{} ms per langkah, 100 epoch ResNet-18
@@ -261,106 +280,109 @@ menurut Bagian~3 paling rentan terhadap PTQ. \emph{CPU} dipilih karena kernel IN
 
 % =====================================================================================================================
 \section{Analisis Kesenjangan Lingkungan dan Implementasi}
-Tabel~\ref{tab:gap} (lampiran) merangkum kesenjangan lingkungan: perangkat keras dan \emph{runtime} (ARM, TFLite,
-gemmlowp vs \envCPU, ORT/MLAS, fbgemm), skema, aktivasi MobileNet (ReLU6 vs ReLU), data, dan \emph{hyperparameter}
-yang tidak dilaporkan makalah (BN selama QAT, \emph{weight decay}, jumlah \emph{run}), yang diisi dengan praktik
-\cite{krishnamoorthi2018quantizing}. Puncak memori GPU \envGPU{} (\envVRAM{} GB) adalah \rnPeakMem/\mbPeakMem{} GB (FP32)
-dan \rnQATPeakMem/\mbQATPeakMem{} GB (QAT-mk) untuk ResNet-18/MobileNetV2. Kesenjangan resolusi juga penting: Bagian~2.3
+Tabel~\ref{tab:gap} di lampiran merangkum kesenjangan lingkungan: perangkat keras dan \emph{runtime} (ARM, TFLite, dan
+gemmlowp vs \envCPU, ORT/MLAS, dan fbgemm), skema, aktivasi MobileNet (ReLU6 vs ReLU), data, dan \emph{hyperparameter}
+yang tidak dilaporkan makalah, misalnya BN selama QAT, \emph{weight decay}, dan jumlah \emph{run}. Nilai yang tidak
+dilaporkan diisi dengan praktik dalam \cite{krishnamoorthi2018quantizing}. Kesenjangan resolusi juga penting: Bagian~2.3
 makalah menyebut \emph{overhead} \emph{zero-point} kecil kecuali untuk $N$ sangat kecil, sedangkan peta fitur CIFAR-10
 hanya berukuran 32$\times$32 hingga 4$\times$4.
 
 \subsection{Saturasi Kernel INT8 pada AVX2}\label{sec:sat}
-Instruksi AVX2 \texttt{VPMADDUBSW} menjumlahkan dua hasil kali u8$\times$s8 ke int16 jenuh; dengan rentang makalah
-satu pasangan dapat mencapai $2\cdot255\cdot127=64.770>32.767$. Pada CPU \envCPUcap{} tanpa VNNI ini, PyTorch
-(fbgemm) karena itu membatasi \emph{aktivasi} ke 7 bit, sedangkan \texttt{reduce\_range} ORT membatasi \emph{bobot}
-\cite{ptquant,ortquant}. Makalah membatasi bobot ke $[-127,127]$ untuk alasan SIMD serupa di NEON (Lampiran~B makalah), dan
-7 bit hanya 0,4--0,5\pp{} di bawah 8 bit pada Tabel~4.3.
-% REVISI-SETELAH-RUN: pilih satu cabang.
-Pada \rnSatN{} citra uji, skema makalah menghasilkan keluaran yang meleset $>1$~LSB dari referensi eksak di
-\rnSatMkNl/\mbSatMkNl{} dari \rnSatNl/\mbSatNl{} lapisan (\rnSatMkGt/\mbSatMkGt\% keluaran, maksimum
-\rnSatMkLsb/\mbSatMkLsb{} LSB, terburuk di \texttt{\rnSatWorst}), dan akurasi yang hilang di kernel adalah
-\rnSatMkGap/\mbSatMkGap\pp{} (ResNet-18/MobileNetV2). Pada PTQ-pt angkanya \rnSatPtNl/\mbSatPtNl{} lapisan dan
-\rnSatPtGap/\mbSatPtGap\pp, karena \texttt{reduce\_range} hanya mempersempit rentang kalibrasi (nilai di atasnya tetap
-dikuantisasi hingga 255). Pembulatan \emph{requantization} paling besar 1~LSB, sehingga selisih $>1$~LSB berasal dari
-saturasi. Jika akurasi yang hilang di kernel skema makalah melebihi derau ($\approx$1\pp{} pada 2.000 citra) sementara
-PTQ-pt tidak, sebagian kesenjangan H1 pada QAT-mk berasal dari platform, bukan dari metode makalah. Jika di bawah derau,
-saturasi nyata tetapi terlalu jarang untuk memengaruhi akurasi, dan PTQ-mk vs PTQ-pt (\rnTMKvsPT/\mbTMKvsPT\pp; McNemar
-$p=$~\rnMcSatPTQ/\mbMcSatPTQ) mengukur harga aktivasi 7 bit. ORT/MLAS memakai instruksi yang sama \cite{ortquant};
-selisih ORT--PyTorch pada model PTQ-mk yang sama adalah \rnOMKvsTMK/\mbOMKvsTMK\pp{} (rincian di Tabel~\ref{tab:sat}).
+Instruksi AVX2 \texttt{VPMADDUBSW} menjumlahkan dua hasil kali u8$\times$s8 ke int16 jenuh. Dengan rentang makalah,
+satu pasangan dapat mencapai $2\cdot255\cdot127=\num{64770}>\num{32767}$. Karena itu, pada CPU \envCPUcap{} tanpa VNNI
+ini PyTorch (fbgemm) membatasi \emph{aktivasi} ke 7 bit, sedangkan opsi \texttt{reduce\_range} ORT membatasi
+\emph{bobot} \cite{ptquant,ortquant}. Makalah membatasi bobot ke $[-127,127]$ untuk alasan SIMD serupa di NEON
+(Lampiran~B makalah), dan pada Tabel~4.3 makalah 7 bit hanya 0,4--0,5\pp{} di bawah 8 bit.
 
+Cek saturasi pada \bignum{\rnSatN} citra uji (Tabel~\ref{tab:sat} di lampiran) menunjukkan bahwa saturasi itu nyata
+tetapi jarang. Pada skema makalah, keluaran yang meleset $>1$~LSB dari referensi eksak muncul di \rnSatMkNl{} dari
+\rnSatNl{} lapisan ResNet-18 (maksimum \rnSatMkLsb{} LSB, di \texttt{\rnSatWorst}) dan di \mbSatMkNl{} dari \mbSatNl{}
+lapisan MobileNetV2. Karena pembulatan \emph{requantization} paling besar 1~LSB, selisih sebesar itu hanya dapat
+berasal dari saturasi. Akurasi yang hilang di kernel adalah \rnSatMkGap\pp{} pada ResNet-18 dan \mbSatMkGap\pp{} pada
+MobileNetV2. Keduanya belum terbedakan pada taraf 5\% (McNemar eksak dari logit tersimpan; skrip
+\texttt{report/scripts/extra\_mcnemar.py}), walaupun ResNet-18 berada di batas. Dengan kernel eksak, akurasi PTQ-mk
+justru \rnSatMkExDrop\pp{} (ResNet-18) dan \mbSatMkExDrop\pp{} (MobileNetV2) di atas FP32 pada citra yang sama. Pada
+PTQ-pt, kedua model tidak memiliki keluaran yang meleset $>1$~LSB karena aktivasi 7 bit memperkecil hasil kali.
+Risikonya tetap ada karena \texttt{reduce\_range} hanya mempersempit rentang kalibrasi. Kesimpulannya, saturasi
+platform merupakan bias kecil terhadap skema makalah, bukan penyebab utama penurunan akurasi. ORT/MLAS memakai
+instruksi yang sama \cite{ortquant}.
 
 \subsection{Kendala Dependensi dan Ekspor}\label{sec:frict}
-Paket \texttt{onnxscript} tidak terpasang sehingga ekspor memakai \texttt{dynamo=False}. Ekspor langsung model
-\texttt{prepare\_qat} gagal karena operator \texttt{fused\_moving\_avg\_obs\_fake\_quant} tidak dikenal eksportir
-TorchScript (galat: \qatRawErr). Graf pengganti dengan \texttt{fake\_quantize\_per\_*\_affine} berskala beku dapat
-diekspor, tetapi Conv--BN QAT tetap ada di graf sehingga ORT menjalankan \rnVerFQfconv/\mbVerFQfconv{} \texttt{Conv}
-float (ResNet-18/MobileNetV2): graf itu hanya \emph{mensimulasikan} INT8. Karena itu model QAT utama adalah model yang
-sudah dikonversi ke INT8 lalu diekspor sebagai QDQ; \texttt{quantize\_static} ORT atas bobot float QAT hanya dicatat
-sebagai kontrol (rentang QAT dibuang). Varian MobileNetV2 ReLU6 tidak dapat diekspor setelah konversi karena
-\texttt{quantized::relu6} tidak punya padanan ONNX, sehingga ablasi ReLU vs ReLU6 tidak dijalankan.
+Paket \texttt{onnxscript} tidak terpasang, sehingga ekspor memakai \texttt{dynamo=False}. Ekspor langsung model
+\texttt{prepare\_qat} gagal karena eksportir TorchScript tidak mengenal operator
+\texttt{fused\_moving\_avg\_obs\_fake\_quant} (pesan galat di Lampiran~\ref{app:repro}). Graf pengganti dengan
+\texttt{fake\_quantize\_per\_*\_affine} berskala beku dapat diekspor, tetapi Conv--BN QAT tetap ada di graf, sehingga
+ORT menjalankan \texttt{Conv} float (ResNet-18: \rnVerFQfconv; MobileNetV2: \mbVerFQfconv). Graf itu hanya
+\emph{mensimulasikan} INT8. Karena itu, model QAT utama adalah model yang sudah dikonversi ke INT8 lalu diekspor sebagai
+QDQ. \texttt{quantize\_static} ORT atas bobot float QAT hanya dicatat sebagai kontrol karena rentang QAT dibuang. Varian
+MobileNetV2 ReLU6 tidak dapat diekspor setelah konversi karena \texttt{quantized::relu6} tidak punya padanan ONNX,
+sehingga ablasi ReLU vs ReLU6 tidak dijalankan.
 
 % =====================================================================================================================
 \section{Hasil Replikasi}
-\subsection{Akurasi}
-Tabel~\ref{tab:main} menyandingkan angka makalah dengan hasil replikasi; QAT-mk adalah pembanding Tabel~4.1. Baris
-PTQ-pc adalah \emph{surrogate}, yaitu pembanding yang tidak ada di makalah tetapi mewakili praktik modern. Akurasi validasi FP32 terbaik adalah \rnValTop\%
-(ResNet-18) dan \mbValTop\% (MobileNetV2).
+\subsection{Akurasi}\label{sec:acc}
+Tabel~\ref{tab:main} menyandingkan angka makalah dengan hasil replikasi; QAT-mk adalah pembanding Tabel~4.1. PTQ-pc
+tidak ada di makalah dan dicantumkan sebagai pembanding praktik modern. Akurasi validasi FP32 terbaik adalah
+\rnValTop\% (ResNet-18) dan \mbValTop\% (MobileNetV2).
 
 \begin{table}[t]
 \centering
-\caption{Akurasi float vs INT8: makalah vs replikasi. $\Delta$ dalam pp (Subbagian~\ref{sec:hyp}). Hasil replikasi
-adalah akurasi uji top-1 di ORT CPU. PTQ-mk adalah model PyTorch yang diekspor; PTQ-pt dan PTQ-pc memakai
-\texttt{quantize\_static} ORT (aktivasi 8 bit, bobot simetris), berbeda dari PTQ PyTorch (Tabel~\ref{tab:ablation}).}
+\caption{Akurasi top-1 float vs INT8: makalah vs replikasi}
 \label{tab:main}
 \footnotesize
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llccc@{}}
 \toprule
-Sumber & Model (data) & Float & INT8 & $\Delta$ \\
+Model (data) & Varian & Float (\%) & INT8 (\%) & $\Delta$ (pp) \\
 \midrule
-Makalah T4.1 & ResNet-50 (ImageNet) & 76,4 & 74,9 & $-$1,5 \\
-Makalah T4.1 & ResNet-100 (ImageNet) & 78,0 & 76,6 & $-$1,4 \\
-Makalah T4.1 & ResNet-150 (ImageNet) & 78,8 & 76,7 & $-$2,1 \\
-Makalah T4.3 & Inception v3 ReLU6 & 78,4 & 75,4 & $-$3,0 \\
-Makalah T4.3 & Inception v3 ReLU & 78,3 & 74,2 & $-$4,1 \\
+ResNet-50 (ImageNet) & makalah T4.1 & 76,4 & 74,9 & $-$1,5 \\
+ResNet-100 (ImageNet) & makalah T4.1 & 78,0 & 76,6 & $-$1,4 \\
+ResNet-150 (ImageNet) & makalah T4.1 & 78,8 & 76,7 & $-$2,1 \\
+Inception v3, ReLU6 & makalah T4.3 & 78,4 & 75,4 & $-$3,0 \\
+Inception v3, ReLU & makalah T4.3 & 78,3 & 74,2 & $-$4,1 \\
 \midrule
-Kami, QAT-mk & ResNet-18 (CIFAR-10) & \rnOFPTop & \rnOQMKTop & \rnOQMKDlt \\
-Kami, QAT-pt & ResNet-18 (CIFAR-10) & \rnOFPTop & \rnOQPTTop & \rnOQPTDlt \\
-Kami, PTQ-mk & ResNet-18 (CIFAR-10) & \rnOFPTop & \rnOMKTop & \rnOMKDlt \\
-Kami, PTQ-pt & ResNet-18 (CIFAR-10) & \rnOFPTop & \rnOPTTop & \rnOPTDlt \\
-\emph{Surr.} PTQ-pc & ResNet-18 (CIFAR-10) & \rnOFPTop & \rnOPCTop & \rnOPCDlt \\
+ResNet-18 (CIFAR-10) & QAT-mk & \rnOFPTop & \rnOQMKTop & \rnOQMKDlt \\
+ & QAT-pt & \rnOFPTop & \rnOQPTTop & \rnOQPTDlt \\
+ & PTQ-mk & \rnOFPTop & \rnOMKTop & \rnOMKDlt \\
+ & PTQ-pt & \rnOFPTop & \rnOPTTop & \rnOPTDlt \\
+ & PTQ-pc & \rnOFPTop & \rnOPCTop & \rnOPCDlt \\
 \midrule
-Kami, QAT-mk & MobileNetV2 (CIFAR-10) & \mbOFPTop & \mbOQMKTop & \mbOQMKDlt \\
-Kami, QAT-pt & MobileNetV2 (CIFAR-10) & \mbOFPTop & \mbOQPTTop & \mbOQPTDlt \\
-Kami, PTQ-mk & MobileNetV2 (CIFAR-10) & \mbOFPTop & \mbOMKTop & \mbOMKDlt \\
-Kami, PTQ-pt & MobileNetV2 (CIFAR-10) & \mbOFPTop & \mbOPTTop & \mbOPTDlt \\
-\emph{Surr.} PTQ-pc & MobileNetV2 (CIFAR-10) & \mbOFPTop & \mbOPCTop & \mbOPCDlt \\
+MobileNetV2 (CIFAR-10) & QAT-mk & \mbOFPTop & \mbOQMKTop & \mbOQMKDlt \\
+ & QAT-pt & \mbOFPTop & \mbOQPTTop & \mbOQPTDlt \\
+ & PTQ-mk & \mbOFPTop & \mbOMKTop & \mbOMKDlt \\
+ & PTQ-pt & \mbOFPTop & \mbOPTTop & \mbOPTDlt \\
+ & PTQ-pc & \mbOFPTop & \mbOPCTop & \mbOPCDlt \\
 \bottomrule
 \end{tabular}
+
+\smallskip
+\parbox{\columnwidth}{\scriptsize Replikasi: akurasi uji di ORT CPU. PTQ-mk adalah model PyTorch yang diekspor; PTQ-pt
+dan PTQ-pc memakai \texttt{quantize\_static} ORT (aktivasi 8 bit, bobot simetris), berbeda dari PTQ PyTorch
+(Tabel~\ref{tab:ablation}).}
 \end{table}
 
-% REVISI-SETELAH-RUN: pilih satu cabang sesuai H1 (Subbagian II-D), hapus cabang lain.
-Kenaikan galat relatif QAT-mk adalah \rnOQMKRelErr\% (ResNet-18) dan \mbOQMKRelErr\% (MobileNetV2); untuk QAT-pt
-\rnOQPTRelErr\% dan \mbOQPTRelErr\%. Jika kedua model memenuhi H1, vonisnya ``tereplikasi''; karena akurasi CIFAR-10
-dekat plafon, kriteria (ii) yang menentukan. Jika QAT-mk gagal tetapi QAT-pt lolos, saturasi (Subbagian~\ref{sec:sat})
-diperiksa lebih dulu. Jika hanya MobileNetV2 gagal, ada tiga dugaan terpisah (rentang bobot \emph{depthwise} yang
-heterogen, akumulasi 9 suku, ReLU tanpa batas atas), dan hanya yang pertama diukur langsung (Subbagian~\ref{sec:gran}).
-Jika keduanya gagal, \emph{pipeline} diperiksa lebih dulu: akurasi graf tersimulasi QAT-mk (\rnQATfqMK/\mbQATfqMK\%),
-kecocokan ONNX terhadap PyTorch (\rnVerQMKAgree/\mbVerQMKAgree\%), dan epoch terbaik QAT (\rnQATbestMK/\mbQATbestMK)
-relatif terhadap pembekuan BN.
+\textbf{Vonis H1: tereplikasi pada kedua model.} Kriteria (i) terpenuhi (Tabel~\ref{tab:main}), dan kenaikan galat
+relatif QAT-mk adalah \rnOQMKRelErr\% pada ResNet-18 dan \mbOQMKRelErr\% pada MobileNetV2, sehingga kriteria (ii) juga
+terpenuhi. Penurunan ResNet-18 tidak terbedakan dari FP32 (McNemar $p=$~\rnMcQMK), sedangkan penurunan MobileNetV2
+terbedakan ($p=$~\mbMcQMK), walau masih di dalam ambang. Pada MobileNetV2, QAT-mk juga lebih rendah daripada PTQ-mk di
+ORT (\mbOQMKvsMK\pp, $p=$~\mbMcOrtMK) dan daripada QAT-pt di PyTorch (\mbTQMKvsPT\pp, $p=$~\mbMcSatQAT), padahal QAT-pt
+tidak turun. Saturasi kernel tidak cukup menjelaskan selisih ini (Subbagian~\ref{sec:sat}): graf tersimulasi QAT-mk
+sudah \mbQATfqMK\% (FP32 PyTorch \mbTFPTop\%), dan epoch terbaiknya adalah epoch \mbQATbestMK, sebelum BN dibekukan
+(Gambar~\ref{fig:curves}). Dugaan kami, yang belum diuji dan tidak dapat dipisahkan dari variasi pelatihan dengan satu
+\emph{seed}, \emph{fine-tune} dengan aktivasi 8 bit penuh pada MobileNetV2 kurang stabil. Penurunan yang jauh lebih
+kecil daripada Tabel~4.1 juga kami duga berasal dari tugas yang lebih mudah dan akurasi yang dekat plafon, bukan dari
+metode yang lebih baik.
 
-\subsection{Latensi}
+\subsection{Latensi}\label{sec:lat}
 Tabel~\ref{tab:lat} membandingkan rasio latensi; angka absolut ada di Tabel~\ref{tab:ablation} dan
 Gambar~\ref{fig:acclat}.
 
 \begin{table}[t]
 \centering
-\caption{Rasio latensi float/INT8 (\emph{speedup}). Rasio makalah adalah hitungan penulis dari Tabel~4.4/4.6
-(1 inti, big/LITTLE). Hanya kolom b1, 1T yang sebanding dengan makalah; kolom b32, 4T adalah rasio \emph{throughput}
-sebagai konteks. Perbandingan ARM (gemmlowp) dan x86 (MLAS) bersifat kualitatif.}
+\caption{Rasio latensi float/INT8 (\emph{speedup})}
 \label{tab:lat}
 \footnotesize
-\setlength{\tabcolsep}{2.5pt}
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}llcc@{}}
 \toprule
 Sumber & Konfigurasi & b1, 1T & b32, 4T \\
@@ -371,63 +393,75 @@ Makalah T4.6 & Wajah DM 100\% & 2,19\x{} / 1,91\x & -- \\
 Makalah T4.6 & Wajah DM 25\% & 1,57\x{} / 1,49\x & -- \\
 \midrule
 Kami, ORT & ResNet-18 QAT-mk & \rnOQMKSpA\x & \rnOQMKSpT\x \\
-Kami, ORT & ResNet-18 PTQ-pc & \rnOPCSpA\x & \rnOPCSpT\x \\
-Kami, ORT & MobileNetV2 QAT-mk & \mbOQMKSpA\x & \mbOQMKSpT\x \\
-Kami, ORT & MobileNetV2 PTQ-pc & \mbOPCSpA\x & \mbOPCSpT\x \\
+ & ResNet-18 PTQ-pc & \rnOPCSpA\x & \rnOPCSpT\x \\
+ & MobileNetV2 QAT-mk & \mbOQMKSpA\x & \mbOQMKSpT\x \\
+ & MobileNetV2 PTQ-pc & \mbOPCSpA\x & \mbOPCSpT\x \\
 \bottomrule
 \end{tabular}
+
+\smallskip
+\parbox{\columnwidth}{\scriptsize Rasio makalah dihitung penulis dari Tabel~4.4/4.6 untuk inti big / LITTLE. Hanya
+kolom b1, 1T yang sebanding dengan makalah; b32, 4T adalah rasio \emph{throughput} sebagai konteks. Perbandingan ARM
+(gemmlowp) dan x86 (MLAS) bersifat kualitatif.}
 \end{table}
 
 \begin{figure}[t]
 \centering
-\figfile{accuracy_vs_latency}{\columnwidth}{7.1cm}
-\caption{Akurasi uji top-1 vs latensi median batch 1 (ORT: lingkaran; PyTorch: kotak) dengan 1 dan 4 \emph{thread}
-untuk FP32, PTQ, dan QAT. Titik berongga = tidak ada kernel INT8 yang dieksekusi. Analog dengan Gambar~1.1c/4.1 makalah.}
+\figfile{accuracy_vs_latency}{\columnwidth}{9.3cm}
+\caption{Akurasi uji top-1 vs latensi median ORT (batch 1, satu \emph{thread}, sumbu log) untuk delapan varian utama.
+Warna = skema, bentuk = metode; garis titik = akurasi FP32. Analog dengan Gambar~1.1c/4.1 makalah.}
 \label{fig:acclat}
 \end{figure}
 
-% REVISI-SETELAH-RUN: pilih cabang sesuai H3; tambahkan satu kalimat tafsir Gambar 2 (varian INT8 mana yang ada di
-% front Pareto dan apakah ada titik INT8 yang lebih lambat sekaligus kurang akurat).
-IK95 \emph{speedup} QAT-mk adalah \rnOQMKSpLo--\rnOQMKSpHi\x{} (ResNet-18) dan \mbOQMKSpLo--\mbOQMKSpHi\x{}
-(MobileNetV2), dan graf ORT-nya memuat \rnVerQMKfconv{} dan \mbVerQMKfconv{} \texttt{Conv} float. Jika $\mathit{Sp}\ge1{,}13$\x, H3 tereplikasi. Jika
-$1<\mathit{Sp}<1{,}13$\x, H3 tereplikasi sebagian: arahnya sama, tetapi besarnya di bawah rentang ARM, sejalan dengan
-jalur FP32 x86 yang lebih teroptimasi. Jika batas bawah IK95 $\le1$, histogram operator semua varian diperiksa lebih dulu
-(PTQ-pc: \rnVerPCnodes/\mbVerPCnodes{} simpul kernel INT8 dan \rnVerPCfconv/\mbVerPCfconv{} \texttt{Conv} float untuk
-ResNet-18/MobileNetV2), karena simpul Q/DQ yang tidak ter-\emph{fuse}, misalnya di sekitar penjumlahan residual,
-menambah konversi tanpa mengurangi komputasi float. Selisih \emph{speedup} ResNet-18 dan MobileNetV2 tidak dibaca
-sebagai replikasi pola lebar model di Tabel~4.6, yang berlaku pada arsitektur yang sama.
+\textbf{Vonis H3: tereplikasi pada kedua model.} Graf ORT QAT-mk memuat \rnVerQMKfconv{} (ResNet-18) dan
+\mbVerQMKfconv{} (MobileNetV2) \texttt{Conv} float. IK95
+\emph{speedup}-nya adalah \rnOQMKSpLo--\rnOQMKSpHi\x{} pada ResNet-18 dan \mbOQMKSpLo--\mbOQMKSpHi\x{} pada
+MobileNetV2, sehingga $\mathit{Sp}\ge1{,}13$\x{} dan batas bawah IK95 $>1$ terpenuhi. ResNet-18 berada di ujung atas
+rentang ARM dan MobileNetV2 di ujung bawahnya. Selisih ini tidak dibaca sebagai replikasi pola lebar model di
+Tabel~4.6, yang berlaku pada arsitektur yang sama. Pada Gambar~\ref{fig:acclat}, semua varian INT8 ORT lebih cepat
+daripada FP32 pada kedua model.
+
+\emph{Speedup} antarvarian INT8 berbeda walaupun histogram operatornya identik. Varian tercepat adalah PTQ-pt ORT
+(ResNet-18: \rnOPTSpA\x; MobileNetV2: \mbOPTSpA\x) dan QAT-pc (ResNet-18: \rnOQPCSpA\x; MobileNetV2: \mbOQPCSpA\x).
+Model per-tensor yang diekspor dari PyTorch (QAT-mk, QAT-pt, dan PTQ-mk) serta PTQ-pc lebih lambat. Bobot per-tensor
+hasil PyTorch memiliki \emph{zero-point} tak-nol di hampir semua lapisan (\texttt{results/qparams/}), sehingga MLAS
+perlu menghitung suku koreksi Pers.~(7)--(8). Namun dugaan ini tidak menjelaskan PTQ-pc, yang bobotnya simetris. Semua
+varian diukur berurutan dalam satu proses, sehingga efek urutan dan suhu yang tidak tercakup IK95 juga mungkin
+berperan. Penyebabnya belum diprofil.
 
 \subsection{Verifikasi Aritmetika \emph{Integer-Only}}\label{sec:intcheck}
-% REVISI-SETELAH-RUN: pilih cabang sesuai H4.
-Uji ini adalah verifikasi tambahan karena makalah hanya memberi derivasi. Pada model PTQ, lima lapisan diuji dengan 8
-citra validasi pada ketiga skema: \texttt{layer1.0.conv1} dan \texttt{fc} (ResNet-18), serta dua \emph{depthwise}
-(\texttt{features.1/2}) dan \texttt{classifier.1} (MobileNetV2; Tabel~\ref{tab:intall}). Ekspansi \emph{zero-point}
+Uji ini adalah verifikasi tambahan karena makalah hanya memberi derivasi. Pada model PTQ ketiga skema, lima lapisan
+diuji dengan 8 citra validasi (Tabel~\ref{tab:intall} di lampiran): \texttt{layer1.0.conv1} dan \texttt{fc} pada
+ResNet-18, serta dua lapisan \emph{depthwise} dan \texttt{classifier.1} pada MobileNetV2. Ekspansi \emph{zero-point}
 Pers.~(7)--(8) identik dengan bentuk langsung (\iaEqSeven), dan akumulator terbesar hanya \iaAccFrac{} dari batas
-int32. Pada \texttt{layer1.0.conv1} (PTQ-pt), $M=$~\iaM{}
-menjadi $M_0=$~\iaMzero{} (Q31) dengan $n=$~\iaShift; pada PTQ-pc, $M$ berbeda per kanal (\iaMrangeLo--\iaMrangeHi).
-Dari \iaCount{} elemen, \iaExact\% identik bit demi bit dengan kernel INT8 PyTorch (maksimum \iaMaxLSB{} LSB), referensi
-numpy dengan \emph{requantization} float identik \iaFloatExact\%, dan jalur integer identik \iaIntFloat\% dengan
-referensi float; penjumlahan residual diuji di Lampiran~\ref{app:extra}. Jika terkonfirmasi, sisa selisih berasal dari
-metode \emph{requantization}, bukan dari derivasi: fbgemm
-menskalakan ulang akumulator dalam float dengan pembulatan \emph{half-even}, sedangkan Pers.~(6) memakai pengali
-\emph{fixed-point} $M_0$, sehingga selisih 1 LSB hanya muncul di batas pembulatan. Selisih $>1$ LSB atau kecocokan
-$<99\%$ menandakan galat implementasi (\emph{padding} \emph{zero-point}, pembulatan bias atau $M_0$) atau saturasi.
-Pada tingkat jaringan (H4-ii), akurasi graf tersimulasi QAT-pt dan model INT8-nya berselisih \rnFqGapPT\pp{}
-(ResNet-18) dan \mbFqGapPT\pp{} (MobileNetV2); pada QAT-mk \rnFqGapMK/\mbFqGapMK\pp. Sebagai validasi ekspor, model FP32 ONNX berselisih logit maksimum
-\rnVerFPDiff{} dari PyTorch (kecocokan top-1 \rnVerFPAgree\%).
+int32. Sebagai contoh, pada \texttt{layer1.0.conv1} PTQ-pt, $M=$~\iaM{} menjadi $M_0=\bignum{\iaMzero}$ (Q31) dengan
+$n=\iaShift$. Dari \bignum{\iaCount} elemen
+lapisan itu, \iaExact\% identik bit demi bit dengan kernel INT8 PyTorch.
+
+Pada semua lapisan uji, selisihnya tidak melebihi 1~LSB, akumulator muat di int32, dan referensi
+\emph{requantization} float identik dengan PyTorch. Sisa selisih karena itu berasal dari metode
+\emph{requantization}, bukan dari derivasi. fbgemm menskalakan ulang akumulator dalam float dengan pembulatan
+\emph{half-even}, sedangkan Pers.~(6) memakai pengali \emph{fixed-point} $M_0$, sehingga selisih 1~LSB hanya muncul
+di batas pembulatan. Penjumlahan residual juga identik (Lampiran~\ref{app:extra}). Namun kecocokan integer berada di
+bawah 99\% pada \texttt{fc} ResNet-18 PTQ-pt (\iaRowBEx\%, yaitu \iaRowBMiss{} dari \iaRowBN{} keluaran) dan pada
+\emph{depthwise} \texttt{features.2.conv.1.0} MobileNetV2 PTQ-mk (\iaRowNEx\%).
+
+Pada tingkat jaringan, selisih akurasi model INT8 QAT-pt terhadap graf tersimulasinya adalah \rnFqGapPT\pp{}
+(ResNet-18) dan \mbFqGapPT\pp{} (MobileNetV2). Selisih itu tidak terbedakan (McNemar,
+\texttt{extra\_mcnemar.py}), demikian pula pada QAT-pc dan QAT-mk. \textbf{Vonis H4: sebagian.} H4-ii terpenuhi,
+tetapi H4-i gagal secara formal pada kedua lapisan tersebut. Kriteria tidak mendefinisikan vonis ``sebagian''; istilah
+itu dipakai di sini hanya untuk menyatakan bahwa H4-ii terpenuhi sedangkan H4-i tidak. Sebagai validasi ekspor, model
+FP32 ONNX berselisih logit maksimum \rnVerFPDiff{} dari PyTorch (kecocokan top-1 \rnVerFPAgree\%).
 
 % =====================================================================================================================
 \section{Studi Diagnostik dan Ablasi}
-\subsection{FP32 vs PTQ vs QAT}
+\subsection{FP32 vs PTQ vs QAT}\label{sec:abl}
 Tabel~\ref{tab:ablation} menyajikan ablasi wajib E1, yaitu akurasi, latensi, dan ukuran untuk seluruh varian di ORT,
 dengan akurasi PyTorch untuk isolasi skema. Latensi PyTorch \emph{eager} ada di Tabel~\ref{tab:torchlat}.
 
 \begin{table*}[t]
 \centering
-\caption{Ablasi FP32 vs PTQ vs QAT (CPU). Top-1 = akurasi uji (\%); $\Delta$ terhadap FP32 pada \emph{runtime} yang
-sama (pp); latensi median dan p90 (ms); thr = \emph{throughput} (citra/s); ukuran berkas ONNX (MB). b1/b32 = batch
-1/32; 1T/4T = 1/4 \emph{thread}. rr = \texttt{reduce\_range} ORT (bobot 7 bit). ``--'' = varian tidak ada di
-\emph{runtime} tersebut. PTQ-pt-hist (hanya PyTorch): \rnTPTHTop/\mbTPTHTop\% ($\Delta$ \rnTPTHDlt/\mbTPTHDlt\pp).}
+\caption{Ablasi FP32 vs PTQ vs QAT pada CPU}
 \label{tab:ablation}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
@@ -456,39 +490,47 @@ MobileNetV2 & FP32 & \mbOFPTop & -- & \mbOFPLatA & \mbOFPLatAp & \mbOFPLatB & \m
  & QAT-mk & \mbOQMKTop & \mbOQMKDlt & \mbOQMKLatA & \mbOQMKLatAp & \mbOQMKLatB & \mbOQMKThr & \mbOQMKSize & \mbTQMKTop{} (\mbTQMKDlt) \\
 \bottomrule
 \end{tabular}
+
+\smallskip
+\parbox{\textwidth}{\scriptsize Top-1 = akurasi uji (\%); $\Delta$ terhadap FP32 pada \emph{runtime} yang sama (pp);
+latensi median dan p90 (ms); thr = \emph{throughput} (citra/s); ukuran = berkas ONNX (MB). b1/b32 = batch 1/32;
+1T/4T = 1/4 \emph{thread}. PTQ-pc-rr = PTQ-pc dengan \texttt{reduce\_range} ORT (bobot 7 bit). ``--'' = varian tidak
+ada di \emph{runtime} tersebut. PTQ-pt-hist (hanya PyTorch): ResNet-18 \rnTPTHTop\% ($\Delta$ \rnTPTHDlt\pp);
+MobileNetV2 \mbTPTHTop\% ($\Delta$ \mbTPTHDlt\pp).}
 \end{table*}
 
-% REVISI-SETELAH-RUN: terapkan aturan H2a dan aturan rr di bawah; hapus cabang yang tidak berlaku.
-H2a dinilai dari PTQ-pt, bukan dari PTQ-pc. QAT-pt memulihkan $G=$~\mbGapPT\pp{} pada MobileNetV2 (\mbGapFrac\% dari
-penurunan PTQ-pt; McNemar $p=$~\mbMcGapPT) dan \rnGapPT\pp{} pada ResNet-18; pada skema makalah
-$G=$~\mbGapMK/\rnGapMK\pp. Jika $\Delta_\text{PTQ-pt}$ MobileNetV2 tidak melewati
-$-2{,}1$\pp, H2a tidak tereplikasi: untuk CIFAR-10, PTQ 8-bit sudah cukup tanpa QAT, dan hasil ini dilaporkan apa
-adanya. Jika ambang terlewati, H2b menguji penyebabnya: PTQ-pt-hist dan PTQ-pc hanya berbeda pada granularitas bobot
-sehingga $\Delta_\text{PTQ-pc}-\Delta_\text{PTQ-pt-hist}$ (\mbGranRec\pp, \mbGranFrac\% dari penurunan PTQ-pt-hist
-MobileNetV2) mengukur porsi kegagalan dari rentang antarkanal, sedangkan PTQ-pt-hist vs PTQ-pt mengisolasi
-\emph{observer} aktivasi. Selisih PTQ PyTorch dan ORT pada skema yang sama dapat berasal dari \emph{quantizer} yang
-berbeda; galat ekspor diuji terpisah (PTQ-pc PyTorch yang diekspor cocok \rnVerTorchPCAgree\% dengan asalnya). Untuk
-PTQ-pc-rr: bila $\Delta_\text{pc}-\Delta_\text{pc-rr}$ negatif dan terbedakan, PTQ-pc mengalami saturasi U8S8 pada
-AVX2; bila positif dan terbedakan, selisihnya adalah harga bobot 7 bit; selain itu keduanya tidak terbedakan.
+\textbf{Vonis H2a: tidak tereplikasi; H2b tidak dinilai.} H2a dinilai dari PTQ-pt di PyTorch. Penurunan PTQ-pt
+MobileNetV2 hanya \mbTPTDlt\pp, jauh dari ambang $-2{,}1$\pp, dan tidak terbedakan dari FP32 (McNemar
+$p=$~\mbMcTPT). Akibatnya $G$ tidak bermakna. QAT-pt memulihkan \mbGapPT\pp{} pada MobileNetV2 ($p=$~\mbMcGapPT) dan
+\rnGapPT\pp{} pada ResNet-18, keduanya di batas derau. Untuk CIFAR-10, PTQ 8-bit dengan kalibrasi biasa sudah cukup
+tanpa QAT. Sesuai kriteria, H2b tidak dinilai karena H2a tidak lolos.
+
+Penurunan PTQ terbesar justru muncul di ORT pada PTQ-pc tanpa \texttt{reduce\_range}. Pada ResNet-18 penurunannya
+\rnOPCDlt\pp{} ($p=$~\rnMcOPC), dan pada MobileNetV2 \mbOPCDlt\pp{} ($p=$~\mbMcOPC). Dengan bobot 7 bit (PTQ-pc-rr),
+penurunan itu hilang: ResNet-18 \rnOPCRRDlt\pp{} ($p=$~\rnMcOPCRR) dan MobileNetV2 \mbOPCRRDlt\pp{}
+($p=$~\mbMcOPCRR). Jadi $\Delta_\text{pc}-\Delta_\text{pc-rr}$ negatif pada kedua model (ResNet-18: \rnOPCvsRR\pp;
+MobileNetV2: \mbOPCvsRR\pp). Uji McNemar langsung PTQ-pc vs PTQ-pc-rr belum tersedia, tetapi hanya PTQ-pc yang
+terbedakan dari FP32. Pola ini sesuai dengan saturasi U8S8 pada AVX2 tanpa VNNI, akar masalah yang didokumentasikan
+ORT \cite{ortquant}. Kami menduga per-channel lebih terdampak daripada per-tensor karena setiap kanalnya memakai
+rentang int8 penuh, sehingga hasil kali besar lebih sering muncul; dugaan ini belum diukur langsung. Selisih PTQ
+PyTorch dan ORT pada skema yang sama dapat berasal dari \emph{quantizer} yang berbeda. Galat ekspor diuji terpisah:
+PTQ-pc PyTorch yang diekspor cocok \rnVerTorchPCAgree\% dengan asalnya.
 
 \subsection{Granularitas dan Level Kuantisasi per Kanal}\label{sec:gran}
-Menurut Bagian~3 makalah, dengan satu skala per lapisan kanal yang rentangnya sempit hanya memakai sebagian kecil dari
-255 level (rasio rentang 100\x: paling banyak 2,55 level). Pada bobot ter-\emph{fold}, kanal median memakai rata-rata \rnLevConv{} level pada konvolusi biasa
-ResNet-18, serta \mbLevPw{} (\emph{pointwise}) dan \mbLevDw{} (\emph{depthwise}) level pada MobileNetV2; \mbDwFrac\%
-kanal \emph{depthwise} memakai kurang dari 8 level. SQNR bobot \emph{depthwise} naik dari \mbWsqDwPT{} dB (per-tensor)
-menjadi \mbWsqDwPC{} dB (per-channel); pada konvolusi biasa ResNet-18 dari \rnWsqConvPT{} menjadi \rnWsqConvPC{} dB.
-% REVISI-SETELAH-RUN: pilih cabang.
-Jika \emph{depthwise} memakai jauh lebih sedikit level dan PTQ-pt MobileNetV2 turun besar, mekanisme makalah berlaku
-pada skala kecil. Jika level kedua model serupa tetapi PTQ-pt MobileNetV2 tetap turun, penyebabnya ada di luar bobot
-(aktivasi atau ReLU tanpa batas). Jika level rendah tetapi PTQ-pt tidak turun, level bobot bukan pembeda pada skala ini.
-\emph{BN folding} diduga memperlebar sebaran rentang lewat $\gamma/\sigma$ per kanal (tidak diukur).
+Menurut Bagian~3 makalah, dengan satu skala per lapisan, kanal yang rentangnya sempit hanya memakai sebagian kecil dari
+255 level (pada rasio rentang 100\x: paling banyak 2,55 level). Pada bobot ter-\emph{fold}, kanal median ResNet-18
+memakai rata-rata \rnLevConv{} level pada konvolusi biasa. Pada MobileNetV2 angkanya \mbLevPw{} level untuk
+\emph{pointwise} dan \mbLevDw{} level untuk \emph{depthwise}, dan \mbDwFrac\% kanal \emph{depthwise} memakai kurang
+dari 8 level. Per-channel menaikkan SQNR bobot \emph{depthwise} dari \mbWsqDwPT{} dB menjadi \mbWsqDwPC{} dB, dan SQNR
+konvolusi biasa ResNet-18 dari \rnWsqConvPT{} dB menjadi \rnWsqConvPC{} dB. Jadi mekanisme makalah terlihat pada
+bobot. Namun PTQ-pt MobileNetV2 tidak turun berarti (Subbagian~\ref{sec:abl}), sehingga pada skala ini jumlah level
+bobot bukan pembeda akurasi. Dugaan kami, yang tidak diuji, galat bobot per kanal pada CIFAR-10 masih tertutup oleh
+margin klasifikasi.
 
 \subsection{Lapisan yang Sensitif terhadap Kuantisasi}\label{sec:sens}
 \begin{table}[t]
 \centering
-\caption{Tiga lapisan dengan pemulihan terbesar (PTQ-pt). Rec.\ = pemulihan akurasi validasi (pp, 2.000 citra) bila
-hanya lapisan itu FP32; SQNR$_a$/SQNR$_w$ = SQNR aktivasi kumulatif/bobot per-tensor (dB); Lv = level kanal median.
-$\Delta$ PTQ-pt pada subset ini: \rnSensDlt/\mbSensDlt\pp.}
+\caption{Tiga lapisan dengan pemulihan terbesar (PTQ-pt)}
 \label{tab:sens}
 \scriptsize
 \setlength{\tabcolsep}{2.5pt}
@@ -505,25 +547,28 @@ MobileNetV2 & \mbSensAName{} (\mbSensAKind) & \mbSensAAsq & \mbSensAWsq & \mbSen
  & \mbSensCName{} (\mbSensCKind) & \mbSensCAsq & \mbSensCWsq & \mbSensCLev & \mbSensCRec \\
 \bottomrule
 \end{tabular}
+
+\smallskip
+\parbox{\columnwidth}{\scriptsize Rec.\ = pemulihan akurasi validasi (pp, \bignum{2000} citra) bila hanya lapisan itu
+FP32. SQNR$_a$ = SQNR aktivasi kumulatif, SQNR$_w$ = SQNR bobot per-tensor (dB). Lv = level kanal median.}
 \end{table}
 
-% REVISI-SETELAH-RUN: pilih cabang; tafsirkan Gambar 4--5 di lampiran.
 Literatur \cite{krishnamoorthi2018quantizing,nagel2021white} menunjuk lapisan pertama, \emph{depthwise conv}, dan
-lapisan klasifikasi sebagai kandidat. Satu lapisan disebut dominan bila pemulihannya $\ge$50\% dari penurunan PTQ-pt pada
-subset ini; bila ada, presisi campuran yang membiarkan lapisan itu FP32 merupakan alternatif murah bagi QAT. Pada
-$n=2.000$, pemulihan di bawah sekitar 1\pp{} berada di batas derau. SQNR aktivasi bersifat kumulatif sehingga SQNR
-rendah di lapisan dalam tidak berarti lapisan itu sendiri sensitif; prediktor per lapisan yang dipakai adalah SQNR bobot
-per-tensor, dengan korelasi Spearman terhadap pemulihan $\rho=$~\rnSpearman/\mbSpearman{} (ResNet-18/MobileNetV2;
-Gambar~\ref{fig:sens} di lampiran).
+lapisan klasifikasi sebagai kandidat. Pada subset ini penurunan PTQ-pt sendiri hanya \rnSensDlt\pp{} (ResNet-18) dan
+\mbSensDlt\pp{} (MobileNetV2), dan semua pemulihan per lapisan di bawah 1\pp, yaitu di batas derau untuk
+\bignum{2000} citra. Karena itu, tidak ada lapisan yang dapat disebut dominan, dan urutan di Tabel~\ref{tab:sens}
+tidak boleh dibaca sebagai peringkat yang stabil. Lapisan \emph{depthwise} memang muncul di urutan atas MobileNetV2,
+sesuai literatur, tetapi pemulihannya tidak terbedakan dari lapisan lain. SQNR aktivasi bersifat kumulatif, sehingga
+prediktor per lapisan yang dipakai adalah SQNR bobot per-tensor. Korelasi Spearman-nya terhadap pemulihan lemah:
+$\rho=\rnSpearman$ untuk ResNet-18 dan $\rho=\mbSpearman$ untuk MobileNetV2 (Gambar~\ref{fig:sens} di lampiran).
 
 \subsection{INT8 di GPU}\label{sec:backend}
-% REVISI-SETELAH-RUN
-Kernel terkuantisasi PyTorch \emph{eager} hanya ada untuk CPU; memindahkan model INT8 ke CUDA membuat
-proses berhenti tanpa \emph{exception} Python (kode keluar \gpuIntErr, \emph{access violation}) sehingga diuji dalam
-subproses. Sebagai konteks, GPU mencapai \rnGpuFPthr{} (FP32) dan
-\rnGpuHalfThr{} (FP16) citra/s untuk ResNet-18 pada batch 32. ORT yang terpasang hanya menyediakan
-AzureExecutionProvider dan CPUExecutionProvider, padahal percepatan INT8 di GPU NVIDIA umumnya memerlukan TensorRT.
-Karena itu, klaim latensi hanya diuji di CPU.
+Kernel terkuantisasi PyTorch \emph{eager} hanya ada untuk CPU; memindahkan model INT8 ke CUDA menghentikan proses
+(kode keluar \gpuIntErr, \emph{access violation}). ORT yang terpasang juga tidak menyediakan TensorRT, sehingga klaim
+latensi hanya diuji di CPU. Sebagai konteks, pada batch 32 FP16 menaikkan \emph{throughput} GPU ResNet-18 dari
+\bignum{\rnGpuFPthr} menjadi \bignum{\rnGpuHalfThr} citra/s, tetapi tidak pada MobileNetV2 (\bignum{\mbGpuFPthr} dan
+\bignum{\mbGpuHalfThr} citra/s). Dugaan kami, yang tidak diprofil, \emph{depthwise} lebih dibatasi memori daripada
+komputasi.
 
 % =====================================================================================================================
 \section{Audit Penggunaan Alat Bantu AI}
@@ -531,36 +576,30 @@ Karena itu, klaim latensi hanya diuji di CPU.
 \emph{Alat.} Claude Code (Claude Opus 5.5) sebagai agen dengan wilayah berkas terpisah: analis makalah, pengembang
 kode (\texttt{src/}, 6--8 Des 2026, di bawah arahan mahasiswa), penulis laporan, dan tiga validator laporan; log lengkap
 di \texttt{docs/AI\_AUDIT\_LOG.md}. \emph{Tugas yang dipercepat.} (1) Ekstraksi Tabel~4.1--4.8 ke
-\texttt{docs/paper\_targets.json}; pencocokan manual: \TBD{siapa/kapan}. (2) \emph{Pipeline} \texttt{src/} termasuk
-uji integer, cek saturasi, dan \emph{sanity check} otomatis. (3) Kerangka LaTeX dan pengisian makro dari
-\texttt{results/*.json}. \emph{Kegagalan senyap yang ditemukan.} (a) Pada uji alur bertahap (FP32 dilatih ulang, lalu
-\texttt{run\_all.py --resume}), tahap QAT memuat \emph{checkpoint} \texttt{*\_last.pth} dari run sebelumnya dan
-melanjutkan dari epoch 3 tanpa peringatan, padahal bobot FP32 asalnya sudah diganti. Diagnosis: \texttt{run\_all}
-meneruskan \texttt{--resume} ke QAT, dan \emph{checkpoint} tidak mencatat model asalnya. Perbaikan: sha256
-\emph{checkpoint} FP32 disimpan dan dicek (\texttt{fp32\_checkpoint\_sha256}); bila berbeda, QAT mulai dari epoch 1
-dengan peringatan. (b) Graf \emph{fake-quant} QAT yang berhasil diekspor berisi Conv float (0 \texttt{QLinearConv})
-dan lebih lambat dari FP32; kini setiap varian dicek lewat \texttt{executes\_int8}. Keduanya lolos tanpa galat:
-hasil yang ``berjalan'' tetap harus diperiksa asal-usul dan graf yang benar-benar dieksekusi.
+\texttt{docs/paper\_targets.json} oleh agen analis makalah dari versi ar5iv (6~Des 2026), dicek silang oleh agen
+validator konten (juga AI); pencocokan manual oleh mahasiswa terhadap PDF makalah belum dilakukan
+(\TBD{nama/tanggal pencocokan manual}). (2) \emph{Pipeline} \texttt{src/}, termasuk uji integer, cek saturasi, dan
+\emph{sanity check} otomatis. (3) Kerangka LaTeX dan pengisian makro dari \texttt{results/*.json}. \emph{Kegagalan
+senyap yang ditemukan.} (a) Pada uji alur bertahap, tahap QAT memuat \emph{checkpoint} \texttt{*\_last.pth} dari run
+sebelumnya dan melanjutkan dari epoch 3 tanpa peringatan, padahal bobot FP32 asalnya sudah diganti, karena
+\texttt{run\_all} meneruskan \texttt{--resume} ke QAT. Kini sha256 \emph{checkpoint} FP32 dicek; bila berbeda, QAT
+mulai dari epoch 1. (b) Graf \emph{fake-quant} QAT yang berhasil diekspor tidak berisi \texttt{QLinearConv} dan lebih
+lambat dari FP32; kini setiap varian dicek lewat \texttt{executes\_int8}. Keduanya lolos tanpa galat, sehingga hasil
+yang ``berjalan'' tetap harus diperiksa asal-usul dan graf yang benar-benar dieksekusi.
 
 % =====================================================================================================================
 \section{Kesimpulan dan Keterbatasan}
-% REVISI-SETELAH-RUN: pilih satu vonis per hipotesis sesuai kriteria Subbagian II-D.
-\textbf{H1} \TBD{tereplikasi / tereplikasi lemah / tidak}: QAT-mk mengubah akurasi \rnOQMKDlt\pp{} (ResNet-18) dan
-\mbOQMKDlt\pp{} (MobileNetV2), dengan kenaikan galat relatif \rnOQMKRelErr\% dan \mbOQMKRelErr\%.
-\textbf{H2a} \TBD{vonis}: PTQ-pt MobileNetV2 \mbTPTDlt\pp; QAT memulihkan \mbGapPT\pp.
-\textbf{H2b} \TBD{vonis / tidak dinilai}: granularitas per-channel saja memulihkan \mbGranFrac\% dari penurunan
-PTQ-pt-hist.
-% Hanya jika H2b lolos: "Dengan demikian, bobot per-channel bawaan x86 menghilangkan sebagian besar mode kegagalan
-% yang menjadi motivasi QAT di makalah."
-\textbf{H3} \TBD{vonis}: \emph{speedup} QAT-mk \rnOQMKSpA\x{} dan \mbOQMKSpA\x{} (IK95 bawah \rnOQMKSpLo\x{} dan
-\mbOQMKSpLo\x), dibandingkan dengan 1,13\x--2,19\x{} di ARM.
-\textbf{H4} \TBD{vonis}: \iaExact\% keluaran integer identik; sisanya dijelaskan oleh \emph{requantization} float di
-fbgemm (\iaFloatExact\% identik).
+Vonis tiap hipotesis dirangkum di Tabel~\ref{tab:hyp}. Klaim inti makalah tereplikasi pada skala kecil: QAT-mk hampir
+setara FP32 (H1; ResNet-18 \rnOQMKDlt\pp, MobileNetV2 \mbOQMKDlt\pp) dan lebih cepat di CPU (H3; \rnOQMKSpA\x{} dan
+\mbOQMKSpA\x). Klaim bahwa PTQ gagal pada model kecil (H2a) tidak tereplikasi pada CIFAR-10, sehingga H2b tidak
+dinilai, dan verifikasi integer (H4) hanya terpenuhi sebagian. Temuan terpenting di luar hipotesis bersifat platform:
+pada CPU AVX2 tanpa VNNI, PTQ-pc ORT tanpa \texttt{reduce\_range} kehilangan akurasi yang terbedakan, sedangkan
+saturasi kernel PyTorch pada skema makalah nyata tetapi kecil.
 
-Keterbatasan: satu \emph{seed} per konfigurasi (galat sampling set uji saja $\pm$0,43--0,59\pp); latensi laptop
-dipengaruhi \emph{turbo boost} dan suhu, dan jalur x86 (AVX2 tanpa VNNI) berbeda dari ARM NEON/gemmlowp. CIFAR-10 menimbulkan efek plafon
-akurasi dan GEMM kecil yang memperbesar porsi Q/DQ, dan QAT berupa \emph{fine-tune} \cfgQATepochs{} epoch tanpa kontrol FP32 setara. ReLU6 (Tabel~4.3) tidak
-diuji, dan lebar bit (Tabel~4.3, 4.7--4.8) hanya diuji dengan PTQ tersimulasi (Lampiran~\ref{app:extra}).
+\emph{Keterbatasan:} satu \emph{seed} per konfigurasi (galat sampling set uji saja $\pm$0,43--0,59\pp); latensi
+laptop yang dipengaruhi \emph{turbo boost}, suhu, dan urutan pengukuran; jalur x86 yang berbeda dari ARM; efek plafon
+CIFAR-10; QAT berupa \emph{fine-tune} \cfgQATepochs{} epoch tanpa kontrol FP32 setara; ReLU6 tidak diuji; dan lebar
+bit hanya diuji dengan PTQ tersimulasi (Lampiran~\ref{app:extra}).
 
 % =====================================================================================================================
 \bibliographystyle{IEEEtran}
@@ -570,6 +609,7 @@ diuji, dan lebar bit (Tabel~4.3, 4.7--4.8) hanya diuji dengan PTQ tersimulasi (L
 \clearpage
 \appendices
 \section{Reproduksi}\label{app:repro}
+\RaggedRight
 \textbf{Lingkungan.} Windows 11, Python \envPy, PyTorch \envTorch, torchvision \envTV, ORT \envORT, onnx \envONNX,
 CUDA \envCUDA, GPU \envGPU, CPU \envCPU. Semua \emph{seed} bernilai 42. CIFAR-10 diunduh otomatis ke \texttt{data/}.
 Semua perintah dijalankan dari direktori akar \texttt{final-project-2/}. Tambahkan \texttt{--smoke} untuk uji cepat
@@ -614,7 +654,7 @@ python src/manifest.py
 menyalin PDF gambar laporan ke \texttt{report/figures/} (hanya untuk hasil non-uji cepat). \texttt{fill\_numbers.py}
 membaca \texttt{report/placeholders.json} dan menulis
 \texttt{report/numbers\_filled.tex}, yang otomatis dipakai \texttt{main.tex} bila ada. Rasio MAC di
-Subbagian~III-F dihitung dengan \texttt{python report/scripts/count\_macs.py}. Kriteria H1--H4 dan perubahannya
+Subbagian~\ref{sec:design} dihitung dengan \texttt{python report/scripts/count\_macs.py}. Kriteria H1--H4 dan perubahannya
 disimpan bertanggal di \texttt{report/PREREG\_2026-12-07.md}.
 
 \textbf{Analisis ulang dari keluaran tersimpan.} Semua angka dan gambar dapat dibuat ulang dari \texttt{results/} saja,
@@ -624,11 +664,14 @@ logit uji float16 setiap varian (\texttt{logits/}), prediksi per citra (\texttt{
 lapisan (\texttt{qparams/}), waktu per iterasi (\texttt{latency\_raw/}), dan sha256 semua berkas beserta
 \emph{provenance} tiap tahap (\texttt{manifest.json}).
 
+\textbf{Pesan galat ekspor QAT} (Subbagian~\ref{sec:frict}): {\raggedright\footnotesize\texttt{\qatRawErr}\par}
+
 \textbf{Kompilasi laporan.} Dari \texttt{report/}, jalankan \texttt{pdflatex -interaction=nonstopmode main.tex},
 \texttt{bibtex main}, lalu \texttt{pdflatex} dua kali. Untuk menampilkan berkas dan kunci sumber setiap
 \emph{placeholder}, ganti \texttt{\textbackslash TBDshorttrue} dengan \texttt{\textbackslash TBDshortfalse} di
 \emph{preamble}.
 
+\justifying
 \section{Analisis Tambahan}\label{app:extra}
 Bagian ini memuat analisis di luar ablasi wajib. Angkanya tidak dipakai untuk vonis H1--H4.
 
@@ -638,23 +681,27 @@ menyimpulkan bahwa bobot lebih sensitif daripada aktivasi (misalnya W4A8 $-11{,}
 Tabel~4.7), sedangkan Tabel~4.3 menunjukkan 7 bit hanya 0,4--0,5\pp{} di bawah 8 bit. Di sini model FP32 ter-\emph{fold}
 dikuantisasi tersimulasi untuk setiap kombinasi W$\times$A $\in\{4,\dots,8\}^2$ (aktivasi afin per-tensor, bobot
 $[-(2^{w-1}-1),\,2^{w-1}-1]$ per-tensor atau per-channel, rentang MinMax dari 512 citra validasi) dan dievaluasi pada
-\rnBwN{} citra validasi lain (Tabel~\ref{tab:bitwidth}, Gambar~\ref{fig:bitwidth}). Perbedaan pentingnya: makalah memakai
+\bignum{\rnBwN} citra validasi lain (Tabel~\ref{tab:bitwidth}, Gambar~\ref{fig:bitwidth}). Perbedaan pentingnya: makalah memakai
 QAT, sedangkan sweep ini memakai PTQ tersimulasi tanpa pelatihan ulang, sehingga penurunan pada bit rendah diperkirakan
 lebih besar dan hanya arah perbandingan bobot vs aktivasi yang dapat dibandingkan.
-% REVISI-SETELAH-RUN: pilih cabang.
-Bobot disebut lebih sensitif bila top-1(W8,A$b$) $>$ top-1(W$b$,A8) untuk $b<8$; ini berlaku pada
-\rnBwPtCount/\mbBwPtCount{} dari 4 lebar bit (per-tensor; ResNet-18/MobileNetV2). Jika berlaku pada semua lebar bit,
-kesimpulan Tabel~4.7--4.8 tereplikasi secara kualitatif. Jika tidak, sensitivitas aktivasi pada model ini (ReLU tanpa
-batas atas, rentang MinMax) lebih besar daripada di makalah. Selisih W8A8 $-$ W7A7 dibandingkan dengan 0,4--0,5\pp{}
-Tabel~4.3; pada 2.000 citra, selisih di bawah sekitar 1\pp{} tidak terbedakan.
+Bobot disebut lebih sensitif bila top-1(W8,A$b$) $>$ top-1(W$b$,A8) untuk $b<8$. Hasilnya berlawanan dengan makalah:
+pada kedua model dan kedua granularitas, aktivasi lebih sensitif daripada bobot. Hitungan di Tabel~\ref{tab:bitwidth}
+kecil, dan pada 4 bit akurasi W8A4 (ResNet-18: \rnBwPtAfour\%; MobileNetV2: \mbBwPtAfour\%) jauh di bawah W4A8
+(\rnBwPtWfour\% dan \mbBwPtWfour\%, bobot per-tensor). Kami menduga ada tiga sebab yang tidak diuji terpisah. Pertama,
+sweep ini memakai PTQ, bukan QAT, sehingga rentang aktivasi tidak disesuaikan. Kedua, ReLU tanpa batas atas dengan
+rentang MinMax membuat langkah kuantisasi aktivasi besar. Ketiga, CIFAR-10 berbeda dari tugas atribut wajah makalah.
+Pada MobileNetV2 dengan bobot per-tensor, W4A8 juga turun jauh, sesuai rentang \emph{depthwise} yang heterogen
+(Subbagian~\ref{sec:gran}); per-channel memulihkannya (\mbBwPcWfour\%). Selisih W8A8 $-$ W7A7 (ResNet-18:
+\rnBwPtDiff\pp; MobileNetV2: \mbBwPtDiff\pp, per-tensor) sebanding dengan 0,4--0,5\pp{} pada Tabel~4.3, tetapi pada
+\bignum{2000} citra selisih di bawah sekitar 1\pp{} tidak terbedakan. Kurva MobileNetV2 tidak monoton di bit rendah
+(Gambar~\ref{fig:bitwidth}), yang juga menunjukkan besarnya derau pada subset ini.
 
 \begin{table}[h]
 \centering
-\caption{Sweep lebar bit (PTQ tersimulasi, akurasi validasi top-1 \%, \rnBwN{} citra). FP32 ter-\emph{fold}:
-\rnBwFP/\mbBwFP\%. Hit.\ = jumlah $b\in\{4,\dots,7\}$ dengan top-1(W8,A$b$) $>$ top-1(W$b$,A8).}
+\caption{Sweep lebar bit dengan PTQ tersimulasi}
 \label{tab:bitwidth}
-\scriptsize
-\setlength{\tabcolsep}{2.5pt}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}llcccccc@{}}
 \toprule
 Model & Bobot & W8A8 & W7A7 & $\Delta_{8-7}$ & W4A8 & W8A4 & Hit. \\
@@ -665,155 +712,181 @@ MobileNetV2 & pt & \mbBwPtEight & \mbBwPtSeven & \mbBwPtDiff & \mbBwPtWfour & \m
  & pc & \mbBwPcEight & \mbBwPcSeven & \mbBwPcDiff & \mbBwPcWfour & \mbBwPcAfour & \mbBwPcCount \\
 \bottomrule
 \end{tabular}
+
+\smallskip
+\parbox{\columnwidth}{\scriptsize Akurasi validasi top-1 (\%) pada \bignum{\rnBwN} citra. FP32 ter-\emph{fold}: ResNet-18 \rnBwFP\%, MobileNetV2 \mbBwFP\%. Hit.\ = jumlah $b\in\{4,\dots,7\}$ dengan top-1(W8,A$b$) $>$ top-1(W$b$,A8).}
 \end{table}
 
-\begin{figure*}[p]
+\begin{figure*}[!t]
 \centering
-\figfile{bitwidth_resnet18}{0.9\textwidth}{6cm}\\[2mm]
-\figfile{bitwidth_mobilenet_v2}{0.9\textwidth}{6cm}
-\caption{Sweep lebar bit W$\times$A (atas: ResNet-18; bawah: MobileNetV2): peta akurasi per granularitas bobot dan
-kurva bobot-saja vs aktivasi-saja. Analog dengan Tabel~4.7--4.8 makalah, tetapi dengan PTQ tersimulasi, bukan QAT.}
+\figfile{bitwidth_resnet18}{\textwidth}{6cm}\\[2mm]
+\figfile{bitwidth_mobilenet_v2}{\textwidth}{6cm}
+\caption{Sweep lebar bit W$\times$A dengan PTQ tersimulasi (atas: ResNet-18; bawah: MobileNetV2). Dua peta kiri:
+akurasi validasi untuk bobot per-tensor dan per-channel (W8A8 dibingkai). Panel kanan: hanya bobot (per-tensor dan
+per-channel) atau hanya aktivasi yang dikuantisasi. Analog dengan Tabel~4.7--4.8 makalah, tetapi tanpa QAT.}
 \label{fig:bitwidth}
 \end{figure*}
 
 \subsection{Penjumlahan Residual \emph{Integer-Only}}\label{sec:addcheck}
 Makalah (Bagian~2.4 dan Lampiran~A) menjelaskan penjumlahan dua tensor terkuantisasi dengan skala berbeda: kedua input
 diskalakan ulang ke skala bersama dengan pengali \emph{fixed-point}, dijumlahkan, lalu diskalakan ke skala keluaran.
-Reimplementasi gaya gemmlowp (geser kiri 20 bit, $M_a$, $M_b$, $M_\text{out}$ dalam bentuk Q31) dibandingkan dengan
-penjumlahan terkuantisasi PyTorch pada \iaAddN{} penjumlahan residual ResNet-18 PTQ-pt (\iaAddOut{} elemen, 8 citra
-validasi). Contoh \texttt{\iaAddName}: $M_a=$~\iaAddMa, $M_b=$~\iaAddMb, $M_\text{out}=$~\iaAddMout{}
-($M_0=$~\iaAddMzero, $n=$~\iaAddShift). Hasilnya \iaAddEx\% keluaran identik (maksimum \iaAddLsb{} LSB), referensi
-float identik \iaAddFlEx\%, dan semua nilai antara muat di int32: \iaAddFit{} (Tabel~\ref{tab:addcheck}).
-% REVISI-SETELAH-RUN: pilih cabang.
-Jika jalur integer identik $\ge$99\% dengan selisih $\le$1~LSB, operasi non-GEMM terpenting dalam ResNet juga setara
-dengan derivasi makalah. Jika tidak, selisihnya berasal dari pembulatan pengali; PyTorch sendiri menjumlahkan dalam
-float32 lalu mengkuantisasi ulang.
+Reimplementasi gaya gemmlowp (geser kiri 20 bit, $M_a$, $M_b$, dan $M_\text{out}$ dalam bentuk Q31) dibandingkan dengan
+penjumlahan terkuantisasi PyTorch pada \iaAddN{} penjumlahan residual ResNet-18 PTQ-pt (\bignum{\iaAddOut} elemen, 8
+citra validasi). Contohnya, pada \texttt{\iaAddName}, $M_a=$~\iaAddMa, $M_b=$~\iaAddMb, dan $M_\text{out}=$~\iaAddMout{}
+($M_0=\bignum{\iaAddMzero}$, $n=\iaAddShift$). Hasilnya \iaAddEx\% keluaran identik (maksimum \iaAddLsb{} LSB),
+referensi float identik \iaAddFlEx\%, dan semua nilai antara muat di int32 (\iaAddFit; Tabel~\ref{tab:addcheck}). Pada
+semua skema dan kedua model, jalur integer identik dengan PyTorch, sehingga operasi non-GEMM terpenting dalam jaringan
+residual juga setara dengan derivasi makalah, walaupun PyTorch sendiri menjumlahkan dalam float32 lalu mengkuantisasi
+ulang.
 
 \begin{table}[h]
 \centering
-\caption{Penjumlahan residual: jalur integer vs PyTorch (model PTQ, 8 citra validasi). N = jumlah penjumlahan.}
+\caption{Penjumlahan residual: jalur integer vs PyTorch}
 \label{tab:addcheck}
-\scriptsize
+\footnotesize
 \begin{tabular}{@{}llccc@{}}
 \toprule
 Model & Skema & N & Identik (\%) & Maks.\ LSB \\
 \midrule
-ResNet-18 & pt & \iaAddRnPtN & \iaAddRnPtEx & \iaAddRnPtLsb \\
- & pc & \iaAddRnPcN & \iaAddRnPcEx & \iaAddRnPcLsb \\
- & mk & \iaAddRnMkN & \iaAddRnMkEx & \iaAddRnMkLsb \\
-MobileNetV2 & pt & \iaAddMbPtN & \iaAddMbPtEx & \iaAddMbPtLsb \\
- & pc & \iaAddMbPcN & \iaAddMbPcEx & \iaAddMbPcLsb \\
- & mk & \iaAddMbMkN & \iaAddMbMkEx & \iaAddMbMkLsb \\
+ResNet-18 & PTQ-pt & \iaAddRnPtN & \iaAddRnPtEx & \iaAddRnPtLsb \\
+ & PTQ-pc & \iaAddRnPcN & \iaAddRnPcEx & \iaAddRnPcLsb \\
+ & PTQ-mk & \iaAddRnMkN & \iaAddRnMkEx & \iaAddRnMkLsb \\
+MobileNetV2 & PTQ-pt & \iaAddMbPtN & \iaAddMbPtEx & \iaAddMbPtLsb \\
+ & PTQ-pc & \iaAddMbPcN & \iaAddMbPcEx & \iaAddMbPcLsb \\
+ & PTQ-mk & \iaAddMbMkN & \iaAddMbMkEx & \iaAddMbMkLsb \\
 \bottomrule
 \end{tabular}
+
+\smallskip
+\parbox{\columnwidth}{\scriptsize Model PTQ, 8 citra validasi. N = jumlah penjumlahan residual yang diuji.}
 \end{table}
 
 \subsection{Rincian Cek Saturasi}
 \begin{table}[h]
 \centering
-\caption{Cek saturasi kernel INT8 PyTorch (PTQ, \rnSatN{} citra uji pertama; FP32 \rnSatFP/\mbSatFP\%). Akurasi
-dengan kernel PyTorch vs referensi eksak tanpa saturasi; $>$1~LSB = persen keluaran Conv/Linear yang meleset lebih
-dari 1~LSB; Lps.\ = lapisan dengan keluaran $>$1~LSB; Pas.\ = perkiraan persen pasangan u8$\times$s8 di luar int16.}
+\caption{Cek saturasi kernel INT8 PyTorch}
 \label{tab:sat}
 \scriptsize
 \setlength{\tabcolsep}{1.5pt}
 \begin{tabular}{@{}llccccccc@{}}
 \toprule
-Model & Sk. & PyTorch & Eksak & Hilang & $>$1~LSB & Maks. & Lps. & Pas. \\
+Model & Skema & PyTorch & Eksak & Hilang & $>$1~LSB & Maks. & Lps. & Pas. \\
 \midrule
-ResNet-18 & mk & \rnSatMkAcc & \rnSatMkAccEx & \rnSatMkGap & \rnSatMkGt & \rnSatMkLsb & \rnSatMkNl & \rnSatMkOvf \\
- & pt & \rnSatPtAcc & \rnSatPtAccEx & \rnSatPtGap & \rnSatPtGt & \rnSatPtLsb & \rnSatPtNl & \rnSatPtOvf \\
-MobileNetV2 & mk & \mbSatMkAcc & \mbSatMkAccEx & \mbSatMkGap & \mbSatMkGt & \mbSatMkLsb & \mbSatMkNl & \mbSatMkOvf \\
- & pt & \mbSatPtAcc & \mbSatPtAccEx & \mbSatPtGap & \mbSatPtGt & \mbSatPtLsb & \mbSatPtNl & \mbSatPtOvf \\
+ResNet-18 & PTQ-mk & \rnSatMkAcc & \rnSatMkAccEx & \rnSatMkGap & \rnSatMkGt & \rnSatMkLsb & \rnSatMkNl & \rnSatMkOvf \\
+ & PTQ-pt & \rnSatPtAcc & \rnSatPtAccEx & \rnSatPtGap & \rnSatPtGt & \rnSatPtLsb & \rnSatPtNl & \rnSatPtOvf \\
+MobileNetV2 & PTQ-mk & \mbSatMkAcc & \mbSatMkAccEx & \mbSatMkGap & \mbSatMkGt & \mbSatMkLsb & \mbSatMkNl & \mbSatMkOvf \\
+ & PTQ-pt & \mbSatPtAcc & \mbSatPtAccEx & \mbSatPtGap & \mbSatPtGt & \mbSatPtLsb & \mbSatPtNl & \mbSatPtOvf \\
 \bottomrule
 \end{tabular}
+
+\smallskip
+\parbox{\columnwidth}{\scriptsize \bignum{\rnSatN} citra uji pertama; FP32: ResNet-18 \rnSatFP\%, MobileNetV2
+\mbSatFP\%. PyTorch/Eksak = akurasi top-1 (\%) dengan kernel PyTorch dan dengan referensi tanpa saturasi; Hilang =
+selisihnya (pp). $>$1~LSB = persen keluaran Conv/Linear yang meleset lebih dari 1~LSB. Lps.\ = jumlah lapisan dengan
+keluaran seperti itu. Pas.\ = perkiraan persen pasangan u8$\times$s8 di luar int16.}
 \end{table}
 Referensi eksak memakai rumus \emph{requantization} float fbgemm sendiri dalam float64, sehingga tanpa saturasi
 selisihnya paling besar 1~LSB. Perkiraan pasangan yang melewati int16 mengasumsikan urutan K (\emph{kernel} $h$,
 \emph{kernel} $w$, kanal input) dan hanya dihitung pada 2 citra. Rincian per lapisan ada di
 \texttt{results/saturation\_<arch>.csv} dan Gambar~\ref{fig:sat}.
 
-\begin{figure*}[h]
+\begin{figure*}[!t]
 \centering
 \figfile{saturation}{\textwidth}{4.9cm}
-\caption{Fraksi keluaran yang meleset $>$1~LSB per lapisan untuk skema makalah (aktivasi 8 bit) dan PTQ-pt (7 bit).}
+\caption{Cek saturasi per lapisan (kiri: ResNet-18; kanan: MobileNetV2, sumbu x = blok \texttt{features.N}, pita abu-abu
+= \emph{depthwise}). Atas: persen keluaran yang meleset $>$1~LSB (sumbu campuran linear/log). Bawah: selisih maksimum
+kernel PyTorch terhadap referensi eksak (LSB). Hijau = PTQ-mk (aktivasi 8 bit penuh); oranye = PTQ-pt (7 bit).}
 \label{fig:sat}
 \end{figure*}
 
 \subsection{Ukuran Kalibrasi}\label{sec:calib}
-% REVISI-SETELAH-RUN: pilih cabang.
-Ketergantungan PTQ pada data kalibrasi (Tabel~\ref{tab:calib} dan Gambar~\ref{fig:calib}) tidak dibahas
-makalah karena rentang aktivasinya dikumpulkan dengan EMA selama pelatihan. Ukuran kalibrasi utama (\cfgCalib{} batch)
-ditetapkan sebelum ablasi. Jika akurasi jenuh pada 4--16 batch, estimasi rentang aktivasi sudah stabil sehingga ukuran
-kalibrasi bukan penyebab utama galat PTQ; data ini tidak memisahkan galat bobot dari galat aktivasi. Jika belum jenuh
-hingga 64 batch, rentang MinMax diduga didominasi \emph{outlier}, dan pembandingnya adalah PTQ-pt-hist.
+Ketergantungan PTQ pada data kalibrasi (Tabel~\ref{tab:calib} dan Gambar~\ref{fig:calib}) tidak dibahas makalah karena
+rentang aktivasinya dikumpulkan dengan EMA selama pelatihan. Ukuran kalibrasi utama (\cfgCalib{} batch) ditetapkan
+sebelum ablasi. Untuk ketiga skema, akurasi hampir datar terhadap ukuran kalibrasi, bahkan mulai dari satu batch (32
+citra); perubahannya masih dalam derau subset ini. Jadi estimasi rentang aktivasi sudah stabil, dan ukuran kalibrasi
+bukan penyebab galat PTQ pada CIFAR-10. Data ini tidak memisahkan galat bobot dari galat aktivasi.
+
+\begin{table}[!htbp]
+\centering
+\caption{Akurasi validasi PTQ PyTorch terhadap ukuran kalibrasi}
+\label{tab:calib}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{ResNet-18} & \multicolumn{2}{c}{MobileNetV2} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Batch (citra) & PTQ-pc & PTQ-pt & PTQ-pc & PTQ-pt \\
+\midrule
+1 (32) & \rnCalOnePc & \rnCalOnePt & \mbCalOnePc & \mbCalOnePt \\
+4 (128) & \rnCalFourPc & \rnCalFourPt & \mbCalFourPc & \mbCalFourPt \\
+16 (512) & \rnCalSixteenPc & \rnCalSixteenPt & \mbCalSixteenPc & \mbCalSixteenPt \\
+64 (\bignum{2048}) & \rnCalSixtyfourPc & \rnCalSixtyfourPt & \mbCalSixtyfourPc & \mbCalSixtyfourPt \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{\columnwidth}{\scriptsize Top-1 (\%) pada \bignum{\rnCalN} citra validasi di luar semua citra kalibrasi;
+32 citra per batch. FP32 pada subset yang sama: ResNet-18 \rnCalFP\%, MobileNetV2 \mbCalFP\%.}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\figfile{calibration_ablation}{\columnwidth}{4.7cm}
+\caption{Akurasi validasi PTQ PyTorch terhadap jumlah citra kalibrasi (sumbu log) untuk PTQ-pc, PTQ-pt, dan PTQ-mk;
+garis titik = FP32 pada subset yang sama. Data PTQ-pc dan PTQ-pt ada di Tabel~\ref{tab:calib}.}
+\label{fig:calib}
+\end{figure}
 
 \section{Tabel dan Gambar Tambahan}
 \begin{table*}[!t]
 \centering
-\caption{Analisis kesenjangan lingkungan dan implementasi. [P] = dinyatakan makalah; ``tidak dilaporkan'' = tidak ada di makalah.}
+\caption{Analisis kesenjangan lingkungan dan implementasi}
 \label{tab:gap}
-\footnotesize
-\begin{tabular}{@{}p{0.12\textwidth}p{0.25\textwidth}p{0.29\textwidth}p{0.27\textwidth}@{}}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.11\textwidth}
+  >{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}p{0.24\textwidth}@{}}
 \toprule
 Aspek & Makalah \cite{jacob2018quantization} & Replikasi ini & Dampak yang diantisipasi \\
 \midrule
 Perangkat keras, \emph{runtime} & CPU ARM Snapdragon 835/821; TFLite, gemmlowp (8-bit) vs Eigen (float) [P] &
 \envCPU{} (\envCores{} \emph{thread} logis, \envPhysCores{} inti fisik, AVX2); PyTorch \envTorch{} (\envQEngine), ORT
-\envORT, onnx \envONNX; GPU \envGPU{} (\envVRAM{} GB) hanya untuk pelatihan; Windows 11, Python \envPy; \emph{engine}
-qnnpack (bawaan ARM: bobot per-tensor simetris, aktivasi 8 bit) tidak tersedia di \emph{wheel} ini & Jalur FP32
+\envORT, onnx \envONNX; GPU \envGPU{} (\envVRAM{} GB) hanya untuk pelatihan; Windows 11, Python \envPy. \emph{Engine}
+qnnpack (bawaan ARM: bobot per-tensor simetris, aktivasi 8 bit) tidak tersedia di \emph{wheel} ini. & Jalur FP32
 MLAS/oneDNN sangat teroptimasi sehingga \emph{speedup} bisa lebih kecil, seperti pada Snapdragon 821 di makalah. \\
 Skema & uint8 asimetris per-tensor; bobot int8 di $[-127,127]$; bias int32 [P] & PTQ/QAT-mk: aktivasi uint8 penuh,
-bobot int8 afin per-tensor $[-127,127]$ (sama dengan makalah). PTQ/QAT-pt: sama tetapi aktivasi 7 bit, bobot
-$[-128,127]$. PTQ/QAT-pc: aktivasi 7 bit, bobot int8 simetris per-channel. ORT per-tensor: bobot simetris; ORT
-\texttt{rr}: bobot 7 bit & Skema makalah di AVX2 tanpa VNNI berisiko saturasi int16 (Subbagian~\ref{sec:sat});
+bobot int8 afin per-tensor $[-127,127]$ (sama dengan makalah). PTQ/QAT-pt: sama, tetapi aktivasi 7 bit dan bobot
+$[-128,127]$. PTQ/QAT-pc: aktivasi 7 bit, bobot int8 simetris per-channel. PTQ-pt dan PTQ-pc ORT: bobot simetris;
+PTQ-pc-rr: bobot 7 bit. & Skema makalah di AVX2 tanpa VNNI berisiko saturasi int16 (Subbagian~\ref{sec:sat});
 per-channel diperkirakan menekan mode kegagalan PTQ di Bagian~3. \\
-Aktivasi MobileNet & ReLU6; Tabel 4.3 menunjukkan ReLU6 lebih ramah kuantisasi [P] & MobileNetV2 \emph{quantizable}
-torchvision memakai ReLU & Rentang aktivasi tidak terbatas sehingga skema per-tensor lebih rentan terhadap
+Aktivasi MobileNet & ReLU6; Tabel~4.3 menunjukkan ReLU6 lebih ramah kuantisasi [P] & MobileNetV2 \emph{quantizable}
+torchvision memakai ReLU. & Rentang aktivasi tidak terbatas sehingga skema per-tensor lebih rentan terhadap
 \emph{outlier}. \\
-Data, \emph{preprocessing} & ImageNet 224/299, COCO 320; input 8-bit [P] & CIFAR-10 32$\times$32
-(45.000/5.000/10.000); normalisasi float lalu QuantizeLinear & GEMM kecil, \emph{overhead} Q/DQ relatif besar; satu
-\emph{quantize} input tambahan. \\
-\emph{Hyperparameter} & Penundaan 500.000 langkah; EMA ``mendekati 1''. BN selama QAT, \emph{weight decay},
-inisialisasi (LR $10^{-5}$ mengisyaratkan \emph{fine-tune}), jumlah \emph{run}, DM (\emph{depth
-multiplier})/resolusi dan \emph{thread} MobileNet: tidak dilaporkan & Penundaan kuantisasi versi skala kecil: FP32
-\cfgEpochs{} epoch lalu QAT \cfgQATepochs{} epoch; BN beku setelah epoch \cfgFreezeBN, \emph{observer} setelah epoch
-\cfgFreezeObs; EMA bawaan PyTorch. FP32: 1 GPU,
-batch 128, \cfgEpochs{} epoch; puncak memori GPU (\texttt{max\_memory\_allocated}) \rnPeakMem/\mbPeakMem{} GB (FP32)
-dan \rnQATPeakMem/\mbQATPeakMem{} GB (QAT-mk) untuk ResNet-18/MobileNetV2 (makalah: 50 \emph{worker}, batch 32,
-$\sim$100 epoch) & Nilai yang tidak dilaporkan diisi dengan praktik dalam \cite{krishnamoorthi2018quantizing}; akurasi
-FP32 absolut tidak dibandingkan, hanya selisih float--INT8. \\
+Data, \emph{preprocessing} & ImageNet 224/299, COCO 320; input 8-bit [P] & CIFAR-10 32$\times$32 (latih
+\bignum{45000}, validasi \bignum{5000}, uji \bignum{10000}); normalisasi float lalu QuantizeLinear. & GEMM kecil,
+\emph{overhead} Q/DQ relatif besar; satu \emph{quantize} input tambahan. \\
+\emph{Hyper\-parameter} & Penundaan \bignum{500000} langkah; EMA ``mendekati 1'' [P]. BN selama QAT, \emph{weight
+decay}, inisialisasi (LR $10^{-5}$ mengisyaratkan \emph{fine-tune}), jumlah \emph{run}, DM (\emph{depth multiplier}),
+resolusi, dan \emph{thread} MobileNet tidak dilaporkan. & FP32 \cfgEpochs{} epoch lalu QAT \cfgQATepochs{} epoch
+(penundaan kuantisasi versi skala kecil); BN beku setelah epoch \cfgFreezeBN, \emph{observer} setelah epoch
+\cfgFreezeObs; EMA bawaan PyTorch. FP32: 1 GPU, batch 128. Puncak memori GPU (\texttt{max\_memory\_allocated}):
+ResNet-18 \rnPeakMem{} GB (FP32) dan \rnQATPeakMem{} GB (QAT-mk); MobileNetV2 \mbPeakMem{} dan \mbQATPeakMem{} GB.
+Makalah: 50 \emph{worker}, batch 32, sekitar 100 epoch. & Nilai yang tidak dilaporkan diisi dengan praktik dalam
+\cite{krishnamoorthi2018quantizing}; akurasi FP32 absolut tidak dibandingkan, hanya selisih float--INT8. \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
+
+\smallskip
+\parbox{\textwidth}{\scriptsize [P] = dinyatakan makalah; ``tidak dilaporkan'' = tidak ada di makalah.}
 \end{table*}
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \centering
-\caption{Akurasi validasi top-1 (\%) PTQ PyTorch terhadap jumlah batch kalibrasi (32 citra per batch), dievaluasi pada
-\rnCalN{} citra validasi di luar semua citra kalibrasi. FP32 pada subset yang sama: \rnCalFP\% / \mbCalFP\%.}
-\label{tab:calib}
-\footnotesize
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{@{}ccccc@{}}
-\toprule
- & \multicolumn{2}{c}{ResNet-18} & \multicolumn{2}{c}{MobileNetV2} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Batch (citra) & pc & pt & pc & pt \\
-\midrule
-1 (32) & \rnCalOnePc & \rnCalOnePt & \mbCalOnePc & \mbCalOnePt \\
-4 (128) & \rnCalFourPc & \rnCalFourPt & \mbCalFourPc & \mbCalFourPt \\
-16 (512) & \rnCalSixteenPc & \rnCalSixteenPt & \mbCalSixteenPc & \mbCalSixteenPt \\
-64 (2.048) & \rnCalSixtyfourPc & \rnCalSixtyfourPt & \mbCalSixtyfourPc & \mbCalSixtyfourPt \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[h]
-\centering
-\caption{Latensi PyTorch \emph{eager} CPU (\emph{engine} x86/fbgemm). Kolom seperti Tabel~\ref{tab:ablation};
-ukuran = \emph{state dict} (MB); \emph{Sp.} = \emph{speedup} b1 1T terhadap FP32 PyTorch.}
+\caption{Latensi PyTorch \emph{eager} di CPU}
 \label{tab:torchlat}
-\scriptsize
+\footnotesize
 \setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{@{}llccccc@{}}
 \toprule
@@ -822,64 +895,89 @@ Model & Varian & b1 1T med & b1 4T med & b32 4T thr & Ukuran & \emph{Sp.} \\
 ResNet-18 & FP32 & \rnTFPLatA & \rnTFPLatB & \rnTFPThr & \rnTFPSize & 1 \\
  & PTQ-pc & \rnTPCLatA & \rnTPCLatB & \rnTPCThr & \rnTPCSize & \rnTPCSpA \\
  & PTQ-pt & \rnTPTLatA & \rnTPTLatB & \rnTPTThr & \rnTPTSize & \rnTPTSpA \\
+ & PTQ-mk & \rnTMKLatA & \rnTMKLatB & \rnTMKThr & \rnTMKSize & \rnTMKSpA \\
  & QAT-pc & \rnTQPCLatA & \rnTQPCLatB & \rnTQPCThr & \rnTQPCSize & \rnTQPCSpA \\
  & QAT-pt & \rnTQPTLatA & \rnTQPTLatB & \rnTQPTThr & \rnTQPTSize & \rnTQPTSpA \\
- & PTQ-mk & \rnTMKLatA & \rnTMKLatB & \rnTMKThr & \rnTMKSize & \rnTMKSpA \\
  & QAT-mk & \rnTQMKLatA & \rnTQMKLatB & \rnTQMKThr & \rnTQMKSize & \rnTQMKSpA \\
 \midrule
 MobileNetV2 & FP32 & \mbTFPLatA & \mbTFPLatB & \mbTFPThr & \mbTFPSize & 1 \\
  & PTQ-pc & \mbTPCLatA & \mbTPCLatB & \mbTPCThr & \mbTPCSize & \mbTPCSpA \\
  & PTQ-pt & \mbTPTLatA & \mbTPTLatB & \mbTPTThr & \mbTPTSize & \mbTPTSpA \\
+ & PTQ-mk & \mbTMKLatA & \mbTMKLatB & \mbTMKThr & \mbTMKSize & \mbTMKSpA \\
  & QAT-pc & \mbTQPCLatA & \mbTQPCLatB & \mbTQPCThr & \mbTQPCSize & \mbTQPCSpA \\
  & QAT-pt & \mbTQPTLatA & \mbTQPTLatB & \mbTQPTThr & \mbTQPTSize & \mbTQPTSpA \\
- & PTQ-mk & \mbTMKLatA & \mbTMKLatB & \mbTMKThr & \mbTMKSize & \mbTMKSpA \\
  & QAT-mk & \mbTQMKLatA & \mbTQMKLatB & \mbTQMKThr & \mbTQMKSize & \mbTQMKSpA \\
 \bottomrule
 \end{tabular}
+
+\smallskip
+\parbox{\columnwidth}{\scriptsize \emph{Engine} x86 (fbgemm). Kolom seperti Tabel~\ref{tab:ablation}; ukuran =
+\emph{state dict} (MB); \emph{Sp.} = \emph{speedup} b1 1T terhadap FP32 PyTorch.}
 \end{table}
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \centering
-\caption{Uji aritmetika integer per lapisan (model PTQ, 8 citra validasi; mk = skema makalah). Int = keluaran jalur integer numpy identik
-dengan PyTorch (\%); LSB = selisih maksimum; Float = referensi \emph{requantization} float identik dengan PyTorch (\%).}
+\caption{Uji aritmetika integer per lapisan}
 \label{tab:intall}
-\scriptsize
+\footnotesize
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lllccc@{}}
 \toprule
 Model & Skema & Lapisan & Int & LSB & Float \\
 \midrule
-ResNet-18 & pt & \texttt{layer1.0.conv1} & \iaRowAEx & \iaRowALsb & \iaRowAFl \\
- & pt & \texttt{fc} & \iaRowBEx & \iaRowBLsb & \iaRowBFl \\
- & pc & \texttt{layer1.0.conv1} & \iaRowCEx & \iaRowCLsb & \iaRowCFl \\
- & pc & \texttt{fc} & \iaRowDEx & \iaRowDLsb & \iaRowDFl \\
-MobileNetV2 & pt & \texttt{features.1.conv.0.0} & \iaRowEEx & \iaRowELsb & \iaRowEFl \\
- & pt & \texttt{features.2.conv.1.0} & \iaRowFEx & \iaRowFLsb & \iaRowFFl \\
- & pt & \texttt{classifier.1} & \iaRowGEx & \iaRowGLsb & \iaRowGFl \\
- & pc & \texttt{features.1.conv.0.0} & \iaRowHEx & \iaRowHLsb & \iaRowHFl \\
- & pc & \texttt{features.2.conv.1.0} & \iaRowIEx & \iaRowILsb & \iaRowIFl \\
- & pc & \texttt{classifier.1} & \iaRowJEx & \iaRowJLsb & \iaRowJFl \\
+ResNet-18 & PTQ-pt & \texttt{layer1.0.conv1} & \iaRowAEx & \iaRowALsb & \iaRowAFl \\
+ & PTQ-pt & \texttt{fc} & \iaRowBEx & \iaRowBLsb & \iaRowBFl \\
+ & PTQ-pc & \texttt{layer1.0.conv1} & \iaRowCEx & \iaRowCLsb & \iaRowCFl \\
+ & PTQ-pc & \texttt{fc} & \iaRowDEx & \iaRowDLsb & \iaRowDFl \\
+ & PTQ-mk & \texttt{layer1.0.conv1} & \iaRowKEx & \iaRowKLsb & \iaRowKFl \\
+ & PTQ-mk & \texttt{fc} & \iaRowLEx & \iaRowLLsb & \iaRowLFl \\
 \midrule
-ResNet-18 & mk & \texttt{layer1.0.conv1} & \iaRowKEx & \iaRowKLsb & \iaRowKFl \\
- & mk & \texttt{fc} & \iaRowLEx & \iaRowLLsb & \iaRowLFl \\
-MobileNetV2 & mk & \texttt{features.1.conv.0.0} & \iaRowMEx & \iaRowMLsb & \iaRowMFl \\
- & mk & \texttt{features.2.conv.1.0} & \iaRowNEx & \iaRowNLsb & \iaRowNFl \\
- & mk & \texttt{classifier.1} & \iaRowOEx & \iaRowOLsb & \iaRowOFl \\
+MobileNetV2 & PTQ-pt & \texttt{features.1.conv.0.0} & \iaRowEEx & \iaRowELsb & \iaRowEFl \\
+ & PTQ-pt & \texttt{features.2.conv.1.0} & \iaRowFEx & \iaRowFLsb & \iaRowFFl \\
+ & PTQ-pt & \texttt{classifier.1} & \iaRowGEx & \iaRowGLsb & \iaRowGFl \\
+ & PTQ-pc & \texttt{features.1.conv.0.0} & \iaRowHEx & \iaRowHLsb & \iaRowHFl \\
+ & PTQ-pc & \texttt{features.2.conv.1.0} & \iaRowIEx & \iaRowILsb & \iaRowIFl \\
+ & PTQ-pc & \texttt{classifier.1} & \iaRowJEx & \iaRowJLsb & \iaRowJFl \\
+ & PTQ-mk & \texttt{features.1.conv.0.0} & \iaRowMEx & \iaRowMLsb & \iaRowMFl \\
+ & PTQ-mk & \texttt{features.2.conv.1.0} & \iaRowNEx & \iaRowNLsb & \iaRowNFl \\
+ & PTQ-mk & \texttt{classifier.1} & \iaRowOEx & \iaRowOLsb & \iaRowOFl \\
 \bottomrule
 \end{tabular}
+
+\smallskip
+\parbox{\columnwidth}{\scriptsize 8 citra validasi. Int = persen keluaran jalur integer numpy yang identik dengan
+PyTorch; LSB = selisih maksimum; Float = persen keluaran referensi \emph{requantization} float yang identik dengan
+PyTorch.}
 \end{table}
 
-\begin{figure}[h]
+\begin{figure}[!htbp]
+\centering
+\figfile{training_curves}{\columnwidth}{8.4cm}
+\caption{Kurva pelatihan. Atas: \emph{loss} latih FP32 (sumbu log) dan akurasi validasi FP32. Bawah: akurasi validasi
+model INT8 per epoch QAT untuk tiap arsitektur; garis putus = BN dibekukan (setelah epoch \cfgFreezeBN), garis
+titik-putus = \emph{observer} dibekukan (setelah epoch \cfgFreezeObs), garis titik = FP32 terbaik.}
+\label{fig:curves}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\figfile{model_size}{\columnwidth}{4.4cm}
+\caption{Ukuran berkas ONNX delapan varian utama (MB); garis titik = seperempat ukuran FP32, perkiraan di
+Pendahuluan. PTQ-pc-rr digambar berarsir.}
+\label{fig:size}
+\end{figure}
+
+\begin{figure}[!htbp]
 \centering
 \scriptsize
 \tikzset{b/.style={draw,rounded corners=2pt,align=center,minimum height=6.5mm,inner sep=2pt,fill=#1},
   b/.default=white, a/.style={-{Stealth[length=2mm]},thick}}
-\begin{tikzpicture}[node distance=3.5mm and 3.5mm]
+\begin{tikzpicture}[node distance=3.5mm and 2.2mm]
 \node[b=blue!8] (w) {bobot $w$\\float};
 \node[b=yellow!20,right=of w] (fold) {\emph{BN fold}\\$\frac{\gamma w}{\sqrt{\mathrm{EMA}(\sigma_B^2)+\varepsilon}}$};
 \node[b=red!10,right=of fold] (fqw) {\emph{fake-quant} $w$\\$[\min w,\max w]$};
 \node[b=orange!12,right=of fqw] (conv) {conv};
-\node[b=blue!8,right=of conv] (xin) {input\\(akt.\ \emph{fake-quant})};
+\node[b=blue!8,above=5mm of conv] (xin) {input (akt.\ \emph{fake-quant})};
 \node[b=white,below=9mm of conv] (bb) {$+\,\beta-\frac{\gamma\mu}{\sigma}$};
 \node[b=white,left=of bb] (act) {ReLU/ReLU6};
 \node[b=red!10,left=of act] (fqa) {\emph{fake-quant} akt.\\rentang EMA};
@@ -895,35 +993,14 @@ implementasi umum \cite{bengio2013estimating,ptquant} dan tidak dinyatakan secar
 
 \begin{figure*}[p]
 \centering
-\figfile{sensitivity_resnet18}{0.8\textwidth}{9cm}\\[2mm]
-\figfile{sensitivity_mobilenet_v2}{\textwidth}{6.5cm}
-\caption{Sensitivitas per lapisan (subset validasi 2.000 citra). Atas: pemulihan akurasi bila lapisan itu dibiarkan
-FP32 (pp) untuk PTQ per-tensor dan per-channel; tengah: SQNR aktivasi kumulatif (dB); bawah: SQNR bobot per-tensor
-afin vs per-channel simetris. Pita abu-abu = \emph{depthwise conv}. Atas: ResNet-18. Bawah: MobileNetV2.}
-\label{fig:sens}
+\figfile{sensitivity_resnet18}{\textwidth}{9cm}\\[1mm]
+\figfile{sensitivity_mobilenet_v2}{\textwidth}{8cm}
+\caption{Sensitivitas per lapisan pada subset validasi \bignum{2000} citra untuk PTQ-pc, PTQ-pt, dan PTQ-mk (atas:
+ResNet-18; bawah: MobileNetV2, sumbu x = nomor blok \texttt{features.N}, satu batang = satu lapisan, pita abu-abu =
+\emph{depthwise conv}). Legenda memuat akurasi semua-INT8 dan FP32. Panel atas: pemulihan akurasi bila lapisan itu
+dibiarkan FP32 (pp); tengah: SQNR aktivasi kumulatif (dB); bawah: SQNR bobot per-tensor afin vs per-channel
+simetris (dB).}
+\label{fig:sens}\label{fig:sensmb}
 \end{figure*}
-
-\begin{figure}[h]
-\centering
-\figfile{calibration_ablation}{\columnwidth}{3.3cm}
-\caption{Akurasi PTQ terhadap jumlah batch kalibrasi untuk kedua model dan kedua granularitas (data
-Tabel~\ref{tab:calib}).}
-\label{fig:calib}
-\end{figure}
-
-\begin{figure}[h]
-\centering
-\figfile{training_curves}{\columnwidth}{3.2cm}
-\caption{Kurva pelatihan FP32 dan QAT (\emph{loss} dan akurasi validasi). Kurva QAT menunjukkan pengaruh pembekuan BN
-(setelah epoch \cfgFreezeBN) dan \emph{observer} (setelah epoch \cfgFreezeObs) terhadap pemilihan epoch terbaik.}
-\label{fig:curves}
-\end{figure}
-
-\begin{figure}[h]
-\centering
-\figfile{model_size}{\columnwidth}{3.6cm}
-\caption{Ukuran berkas model per varian (MB); bandingkan dengan perkiraan ``sekitar seperempat'' di Pendahuluan.}
-\label{fig:size}
-\end{figure}
 
 \end{document}

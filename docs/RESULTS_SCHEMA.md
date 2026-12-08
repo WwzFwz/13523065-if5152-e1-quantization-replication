@@ -300,7 +300,18 @@ export, bench, sens, intarith, sat, bitwidth, final`. Rows of a re-checked (arch
 |---|---|
 | `<arch>/n_test` | number of test images |
 | `<arch>/accuracy/<variant>/{top1, n, n_correct, ci95_top1, ci_method}` | top-1 (%) with exact Clopper-Pearson 95% CI (%) |
-| `<arch>/mcnemar/<a>__vs__<b>/{a, b, only_a_correct, only_b_correct, n_discordant, p_value, acc_diff_pp, significant_0.05}` | exact McNemar test (two-sided binomial on discordant pairs, p = 0.5); `acc_diff_pp` = top1(a) - top1(b). Pairs: every variant vs FP32 of the same runtime; `torch_ptq_<s>` vs `torch_qat_<s>`, `ptq_torch_<s>` vs `qat_torch_<s>`, `ptq_ort_<s>` vs `qat_torch_<s>` (s incl. `paper`); `torch_ptq_pertensor` vs `torch_ptq_paper`, `torch_qat_pertensor` vs `torch_qat_paper`, `ptq_torch_pertensor` vs `ptq_torch_paper` (isolates full-range activations / saturation) |
+| `<arch>/mcnemar/<a>__vs__<b>/{a, b, only_a_correct, only_b_correct, n_discordant, p_value, acc_diff_pp, significant_0.05}` | exact McNemar test (two-sided binomial on discordant pairs, p = 0.5); `acc_diff_pp` = top1(a) - top1(b). Pairs: every variant vs FP32 of the same runtime; `torch_ptq_<s>` vs `torch_qat_<s>`, `ptq_torch_<s>` vs `qat_torch_<s>`, `ptq_ort_<s>` vs `qat_torch_<s>` (s incl. `paper`); `torch_ptq_pertensor` vs `torch_ptq_paper`, `torch_qat_pertensor` vs `torch_qat_paper`, `ptq_torch_pertensor` vs `ptq_torch_paper` (isolates full-range activations / saturation); `torch_qat_fq_<s>` vs `torch_qat_<s>` (QAT simulated graph vs its converted INT8 model, PyTorch, s = perchannel/pertensor/paper); `ptq_ort_perchannel` vs `ptq_ort_perchannel_rr` (ORT reduce_range) |
+| `<arch>/mcnemar/satcheck_<s>_exact__vs__satcheck_<s>_pytorch/{..., n_images, subset, acc_a, acc_b, top1_agreement}` | same test for the saturation check (s = `paper`, `pertensor`): exact-reference kernels (a) vs PyTorch INT8 kernels (b) on the same PTQ model, from `logits/<arch>_satcheck_<s>_{exact,pytorch}.npy` on `subset` = test[0:`n_images`] (2,000 images); `acc_a`/`acc_b` = top-1 (%) on that subset, `top1_agreement` = % of images with the same predicted class. Fields as above |
+
+## macs.json  (src/count_macs.py; added 8 Dec 2026; not run by run_all.py, graph-only, ~10 s on CPU)
+| key | meaning |
+|---|---|
+| `gmac_per_image/{resnet18_cifar32, mobilenet_v2_cifar32, resnet18_imagenet224, resnet50_imagenet224}` | GMAC per image (batch 1; CIFAR models of src/models.py at 32x32, torchvision ImageNet models at 224x224); `macs_per_image/...` = the same in MAC |
+| `imagenet_train_images`, `cifar_train_images` | 1,281,167 (ILSVRC-2012 train) and 45,000 (our CIFAR-10 train split) |
+| `train_image_ratio_imagenet_over_cifar` | 1,281,167 / 45,000 (about 28.5x) |
+| `resnet18_imagenet_over_cifar_per_image` / `_per_epoch` | ResNet-18 ImageNet-224 / CIFAR-32 MACs (about 3.27x); times the image ratio (about 93x per epoch) |
+| `resnet50_imagenet_over_resnet18_cifar_per_image` / `_per_epoch` | ResNet-50 ImageNet-224 vs our ResNet-18 CIFAR (about 7.4x per image, about 210x per epoch) |
+| `method`, `torch_version`, `torchvision_version`, `provenance` | how it was counted |
 
 ## latency_raw/  (src/benchmark.py)
 `<arch>_<variant>_t<T>_b<B>.npy` (float64 ms, one value per timed iteration) and `<arch>_cuda_<fp32|fp16>_b<B>.npy`.
@@ -315,7 +326,13 @@ export, bench, sens, intarith, sat, bitwidth, final`. Rows of a re-checked (arch
   copies the PDFs used by the report (`accuracy_vs_latency, sensitivity_resnet18, sensitivity_mobilenet_v2,
   calibration_ablation, training_curves, model_size, bitwidth_resnet18, bitwidth_mobilenet_v2, saturation`) to
   `report/figures/`, **only for non-smoke results** (`--force-report-copy` overrides, `--no-report-copy` disables).
-  Every figure is built from results/ only (no checkpoint needed).
+  Every figure is built from results/ only (no checkpoint needed). Report figures are drawn at their print size
+  (single column 3.5 in: accuracy_vs_latency, model_size, calibration_ablation, training_curves; double column
+  7.16 in: sensitivity_*, bitwidth_*, saturation), in Bahasa Indonesia with a decimal comma, Times New Roman
+  (TrueType embedded), colour = scheme (FP32 grey, pc blue, pt orange, mk aqua), marker = method (FP32 square, PTQ
+  circle, QAT triangle). accuracy_vs_latency and model_size show only the report's main variants (FP32, PTQ-pc,
+  PTQ-pc-rr, PTQ-pt, PTQ-mk, QAT-pc, QAT-pt, QAT-mk; ORT, batch 1, 1 thread); `variant_overview` and `speedup` keep
+  every variant (notebook only).
 * Checkpoints (not in results/): `checkpoints/<arch>_fp32.pth`, `<arch>_fp32_last.pth` (resumable),
   `<arch>_ptq_<scheme>_int8.pth`, `<arch>_qat_<scheme>_{fq,int8,last}.pth`, `onnx/<arch>_<variant>.onnx`.
 

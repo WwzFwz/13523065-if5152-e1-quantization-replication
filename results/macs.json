@@ -1,0 +1,40 @@
+{
+  "gmac_per_image": {
+    "resnet18_cifar32": 0.55542272,
+    "mobilenet_v2_cifar32": 0.087976448,
+    "resnet18_imagenet224": 1.814073344,
+    "resnet50_imagenet224": 4.089184256
+  },
+  "macs_per_image": {
+    "resnet18_cifar32": 555422720.0,
+    "mobilenet_v2_cifar32": 87976448.0,
+    "resnet18_imagenet224": 1814073344.0,
+    "resnet50_imagenet224": 4089184256.0
+  },
+  "imagenet_train_images": 1281167,
+  "cifar_train_images": 45000,
+  "train_image_ratio_imagenet_over_cifar": 28.470377777777777,
+  "resnet18_imagenet_over_cifar_per_image": 3.2661129598731575,
+  "resnet18_imagenet_over_cifar_per_epoch": 92.98746983248475,
+  "resnet50_imagenet_over_resnet18_cifar_per_image": 7.36229201426978,
+  "resnet50_imagenet_over_resnet18_cifar_per_epoch": 209.60723495657714,
+  "method": "torch.utils.flop_counter.FlopCounterMode, MAC = FLOP/2, batch 1, eval mode; CIFAR models from src/models.py (32x32), ImageNet models torchvision (224x224, 1000 classes)",
+  "torch_version": "2.6.0+cu124",
+  "torchvision_version": "0.21.0+cu124",
+  "provenance": {
+    "script": "count_macs.py",
+    "argv": [
+      "--results-dir",
+      "results"
+    ],
+    "args": {
+      "smoke": false,
+      "results_dir": "results"
+    },
+    "code_hash": "84244c8428652af9",
+    "src_hash": "465e7f7b3e7f83c6",
+    "git_commit": "deb42c4392db4e879c2923a0849ab5c814fafcae",
+    "git_dirty": true,
+    "created": "2026-12-08T23:24:18"
+  }
+}

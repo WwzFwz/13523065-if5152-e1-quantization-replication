@@ -1,6 +1,6 @@
 # Placeholder dan asumsi laporan (report/main.tex)
 
-Diperbarui oleh agen penulis laporan, 8 Des 2026 (putaran 3; lihat `reviews/INTEGRATION_LOG.md`). Semua angka
+Diperbarui oleh agen penulis laporan, 8 Des 2026 (putaran 4, hasil run penuh deb42c4; lihat `reviews/INTEGRATION_LOG.md`). Semua angka
 eksperimen di `main.tex` adalah makro dari `numbers.tex`. Di PDF, placeholder tampil merah sebagai nama makro (mode
 pendek); untuk melihat `file: kunci`, ganti `\TBDshorttrue` dengan `\TBDshortfalse` di preamble. Daftar yang bisa
 dibaca mesin: `placeholders.json` (struktur `known[]` + `placeholders[]`, dibaca `tools/fill_numbers.py`). Paragraf yang
@@ -52,7 +52,8 @@ vonis H1–H4 mengikuti kriteria dan perubahan di `PREREG_2026-12-07.md`.
    pencocokan manual `paper_targets.json`.
 
 ## Daftar makro
-Total placeholder: 609 makro (+24 nilai yang sudah diisi).
+
+Total placeholder: 631 makro (+24 nilai yang sudah diisi).
 
 | Makro | File (`results/`) | Kunci | Satuan | Keterangan |
 |---|---|---|---|---|
@@ -689,3 +690,25 @@ Total placeholder: 609 makro (+24 nilai yang sudah diisi).
 | `\envVRAM` | `env.json` | `gpu_total_mem_gb` |  | total VRAM GPU (GB) |
 | `\envPowerPlan` | `env.json` | `power_plan` | teks | Windows power plan saat run |
 | `\envACPower` | `env.json` | `ac_power` | teks | laptop terhubung ke listrik saat run (True/False) |
+| `\rnMcOPC` | `stats.json` | `resnet18/mcnemar/fp32__vs__ptq_ort_perchannel/p_value` |  | resnet18 McNemar eksak p: FP32 vs PTQ-pc (ORT, tanpa reduce_range) |
+| `\rnMcOPCRR` | `stats.json` | `resnet18/mcnemar/fp32__vs__ptq_ort_perchannel_rr/p_value` |  | resnet18 McNemar eksak p: FP32 vs PTQ-pc-rr (ORT) |
+| `\rnMcOMK` | `stats.json` | `resnet18/mcnemar/fp32__vs__ptq_torch_paper/p_value` |  | resnet18 McNemar eksak p: FP32 vs PTQ-mk (ORT) |
+| `\rnMcOrtMK` | `stats.json` | `resnet18/mcnemar/ptq_torch_paper__vs__qat_torch_paper/p_value` |  | resnet18 McNemar eksak p: PTQ-mk vs QAT-mk (ORT) |
+| `\rnMcTPT` | `stats.json` | `resnet18/mcnemar/torch_fp32__vs__torch_ptq_pertensor/p_value` |  | resnet18 McNemar eksak p: FP32 vs PTQ-pt (PyTorch; H2a) |
+| `\rnOPCvsRR` | `onnx_verification.json` | `rnOPCTop - rnOPCRRTop` | pp | resnet18 PTQ-pc - PTQ-pc-rr (ORT): harga bobot 8 bit tanpa reduce_range |
+| `\rnOQMKvsMK` | `onnx_verification.json` | `rnOQMKTop - rnOMKTop` | pp | resnet18 QAT-mk - PTQ-mk (ORT) |
+| `\rnSatMkAgree` | `saturation_resnet18.json` | `schemes/paper/top1_agreement_pytorch_vs_exact` | % | resnet18 PTQ-mk: kecocokan top-1 kernel PyTorch vs eksak |
+| `\rnSatMkExDrop` | `saturation_resnet18.json` | `rnSatMkAccEx - rnSatFP` | pp | resnet18 PTQ-mk dengan kernel eksak - FP32 (citra cek saturasi) |
+| `\rnSensAFrac` | `sensitivity_resnet18.json` | `0 - rnSensARec / rnSensDlt * 100` | % | resnet18 pemulihan lapisan teratas sebagai persen penurunan PTQ-pt (subset sensitivitas) |
+| `\mbMcOPC` | `stats.json` | `mobilenet_v2/mcnemar/fp32__vs__ptq_ort_perchannel/p_value` |  | mobilenet_v2 McNemar eksak p: FP32 vs PTQ-pc (ORT, tanpa reduce_range) |
+| `\mbMcOPCRR` | `stats.json` | `mobilenet_v2/mcnemar/fp32__vs__ptq_ort_perchannel_rr/p_value` |  | mobilenet_v2 McNemar eksak p: FP32 vs PTQ-pc-rr (ORT) |
+| `\mbMcOMK` | `stats.json` | `mobilenet_v2/mcnemar/fp32__vs__ptq_torch_paper/p_value` |  | mobilenet_v2 McNemar eksak p: FP32 vs PTQ-mk (ORT) |
+| `\mbMcOrtMK` | `stats.json` | `mobilenet_v2/mcnemar/ptq_torch_paper__vs__qat_torch_paper/p_value` |  | mobilenet_v2 McNemar eksak p: PTQ-mk vs QAT-mk (ORT) |
+| `\mbMcTPT` | `stats.json` | `mobilenet_v2/mcnemar/torch_fp32__vs__torch_ptq_pertensor/p_value` |  | mobilenet_v2 McNemar eksak p: FP32 vs PTQ-pt (PyTorch; H2a) |
+| `\mbOPCvsRR` | `onnx_verification.json` | `mbOPCTop - mbOPCRRTop` | pp | mobilenet_v2 PTQ-pc - PTQ-pc-rr (ORT): harga bobot 8 bit tanpa reduce_range |
+| `\mbOQMKvsMK` | `onnx_verification.json` | `mbOQMKTop - mbOMKTop` | pp | mobilenet_v2 QAT-mk - PTQ-mk (ORT) |
+| `\mbSatMkAgree` | `saturation_mobilenet_v2.json` | `schemes/paper/top1_agreement_pytorch_vs_exact` | % | mobilenet_v2 PTQ-mk: kecocokan top-1 kernel PyTorch vs eksak |
+| `\mbSatMkExDrop` | `saturation_mobilenet_v2.json` | `mbSatMkAccEx - mbSatFP` | pp | mobilenet_v2 PTQ-mk dengan kernel eksak - FP32 (citra cek saturasi) |
+| `\mbSensAFrac` | `sensitivity_mobilenet_v2.json` | `0 - mbSensARec / mbSensDlt * 100` | % | mobilenet_v2 pemulihan lapisan teratas sebagai persen penurunan PTQ-pt (subset sensitivitas) |
+| `\iaRowBN` | `intarith_check.json` | `resnet18/schemes/pertensor/fc/n_outputs` |  | resnet18 pt fc: jumlah keluaran yang diuji |
+| `\iaRowBMiss` | `intarith_check.json` | `1 - resnet18/schemes/pertensor/fc/intonly_vs_pytorch_exact_frac * resnet18/schemes/pertensor/fc/n_outputs` |  | resnet18 pt fc: jumlah keluaran integer yang berbeda dari PyTorch |

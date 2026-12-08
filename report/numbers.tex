@@ -749,3 +749,34 @@
 \newcommand{\envVRAM}{\TBD[envVRAM]{env.json: gpu\_total\_mem\_gb}} %  | total VRAM GPU (GB)
 \newcommand{\envPowerPlan}{\TBD[envPowerPlan]{env.json: power\_plan}} % teks | Windows power plan saat run
 \newcommand{\envACPower}{\TBD[envACPower]{env.json: ac\_power}} % teks | laptop terhubung ke listrik saat run (True/False)
+% ---- results/stats.json
+\newcommand{\rnMcOPC}{\TBD[rnMcOPC]{stats.json: resnet18/mcnemar/fp32\_\_vs\_\_ptq\_ort\_perchannel/p\_value}} %  | resnet18 McNemar eksak p: FP32 vs PTQ-pc (ORT, tanpa reduce_range)
+\newcommand{\rnMcOPCRR}{\TBD[rnMcOPCRR]{stats.json: resnet18/mcnemar/fp32\_\_vs\_\_ptq\_ort\_perchannel\_rr/p\_value}} %  | resnet18 McNemar eksak p: FP32 vs PTQ-pc-rr (ORT)
+\newcommand{\rnMcOMK}{\TBD[rnMcOMK]{stats.json: resnet18/mcnemar/fp32\_\_vs\_\_ptq\_torch\_paper/p\_value}} %  | resnet18 McNemar eksak p: FP32 vs PTQ-mk (ORT)
+\newcommand{\rnMcOrtMK}{\TBD[rnMcOrtMK]{stats.json: resnet18/mcnemar/ptq\_torch\_paper\_\_vs\_\_qat\_torch\_paper/p\_value}} %  | resnet18 McNemar eksak p: PTQ-mk vs QAT-mk (ORT)
+\newcommand{\rnMcTPT}{\TBD[rnMcTPT]{stats.json: resnet18/mcnemar/torch\_fp32\_\_vs\_\_torch\_ptq\_pertensor/p\_value}} %  | resnet18 McNemar eksak p: FP32 vs PTQ-pt (PyTorch; H2a)
+% ---- results/onnx_verification.json
+\newcommand{\rnOPCvsRR}{\TBD[rnOPCvsRR]{onnx\_verification.json: rnOPCTop - rnOPCRRTop}} % pp | resnet18 PTQ-pc - PTQ-pc-rr (ORT): harga bobot 8 bit tanpa reduce_range
+\newcommand{\rnOQMKvsMK}{\TBD[rnOQMKvsMK]{onnx\_verification.json: rnOQMKTop - rnOMKTop}} % pp | resnet18 QAT-mk - PTQ-mk (ORT)
+% ---- results/saturation_resnet18.json
+\newcommand{\rnSatMkAgree}{\TBD[rnSatMkAgree]{saturation\_resnet18.json: schemes/paper/top1\_agreement\_pytorch\_vs\_exact}} % % | resnet18 PTQ-mk: kecocokan top-1 kernel PyTorch vs eksak
+\newcommand{\rnSatMkExDrop}{\TBD[rnSatMkExDrop]{saturation\_resnet18.json: rnSatMkAccEx - rnSatFP}} % pp | resnet18 PTQ-mk dengan kernel eksak - FP32 (citra cek saturasi)
+% ---- results/sensitivity_resnet18.json
+\newcommand{\rnSensAFrac}{\TBD[rnSensAFrac]{sensitivity\_resnet18.json: 0 - rnSensARec / rnSensDlt * 100}} % % | resnet18 pemulihan lapisan teratas sebagai persen penurunan PTQ-pt (subset sensitivitas)
+% ---- results/stats.json
+\newcommand{\mbMcOPC}{\TBD[mbMcOPC]{stats.json: mobilenet\_v2/mcnemar/fp32\_\_vs\_\_ptq\_ort\_perchannel/p\_value}} %  | mobilenet_v2 McNemar eksak p: FP32 vs PTQ-pc (ORT, tanpa reduce_range)
+\newcommand{\mbMcOPCRR}{\TBD[mbMcOPCRR]{stats.json: mobilenet\_v2/mcnemar/fp32\_\_vs\_\_ptq\_ort\_perchannel\_rr/p\_value}} %  | mobilenet_v2 McNemar eksak p: FP32 vs PTQ-pc-rr (ORT)
+\newcommand{\mbMcOMK}{\TBD[mbMcOMK]{stats.json: mobilenet\_v2/mcnemar/fp32\_\_vs\_\_ptq\_torch\_paper/p\_value}} %  | mobilenet_v2 McNemar eksak p: FP32 vs PTQ-mk (ORT)
+\newcommand{\mbMcOrtMK}{\TBD[mbMcOrtMK]{stats.json: mobilenet\_v2/mcnemar/ptq\_torch\_paper\_\_vs\_\_qat\_torch\_paper/p\_value}} %  | mobilenet_v2 McNemar eksak p: PTQ-mk vs QAT-mk (ORT)
+\newcommand{\mbMcTPT}{\TBD[mbMcTPT]{stats.json: mobilenet\_v2/mcnemar/torch\_fp32\_\_vs\_\_torch\_ptq\_pertensor/p\_value}} %  | mobilenet_v2 McNemar eksak p: FP32 vs PTQ-pt (PyTorch; H2a)
+% ---- results/onnx_verification.json
+\newcommand{\mbOPCvsRR}{\TBD[mbOPCvsRR]{onnx\_verification.json: mbOPCTop - mbOPCRRTop}} % pp | mobilenet_v2 PTQ-pc - PTQ-pc-rr (ORT): harga bobot 8 bit tanpa reduce_range
+\newcommand{\mbOQMKvsMK}{\TBD[mbOQMKvsMK]{onnx\_verification.json: mbOQMKTop - mbOMKTop}} % pp | mobilenet_v2 QAT-mk - PTQ-mk (ORT)
+% ---- results/saturation_mobilenet_v2.json
+\newcommand{\mbSatMkAgree}{\TBD[mbSatMkAgree]{saturation\_mobilenet\_v2.json: schemes/paper/top1\_agreement\_pytorch\_vs\_exact}} % % | mobilenet_v2 PTQ-mk: kecocokan top-1 kernel PyTorch vs eksak
+\newcommand{\mbSatMkExDrop}{\TBD[mbSatMkExDrop]{saturation\_mobilenet\_v2.json: mbSatMkAccEx - mbSatFP}} % pp | mobilenet_v2 PTQ-mk dengan kernel eksak - FP32 (citra cek saturasi)
+% ---- results/sensitivity_mobilenet_v2.json
+\newcommand{\mbSensAFrac}{\TBD[mbSensAFrac]{sensitivity\_mobilenet\_v2.json: 0 - mbSensARec / mbSensDlt * 100}} % % | mobilenet_v2 pemulihan lapisan teratas sebagai persen penurunan PTQ-pt (subset sensitivitas)
+% ---- results/intarith_check.json
+\newcommand{\iaRowBN}{\TBD[iaRowBN]{intarith\_check.json: resnet18/schemes/pertensor/fc/n\_outputs}} %  | resnet18 pt fc: jumlah keluaran yang diuji
+\newcommand{\iaRowBMiss}{\TBD[iaRowBMiss]{intarith\_check.json: 1 - resnet18/schemes/pertensor/fc/intonly\_vs\_pytorch\_exact\_frac * resnet18/schemes/pertensor/fc/n\_outputs}} %  | resnet18 pt fc: jumlah keluaran integer yang berbeda dari PyTorch

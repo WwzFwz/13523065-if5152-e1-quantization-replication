@@ -624,6 +624,36 @@
         "acc_diff_pp": 0.39000000000000146,
         "significant_0.05": true
       },
+      "torch_qat_fq_perchannel__vs__torch_qat_perchannel": {
+        "a": "torch_qat_fq_perchannel",
+        "b": "torch_qat_perchannel",
+        "only_a_correct": 69,
+        "only_b_correct": 69,
+        "n_discordant": 138,
+        "p_value": 1.0,
+        "acc_diff_pp": 0.0,
+        "significant_0.05": false
+      },
+      "torch_qat_fq_pertensor__vs__torch_qat_pertensor": {
+        "a": "torch_qat_fq_pertensor",
+        "b": "torch_qat_pertensor",
+        "only_a_correct": 6,
+        "only_b_correct": 15,
+        "n_discordant": 21,
+        "p_value": 0.07835388183593744,
+        "acc_diff_pp": -0.09000000000000119,
+        "significant_0.05": false
+      },
+      "torch_qat_fq_paper__vs__torch_qat_paper": {
+        "a": "torch_qat_fq_paper",
+        "b": "torch_qat_paper",
+        "only_a_correct": 93,
+        "only_b_correct": 74,
+        "n_discordant": 167,
+        "p_value": 0.16345866995914798,
+        "acc_diff_pp": 0.19000000000000128,
+        "significant_0.05": false
+      },
       "torch_ptq_pertensor__vs__torch_ptq_paper": {
         "a": "torch_ptq_pertensor",
         "b": "torch_ptq_paper",
@@ -652,6 +682,46 @@
         "n_discordant": 213,
         "p_value": 0.5836922618266698,
         "acc_diff_pp": -0.09000000000000119,
+        "significant_0.05": false
+      },
+      "ptq_ort_perchannel__vs__ptq_ort_perchannel_rr": {
+        "a": "ptq_ort_perchannel",
+        "b": "ptq_ort_perchannel_rr",
+        "only_a_correct": 124,
+        "only_b_correct": 174,
+        "n_discordant": 298,
+        "p_value": 0.0044530182075777115,
+        "acc_diff_pp": -0.49999999999998934,
+        "significant_0.05": true
+      },
+      "satcheck_paper_exact__vs__satcheck_paper_pytorch": {
+        "a": "satcheck_paper_exact",
+        "b": "satcheck_paper_pytorch",
+        "n_images": 2000,
+        "subset": "test[0:2000]",
+        "acc_a": 93.15,
+        "acc_b": 93.05,
+        "top1_agreement": 98.15,
+        "only_a_correct": 15,
+        "only_b_correct": 13,
+        "n_discordant": 28,
+        "p_value": 0.8505540192127247,
+        "acc_diff_pp": 0.10000000000000009,
+        "significant_0.05": false
+      },
+      "satcheck_pertensor_exact__vs__satcheck_pertensor_pytorch": {
+        "a": "satcheck_pertensor_exact",
+        "b": "satcheck_pertensor_pytorch",
+        "n_images": 2000,
+        "subset": "test[0:2000]",
+        "acc_a": 92.80000000000001,
+        "acc_b": 92.80000000000001,
+        "top1_agreement": 99.85000000000001,
+        "only_a_correct": 1,
+        "only_b_correct": 1,
+        "n_discordant": 2,
+        "p_value": 1.0,
+        "acc_diff_pp": 0.0,
         "significant_0.05": false
       }
     },
@@ -1282,6 +1352,36 @@
         "acc_diff_pp": -0.12999999999999678,
         "significant_0.05": false
       },
+      "torch_qat_fq_perchannel__vs__torch_qat_perchannel": {
+        "a": "torch_qat_fq_perchannel",
+        "b": "torch_qat_perchannel",
+        "only_a_correct": 20,
+        "only_b_correct": 34,
+        "n_discordant": 54,
+        "p_value": 0.0759047294891018,
+        "acc_diff_pp": -0.14000000000000679,
+        "significant_0.05": false
+      },
+      "torch_qat_fq_pertensor__vs__torch_qat_pertensor": {
+        "a": "torch_qat_fq_pertensor",
+        "b": "torch_qat_pertensor",
+        "only_a_correct": 0,
+        "only_b_correct": 3,
+        "n_discordant": 3,
+        "p_value": 0.25000000000000006,
+        "acc_diff_pp": -0.029999999999996696,
+        "significant_0.05": false
+      },
+      "torch_qat_fq_paper__vs__torch_qat_paper": {
+        "a": "torch_qat_fq_paper",
+        "b": "torch_qat_paper",
+        "only_a_correct": 62,
+        "only_b_correct": 52,
+        "n_discordant": 114,
+        "p_value": 0.3993731868805761,
+        "acc_diff_pp": 0.10000000000000009,
+        "significant_0.05": false
+      },
       "torch_ptq_pertensor__vs__torch_ptq_paper": {
         "a": "torch_ptq_pertensor",
         "b": "torch_ptq_paper",
@@ -1311,6 +1411,46 @@
         "p_value": 0.043902385358014516,
         "acc_diff_pp": 0.26999999999999247,
         "significant_0.05": true
+      },
+      "ptq_ort_perchannel__vs__ptq_ort_perchannel_rr": {
+        "a": "ptq_ort_perchannel",
+        "b": "ptq_ort_perchannel_rr",
+        "only_a_correct": 74,
+        "only_b_correct": 173,
+        "n_discordant": 247,
+        "p_value": 2.6119571776779335e-10,
+        "acc_diff_pp": -0.9899999999999909,
+        "significant_0.05": true
+      },
+      "satcheck_paper_exact__vs__satcheck_paper_pytorch": {
+        "a": "satcheck_paper_exact",
+        "b": "satcheck_paper_pytorch",
+        "n_images": 2000,
+        "subset": "test[0:2000]",
+        "acc_a": 94.65,
+        "acc_b": 94.15,
+        "top1_agreement": 98.75,
+        "only_a_correct": 16,
+        "only_b_correct": 6,
+        "n_discordant": 22,
+        "p_value": 0.052478790283203264,
+        "acc_diff_pp": 0.5000000000000004,
+        "significant_0.05": false
+      },
+      "satcheck_pertensor_exact__vs__satcheck_pertensor_pytorch": {
+        "a": "satcheck_pertensor_exact",
+        "b": "satcheck_pertensor_pytorch",
+        "n_images": 2000,
+        "subset": "test[0:2000]",
+        "acc_a": 94.95,
+        "acc_b": 94.85,
+        "top1_agreement": 99.9,
+        "only_a_correct": 2,
+        "only_b_correct": 0,
+        "n_discordant": 2,
+        "p_value": 0.5,
+        "acc_diff_pp": 0.10000000000000009,
+        "significant_0.05": false
       }
     },
     "mcnemar_note": "exact two-sided binomial test on discordant pairs (p=0.5); acc_diff_pp = a - b"
@@ -1320,16 +1460,16 @@
     "script": "stats.py",
     "argv": [
       "--results-dir",
-      "C:\\Users\\ASUS\\comvis\\final-project-2\\results"
+      "results"
     ],
     "args": {
       "smoke": false,
-      "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results"
+      "results_dir": "results"
     },
-    "code_hash": "d9dee4cc61bdd9a3",
-    "src_hash": "77b5c4f3b8008157",
-    "git_commit": "29de1f1bbfe5d882463b44f5590ed3b3bfb5605d",
-    "git_dirty": false,
-    "created": "2026-12-08T20:11:24"
+    "code_hash": "ef0d55c2c9c7751d",
+    "src_hash": "e99bd54594bfc700",
+    "git_commit": "deb42c4392db4e879c2923a0849ab5c814fafcae",
+    "git_dirty": true,
+    "created": "2026-12-08T23:23:37"
   }
 }

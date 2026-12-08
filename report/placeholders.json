@@ -4384,6 +4384,160 @@
    "key": "ac_power",
    "unit": "teks",
    "desc": "laptop terhubung ke listrik saat run (True/False)"
+  },
+  {
+   "macro": "rnMcOPC",
+   "file": "results/stats.json",
+   "key": "resnet18/mcnemar/fp32__vs__ptq_ort_perchannel/p_value",
+   "unit": "",
+   "desc": "resnet18 McNemar eksak p: FP32 vs PTQ-pc (ORT, tanpa reduce_range)"
+  },
+  {
+   "macro": "rnMcOPCRR",
+   "file": "results/stats.json",
+   "key": "resnet18/mcnemar/fp32__vs__ptq_ort_perchannel_rr/p_value",
+   "unit": "",
+   "desc": "resnet18 McNemar eksak p: FP32 vs PTQ-pc-rr (ORT)"
+  },
+  {
+   "macro": "rnMcOMK",
+   "file": "results/stats.json",
+   "key": "resnet18/mcnemar/fp32__vs__ptq_torch_paper/p_value",
+   "unit": "",
+   "desc": "resnet18 McNemar eksak p: FP32 vs PTQ-mk (ORT)"
+  },
+  {
+   "macro": "rnMcOrtMK",
+   "file": "results/stats.json",
+   "key": "resnet18/mcnemar/ptq_torch_paper__vs__qat_torch_paper/p_value",
+   "unit": "",
+   "desc": "resnet18 McNemar eksak p: PTQ-mk vs QAT-mk (ORT)"
+  },
+  {
+   "macro": "rnMcTPT",
+   "file": "results/stats.json",
+   "key": "resnet18/mcnemar/torch_fp32__vs__torch_ptq_pertensor/p_value",
+   "unit": "",
+   "desc": "resnet18 McNemar eksak p: FP32 vs PTQ-pt (PyTorch; H2a)"
+  },
+  {
+   "macro": "rnOPCvsRR",
+   "file": "results/onnx_verification.json",
+   "key": "rnOPCTop - rnOPCRRTop",
+   "unit": "pp",
+   "desc": "resnet18 PTQ-pc - PTQ-pc-rr (ORT): harga bobot 8 bit tanpa reduce_range"
+  },
+  {
+   "macro": "rnOQMKvsMK",
+   "file": "results/onnx_verification.json",
+   "key": "rnOQMKTop - rnOMKTop",
+   "unit": "pp",
+   "desc": "resnet18 QAT-mk - PTQ-mk (ORT)"
+  },
+  {
+   "macro": "rnSatMkAgree",
+   "file": "results/saturation_resnet18.json",
+   "key": "schemes/paper/top1_agreement_pytorch_vs_exact",
+   "unit": "%",
+   "desc": "resnet18 PTQ-mk: kecocokan top-1 kernel PyTorch vs eksak"
+  },
+  {
+   "macro": "rnSatMkExDrop",
+   "file": "results/saturation_resnet18.json",
+   "key": "rnSatMkAccEx - rnSatFP",
+   "unit": "pp",
+   "desc": "resnet18 PTQ-mk dengan kernel eksak - FP32 (citra cek saturasi)"
+  },
+  {
+   "macro": "rnSensAFrac",
+   "file": "results/sensitivity_resnet18.json",
+   "key": "0 - rnSensARec / rnSensDlt * 100",
+   "unit": "%",
+   "desc": "resnet18 pemulihan lapisan teratas sebagai persen penurunan PTQ-pt (subset sensitivitas)"
+  },
+  {
+   "macro": "mbMcOPC",
+   "file": "results/stats.json",
+   "key": "mobilenet_v2/mcnemar/fp32__vs__ptq_ort_perchannel/p_value",
+   "unit": "",
+   "desc": "mobilenet_v2 McNemar eksak p: FP32 vs PTQ-pc (ORT, tanpa reduce_range)"
+  },
+  {
+   "macro": "mbMcOPCRR",
+   "file": "results/stats.json",
+   "key": "mobilenet_v2/mcnemar/fp32__vs__ptq_ort_perchannel_rr/p_value",
+   "unit": "",
+   "desc": "mobilenet_v2 McNemar eksak p: FP32 vs PTQ-pc-rr (ORT)"
+  },
+  {
+   "macro": "mbMcOMK",
+   "file": "results/stats.json",
+   "key": "mobilenet_v2/mcnemar/fp32__vs__ptq_torch_paper/p_value",
+   "unit": "",
+   "desc": "mobilenet_v2 McNemar eksak p: FP32 vs PTQ-mk (ORT)"
+  },
+  {
+   "macro": "mbMcOrtMK",
+   "file": "results/stats.json",
+   "key": "mobilenet_v2/mcnemar/ptq_torch_paper__vs__qat_torch_paper/p_value",
+   "unit": "",
+   "desc": "mobilenet_v2 McNemar eksak p: PTQ-mk vs QAT-mk (ORT)"
+  },
+  {
+   "macro": "mbMcTPT",
+   "file": "results/stats.json",
+   "key": "mobilenet_v2/mcnemar/torch_fp32__vs__torch_ptq_pertensor/p_value",
+   "unit": "",
+   "desc": "mobilenet_v2 McNemar eksak p: FP32 vs PTQ-pt (PyTorch; H2a)"
+  },
+  {
+   "macro": "mbOPCvsRR",
+   "file": "results/onnx_verification.json",
+   "key": "mbOPCTop - mbOPCRRTop",
+   "unit": "pp",
+   "desc": "mobilenet_v2 PTQ-pc - PTQ-pc-rr (ORT): harga bobot 8 bit tanpa reduce_range"
+  },
+  {
+   "macro": "mbOQMKvsMK",
+   "file": "results/onnx_verification.json",
+   "key": "mbOQMKTop - mbOMKTop",
+   "unit": "pp",
+   "desc": "mobilenet_v2 QAT-mk - PTQ-mk (ORT)"
+  },
+  {
+   "macro": "mbSatMkAgree",
+   "file": "results/saturation_mobilenet_v2.json",
+   "key": "schemes/paper/top1_agreement_pytorch_vs_exact",
+   "unit": "%",
+   "desc": "mobilenet_v2 PTQ-mk: kecocokan top-1 kernel PyTorch vs eksak"
+  },
+  {
+   "macro": "mbSatMkExDrop",
+   "file": "results/saturation_mobilenet_v2.json",
+   "key": "mbSatMkAccEx - mbSatFP",
+   "unit": "pp",
+   "desc": "mobilenet_v2 PTQ-mk dengan kernel eksak - FP32 (citra cek saturasi)"
+  },
+  {
+   "macro": "mbSensAFrac",
+   "file": "results/sensitivity_mobilenet_v2.json",
+   "key": "0 - mbSensARec / mbSensDlt * 100",
+   "unit": "%",
+   "desc": "mobilenet_v2 pemulihan lapisan teratas sebagai persen penurunan PTQ-pt (subset sensitivitas)"
+  },
+  {
+   "macro": "iaRowBN",
+   "file": "results/intarith_check.json",
+   "key": "resnet18/schemes/pertensor/fc/n_outputs",
+   "unit": "",
+   "desc": "resnet18 pt fc: jumlah keluaran yang diuji"
+  },
+  {
+   "macro": "iaRowBMiss",
+   "file": "results/intarith_check.json",
+   "key": "1 - resnet18/schemes/pertensor/fc/intonly_vs_pytorch_exact_frac * resnet18/schemes/pertensor/fc/n_outputs",
+   "unit": "",
+   "desc": "resnet18 pt fc: jumlah keluaran integer yang berbeda dari PyTorch"
   }
  ]
 }

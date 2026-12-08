@@ -4,10 +4,15 @@
 * McNemar's exact test (two-sided binomial test on the discordant pairs b, c with p = 0.5) for:
     - every variant vs the FP32 model of the same runtime (torch_* vs torch_fp32, ONNX variants vs fp32);
     - PTQ vs QAT of the same scheme (torch_ptq_s vs torch_qat_s, ptq_torch_s vs qat_torch_s, ptq_ort_s vs qat_torch_s);
-    - pertensor vs paper (same granularity; paper = full 8-bit activations, weights [-127, 127]).
+    - pertensor vs paper (same granularity; paper = full 8-bit activations, weights [-127, 127]);
+    - QAT simulated (fake-quant) graph vs its converted INT8 model in PyTorch (torch_qat_fq_s vs torch_qat_s);
+    - ORT PTQ per-channel vs the same with reduce_range (ptq_ort_perchannel vs ptq_ort_perchannel_rr);
+    - saturation check: exact-kernel vs PyTorch-kernel predictions of the same PTQ model on the first n test
+      images (results/logits/<arch>_satcheck_<s>_{exact,pytorch}.npy; key satcheck_<s>_exact__vs__satcheck_<s>_pytorch).
   b = images only the first model gets right, c = images only the second gets right.
 
-Input : results/preds/<arch>_<variant>.npy (int8 (N, 2): predicted class, correct flag), <arch>_labels.npy
+Input : results/preds/<arch>_<variant>.npy (int8 (N, 2): predicted class, correct flag), <arch>_labels.npy;
+        results/logits/<arch>_satcheck_*.npy + <arch>_labels.npy (saturation check)
 Output: results/stats.json (keyed by arch)
 
 Example:
@@ -91,10 +96,41 @@ def _pairs(variants: list[str]) -> list[tuple[str, str]]:
                      (f"ptq_ort_{s}", f"qat_torch_{s}")):
             if a in variants and b in variants:
                 out.append((a, b))
-    for a, b in (("torch_ptq_pertensor", "torch_ptq_paper"), ("torch_qat_pertensor", "torch_qat_paper"),
-                 ("ptq_torch_pertensor", "ptq_torch_paper")):
+    for s in ("perchannel", "pertensor", "paper"):
+        a, b = f"torch_qat_fq_{s}", f"torch_qat_{s}"
         if a in variants and b in variants:
             out.append((a, b))
+    for a, b in (("torch_ptq_pertensor", "torch_ptq_paper"), ("torch_qat_pertensor", "torch_qat_paper"),
+                 ("ptq_torch_pertensor", "ptq_torch_paper"), ("ptq_ort_perchannel", "ptq_ort_perchannel_rr")):
+        if a in variants and b in variants:
+            out.append((a, b))
+    return out
+
+
+def _satcheck_tests(res_dir: Path, tag: str) -> dict:
+    """Exact vs PyTorch INT8 kernels on the same PTQ model (saturation_check.py logits, first n test images)."""
+    ldir = res_dir / "logits"
+    lab_f = ldir / f"{tag}_labels.npy"
+    out = {}
+    if not lab_f.exists():
+        return out
+    labels = np.load(lab_f)
+    for fe in sorted(ldir.glob(f"{tag}_satcheck_*_exact.npy")):
+        s = fe.stem[len(f"{tag}_satcheck_"):-len("_exact")]
+        fp = ldir / f"{tag}_satcheck_{s}_pytorch.npy"
+        if not fp.exists():
+            continue
+        ex = np.load(fe).astype(np.float32).argmax(1)
+        pt = np.load(fp).astype(np.float32).argmax(1)
+        if len(ex) != len(pt) or len(ex) > len(labels):
+            print(f"[stats] skip satcheck {tag}/{s}: lengths {len(ex)}, {len(pt)}, labels {len(labels)}")
+            continue
+        y = labels[: len(ex)]
+        a, b = f"satcheck_{s}_exact", f"satcheck_{s}_pytorch"
+        out[f"{a}__vs__{b}"] = {"a": a, "b": b, "n_images": int(len(ex)), "subset": f"test[0:{len(ex)}]",
+                                "acc_a": 100.0 * float((ex == y).mean()), "acc_b": 100.0 * float((pt == y).mean()),
+                                "top1_agreement": 100.0 * float((ex == pt).mean()),
+                                **mcnemar_exact(ex == y, pt == y)}
     return out
 
 
@@ -125,6 +161,7 @@ def compute(res_dir: Path) -> dict:
                       "ci_method": "Clopper-Pearson exact binomial"}
         tests = {f"{a}__vs__{b}": {"a": a, "b": b, **mcnemar_exact(preds[a][:, 1], preds[b][:, 1])}
                  for a, b in _pairs(sorted(preds))}
+        tests.update(_satcheck_tests(res_dir, tag))
         out[tag] = {"n_test": n_lab, "accuracy": acc, "mcnemar": tests,
                     "mcnemar_note": "exact two-sided binomial test on discordant pairs (p=0.5); acc_diff_pp = a - b"}
     return out

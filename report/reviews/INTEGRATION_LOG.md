@@ -154,3 +154,81 @@ angka skema makalah untuk keduanya ditampilkan sebagai pembanding (`\*GapMK`, `\
 **TODO setelah run penuh:** jalankan alur bertahap, `fill_numbers.py`. Tulis ulang 13 paragraf `% REVISI-SETELAH-RUN`
 dan vonis H1–H4, termasuk cabang saturasi di IV-A dan cabang sweep bit/ADD di Lampiran B. Isi `\TBD{siapa/kapan}` di
 Audit AI. Periksa ulang badan ≤ 6 halaman, karena tidak ada sisa ruang.
+
+## Putaran 4 (hasil run penuh)
+
+Diperbarui oleh agen penulis laporan, 8 Des 2026. Sumber: `results/` dari commit deb42c4 (FP32 60 epoch, QAT 10 epoch,
+kedua arsitektur). `fill_numbers.py`: 631 terisi, 0 belum terisi. Semua 13 paragraf `% REVISI-SETELAH-RUN` sudah diganti
+dengan teks final (0 penanda tersisa). Blok H1–H4 dipertahankan sebagai Tabel `tab:hyp` di II-D. Kriteria prereg
+(`PREREG_2026-12-07.md` + perubahan 8 Des) tidak diubah.
+
+| Hip. | Vonis | Bukti (makro → nilai) |
+|---|---|---|
+| H1 | tereplikasi | QAT-mk ORT Δ: `rnOQMKDlt` −0,15 pp, `mbOQMKDlt` −0,56 pp; RelErr `*OQMKRelErr` 2,68 / 8,02 %. McNemar FP32 vs QAT-mk `rnMcQMK` 0,255, `mbMcQMK` 4,80e-4 (MobileNetV2 terbedakan, tetapi Δ masih di dalam ambang). Pembanding MobileNetV2: QAT-mk < PTQ-mk ORT (`mbOQMKvsMK` −0,39 pp, `mbMcOrtMK` 5,57e-3) dan < QAT-pt PyTorch (`mbTQMKvsPT` −0,50 pp, `mbMcSatQAT` 2,22e-3). Epoch terbaik QAT-mk MobileNetV2 = `mbQATbestMK` 2, sebelum BN dibekukan (epoch 4). Penyebabnya ditulis sebagai hipotesis. |
+| H2a | tidak tereplikasi | MobileNetV2 PTQ-pt PyTorch Δ `mbTPTDlt` −0,22 pp, `mbMcTPT` 0,109 (tidak terbedakan dari FP32, jadi tidak ada penurunan besar seperti di makalah). H2b tidak dinilai, karena menurut kriteria H2b hanya dinilai bila H2a lolos. |
+| H3 | tereplikasi | Speedup QAT-mk ORT t1/b1: `rnOQMKSpA` 1,95× (IK95 1,93–1,96), `mbOQMKSpA` 1,21× (IK95 1,19–1,24); batas bawah IK95 > 1. Conv float di graf INT8 `*VerQMKfconv` = 0. Semua varian INT8 ORT lebih cepat dari FP32. |
+| H4 | sebagian | (i) Uji integer gagal secara formal pada dua baris: fc ResNet-18 PTQ-pt `iaRowBEx` 98,75 % (`iaRowBMiss` 1 dari `iaRowBN` 80 keluaran) dan depthwise `features.2.conv.1.0` MobileNetV2 PTQ-mk `iaRowNEx` 98,79 %. Semua selisih ≤ 1 LSB, semua nilai antara muat di int32, requant float 100 % identik. (ii) Lolos: celah fake-quant vs INT8 `*FqGapPT` 0,03 / 0,09 pp; McNemar tidak signifikan (`scripts/extra_mcnemar.py`). Prereg tidak punya kategori "sebagian"; teks menyebut ini terang-terangan. |
+
+**Temuan platform (bukan hipotesis prereg):** PTQ-pc ORT tanpa `reduce_range` turun `rnOPCDlt` −0,99 pp
+(`rnMcOPC` 5,14e-10) dan `mbOPCDlt` −0,63 pp (`mbMcOPC` 1,84e-4). Dengan rr turunnya `rnOPCRRDlt` 0,00 / `mbOPCRRDlt`
+−0,13 pp (`*McOPCRR` 1 / 0,193, tidak signifikan). Selisih pc − rr: `*OPCvsRR` −0,99 / −0,50 pp. Penjelasan U8S8
+(saturasi VPMADDUBSW) ditulis sebagai hipotesis. McNemar pc vs rr belum tersedia di `stats.json`.
+
+**Saturasi (IV-A, Lampiran B):** pada ResNet-18 PTQ-mk, kernel PyTorch vs eksak berselisih 0,50 pp, p ≈ 0,0525
+(McNemar eksak dari `scripts/extra_mcnemar.py`; bukan makro, jadi tidak dikutip sebagai angka di prosa). Pada
+MobileNetV2 selisihnya 0,10 pp. Dengan kernel eksak, PTQ-mk berada `*SatMkExDrop` 0,05 / 0,15 pp di atas FP32. Teks
+final: bias kecil, bukan penyebab utama.
+
+**Latensi:** speedup antarvarian berbeda (ekspor torch per-tensor/makalah lebih lambat). Hipotesis yang ditulis:
+zero-point bobot tidak nol (dicek di `results/qparams/`). Hipotesis ini tidak menjelaskan PTQ-pc yang bobotnya simetris
+tetapi juga lambat. Efek urutan run atau termal mungkin berperan. Tidak diprofil; ditulis sebagai hipotesis.
+
+**Makro baru (22):** per arsitektur (`rn`/`mb`): `McOPC`, `McOPCRR`, `McOMK`, `McOrtMK`, `McTPT`, `OPCvsRR`,
+`OQMKvsMK`, `SatMkAgree`, `SatMkExDrop`, `SensAFrac`; ditambah `iaRowBN` dan `iaRowBMiss`. Semuanya ada di
+`placeholders.json` dan `numbers.tex`; `PLACEHOLDERS.md` dibuat ulang (`PLACEHOLDERS_TABLE.md` dihapus).
+
+**Skrip baru:** `report/scripts/extra_mcnemar.py` (hanya baca, tidak menulis file). Isinya McNemar eksak untuk pasangan
+cek saturasi (`logits/<arch>_satcheck_<scheme>_{pytorch,exact}.npy`) dan H4-ii (`preds/<arch>_torch_qat_fq_<s>.npy` vs
+`preds/<arch>_torch_qat_<s>.npy`).
+
+**Permintaan ke pemilik `src/`:** tambahkan ke `src/stats.py` pasangan satcheck pytorch vs eksak, pasangan fake-quant vs
+INT8 (H4-ii), dan `ptq_ort_perchannel` vs `ptq_ort_perchannel_rr`, agar p-value tersebut bisa menjadi makro dan
+`extra_mcnemar.py` tidak diperlukan lagi.
+
+**Audit AI:** `\TBD{siapa/kapan}` diisi: `paper_targets.json` dibuat agen analis makalah (AI) dari ar5iv, 6 Des 2026,
+dicek silang oleh agen validator konten (AI). Satu TODO merah tersisa: `\TBD{nama/tanggal pencocokan manual}` untuk
+pencocokan manual oleh mahasiswa terhadap PDF makalah.
+
+**Lingkungan:** daya AC dan rencana daya "Performance" dari `env.json`. Mode Armoury Crate tidak tercatat dan tidak
+diklaim.
+
+**Ketidakpastian:** angka rasional desain (28,5×, 1,81 GMAC, 93×) diketik tangan dari keluaran `count_macs.py`, bukan
+makro. `envPhysCores` = 8 diambil dari `torch_num_threads_default`, yang diasumsikan sama dengan jumlah inti fisik. Kurva
+sweep bit MobileNetV2 tidak monoton (WARN di sanity) dan disebut di Lampiran B.
+
+## Putaran 5 (tipografi)
+
+Diperbarui oleh agen penulis laporan, 8 Des 2026, setelah putaran 4. Setiap halaman dirender ke PNG (~100 dpi) dan
+diperiksa.
+
+| # | Masalah | Perbaikan |
+|---|---|---|
+| 1 | `\texttt` panjang dan jarak antarkata lebar | `\emergencystretch=1.5em`; `\_` dapat dipatah (`\allowbreak`); daftar `\hyphenation`; pesan galat ekspor QAT (`\qatRawErr`) dipindah ke Lampiran A; Lampiran A memakai `\RaggedRight` (Lampiran B kembali `\justifying`). |
+| 2 | Pasangan garis miring | Diganti "ResNet-18: x; MobileNetV2: y". Tanda minus memakai `$-$` (makro negatif di mode matematika, mis. `$\rho=\rnSpearman$`). Pemisah ribuan memakai `siunitx` `\num` (titik, `\bignum`). |
+| 3 | Persen dari penyebut kecil | Baris uji integer ditulis sebagai jumlah ("1 dari 80 keluaran") dan bukan hanya persen. |
+| 4 | Abstrak dan judul | Abstrak ~180 kata, 4 angka, satu kalimat vonis. Judul dipendekkan menjadi "Replikasi Skala Kecil Kuantisasi *Integer-Arithmetic-Only* (Jacob dkk., CVPR 2018)" (2 baris). |
+| 5 | Persamaan (1) | Definisi $M=S_1S_2/S_3$ dipindah ke teks. |
+| 6 | Caption | Caption dipendekkan dan tanpa `\texttt`. Rincian dipindah ke catatan `\parbox` di bawah tabel. Caption gambar ditulis ulang setelah melihat setiap PDF baru. Pengodean dijelaskan: warna = skema, penanda = metode, berongga/arsir = PTQ-pc-rr. |
+| 7 | Penempatan float | `\FloatBarrier` sebelum Lampiran C dihapus (menyisakan setengah halaman kosong). Dua gambar sensitivitas digabung dalam satu `figure*[p]` (`fig:sens`). Gambar bit dan saturasi memakai `figure*[!t]`. |
+| 8 | Tabel kesenjangan | `tabularx` dengan kolom raggedright, `\small`. Memori puncak per model dipindah ke tabel ini dari badan. |
+| 9 | Hipotesis | Tabel ringkas `tab:hyp` (Hip. / Klaim dan kriteria / Vonis + rujukan ke subbagian). |
+| 10 | Penamaan dan satuan | PTQ-pt/pc/mk, QAT-pt/mk, dan PTQ-pc-rr dipakai konsisten di tabel dan teks. Satuan `\pp` dan `\x` sebagai makro. Tabel `tab:intall` diurutkan PTQ-pt/pc/mk. |
+| 11 | Kotak overfull/underfull | Tabel saturasi `\scriptsize`, `tabcolsep` 1,5 pt (sebelumnya overfull 26 pt). Hasil akhir: 0 overfull, 14 underfull (kecil, di kolom sempit dan tabel). |
+| 12 | Gambar baru | Dipakai pada ukuran cetak 100 %: `\columnwidth` untuk accuracy_vs_latency, model_size, calibration_ablation, training_curves; `figure*` `\textwidth` untuk sensitivity_*, bitwidth_*, saturation. |
+
+**Compile akhir** (pdflatex, bibtex, pdflatex ×2): 0 galat, 0 rujukan tak terdefinisi, 0 overfull, 14 underfull.
+Badan (I–VIII) berakhir di halaman 6. Referensi mulai di bawah kolom kanan halaman 6 dan berlanjut ke halaman 7. Total
+14 halaman.
+
+**Sisa masalah:** (a) Referensi mulai di halaman 6, bukan 7. Badan tetap ≤ 6 halaman. Jika "mulai halaman 7" wajib
+persis, tambahkan `\clearpage` sebelum `\bibliography`. (b) 14 kotak underfull. (c) TODO pencocokan manual di Audit AI.
