@@ -173,7 +173,10 @@ tahap pada smoke run. Durasi sebenarnya tercatat di `results/run_all_timing.json
 | saturation_check (2 skema, 2 000 citra) | ~4-6 min | ~3-5 min |
 | bitwidth_sweep (65 konfigurasi, GPU) | ~2-4 min | ~2-4 min |
 | sanity check + gambar + stats + manifest | ~3 min total | |
-| **Total** | | **~4,5-5,5 jam** |
+| **Total (perkiraan awal)** | | **~4,5-5,5 jam** |
+
+**Terukur pada full run 8 Desember 2026** (`results/run_all_timing.json`): ResNet-18 78,3 menit, MobileNetV2
+84,6 menit, total sekitar 2,7 jam (laptop terhubung ke listrik, power plan Performance).
 
 Benchmark latensi sebaiknya dijalankan saat laptop terhubung ke charger, mode daya "Best performance", tanpa beban lain.
 
