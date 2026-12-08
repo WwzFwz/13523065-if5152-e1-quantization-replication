@@ -280,7 +280,11 @@ ImageNet butuh \macRnImnet~GMAC per citra, \macRnPerImg\x{} ResNet-18 CIFAR (\ma
 epoch sekitar \macRnEpoch\x{} (\macRfEpoch\x{} untuk ResNet-50; dihitung dengan penghitung FLOP PyTorch). Dengan \rnStepMs{} ms per langkah, 100 epoch ResNet-18
 ImageNet diperkirakan \rnExtrapH{} jam GPU, sehingga yang dibandingkan adalah \emph{selisih} float--INT8.
 \emph{ResNet-18 dan MobileNetV2} mewakili jaringan residual dekat Tabel~4.1 dan jaringan \emph{depthwise} kecil yang
-menurut Bagian~3 paling rentan terhadap PTQ. \emph{CPU} dipilih karena kernel INT8 PyTorch hanya ada di CPU.
+menurut Bagian~3 paling rentan terhadap PTQ. \emph{CPU x86, bukan ARM}: perangkat ARM tidak tersedia dan kernel INT8
+PyTorch hanya ada di CPU, sehingga latensi dibandingkan sebagai rasio. \emph{Jadwal}: FP32 \cfgEpochs{} epoch
+(makalah sekitar 100) dan satu \emph{seed} per konfigurasi karena anggaran waktu (run penuh \runTotalH{} jam);
+ketidakpastian dinyatakan dengan IK95 dan McNemar. QAT berupa \emph{fine-tune} \cfgQATepochs{} epoch dari FP32,
+sesuai LR $10^{-5}$ makalah dan \cite{krishnamoorthi2018quantizing}.
 
 % =====================================================================================================================
 \section{Analisis Kesenjangan Lingkungan dan Implementasi}
@@ -892,14 +896,14 @@ qnnpack (bawaan ARM: bobot per-tensor simetris, aktivasi 8 bit) tidak tersedia d
 MLAS/oneDNN sangat teroptimasi sehingga \emph{speedup} bisa lebih kecil, seperti pada Snapdragon 821 di makalah. \\
 Skema & uint8 asimetris per-tensor; bobot int8 di $[-127;127]$; bias int32 [P] & PTQ/QAT-mk: aktivasi uint8 penuh,
 bobot int8 afin per-tensor $[-127;127]$ (sama dengan makalah). PTQ/QAT-pt: sama, tetapi aktivasi 7 bit dan bobot
-$[-128;127]$. PTQ/QAT-pc: aktivasi 7 bit, bobot int8 simetris per-channel. PTQ-pt dan PTQ-pc ORT: bobot simetris;
+$[-128;127]$. PTQ/QAT-pc: aktivasi 7 bit, bobot int8 simetris per-channel. PTQ-pt dan PTQ-pc ORT: bobot simetris (bawaan ORT);
 PTQ-pc-rr: bobot 7 bit. & Skema makalah di AVX2 tanpa VNNI berisiko saturasi int16 (Subbagian~\ref{sec:sat});
 per-channel diperkirakan menekan mode kegagalan PTQ di Bagian~3. \\
 Aktivasi MobileNet & ReLU6; Tabel~4.3 menunjukkan ReLU6 lebih ramah kuantisasi [P] & MobileNetV2 \emph{quantizable}
 torchvision memakai ReLU. & Rentang aktivasi tidak terbatas sehingga skema per-tensor lebih rentan terhadap
 \emph{outlier}. \\
 Data, \emph{preprocessing} & ImageNet 224/299, COCO 320; input 8-bit [P] & CIFAR-10 32$\times$32 (latih
-\bignum{45000}, validasi \bignum{5000}, uji \bignum{10000}); normalisasi float lalu QuantizeLinear. & GEMM kecil,
+\bignum{45000}, validasi \bignum{5000}, uji \bignum{10000}); normalisasi float lalu QuantizeLinear (model ONNX menerima input float seperti \emph{pipeline} torchvision). & GEMM kecil,
 \emph{overhead} Q/DQ relatif besar; satu \emph{quantize} input tambahan. \\
 \emph{Hyper\-parameter} & Penundaan \bignum{500000} langkah; EMA ``mendekati 1'' [P]. BN selama QAT, \emph{weight
 decay}, inisialisasi (LR $10^{-5}$ mengisyaratkan \emph{fine-tune}), jumlah \emph{run}, DM (\emph{depth multiplier}),
