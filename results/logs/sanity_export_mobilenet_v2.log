@@ -1,0 +1,6 @@
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sanity_check.py --results-dir C:\Users\ASUS\comvis\final-project-2\results --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints --arch mobilenet_v2 --stage export --strict
+
+!!! SANITY WARN [mobilenet_v2/export] agreement_ptq_torch_pertensor: ONNX vs torch_ptq_pertensor top-1 agreement 98.57%
+!!! SANITY WARN [mobilenet_v2/export] agreement_qat_torch_perchannel: ONNX vs torch_qat_perchannel top-1 agreement 98.73%
+!!! SANITY WARN [mobilenet_v2/export] agreement_qat_torch_pertensor: ONNX vs torch_qat_pertensor top-1 agreement 98.76%
+[sanity] PASS 36, WARN 3, FAIL 0, SKIP 0, INFO 2 (this call; stages ['export'], archs ['mobilenet_v2']) -> C:\Users\ASUS\comvis\final-project-2\results\sanity.json

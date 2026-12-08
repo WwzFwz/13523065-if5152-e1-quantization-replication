@@ -1,0 +1,18 @@
+# mobilenet_v2_cuda_int8_probe
+# time: 2026-12-08T19:59:05
+# python: 3.12.4  torch: 2.6.0+cu124
+
+command: C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\benchmark.py --probe-cuda-int8 --arch mobilenet_v2 --act relu --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints --results-dir C:\Users\ASUS\comvis\final-project-2\results --engine x86
+returncode: 3221225477 (0xc0000005)
+--- stdout ---
+loaded INT8 model
+module.to('cuda') returned without error
+
+--- stderr ---
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\observer.py:229: UserWarning: Please use quant_min and quant_max to specify the range for observers.                     reduce_range will be deprecated in a future release of PyTorch.
+  warnings.warn(
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\observer.py:1318: UserWarning: must run observer before calling calculate_qparams.                                    Returning default scale and zero point 
+  warnings.warn(
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\_utils.py:431: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  device=storage.device,
+

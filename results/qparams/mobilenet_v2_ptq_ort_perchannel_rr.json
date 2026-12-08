@@ -1,0 +1,3079 @@
+{
+  "arch": "mobilenet_v2",
+  "variant": "ptq_ort_perchannel_rr",
+  "kind": "onnx_qdq",
+  "onnx_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints\\onnx\\mobilenet_v2_ptq_ort_perchannel_rr.onnx",
+  "n_qdq": 238,
+  "tensors": {
+    "classifier.1.bias_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "classifier.1.bias_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 10,
+        "min": 1.0305336218152661e-05,
+        "median": 1.128709118347615e-05,
+        "max": 1.242263078893302e-05
+      },
+      "zero_point": {
+        "n": 10,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "classifier.1.weight_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "classifier.1.weight_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 10,
+        "min": 0.0028060053009539843,
+        "median": 0.003073324100114405,
+        "max": 0.0033825165592134
+      },
+      "zero_point": {
+        "n": 10,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "input|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "input",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.016141029074788094,
+      "zero_point": 123
+    },
+    "onnx::Conv_468_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_468_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 32,
+        "min": 2.881898126361193e-06,
+        "median": 0.0011024043196812272,
+        "max": 0.006191809196025133
+      },
+      "zero_point": {
+        "n": 32,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_469_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_469_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 32,
+        "min": 4.651680285405746e-08,
+        "median": 1.779394006007351e-05,
+        "max": 9.99421754386276e-05
+      },
+      "zero_point": {
+        "n": 32,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_471_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_471_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 32,
+        "min": 5.009670985600678e-06,
+        "median": 0.01560164475813508,
+        "max": 0.03937317430973053
+      },
+      "zero_point": {
+        "n": 32,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_472_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_472_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 32,
+        "min": 6.29174650157438e-08,
+        "median": 0.00019594420155044645,
+        "max": 0.0004944956162944436
+      },
+      "zero_point": {
+        "n": 32,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_474_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_474_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 16,
+        "min": 0.006660578306764364,
+        "median": 0.008983747567981482,
+        "max": 0.012634823098778725
+      },
+      "zero_point": {
+        "n": 16,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_475_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_475_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 16,
+        "min": 0.0001311138621531427,
+        "median": 0.00017684557678876445,
+        "max": 0.0002487172023393214
+      },
+      "zero_point": {
+        "n": 16,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_477_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_477_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 96,
+        "min": 1.0375729289080482e-05,
+        "median": 0.0029969532042741776,
+        "max": 0.0072199273854494095
+      },
+      "zero_point": {
+        "n": 96,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_478_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_478_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 96,
+        "min": 2.709932402922277e-07,
+        "median": 7.827441004337743e-05,
+        "max": 0.00018857003306038678
+      },
+      "zero_point": {
+        "n": 96,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_480_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_480_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 96,
+        "min": 0.0003306704747956246,
+        "median": 0.016518129035830498,
+        "max": 0.05524841323494911
+      },
+      "zero_point": {
+        "n": 96,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_481_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_481_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 96,
+        "min": 4.9014784053724725e-06,
+        "median": 0.0002448457307764329,
+        "max": 0.0008189388900063932
+      },
+      "zero_point": {
+        "n": 96,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_483_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_483_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 24,
+        "min": 0.0019237286178395152,
+        "median": 0.006088848924264312,
+        "max": 0.00822865217924118
+      },
+      "zero_point": {
+        "n": 24,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_484_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_484_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 24,
+        "min": 3.1640280212741345e-05,
+        "median": 0.00010014556755777448,
+        "max": 0.00013533970923162997
+      },
+      "zero_point": {
+        "n": 24,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_486_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_486_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 144,
+        "min": 4.458131115825381e-06,
+        "median": 0.0017523427959531546,
+        "max": 0.005264789331704378
+      },
+      "zero_point": {
+        "n": 144,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_487_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_487_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 144,
+        "min": 1.053610958479112e-07,
+        "median": 4.141393583267927e-05,
+        "max": 0.00012442521983757615
+      },
+      "zero_point": {
+        "n": 144,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_489_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_489_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 144,
+        "min": 3.237103737774305e-05,
+        "median": 0.015529421623796225,
+        "max": 0.03415035828948021
+      },
+      "zero_point": {
+        "n": 144,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_490_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_490_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 144,
+        "min": 1.8904390231000434e-07,
+        "median": 9.06903987925034e-05,
+        "max": 0.000199434973183088
+      },
+      "zero_point": {
+        "n": 144,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_492_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_492_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 24,
+        "min": 0.0015916087431833148,
+        "median": 0.007044060854241252,
+        "max": 0.014581016264855862
+      },
+      "zero_point": {
+        "n": 24,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_493_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_493_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 24,
+        "min": 2.1778840164188296e-05,
+        "median": 9.638768096920103e-05,
+        "max": 0.00019951989816036075
+      },
+      "zero_point": {
+        "n": 24,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_495_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_495_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 144,
+        "min": 1.3257049431558698e-06,
+        "median": 0.0016971267177723348,
+        "max": 0.004151172935962677
+      },
+      "zero_point": {
+        "n": 144,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_496_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_496_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 144,
+        "min": 3.6321484486734334e-08,
+        "median": 4.649764559871983e-05,
+        "max": 0.00011373327288310975
+      },
+      "zero_point": {
+        "n": 144,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_498_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_498_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 144,
+        "min": 6.154806033009663e-05,
+        "median": 0.010872302576899529,
+        "max": 0.03034304268658161
+      },
+      "zero_point": {
+        "n": 144,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_499_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_499_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 144,
+        "min": 4.902551609120565e-07,
+        "median": 8.6602278315695e-05,
+        "max": 0.0002416945790173486
+      },
+      "zero_point": {
+        "n": 144,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_501_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_501_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 32,
+        "min": 0.0032307172659784555,
+        "median": 0.005696948617696762,
+        "max": 0.009887250140309334
+      },
+      "zero_point": {
+        "n": 32,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_502_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_502_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 32,
+        "min": 3.672141247079708e-05,
+        "median": 6.475342524936423e-05,
+        "max": 0.00011238179286010563
+      },
+      "zero_point": {
+        "n": 32,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_504_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_504_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 192,
+        "min": 4.183662838386226e-07,
+        "median": 0.0009014772949740291,
+        "max": 0.0019766129553318024
+      },
+      "zero_point": {
+        "n": 192,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_505_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_505_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 192,
+        "min": 9.456095462212488e-09,
+        "median": 2.037557896983344e-05,
+        "max": 4.46762605861295e-05
+      },
+      "zero_point": {
+        "n": 192,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_507_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_507_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 192,
+        "min": 1.3748016499448568e-05,
+        "median": 0.01687854714691639,
+        "max": 0.05942201986908913
+      },
+      "zero_point": {
+        "n": 192,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_508_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_508_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 192,
+        "min": 6.205122815572395e-08,
+        "median": 7.61807787057478e-05,
+        "max": 0.00026819936465471983
+      },
+      "zero_point": {
+        "n": 192,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_510_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_510_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 32,
+        "min": 8.136488031595945e-05,
+        "median": 0.005622735014185309,
+        "max": 0.013729427941143513
+      },
+      "zero_point": {
+        "n": 32,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_511_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_511_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 32,
+        "min": 5.795970992039656e-07,
+        "median": 4.005316623079125e-05,
+        "max": 9.780063555808738e-05
+      },
+      "zero_point": {
+        "n": 32,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_513_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_513_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 192,
+        "min": 9.77818892522464e-09,
+        "median": 0.0009435561951249838,
+        "max": 0.0028181043453514576
+      },
+      "zero_point": {
+        "n": 192,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_514_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_514_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 192,
+        "min": 2.2891494255716793e-10,
+        "median": 2.2089378035161644e-05,
+        "max": 6.597399624297395e-05
+      },
+      "zero_point": {
+        "n": 192,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_516_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_516_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 192,
+        "min": 2.8567175831994973e-05,
+        "median": 0.01671462319791317,
+        "max": 0.06019308418035507
+      },
+      "zero_point": {
+        "n": 192,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_517_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_517_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 192,
+        "min": 1.2861816856002406e-07,
+        "median": 7.525435285060667e-05,
+        "max": 0.0002710077096708119
+      },
+      "zero_point": {
+        "n": 192,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_519_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_519_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 32,
+        "min": 0.002170679159462452,
+        "median": 0.0071089304983615875,
+        "max": 0.013288968242704868
+      },
+      "zero_point": {
+        "n": 32,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_520_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_520_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 32,
+        "min": 1.846742998168338e-05,
+        "median": 6.04804608883569e-05,
+        "max": 0.0001130582022597082
+      },
+      "zero_point": {
+        "n": 32,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_522_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_522_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 192,
+        "min": 1.8429375359119149e-06,
+        "median": 0.0011839409125968814,
+        "max": 0.0037667606957256794
+      },
+      "zero_point": {
+        "n": 192,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_523_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_523_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 192,
+        "min": 5.2033847453003546e-08,
+        "median": 3.342761192470789e-05,
+        "max": 0.00010635143553372473
+      },
+      "zero_point": {
+        "n": 192,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_525_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_525_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 192,
+        "min": 1.2123156921006739e-05,
+        "median": 0.01128756906837225,
+        "max": 0.12287338823080063
+      },
+      "zero_point": {
+        "n": 192,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_526_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_526_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 192,
+        "min": 1.2573335084198334e-07,
+        "median": 0.00011706718942150474,
+        "max": 0.0012743613915517926
+      },
+      "zero_point": {
+        "n": 192,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_528_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_528_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 64,
+        "min": 0.0028362544253468513,
+        "median": 0.004745121579617262,
+        "max": 0.007992354221642017
+      },
+      "zero_point": {
+        "n": 64,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_529_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_529_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 64,
+        "min": 4.359264494269155e-05,
+        "median": 7.293153976206668e-05,
+        "max": 0.00012284083641134202
+      },
+      "zero_point": {
+        "n": 64,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_531_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_531_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 384,
+        "min": 5.383825509852613e-07,
+        "median": 0.0006056528363842517,
+        "max": 0.0016730877105146646
+      },
+      "zero_point": {
+        "n": 384,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_532_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_532_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 384,
+        "min": 1.1097907481882885e-08,
+        "median": 1.2484577837312827e-05,
+        "max": 3.448806455708109e-05
+      },
+      "zero_point": {
+        "n": 384,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_534_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_534_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 384,
+        "min": 6.311721517704427e-05,
+        "median": 0.015126263722777367,
+        "max": 0.06883083283901215
+      },
+      "zero_point": {
+        "n": 384,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_535_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_535_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 384,
+        "min": 2.5786658852666733e-07,
+        "median": 6.179863339639269e-05,
+        "max": 0.00028120967908762395
+      },
+      "zero_point": {
+        "n": 384,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_537_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_537_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 64,
+        "min": 0.00012558339221868664,
+        "median": 0.0048718147445470095,
+        "max": 0.012066328898072243
+      },
+      "zero_point": {
+        "n": 64,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_538_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_538_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 64,
+        "min": 7.251964575516467e-07,
+        "median": 2.8132883926446084e-05,
+        "max": 6.96784773026593e-05
+      },
+      "zero_point": {
+        "n": 64,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_540_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_540_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 384,
+        "min": 2.2471843408311543e-07,
+        "median": 0.00038496433990076184,
+        "max": 0.0015665065729990602
+      },
+      "zero_point": {
+        "n": 384,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_541_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_541_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 384,
+        "min": 4.608275538942053e-09,
+        "median": 7.894419923104579e-06,
+        "max": 3.212417141185142e-05
+      },
+      "zero_point": {
+        "n": 384,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_543_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_543_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 384,
+        "min": 2.3490350940846838e-05,
+        "median": 0.011043115518987179,
+        "max": 0.07820530235767365
+      },
+      "zero_point": {
+        "n": 384,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_544_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_544_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 384,
+        "min": 7.449617811516873e-08,
+        "median": 3.5021608709939755e-05,
+        "max": 0.00024801655672490597
+      },
+      "zero_point": {
+        "n": 384,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_546_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_546_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 64,
+        "min": 0.0007839761092327535,
+        "median": 0.004865312948822975,
+        "max": 0.012646825984120369
+      },
+      "zero_point": {
+        "n": 64,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_547_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_547_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 64,
+        "min": 4.495211214816663e-06,
+        "median": 2.7897035579371732e-05,
+        "max": 7.251516217365861e-05
+      },
+      "zero_point": {
+        "n": 64,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_549_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_549_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 384,
+        "min": 6.82231359405705e-07,
+        "median": 0.00010881948037422262,
+        "max": 0.0017158034024760127
+      },
+      "zero_point": {
+        "n": 384,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_550_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_550_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 384,
+        "min": 1.5226078176056035e-08,
+        "median": 2.4286395046146936e-06,
+        "max": 3.8293397665256634e-05
+      },
+      "zero_point": {
+        "n": 384,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_552_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_552_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 384,
+        "min": 3.4399279229546664e-06,
+        "median": 0.009758200030773878,
+        "max": 0.10684134066104889
+      },
+      "zero_point": {
+        "n": 384,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_553_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_553_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 384,
+        "min": 1.0362565028287918e-08,
+        "median": 2.9395960154943168e-05,
+        "max": 0.0003218527708668262
+      },
+      "zero_point": {
+        "n": 384,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_555_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_555_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 64,
+        "min": 0.0005186914349906147,
+        "median": 0.004921596962958574,
+        "max": 0.013983666896820068
+      },
+      "zero_point": {
+        "n": 64,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_556_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_556_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 64,
+        "min": 2.7144174055138137e-06,
+        "median": 2.5755713977559935e-05,
+        "max": 7.317936251638457e-05
+      },
+      "zero_point": {
+        "n": 64,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_558_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_558_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 384,
+        "min": 1.7725075451835437e-07,
+        "median": 0.0008847341814544052,
+        "max": 0.0023729735985398293
+      },
+      "zero_point": {
+        "n": 384,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_559_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_559_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 384,
+        "min": 4.088069438523689e-09,
+        "median": 2.0405298528203275e-05,
+        "max": 5.472969860420562e-05
+      },
+      "zero_point": {
+        "n": 384,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_561_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_561_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 384,
+        "min": 2.5288077267759945e-06,
+        "median": 0.015373279806226492,
+        "max": 0.13971085846424103
+      },
+      "zero_point": {
+        "n": 384,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_562_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_562_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 384,
+        "min": 2.9021567371501078e-08,
+        "median": 0.00017642966122366488,
+        "max": 0.0016033754218369722
+      },
+      "zero_point": {
+        "n": 384,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_564_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_564_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 96,
+        "min": 0.0018097696593031287,
+        "median": 0.0035965803544968367,
+        "max": 0.005802905652672052
+      },
+      "zero_point": {
+        "n": 96,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_565_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_565_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 96,
+        "min": 3.126161391264759e-05,
+        "median": 6.212663720361888e-05,
+        "max": 0.00010023827780969441
+      },
+      "zero_point": {
+        "n": 96,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_567_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_567_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 576,
+        "min": 8.433267453256121e-07,
+        "median": 0.0005227059300523251,
+        "max": 0.001566982944495976
+      },
+      "zero_point": {
+        "n": 576,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_568_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_568_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 576,
+        "min": 1.2206933241998286e-08,
+        "median": 7.566031172245857e-06,
+        "max": 2.2681666450807825e-05
+      },
+      "zero_point": {
+        "n": 576,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_570_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_570_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 576,
+        "min": 1.7152140571852215e-05,
+        "median": 0.009982994757592678,
+        "max": 0.06473342329263687
+      },
+      "zero_point": {
+        "n": 576,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_571_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_571_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 576,
+        "min": 7.299104254343547e-08,
+        "median": 4.2482695789658464e-05,
+        "max": 0.0002754734887275845
+      },
+      "zero_point": {
+        "n": 576,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_573_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_573_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 96,
+        "min": 0.00036888450267724693,
+        "median": 0.003785679116845131,
+        "max": 0.009983525611460209
+      },
+      "zero_point": {
+        "n": 96,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_574_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_574_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 96,
+        "min": 2.4153005142579786e-06,
+        "median": 2.4787034817563836e-05,
+        "max": 6.536793080158532e-05
+      },
+      "zero_point": {
+        "n": 96,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_576_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_576_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 576,
+        "min": 2.699708545605972e-07,
+        "median": 0.0003987045929534361,
+        "max": 0.0016925205709412694
+      },
+      "zero_point": {
+        "n": 576,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_577_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_577_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 576,
+        "min": 4.741131043317637e-09,
+        "median": 7.001906624282128e-06,
+        "max": 2.972343827423174e-05
+      },
+      "zero_point": {
+        "n": 576,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_579_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_579_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 576,
+        "min": 2.448589657433331e-05,
+        "median": 0.008162561804056168,
+        "max": 0.056632816791534424
+      },
+      "zero_point": {
+        "n": 576,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_580_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_580_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 576,
+        "min": 8.549813657054983e-08,
+        "median": 2.850146029231837e-05,
+        "max": 0.00019774648535531014
+      },
+      "zero_point": {
+        "n": 576,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_582_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_582_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 96,
+        "min": 0.0005064944853074849,
+        "median": 0.004595841281116009,
+        "max": 0.012141302227973938
+      },
+      "zero_point": {
+        "n": 96,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_583_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_583_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 96,
+        "min": 3.5975447190139676e-06,
+        "median": 3.264348197262734e-05,
+        "max": 8.623761823400855e-05
+      },
+      "zero_point": {
+        "n": 96,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_585_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_585_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 576,
+        "min": 6.160782106690021e-08,
+        "median": 0.00031774632225278765,
+        "max": 0.0017067905282601714
+      },
+      "zero_point": {
+        "n": 576,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_586_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_586_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 576,
+        "min": 1.31468280706315e-09,
+        "median": 6.7805613070959225e-06,
+        "max": 3.642213050625287e-05
+      },
+      "zero_point": {
+        "n": 576,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_588_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_588_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 576,
+        "min": 7.787802132952493e-06,
+        "median": 0.009879145305603743,
+        "max": 0.07024197280406952
+      },
+      "zero_point": {
+        "n": 576,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_589_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_589_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 576,
+        "min": 4.40097274179152e-08,
+        "median": 5.582814083027188e-05,
+        "max": 0.00039694513543508947
+      },
+      "zero_point": {
+        "n": 576,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_591_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_591_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 160,
+        "min": 0.000817923282738775,
+        "median": 0.0018912418163381517,
+        "max": 0.004728180356323719
+      },
+      "zero_point": {
+        "n": 160,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_592_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_592_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 160,
+        "min": 9.211139513354283e-06,
+        "median": 2.129844324372243e-05,
+        "max": 5.324696030584164e-05
+      },
+      "zero_point": {
+        "n": 160,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_594_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_594_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 960,
+        "min": 1.6476526809583447e-07,
+        "median": 0.0004951171868015081,
+        "max": 0.0016354391118511558
+      },
+      "zero_point": {
+        "n": 960,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_595_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_595_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 960,
+        "min": 1.922692893785438e-09,
+        "median": 5.777663773187669e-06,
+        "max": 1.9084405721514486e-05
+      },
+      "zero_point": {
+        "n": 960,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_597_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_597_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 960,
+        "min": 2.7881673304364085e-05,
+        "median": 0.008919432293623686,
+        "max": 0.04139304906129837
+      },
+      "zero_point": {
+        "n": 960,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_598_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_598_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 960,
+        "min": 7.272703328453645e-08,
+        "median": 2.3265599338628817e-05,
+        "max": 0.00010797033610288054
+      },
+      "zero_point": {
+        "n": 960,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_600_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_600_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 160,
+        "min": 7.469786214642227e-05,
+        "median": 0.0027889416087418795,
+        "max": 0.012072539888322353
+      },
+      "zero_point": {
+        "n": 160,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_601_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_601_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 160,
+        "min": 2.462780059886427e-07,
+        "median": 9.195108304993482e-06,
+        "max": 3.980302426498383e-05
+      },
+      "zero_point": {
+        "n": 160,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_603_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_603_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 960,
+        "min": 2.2457365957961883e-06,
+        "median": 0.00040624804387334734,
+        "max": 0.0012031318619847298
+      },
+      "zero_point": {
+        "n": 960,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_604_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_604_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 960,
+        "min": 3.037293083707482e-08,
+        "median": 5.494385959536885e-06,
+        "max": 1.627200617804192e-05
+      },
+      "zero_point": {
+        "n": 960,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_606_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_606_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 960,
+        "min": 1.8290671505383216e-05,
+        "median": 0.00584612344391644,
+        "max": 0.026910772547125816
+      },
+      "zero_point": {
+        "n": 960,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_607_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_607_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 960,
+        "min": 4.324829916413364e-08,
+        "median": 1.3823161225445801e-05,
+        "max": 6.363053398672491e-05
+      },
+      "zero_point": {
+        "n": 960,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_609_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_609_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 160,
+        "min": 3.43456122209318e-05,
+        "median": 0.00313400209415704,
+        "max": 0.013833948411047459
+      },
+      "zero_point": {
+        "n": 160,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_610_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_610_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 160,
+        "min": 1.984330140203383e-07,
+        "median": 1.8106809875462204e-05,
+        "max": 7.992613245733082e-05
+      },
+      "zero_point": {
+        "n": 160,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_612_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_612_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 960,
+        "min": 5.102752425045765e-07,
+        "median": 0.0005333647131919861,
+        "max": 0.001841061981394887
+      },
+      "zero_point": {
+        "n": 960,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_613_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_613_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 960,
+        "min": 7.911260979653889e-09,
+        "median": 8.269237696367782e-06,
+        "max": 2.8543656299007125e-05
+      },
+      "zero_point": {
+        "n": 960,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_615_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_615_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 960,
+        "min": 3.855802788166329e-05,
+        "median": 0.010815520770847797,
+        "max": 0.05176451429724693
+      },
+      "zero_point": {
+        "n": 960,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_616_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_616_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 960,
+        "min": 1.2278192684789246e-07,
+        "median": 3.44403124472592e-05,
+        "max": 0.00016483590297866613
+      },
+      "zero_point": {
+        "n": 960,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_618_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_618_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 320,
+        "min": 0.0008207546197809279,
+        "median": 0.0015712562599219382,
+        "max": 0.006153013091534376
+      },
+      "zero_point": {
+        "n": 320,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_619_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_619_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 320,
+        "min": 4.527551482169656e-06,
+        "median": 8.667564543429762e-06,
+        "max": 3.3942036679945886e-05
+      },
+      "zero_point": {
+        "n": 320,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_621_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_621_quantized",
+      "zp_dtype": "int8",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 1280,
+        "min": 0.0004745908663608134,
+        "median": 0.0011369248968549073,
+        "max": 0.002085704356431961
+      },
+      "zero_point": {
+        "n": 1280,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "onnx::Conv_622_quantized|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "onnx::Conv_622_quantized",
+      "zp_dtype": "int32",
+      "is_initializer_input": true,
+      "scale": {
+        "n": 1280,
+        "min": 2.4389714781136718e-06,
+        "median": 5.8427742715139175e-06,
+        "max": 1.0718649718910456e-05
+      },
+      "zero_point": {
+        "n": 1280,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "axis": 0
+    },
+    "input_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "input_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.016141029074788094,
+      "zero_point": 123
+    },
+    "/features/features.0/features.0.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.0/features.0.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.012559201568365097,
+      "zero_point": 0
+    },
+    "/features/features.0/features.0.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.0/features.0.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.012559201568365097,
+      "zero_point": 0
+    },
+    "/features/features.1/conv/conv.0/conv.0.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.1/conv/conv.0/conv.0.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.019685056060552597,
+      "zero_point": 0
+    },
+    "/features/features.1/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.1/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.019685056060552597,
+      "zero_point": 0
+    },
+    "/features/features.1/conv/conv.1/Conv_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.1/conv/conv.1/Conv_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.026117995381355286,
+      "zero_point": 103
+    },
+    "/features/features.1/conv/conv.1/Conv_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.1/conv/conv.1/Conv_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.026117995381355286,
+      "zero_point": 103
+    },
+    "/features/features.2/conv/conv.0/conv.0.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.2/conv/conv.0/conv.0.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.014822849072515965,
+      "zero_point": 0
+    },
+    "/features/features.2/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.2/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.014822849072515965,
+      "zero_point": 0
+    },
+    "/features/features.2/conv/conv.1/conv.1.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.2/conv/conv.1/conv.1.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.01644737273454666,
+      "zero_point": 0
+    },
+    "/features/features.2/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.2/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.01644737273454666,
+      "zero_point": 0
+    },
+    "/features/features.2/conv/conv.2/Conv_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.2/conv/conv.2/Conv_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.02363346703350544,
+      "zero_point": 148
+    },
+    "/features/features.2/conv/conv.2/Conv_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.2/conv/conv.2/Conv_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.02363346703350544,
+      "zero_point": 148
+    },
+    "/features/features.3/conv/conv.0/conv.0.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.3/conv/conv.0/conv.0.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.005839908495545387,
+      "zero_point": 0
+    },
+    "/features/features.3/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.3/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.005839908495545387,
+      "zero_point": 0
+    },
+    "/features/features.3/conv/conv.1/conv.1.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.3/conv/conv.1/conv.1.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.013683538883924484,
+      "zero_point": 0
+    },
+    "/features/features.3/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.3/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.013683538883924484,
+      "zero_point": 0
+    },
+    "/features/features.3/conv/conv.2/Conv_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.3/conv/conv.2/Conv_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.019800029695034027,
+      "zero_point": 120
+    },
+    "/features/features.3/conv/conv.2/Conv_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.3/conv/conv.2/Conv_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.019800029695034027,
+      "zero_point": 120
+    },
+    "/features/features.3/Add_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.3/Add_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.027397863566875458,
+      "zero_point": 134
+    },
+    "/features/features.3/Add_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.3/Add_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.027397863566875458,
+      "zero_point": 134
+    },
+    "/features/features.4/conv/conv.0/conv.0.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.4/conv/conv.0/conv.0.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.007965403608977795,
+      "zero_point": 0
+    },
+    "/features/features.4/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.4/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.007965403608977795,
+      "zero_point": 0
+    },
+    "/features/features.4/conv/conv.1/conv.1.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.4/conv/conv.1/conv.1.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.011366334743797779,
+      "zero_point": 0
+    },
+    "/features/features.4/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.4/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.011366334743797779,
+      "zero_point": 0
+    },
+    "/features/features.4/conv/conv.2/Conv_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.4/conv/conv.2/Conv_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.02260243147611618,
+      "zero_point": 124
+    },
+    "/features/features.4/conv/conv.2/Conv_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.4/conv/conv.2/Conv_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.02260243147611618,
+      "zero_point": 124
+    },
+    "/features/features.5/conv/conv.0/conv.0.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.5/conv/conv.0/conv.0.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.004513467662036419,
+      "zero_point": 0
+    },
+    "/features/features.5/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.5/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.004513467662036419,
+      "zero_point": 0
+    },
+    "/features/features.5/conv/conv.1/conv.1.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.5/conv/conv.1/conv.1.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.0071234311908483505,
+      "zero_point": 0
+    },
+    "/features/features.5/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.5/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.0071234311908483505,
+      "zero_point": 0
+    },
+    "/features/features.5/conv/conv.2/Conv_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.5/conv/conv.2/Conv_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.016282998025417328,
+      "zero_point": 141
+    },
+    "/features/features.5/conv/conv.2/Conv_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.5/conv/conv.2/Conv_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.016282998025417328,
+      "zero_point": 141
+    },
+    "/features/features.5/Add_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.5/Add_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.023410771042108536,
+      "zero_point": 121
+    },
+    "/features/features.5/Add_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.5/Add_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.023410771042108536,
+      "zero_point": 121
+    },
+    "/features/features.6/conv/conv.0/conv.0.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.6/conv/conv.0/conv.0.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.00450230622664094,
+      "zero_point": 0
+    },
+    "/features/features.6/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.6/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.00450230622664094,
+      "zero_point": 0
+    },
+    "/features/features.6/conv/conv.1/conv.1.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.6/conv/conv.1/conv.1.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.008507673628628254,
+      "zero_point": 0
+    },
+    "/features/features.6/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.6/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.008507673628628254,
+      "zero_point": 0
+    },
+    "/features/features.6/conv/conv.2/Conv_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.6/conv/conv.2/Conv_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.017552316188812256,
+      "zero_point": 107
+    },
+    "/features/features.6/conv/conv.2/Conv_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.6/conv/conv.2/Conv_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.017552316188812256,
+      "zero_point": 107
+    },
+    "/features/features.6/Add_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.6/Add_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.028234189376235008,
+      "zero_point": 111
+    },
+    "/features/features.6/Add_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.6/Add_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.028234189376235008,
+      "zero_point": 111
+    },
+    "/features/features.7/conv/conv.0/conv.0.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.7/conv/conv.0/conv.0.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.01037133764475584,
+      "zero_point": 0
+    },
+    "/features/features.7/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.7/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.01037133764475584,
+      "zero_point": 0
+    },
+    "/features/features.7/conv/conv.1/conv.1.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.7/conv/conv.1/conv.1.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.015369793400168419,
+      "zero_point": 0
+    },
+    "/features/features.7/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.7/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.015369793400168419,
+      "zero_point": 0
+    },
+    "/features/features.7/conv/conv.2/Conv_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.7/conv/conv.2/Conv_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.020613422617316246,
+      "zero_point": 133
+    },
+    "/features/features.7/conv/conv.2/Conv_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.7/conv/conv.2/Conv_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.020613422617316246,
+      "zero_point": 133
+    },
+    "/features/features.8/conv/conv.0/conv.0.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.8/conv/conv.0/conv.0.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.0040855188854038715,
+      "zero_point": 0
+    },
+    "/features/features.8/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.8/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.0040855188854038715,
+      "zero_point": 0
+    },
+    "/features/features.8/conv/conv.1/conv.1.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.8/conv/conv.1/conv.1.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.005774620920419693,
+      "zero_point": 0
+    },
+    "/features/features.8/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.8/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.005774620920419693,
+      "zero_point": 0
+    },
+    "/features/features.8/conv/conv.2/Conv_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.8/conv/conv.2/Conv_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.012158633209764957,
+      "zero_point": 122
+    },
+    "/features/features.8/conv/conv.2/Conv_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.8/conv/conv.2/Conv_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.012158633209764957,
+      "zero_point": 122
+    },
+    "/features/features.8/Add_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.8/Add_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.020506886765360832,
+      "zero_point": 130
+    },
+    "/features/features.8/Add_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.8/Add_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.020506886765360832,
+      "zero_point": 130
+    },
+    "/features/features.9/conv/conv.0/conv.0.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.9/conv/conv.0/conv.0.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.0031713522039353848,
+      "zero_point": 0
+    },
+    "/features/features.9/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.9/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.0031713522039353848,
+      "zero_point": 0
+    },
+    "/features/features.9/conv/conv.1/conv.1.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.9/conv/conv.1/conv.1.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.005733862519264221,
+      "zero_point": 0
+    },
+    "/features/features.9/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.9/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.005733862519264221,
+      "zero_point": 0
+    },
+    "/features/features.9/conv/conv.2/Conv_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.9/conv/conv.2/Conv_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.010497075505554676,
+      "zero_point": 138
+    },
+    "/features/features.9/conv/conv.2/Conv_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.9/conv/conv.2/Conv_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.010497075505554676,
+      "zero_point": 138
+    },
+    "/features/features.9/Add_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.9/Add_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.022318057715892792,
+      "zero_point": 127
+    },
+    "/features/features.9/Add_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.9/Add_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.022318057715892792,
+      "zero_point": 127
+    },
+    "/features/features.10/conv/conv.0/conv.0.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.10/conv/conv.0/conv.0.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.0030124366749078035,
+      "zero_point": 0
+    },
+    "/features/features.10/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.10/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.0030124366749078035,
+      "zero_point": 0
+    },
+    "/features/features.10/conv/conv.1/conv.1.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.10/conv/conv.1/conv.1.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.0052332025952637196,
+      "zero_point": 0
+    },
+    "/features/features.10/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.10/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.0052332025952637196,
+      "zero_point": 0
+    },
+    "/features/features.10/conv/conv.2/Conv_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.10/conv/conv.2/Conv_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.010539858601987362,
+      "zero_point": 133
+    },
+    "/features/features.10/conv/conv.2/Conv_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.10/conv/conv.2/Conv_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.010539858601987362,
+      "zero_point": 133
+    },
+    "/features/features.10/Add_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.10/Add_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.023063762113451958,
+      "zero_point": 125
+    },
+    "/features/features.10/Add_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.10/Add_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.023063762113451958,
+      "zero_point": 125
+    },
+    "/features/features.11/conv/conv.0/conv.0.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.11/conv/conv.0/conv.0.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.011476383544504642,
+      "zero_point": 0
+    },
+    "/features/features.11/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.11/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.011476383544504642,
+      "zero_point": 0
+    },
+    "/features/features.11/conv/conv.1/conv.1.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.11/conv/conv.1/conv.1.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.017273807898163795,
+      "zero_point": 0
+    },
+    "/features/features.11/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.11/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.017273807898163795,
+      "zero_point": 0
+    },
+    "/features/features.11/conv/conv.2/Conv_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.11/conv/conv.2/Conv_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.014474737457931042,
+      "zero_point": 125
+    },
+    "/features/features.11/conv/conv.2/Conv_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.11/conv/conv.2/Conv_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.014474737457931042,
+      "zero_point": 125
+    },
+    "/features/features.12/conv/conv.0/conv.0.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.12/conv/conv.0/conv.0.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.004255506210029125,
+      "zero_point": 0
+    },
+    "/features/features.12/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.12/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.004255506210029125,
+      "zero_point": 0
+    },
+    "/features/features.12/conv/conv.1/conv.1.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.12/conv/conv.1/conv.1.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.006547579541802406,
+      "zero_point": 0
+    },
+    "/features/features.12/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.12/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.006547579541802406,
+      "zero_point": 0
+    },
+    "/features/features.12/conv/conv.2/Conv_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.12/conv/conv.2/Conv_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.012440663762390614,
+      "zero_point": 120
+    },
+    "/features/features.12/conv/conv.2/Conv_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.12/conv/conv.2/Conv_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.012440663762390614,
+      "zero_point": 120
+    },
+    "/features/features.12/Add_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.12/Add_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.017561640590429306,
+      "zero_point": 115
+    },
+    "/features/features.12/Add_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.12/Add_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.017561640590429306,
+      "zero_point": 115
+    },
+    "/features/features.13/conv/conv.0/conv.0.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.13/conv/conv.0/conv.0.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.0034917297307401896,
+      "zero_point": 0
+    },
+    "/features/features.13/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.13/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.0034917297307401896,
+      "zero_point": 0
+    },
+    "/features/features.13/conv/conv.1/conv.1.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.13/conv/conv.1/conv.1.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.0071028308011591434,
+      "zero_point": 0
+    },
+    "/features/features.13/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.13/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.0071028308011591434,
+      "zero_point": 0
+    },
+    "/features/features.13/conv/conv.2/Conv_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.13/conv/conv.2/Conv_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.014550684951245785,
+      "zero_point": 116
+    },
+    "/features/features.13/conv/conv.2/Conv_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.13/conv/conv.2/Conv_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.014550684951245785,
+      "zero_point": 116
+    },
+    "/features/features.13/Add_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.13/Add_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.021339543163776398,
+      "zero_point": 107
+    },
+    "/features/features.13/Add_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.13/Add_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.021339543163776398,
+      "zero_point": 107
+    },
+    "/features/features.14/conv/conv.0/conv.0.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.14/conv/conv.0/conv.0.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.00565111031755805,
+      "zero_point": 0
+    },
+    "/features/features.14/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.14/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.00565111031755805,
+      "zero_point": 0
+    },
+    "/features/features.14/conv/conv.1/conv.1.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.14/conv/conv.1/conv.1.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.01126161776483059,
+      "zero_point": 0
+    },
+    "/features/features.14/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.14/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.01126161776483059,
+      "zero_point": 0
+    },
+    "/features/features.14/conv/conv.2/Conv_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.14/conv/conv.2/Conv_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.011669285595417023,
+      "zero_point": 146
+    },
+    "/features/features.14/conv/conv.2/Conv_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.14/conv/conv.2/Conv_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.011669285595417023,
+      "zero_point": 146
+    },
+    "/features/features.15/conv/conv.0/conv.0.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.15/conv/conv.0/conv.0.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.0026084170676767826,
+      "zero_point": 0
+    },
+    "/features/features.15/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.15/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.0026084170676767826,
+      "zero_point": 0
+    },
+    "/features/features.15/conv/conv.1/conv.1.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.15/conv/conv.1/conv.1.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.0032969885505735874,
+      "zero_point": 0
+    },
+    "/features/features.15/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.15/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.0032969885505735874,
+      "zero_point": 0
+    },
+    "/features/features.15/conv/conv.2/Conv_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.15/conv/conv.2/Conv_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.010483169928193092,
+      "zero_point": 118
+    },
+    "/features/features.15/conv/conv.2/Conv_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.15/conv/conv.2/Conv_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.010483169928193092,
+      "zero_point": 118
+    },
+    "/features/features.15/Add_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.15/Add_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.013524707406759262,
+      "zero_point": 145
+    },
+    "/features/features.15/Add_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.15/Add_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.013524707406759262,
+      "zero_point": 145
+    },
+    "/features/features.16/conv/conv.0/conv.0.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.16/conv/conv.0/conv.0.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.0023645004257559776,
+      "zero_point": 0
+    },
+    "/features/features.16/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.16/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.0023645004257559776,
+      "zero_point": 0
+    },
+    "/features/features.16/conv/conv.1/conv.1.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.16/conv/conv.1/conv.1.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.0057775359600782394,
+      "zero_point": 0
+    },
+    "/features/features.16/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.16/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.0057775359600782394,
+      "zero_point": 0
+    },
+    "/features/features.16/conv/conv.2/Conv_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.16/conv/conv.2/Conv_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.008430751971900463,
+      "zero_point": 119
+    },
+    "/features/features.16/conv/conv.2/Conv_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.16/conv/conv.2/Conv_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.008430751971900463,
+      "zero_point": 119
+    },
+    "/features/features.16/Add_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.16/Add_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.015503908507525921,
+      "zero_point": 137
+    },
+    "/features/features.16/Add_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.16/Add_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.015503908507525921,
+      "zero_point": 137
+    },
+    "/features/features.17/conv/conv.0/conv.0.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.17/conv/conv.0/conv.0.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.0031843415927141905,
+      "zero_point": 0
+    },
+    "/features/features.17/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.17/conv/conv.0/conv.0.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.0031843415927141905,
+      "zero_point": 0
+    },
+    "/features/features.17/conv/conv.1/conv.1.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.17/conv/conv.1/conv.1.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.005516327917575836,
+      "zero_point": 0
+    },
+    "/features/features.17/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.17/conv/conv.1/conv.1.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.005516327917575836,
+      "zero_point": 0
+    },
+    "/features/features.17/conv/conv.2/Conv_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.17/conv/conv.2/Conv_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.0051391031593084335,
+      "zero_point": 161
+    },
+    "/features/features.17/conv/conv.2/Conv_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.17/conv/conv.2/Conv_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.0051391031593084335,
+      "zero_point": 161
+    },
+    "/features/features.18/features.18.2/Relu_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/features/features.18/features.18.2/Relu_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.004875687882304192,
+      "zero_point": 0
+    },
+    "/features/features.18/features.18.2/Relu_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/features/features.18/features.18.2/Relu_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.004875687882304192,
+      "zero_point": 0
+    },
+    "/GlobalAveragePool_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/GlobalAveragePool_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.003672600258141756,
+      "zero_point": 0
+    },
+    "/GlobalAveragePool_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/GlobalAveragePool_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.003672600258141756,
+      "zero_point": 0
+    },
+    "/Flatten_output_0|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "/Flatten_output_0",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.003672600258141756,
+      "zero_point": 0
+    },
+    "/Flatten_output_0_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "/Flatten_output_0_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.003672600258141756,
+      "zero_point": 0
+    },
+    "logits_QuantizeLinear_Input|QuantizeLinear": {
+      "op": "QuantizeLinear",
+      "tensor": "logits_QuantizeLinear_Input",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.08364854753017426,
+      "zero_point": 65
+    },
+    "logits_QuantizeLinear_Output|DequantizeLinear": {
+      "op": "DequantizeLinear",
+      "tensor": "logits_QuantizeLinear_Output",
+      "zp_dtype": "uint8",
+      "is_initializer_input": false,
+      "scale": 0.08364854753017426,
+      "zero_point": 65
+    }
+  }
+}

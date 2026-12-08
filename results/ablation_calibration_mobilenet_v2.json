@@ -1,0 +1,142 @@
+{
+  "arch": "mobilenet_v2",
+  "engine": "x86",
+  "eval_split": "val",
+  "eval_desc": "val[2048:5000] (2952 images; disjoint from every calibration set, which are val[0:k*32])",
+  "n_eval": 2952,
+  "calib_batch_size": 32,
+  "fp32_top1": 93.93631219863892,
+  "results": {
+    "perchannel": [
+      {
+        "calib_batches": 1,
+        "calib_images": 32,
+        "top1": 94.07181739807129,
+        "calib_time_s": 0.34804080000321846
+      },
+      {
+        "calib_batches": 4,
+        "calib_images": 128,
+        "top1": 94.0040647983551,
+        "calib_time_s": 1.2160055999993347
+      },
+      {
+        "calib_batches": 16,
+        "calib_images": 512,
+        "top1": 94.0040647983551,
+        "calib_time_s": 4.389278100003139
+      },
+      {
+        "calib_batches": 64,
+        "calib_images": 2048,
+        "top1": 94.0040647983551,
+        "calib_time_s": 17.182276999999885
+      }
+    ],
+    "pertensor": [
+      {
+        "calib_batches": 1,
+        "calib_images": 32,
+        "top1": 93.90243887901306,
+        "calib_time_s": 0.15363220000290312
+      },
+      {
+        "calib_batches": 4,
+        "calib_images": 128,
+        "top1": 93.6314344406128,
+        "calib_time_s": 0.36613889999716775
+      },
+      {
+        "calib_batches": 16,
+        "calib_images": 512,
+        "top1": 93.80081295967102,
+        "calib_time_s": 1.131697400000121
+      },
+      {
+        "calib_batches": 64,
+        "calib_images": 2048,
+        "top1": 93.73306035995483,
+        "calib_time_s": 4.31144110000605
+      }
+    ],
+    "paper": [
+      {
+        "calib_batches": 1,
+        "calib_images": 32,
+        "top1": 93.4959352016449,
+        "calib_time_s": 0.1479542999950354
+      },
+      {
+        "calib_batches": 4,
+        "calib_images": 128,
+        "top1": 93.69918704032898,
+        "calib_time_s": 0.43922890000249026
+      },
+      {
+        "calib_batches": 16,
+        "calib_images": 512,
+        "top1": 93.6314344406128,
+        "calib_time_s": 1.1688891999947373
+      },
+      {
+        "calib_batches": 64,
+        "calib_images": 2048,
+        "top1": 93.52980852127075,
+        "calib_time_s": 4.224059100000886
+      }
+    ]
+  },
+  "smoke": false,
+  "provenance": {
+    "script": "ptq.py",
+    "argv": [
+      "--arch",
+      "mobilenet_v2",
+      "--seed",
+      "42",
+      "--act",
+      "relu"
+    ],
+    "args": {
+      "arch": "mobilenet_v2",
+      "act": "relu",
+      "seed": 42,
+      "device": "cuda",
+      "smoke": false,
+      "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+      "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results",
+      "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints",
+      "num_workers": 2,
+      "train_subset": null,
+      "val_subset": null,
+      "test_subset": null,
+      "eval_batch_size": 256,
+      "schemes": [
+        "perchannel",
+        "pertensor",
+        "pertensor_hist",
+        "paper"
+      ],
+      "calib_batches": 16,
+      "calib_batch_size": 32,
+      "ablation_batches": [
+        1,
+        4,
+        16,
+        64
+      ],
+      "ablation_schemes": [
+        "perchannel",
+        "pertensor",
+        "paper"
+      ],
+      "ablation_eval": "val",
+      "engine": "x86"
+    },
+    "code_hash": "bc06479311e9e941",
+    "src_hash": "77b5c4f3b8008157",
+    "git_commit": "29de1f1bbfe5d882463b44f5590ed3b3bfb5605d",
+    "git_dirty": false,
+    "created": "2026-12-08T19:08:32"
+  }
+}

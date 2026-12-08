@@ -1,0 +1,13 @@
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\saturation_check.py --arch resnet18 --seed 42 --act relu
+
+================================================================================
+[saturation_check] resnet18
+  arch=resnet18  seed=42  device=cuda  smoke=False  results_dir=C:\Users\ASUS\comvis\final-project-2\results  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints
+================================================================================
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\_utils.py:410: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  device=storage.device,
+[paper] top-1 PyTorch 94.15% | exact kernels 94.65% (gap +0.50 pp) | outputs >1 LSB off: 0.1237% in 1/21 layers, max 96 LSB (worst conv1) | pair-overflow est. 0.0004%  [69s]
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\observer.py:229: UserWarning: Please use quant_min and quant_max to specify the range for observers.                     reduce_range will be deprecated in a future release of PyTorch.
+  warnings.warn(
+[pertensor] top-1 PyTorch 94.85% | exact kernels 94.95% (gap +0.10 pp) | outputs >1 LSB off: 0.0000% in 0/21 layers, max 1 LSB (worst conv1) | pair-overflow est. 0.0000%  [69s]
+[saturation_check] wrote C:\Users\ASUS\comvis\final-project-2\results\saturation_resnet18.json

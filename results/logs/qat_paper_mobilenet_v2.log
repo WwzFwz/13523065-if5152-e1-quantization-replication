@@ -1,0 +1,22 @@
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\qat.py --arch mobilenet_v2 --seed 42 --act relu --scheme paper --resume
+
+================================================================================
+[qat] mobilenet_v2 scheme=paper
+  arch=mobilenet_v2  seed=42  device=cuda  smoke=False  results_dir=C:\Users\ASUS\comvis\final-project-2\results  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints
+================================================================================
+[qat] --resume: no C:\Users\ASUS\comvis\final-project-2\checkpoints\mobilenet_v2_qat_paper_last.pth; starting from epoch 1
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\utils.py:408: UserWarning: must run observer before calling calculate_qparams. Returning default values.
+  warnings.warn(
+ep 1/10 loss 0.0469 val(fq) 93.32% val(int8) 92.98% bn_frozen=False obs_frozen=False 67.7s
+ep 2/10 loss 0.0454 val(fq) 93.50% val(int8) 93.02% bn_frozen=False obs_frozen=False 57.7s
+ep 3/10 loss 0.0432 val(fq) 93.10% val(int8) 92.78% bn_frozen=False obs_frozen=False 57.6s
+ep 4/10 loss 0.0413 val(fq) 93.30% val(int8) 92.66% bn_frozen=False obs_frozen=False 57.8s
+ep 5/10 loss 0.0356 val(fq) 92.88% val(int8) 92.38% bn_frozen=True obs_frozen=False 56.6s
+ep 6/10 loss 0.0326 val(fq) 93.18% val(int8) 92.76% bn_frozen=True obs_frozen=False 56.5s
+ep 7/10 loss 0.0261 val(fq) 93.46% val(int8) 92.88% bn_frozen=True obs_frozen=True 56.7s
+ep 8/10 loss 0.0236 val(fq) 93.36% val(int8) 92.76% bn_frozen=True obs_frozen=True 56.7s
+ep 9/10 loss 0.0216 val(fq) 93.28% val(int8) 92.88% bn_frozen=True obs_frozen=True 56.8s
+ep 10/10 loss 0.0200 val(fq) 93.30% val(int8) 92.96% bn_frozen=True obs_frozen=True 57.0s
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\_utils.py:410: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  device=storage.device,
+[qat] mobilenet_v2/paper: INT8 test 92.57% (FP32 93.02%, fake-quant 92.76%, QAT weights in float 92.88%) train 10.6 min

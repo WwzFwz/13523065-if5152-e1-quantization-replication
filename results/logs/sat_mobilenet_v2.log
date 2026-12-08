@@ -1,0 +1,15 @@
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\saturation_check.py --arch mobilenet_v2 --seed 42 --act relu
+
+================================================================================
+[saturation_check] mobilenet_v2
+  arch=mobilenet_v2  seed=42  device=cuda  smoke=False  results_dir=C:\Users\ASUS\comvis\final-project-2\results  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints
+================================================================================
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\utils.py:408: UserWarning: must run observer before calling calculate_qparams. Returning default values.
+  warnings.warn(
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\_utils.py:410: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  device=storage.device,
+[paper] top-1 PyTorch 93.05% | exact kernels 93.15% (gap +0.10 pp) | outputs >1 LSB off: 0.0212% in 14/53 layers, max 56 LSB (worst features.0.0) | pair-overflow est. 0.0012%  [111s]
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\observer.py:229: UserWarning: Please use quant_min and quant_max to specify the range for observers.                     reduce_range will be deprecated in a future release of PyTorch.
+  warnings.warn(
+[pertensor] top-1 PyTorch 92.80% | exact kernels 92.80% (gap +0.00 pp) | outputs >1 LSB off: 0.0000% in 0/53 layers, max 1 LSB (worst features.3.conv.0.0) | pair-overflow est. 0.0000%  [111s]
+[saturation_check] wrote C:\Users\ASUS\comvis\final-project-2\results\saturation_mobilenet_v2.json

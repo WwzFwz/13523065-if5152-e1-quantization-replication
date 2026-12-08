@@ -1,0 +1,57 @@
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\benchmark.py --arch resnet18 --seed 42 --act relu
+
+================================================================================
+[benchmark] resnet18
+  arch=resnet18  seed=42  device=cuda  smoke=False  results_dir=C:\Users\ASUS\comvis\final-project-2\results  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints
+================================================================================
+  ort  fp32                         t=1 b1 median 9.905 ms | b32 115 img/s
+  ort  fp32                         t=4 b1 median 3.328 ms | b32 343 img/s
+  ort  ptq_ort_perchannel           t=1 b1 median 5.171 ms | b32 229 img/s
+  ort  ptq_ort_perchannel           t=4 b1 median 1.667 ms | b32 667 img/s
+  ort  ptq_ort_pertensor            t=1 b1 median 4.535 ms | b32 228 img/s
+  ort  ptq_ort_pertensor            t=4 b1 median 1.629 ms | b32 672 img/s
+  ort  ptq_ort_perchannel_rr        t=1 b1 median 4.487 ms | b32 228 img/s
+  ort  ptq_ort_perchannel_rr        t=4 b1 median 1.653 ms | b32 669 img/s
+  ort  ptq_torch_perchannel         t=1 b1 median 4.455 ms | b32 227 img/s
+  ort  ptq_torch_perchannel         t=4 b1 median 1.702 ms | b32 668 img/s
+  ort  ptq_torch_pertensor          t=1 b1 median 5.043 ms | b32 207 img/s
+  ort  ptq_torch_pertensor          t=4 b1 median 2.145 ms | b32 511 img/s
+  ort  ptq_torch_paper              t=1 b1 median 4.995 ms | b32 208 img/s
+  ort  ptq_torch_paper              t=4 b1 median 2.138 ms | b32 509 img/s
+  ort  qat_torch_perchannel         t=1 b1 median 4.513 ms | b32 227 img/s
+  ort  qat_torch_perchannel         t=4 b1 median 1.626 ms | b32 671 img/s
+  ort  qat_fakequant_perchannel     t=1 b1 median 14.770 ms | b32 87 img/s
+  ort  qat_fakequant_perchannel     t=4 b1 median 9.084 ms | b32 208 img/s
+  ort  qat_ort_static_perchannel    t=1 b1 median 4.493 ms | b32 209 img/s
+  ort  qat_ort_static_perchannel    t=4 b1 median 1.659 ms | b32 655 img/s
+  ort  qat_torch_pertensor          t=1 b1 median 5.073 ms | b32 208 img/s
+  ort  qat_torch_pertensor          t=4 b1 median 2.147 ms | b32 508 img/s
+  ort  qat_fakequant_pertensor      t=1 b1 median 14.736 ms | b32 86 img/s
+  ort  qat_fakequant_pertensor      t=4 b1 median 9.056 ms | b32 209 img/s
+  ort  qat_ort_static_pertensor     t=1 b1 median 4.547 ms | b32 202 img/s
+  ort  qat_ort_static_pertensor     t=4 b1 median 1.866 ms | b32 663 img/s
+  ort  qat_torch_paper              t=1 b1 median 5.089 ms | b32 208 img/s
+  ort  qat_torch_paper              t=4 b1 median 2.142 ms | b32 508 img/s
+  torch torch_fp32                  t=1 b1 median 14.666 ms | b32 96 img/s
+  torch torch_fp32                  t=4 b1 median 9.993 ms | b32 265 img/s
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\observer.py:229: UserWarning: Please use quant_min and quant_max to specify the range for observers.                     reduce_range will be deprecated in a future release of PyTorch.
+  warnings.warn(
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\_utils.py:431: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  device=storage.device,
+  torch torch_ptq_perchannel        t=1 b1 median 6.939 ms | b32 187 img/s
+  torch torch_ptq_perchannel        t=4 b1 median 3.746 ms | b32 534 img/s
+  torch torch_qat_perchannel        t=1 b1 median 6.874 ms | b32 190 img/s
+  torch torch_qat_perchannel        t=4 b1 median 3.885 ms | b32 537 img/s
+  torch torch_ptq_pertensor         t=1 b1 median 6.940 ms | b32 187 img/s
+  torch torch_ptq_pertensor         t=4 b1 median 3.871 ms | b32 531 img/s
+  torch torch_qat_pertensor         t=1 b1 median 6.913 ms | b32 187 img/s
+  torch torch_qat_pertensor         t=4 b1 median 3.874 ms | b32 536 img/s
+  torch torch_ptq_paper             t=1 b1 median 6.919 ms | b32 186 img/s
+  torch torch_ptq_paper             t=4 b1 median 3.885 ms | b32 527 img/s
+  torch torch_qat_paper             t=1 b1 median 6.847 ms | b32 188 img/s
+  torch torch_qat_paper             t=4 b1 median 3.863 ms | b32 533 img/s
+  cuda fp32 b1 median 2.913 ms | b32 5214 img/s
+  cuda fp16 b1 median 3.563 ms | b32 8150 img/s
+[error-log] C:\Users\ASUS\comvis\final-project-2\results\errors\resnet18_cuda_int8_probe.txt
+  cuda INT8 probe: returncode 3221225477 crashed=True
+[benchmark] wrote C:\Users\ASUS\comvis\final-project-2\results\benchmark.json and benchmark.csv

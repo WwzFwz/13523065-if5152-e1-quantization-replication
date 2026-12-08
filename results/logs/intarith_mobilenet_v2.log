@@ -1,0 +1,27 @@
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\intarith_check.py --arch mobilenet_v2 --seed 42 --act relu
+
+================================================================================
+[intarith_check] mobilenet_v2
+  arch=mobilenet_v2  seed=42  device=cuda  smoke=False  results_dir=C:\Users\ASUS\comvis\final-project-2\results  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints
+================================================================================
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\observer.py:229: UserWarning: Please use quant_min and quant_max to specify the range for observers.                     reduce_range will be deprecated in a future release of PyTorch.
+  warnings.warn(
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\utils.py:408: UserWarning: must run observer before calling calculate_qparams. Returning default values.
+  warnings.warn(
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\_utils.py:410: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  device=storage.device,
+  [pertensor] features.1.conv.0.0      ConvReLU2d   eq7 ok=True int-only exact 99.52% (max 1 LSB) | float-requant exact 100.00% | M=1.061e-02 -> M0=1457562631, n=6
+  [pertensor] features.2.conv.1.0      ConvReLU2d   eq7 ok=True int-only exact 99.13% (max 1 LSB) | float-requant exact 100.00% | M=2.234e-02 -> M0=1535375649, n=5
+  [pertensor] classifier.1             Linear       eq7 ok=True int-only exact 100.00% (max 0 LSB) | float-requant exact 100.00% | M=8.534e-05 -> M0=1501238387, n=13
+  [pertensor] residual adds: 10 (add), int-only exact 100.00% (max 0 LSB) | float32 ref exact 100.00%
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\observer.py:1318: UserWarning: must run observer before calling calculate_qparams.                                    Returning default scale and zero point 
+  warnings.warn(
+  [perchannel] features.1.conv.0.0      ConvReLU2d   eq7 ok=True int-only exact 99.68% (max 1 LSB) | float-requant exact 100.00% | M=2.208e-04 -> M0=1941906326, n=12
+  [perchannel] features.2.conv.1.0      ConvReLU2d   eq7 ok=True int-only exact 99.71% (max 1 LSB) | float-requant exact 100.00% | M=9.812e-03 -> M0=1348561936, n=6
+  [perchannel] classifier.1             Linear       eq7 ok=True int-only exact 100.00% (max 0 LSB) | float-requant exact 100.00% | M=7.189e-05 -> M0=1264759520, n=13
+  [perchannel] residual adds: 10 (add), int-only exact 100.00% (max 0 LSB) | float32 ref exact 100.00%
+  [paper] features.1.conv.0.0      ConvReLU2d   eq7 ok=True int-only exact 99.53% (max 1 LSB) | float-requant exact 100.00% | M=1.065e-02 -> M0=1463300962, n=6
+  [paper] features.2.conv.1.0      ConvReLU2d   eq7 ok=True int-only exact 98.79% (max 1 LSB) | float-requant exact 100.00% | M=2.243e-02 -> M0=1541420457, n=5
+  [paper] classifier.1             Linear       eq7 ok=True int-only exact 100.00% (max 0 LSB) | float-requant exact 100.00% | M=8.567e-05 -> M0=1507148803, n=13
+  [paper] residual adds: 10 (add), int-only exact 100.00% (max 0 LSB) | float32 ref exact 100.00%
+[intarith_check] wrote C:\Users\ASUS\comvis\final-project-2\results\intarith_check.json

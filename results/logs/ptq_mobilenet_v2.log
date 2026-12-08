@@ -1,0 +1,30 @@
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\ptq.py --arch mobilenet_v2 --seed 42 --act relu
+
+================================================================================
+[ptq] mobilenet_v2
+  arch=mobilenet_v2  seed=42  device=cuda  smoke=False  results_dir=C:\Users\ASUS\comvis\final-project-2\results  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints
+================================================================================
+quantized engine: x86
+FP32 (CPU) val 93.44%  test 93.02%
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\observer.py:229: UserWarning: Please use quant_min and quant_max to specify the range for observers.                     reduce_range will be deprecated in a future release of PyTorch.
+  warnings.warn(
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\observer.py:1318: UserWarning: must run observer before calling calculate_qparams.                                    Returning default scale and zero point 
+  warnings.warn(
+PTQ perchannel      test 93.06% (drop -0.04)  val 93.46%  calib 4.5s
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\utils.py:408: UserWarning: must run observer before calling calculate_qparams. Returning default values.
+  warnings.warn(
+PTQ pertensor       test 92.80% (drop +0.22)  val 93.24%  calib 1.1s
+PTQ pertensor_hist  test 93.00% (drop +0.02)  val 93.42%  calib 4.4s
+PTQ paper           test 92.85% (drop +0.17)  val 93.16%  calib 1.1s
+  ablation perchannel   batches=  1 (32 img) -> 94.07%
+  ablation perchannel   batches=  4 (128 img) -> 94.00%
+  ablation perchannel   batches= 16 (512 img) -> 94.00%
+  ablation perchannel   batches= 64 (2048 img) -> 94.00%
+  ablation pertensor    batches=  1 (32 img) -> 93.90%
+  ablation pertensor    batches=  4 (128 img) -> 93.63%
+  ablation pertensor    batches= 16 (512 img) -> 93.80%
+  ablation pertensor    batches= 64 (2048 img) -> 93.73%
+  ablation paper        batches=  1 (32 img) -> 93.50%
+  ablation paper        batches=  4 (128 img) -> 93.70%
+  ablation paper        batches= 16 (512 img) -> 93.63%
+  ablation paper        batches= 64 (2048 img) -> 93.53%

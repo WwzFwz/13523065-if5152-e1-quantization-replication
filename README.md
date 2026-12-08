@@ -135,7 +135,7 @@ Hugging Face (skrip tidak mengunggah apa pun), lalu isi tabel ini:
 
 | Arsip | Ukuran | sha256 | Tautan |
 |---|---|---|---|
-| TODO `E1_artifacts_<tanggal>.zip` | TODO | TODO | TODO |
+| `E1_artifacts_20261208.zip` | 554,0 MB | `145ff351572e76eaeceda80af818a67b2b69b9c9cc1f3a863b5e51fd07f32291` | TODO: tautan Google Drive / Hugging Face |
 
 Checkpoint resumable `*_last.pth` (berisi state optimizer) tidak ikut kecuali `--include-last`. Setelah diunduh,
 ekstrak di folder proyek (path di dalam zip relatif terhadap root proyek) dan cek dengan `results/manifest.json`.

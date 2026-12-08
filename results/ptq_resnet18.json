@@ -1,0 +1,110 @@
+{
+  "arch": "resnet18",
+  "engine": "x86",
+  "calib_batches": 16,
+  "val_top1_note": "val_top1 uses the full val split, which contains the calibration images (val[0:calib_images]); test_top1 is the headline number",
+  "calib_batch_size": 32,
+  "calib_images": 512,
+  "n_val": 5000,
+  "n_test": 10000,
+  "fp32": {
+    "val_top1": 94.9999988079071,
+    "test_top1": 94.40000057220459,
+    "state_dict_mb": 44.773438
+  },
+  "schemes": {
+    "perchannel": {
+      "test_top1": 94.34999823570251,
+      "val_top1": 94.8199987411499,
+      "drop_vs_fp32": 0.050002336502075195,
+      "calib_time_s": 3.065064700000221,
+      "test_eval_time_s": 12.165202600001066,
+      "state_dict_mb": 11.30517,
+      "checkpoint": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints\\resnet18_ptq_perchannel_int8.pth",
+      "qconfig": null
+    },
+    "pertensor": {
+      "test_top1": 94.27000284194946,
+      "val_top1": 94.58000063896179,
+      "drop_vs_fp32": 0.12999773025512695,
+      "calib_time_s": 1.762292300001718,
+      "test_eval_time_s": 12.949571800003469,
+      "state_dict_mb": 11.217382,
+      "checkpoint": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints\\resnet18_ptq_pertensor_int8.pth",
+      "qconfig": null
+    },
+    "pertensor_hist": {
+      "test_top1": 94.33000087738037,
+      "val_top1": 94.80000138282776,
+      "drop_vs_fp32": 0.06999969482421875,
+      "calib_time_s": 2.766793599999801,
+      "test_eval_time_s": 12.556966900003317,
+      "state_dict_mb": 11.217382,
+      "checkpoint": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints\\resnet18_ptq_pertensor_hist_int8.pth",
+      "qconfig": null
+    },
+    "paper": {
+      "test_top1": 94.16999816894531,
+      "val_top1": 94.31999921798706,
+      "drop_vs_fp32": 0.23000240325927734,
+      "calib_time_s": 1.6077131999991252,
+      "test_eval_time_s": 12.94173609999416,
+      "state_dict_mb": 11.217382,
+      "checkpoint": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints\\resnet18_ptq_paper_int8.pth",
+      "qconfig": null
+    }
+  },
+  "smoke": false,
+  "provenance": {
+    "script": "ptq.py",
+    "argv": [
+      "--arch",
+      "resnet18",
+      "--seed",
+      "42",
+      "--act",
+      "relu"
+    ],
+    "args": {
+      "arch": "resnet18",
+      "act": "relu",
+      "seed": 42,
+      "device": "cuda",
+      "smoke": false,
+      "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+      "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results",
+      "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints",
+      "num_workers": 2,
+      "train_subset": null,
+      "val_subset": null,
+      "test_subset": null,
+      "eval_batch_size": 256,
+      "schemes": [
+        "perchannel",
+        "pertensor",
+        "pertensor_hist",
+        "paper"
+      ],
+      "calib_batches": 16,
+      "calib_batch_size": 32,
+      "ablation_batches": [
+        1,
+        4,
+        16,
+        64
+      ],
+      "ablation_schemes": [
+        "perchannel",
+        "pertensor",
+        "paper"
+      ],
+      "ablation_eval": "val",
+      "engine": "x86"
+    },
+    "code_hash": "bc06479311e9e941",
+    "src_hash": "77b5c4f3b8008157",
+    "git_commit": "29de1f1bbfe5d882463b44f5590ed3b3bfb5605d",
+    "git_dirty": false,
+    "created": "2026-12-08T18:08:04"
+  }
+}

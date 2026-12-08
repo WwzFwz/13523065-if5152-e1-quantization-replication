@@ -1,0 +1,8 @@
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sanity_check.py --results-dir C:\Users\ASUS\comvis\final-project-2\results --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints --arch resnet18 mobilenet_v2 --stage train ptq qat export bench sens intarith sat bitwidth final --qat-schemes perchannel pertensor paper
+
+!!! SANITY WARN [mobilenet_v2/export] agreement_ptq_torch_pertensor: ONNX vs torch_ptq_pertensor top-1 agreement 98.57%
+!!! SANITY WARN [mobilenet_v2/export] agreement_qat_torch_perchannel: ONNX vs torch_qat_perchannel top-1 agreement 98.73%
+!!! SANITY WARN [mobilenet_v2/export] agreement_qat_torch_pertensor: ONNX vs torch_qat_pertensor top-1 agreement 98.76%
+!!! SANITY WARN [resnet18/intarith] exact_pertensor_fc: integer-only == PyTorch on 98.750% of outputs (max 1 LSB), eq7 identity True
+!!! SANITY WARN [mobilenet_v2/bitwidth] monotone: largest accuracy decrease when one bit width grows: 2.25 pp
+[sanity] PASS 199, WARN 5, FAIL 0, SKIP 0, INFO 7 (this call; stages ['train', 'ptq', 'qat', 'export', 'bench', 'sens', 'intarith', 'sat', 'bitwidth', 'final'], archs ['resnet18', 'mobilenet_v2']) -> C:\Users\ASUS\comvis\final-project-2\results\sanity.json

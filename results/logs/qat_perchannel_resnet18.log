@@ -1,0 +1,22 @@
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\qat.py --arch resnet18 --seed 42 --act relu --scheme perchannel --resume
+
+================================================================================
+[qat] resnet18 scheme=perchannel
+  arch=resnet18  seed=42  device=cuda  smoke=False  results_dir=C:\Users\ASUS\comvis\final-project-2\results  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints
+================================================================================
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\observer.py:229: UserWarning: Please use quant_min and quant_max to specify the range for observers.                     reduce_range will be deprecated in a future release of PyTorch.
+  warnings.warn(
+[qat] --resume: no C:\Users\ASUS\comvis\final-project-2\checkpoints\resnet18_qat_perchannel_last.pth; starting from epoch 1
+ep 1/10 loss 0.0051 val(fq) 94.86% val(int8) 94.74% bn_frozen=False obs_frozen=False 53.3s
+ep 2/10 loss 0.0049 val(fq) 94.78% val(int8) 94.74% bn_frozen=False obs_frozen=False 42.4s
+ep 3/10 loss 0.0044 val(fq) 94.74% val(int8) 94.74% bn_frozen=False obs_frozen=False 42.7s
+ep 4/10 loss 0.0051 val(fq) 94.86% val(int8) 94.86% bn_frozen=False obs_frozen=False 42.7s
+ep 5/10 loss 0.0024 val(fq) 94.84% val(int8) 94.90% bn_frozen=True obs_frozen=False 42.1s
+ep 6/10 loss 0.0020 val(fq) 94.88% val(int8) 94.86% bn_frozen=True obs_frozen=False 42.0s
+ep 7/10 loss 0.0018 val(fq) 94.88% val(int8) 94.86% bn_frozen=True obs_frozen=True 42.3s
+ep 8/10 loss 0.0017 val(fq) 94.80% val(int8) 94.84% bn_frozen=True obs_frozen=True 41.9s
+ep 9/10 loss 0.0014 val(fq) 94.74% val(int8) 94.78% bn_frozen=True obs_frozen=True 42.2s
+ep 10/10 loss 0.0014 val(fq) 94.76% val(int8) 94.70% bn_frozen=True obs_frozen=True 42.0s
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\_utils.py:431: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  device=storage.device,
+[qat] resnet18/perchannel: INT8 test 94.41% (FP32 94.40%, fake-quant 94.27%, QAT weights in float 94.31%) train 8.7 min

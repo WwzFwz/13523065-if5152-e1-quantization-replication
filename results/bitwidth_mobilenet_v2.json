@@ -1,0 +1,711 @@
+{
+  "arch": "mobilenet_v2",
+  "device": "cuda",
+  "bits": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "granularities": [
+    "pertensor",
+    "perchannel"
+  ],
+  "grid_layout": "top1[granularity][i][j]: weights = bits[i], activations = bits[j]",
+  "scheme": {
+    "activations": "per-tensor affine uint [0, 2^a-1], MinMax",
+    "weights_pertensor": "per-tensor affine int [-(2^(w-1)-1), 2^(w-1)-1], MinMax",
+    "weights_perchannel": "per-channel symmetric int [-(2^(w-1)-1), 2^(w-1)-1], MinMax",
+    "bn": "folded (eval fusion)",
+    "method": "post-training fake quantization (FakeQuantize), no retraining"
+  },
+  "calib_images": 512,
+  "calib_desc": "val[0:512]",
+  "eval_desc": "val[2048:4048] (disjoint from calibration)",
+  "n_eval": 2000,
+  "fp32_top1": 93.84999871253967,
+  "top1": {
+    "pertensor": [
+      [
+        30.4500013589859,
+        63.80000114440918,
+        71.14999890327454,
+        74.50000047683716,
+        74.15000200271606
+      ],
+      [
+        56.09999895095825,
+        80.54999709129333,
+        89.20000195503235,
+        90.79999923706055,
+        91.14999771118164
+      ],
+      [
+        62.94999718666077,
+        87.59999871253967,
+        92.75000095367432,
+        93.25000047683716,
+        93.75
+      ],
+      [
+        61.69999837875366,
+        87.65000104904175,
+        92.1999990940094,
+        93.80000233650208,
+        93.55000257492065
+      ],
+      [
+        59.450000524520874,
+        87.5,
+        92.59999990463257,
+        94.0500020980835,
+        93.94999742507935
+      ]
+    ],
+    "perchannel": [
+      [
+        60.79999804496765,
+        84.95000004768372,
+        91.90000295639038,
+        92.00000166893005,
+        92.40000247955322
+      ],
+      [
+        61.650002002716064,
+        86.90000176429749,
+        92.29999780654907,
+        93.55000257492065,
+        93.65000128746033
+      ],
+      [
+        60.44999957084656,
+        87.65000104904175,
+        92.90000200271606,
+        93.69999766349792,
+        93.75
+      ],
+      [
+        61.799997091293335,
+        88.20000290870667,
+        93.55000257492065,
+        93.50000023841858,
+        93.94999742507935
+      ],
+      [
+        62.59999871253967,
+        86.69999837875366,
+        92.35000014305115,
+        93.75,
+        93.84999871253967
+      ]
+    ]
+  },
+  "weight_only_top1": {
+    "pertensor": {
+      "4": 74.90000128746033,
+      "5": 91.00000262260437,
+      "6": 93.4000015258789,
+      "7": 93.75,
+      "8": 94.0999984741211
+    },
+    "perchannel": {
+      "4": 92.40000247955322,
+      "5": 93.84999871253967,
+      "6": 93.69999766349792,
+      "7": 93.84999871253967,
+      "8": 93.94999742507935
+    }
+  },
+  "act_only_top1": {
+    "4": 60.350000858306885,
+    "5": 87.99999952316284,
+    "6": 93.09999942779541,
+    "7": 93.50000023841858,
+    "8": 93.99999976158142
+  },
+  "act_only_minus_weight_only_pp": {
+    "4": -14.550000429153442,
+    "5": -3.0000030994415283,
+    "6": -0.3000020980834961,
+    "7": -0.2499997615814209,
+    "8": -0.09999871253967285
+  },
+  "summary": {
+    "pertensor": {
+      "w8a8": 93.94999742507935,
+      "w7a7": 93.80000233650208,
+      "w8a8_minus_w7a7_pp": 0.1499950885772705,
+      "w4a8": 74.15000200271606,
+      "w8a4": 59.450000524520874,
+      "acc_a_low_minus_w_low_pp": {
+        "4": -14.70000147819519,
+        "5": -3.6499977111816406,
+        "6": -1.1500000953674316,
+        "7": 0.4999995231628418
+      },
+      "weights_more_sensitive_all_bits": false,
+      "weights_more_sensitive_count": 1,
+      "mean_drop_by_w_bits": {
+        "4": 31.039997935295105,
+        "5": 12.289999723434448,
+        "6": 7.78999924659729,
+        "7": 8.069998025894165,
+        "8": 8.339998722076416
+      },
+      "mean_drop_by_a_bits": {
+        "4": 39.71999943256378,
+        "5": 12.429999113082886,
+        "6": 6.269998550415039,
+        "7": 4.569997787475586,
+        "8": 4.539998769760132
+      }
+    },
+    "perchannel": {
+      "w8a8": 93.84999871253967,
+      "w7a7": 93.50000023841858,
+      "w8a8_minus_w7a7_pp": 0.34999847412109375,
+      "w4a8": 92.40000247955322,
+      "w8a4": 62.59999871253967,
+      "acc_a_low_minus_w_low_pp": {
+        "4": -29.80000376701355,
+        "5": -6.950002908706665,
+        "6": -1.3999998569488525,
+        "7": -0.1999974250793457
+      },
+      "weights_more_sensitive_all_bits": false,
+      "weights_more_sensitive_count": 0,
+      "mean_drop_by_w_bits": {
+        "4": 9.439997673034668,
+        "5": 8.239997625350952,
+        "6": 8.159998655319214,
+        "7": 7.649998664855957,
+        "8": 7.999999523162842
+      },
+      "mean_drop_by_a_bits": {
+        "4": 32.38999962806702,
+        "5": 6.969997882843018,
+        "6": 1.249997615814209,
+        "7": 0.5499982833862305,
+        "8": 0.3299987316131592
+      }
+    }
+  },
+  "rows": [
+    {
+      "granularity": "pertensor",
+      "w_bits": 4,
+      "a_bits": 4,
+      "top1": 30.4500013589859,
+      "drop_pp": 63.39999735355377
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 4,
+      "a_bits": 5,
+      "top1": 63.80000114440918,
+      "drop_pp": 30.049997568130493
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 4,
+      "a_bits": 6,
+      "top1": 71.14999890327454,
+      "drop_pp": 22.699999809265137
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 4,
+      "a_bits": 7,
+      "top1": 74.50000047683716,
+      "drop_pp": 19.349998235702515
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 4,
+      "a_bits": 8,
+      "top1": 74.15000200271606,
+      "drop_pp": 19.69999670982361
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 5,
+      "a_bits": 4,
+      "top1": 56.09999895095825,
+      "drop_pp": 37.74999976158142
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 5,
+      "a_bits": 5,
+      "top1": 80.54999709129333,
+      "drop_pp": 13.300001621246338
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 5,
+      "a_bits": 6,
+      "top1": 89.20000195503235,
+      "drop_pp": 4.649996757507324
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 5,
+      "a_bits": 7,
+      "top1": 90.79999923706055,
+      "drop_pp": 3.049999475479126
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 5,
+      "a_bits": 8,
+      "top1": 91.14999771118164,
+      "drop_pp": 2.7000010013580322
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 6,
+      "a_bits": 4,
+      "top1": 62.94999718666077,
+      "drop_pp": 30.900001525878906
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 6,
+      "a_bits": 5,
+      "top1": 87.59999871253967,
+      "drop_pp": 6.25
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 6,
+      "a_bits": 6,
+      "top1": 92.75000095367432,
+      "drop_pp": 1.0999977588653564
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 6,
+      "a_bits": 7,
+      "top1": 93.25000047683716,
+      "drop_pp": 0.5999982357025146
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 6,
+      "a_bits": 8,
+      "top1": 93.75,
+      "drop_pp": 0.09999871253967285
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 7,
+      "a_bits": 4,
+      "top1": 61.69999837875366,
+      "drop_pp": 32.15000033378601
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 7,
+      "a_bits": 5,
+      "top1": 87.65000104904175,
+      "drop_pp": 6.199997663497925
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 7,
+      "a_bits": 6,
+      "top1": 92.1999990940094,
+      "drop_pp": 1.6499996185302734
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 7,
+      "a_bits": 7,
+      "top1": 93.80000233650208,
+      "drop_pp": 0.049996376037597656
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 7,
+      "a_bits": 8,
+      "top1": 93.55000257492065,
+      "drop_pp": 0.29999613761901855
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 8,
+      "a_bits": 4,
+      "top1": 59.450000524520874,
+      "drop_pp": 34.3999981880188
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 8,
+      "a_bits": 5,
+      "top1": 87.5,
+      "drop_pp": 6.349998712539673
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 8,
+      "a_bits": 6,
+      "top1": 92.59999990463257,
+      "drop_pp": 1.2499988079071045
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 8,
+      "a_bits": 7,
+      "top1": 94.0500020980835,
+      "drop_pp": -0.20000338554382324
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 8,
+      "a_bits": 8,
+      "top1": 93.94999742507935,
+      "drop_pp": -0.09999871253967285
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 4,
+      "a_bits": 32,
+      "top1": 74.90000128746033,
+      "drop_pp": 18.949997425079346
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 5,
+      "a_bits": 32,
+      "top1": 91.00000262260437,
+      "drop_pp": 2.8499960899353027
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 6,
+      "a_bits": 32,
+      "top1": 93.4000015258789,
+      "drop_pp": 0.4499971866607666
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 7,
+      "a_bits": 32,
+      "top1": 93.75,
+      "drop_pp": 0.09999871253967285
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 8,
+      "a_bits": 32,
+      "top1": 94.0999984741211,
+      "drop_pp": -0.2499997615814209
+    },
+    {
+      "granularity": "perchannel",
+      "w_bits": 4,
+      "a_bits": 4,
+      "top1": 60.79999804496765,
+      "drop_pp": 33.05000066757202
+    },
+    {
+      "granularity": "perchannel",
+      "w_bits": 4,
+      "a_bits": 5,
+      "top1": 84.95000004768372,
+      "drop_pp": 8.899998664855957
+    },
+    {
+      "granularity": "perchannel",
+      "w_bits": 4,
+      "a_bits": 6,
+      "top1": 91.90000295639038,
+      "drop_pp": 1.949995756149292
+    },
+    {
+      "granularity": "perchannel",
+      "w_bits": 4,
+      "a_bits": 7,
+      "top1": 92.00000166893005,
+      "drop_pp": 1.8499970436096191
+    },
+    {
+      "granularity": "perchannel",
+      "w_bits": 4,
+      "a_bits": 8,
+      "top1": 92.40000247955322,
+      "drop_pp": 1.4499962329864502
+    },
+    {
+      "granularity": "perchannel",
+      "w_bits": 5,
+      "a_bits": 4,
+      "top1": 61.650002002716064,
+      "drop_pp": 32.19999670982361
+    },
+    {
+      "granularity": "perchannel",
+      "w_bits": 5,
+      "a_bits": 5,
+      "top1": 86.90000176429749,
+      "drop_pp": 6.9499969482421875
+    },
+    {
+      "granularity": "perchannel",
+      "w_bits": 5,
+      "a_bits": 6,
+      "top1": 92.29999780654907,
+      "drop_pp": 1.5500009059906006
+    },
+    {
+      "granularity": "perchannel",
+      "w_bits": 5,
+      "a_bits": 7,
+      "top1": 93.55000257492065,
+      "drop_pp": 0.29999613761901855
+    },
+    {
+      "granularity": "perchannel",
+      "w_bits": 5,
+      "a_bits": 8,
+      "top1": 93.65000128746033,
+      "drop_pp": 0.1999974250793457
+    },
+    {
+      "granularity": "perchannel",
+      "w_bits": 6,
+      "a_bits": 4,
+      "top1": 60.44999957084656,
+      "drop_pp": 33.399999141693115
+    },
+    {
+      "granularity": "perchannel",
+      "w_bits": 6,
+      "a_bits": 5,
+      "top1": 87.65000104904175,
+      "drop_pp": 6.199997663497925
+    },
+    {
+      "granularity": "perchannel",
+      "w_bits": 6,
+      "a_bits": 6,
+      "top1": 92.90000200271606,
+      "drop_pp": 0.9499967098236084
+    },
+    {
+      "granularity": "perchannel",
+      "w_bits": 6,
+      "a_bits": 7,
+      "top1": 93.69999766349792,
+      "drop_pp": 0.15000104904174805
+    },
+    {
+      "granularity": "perchannel",
+      "w_bits": 6,
+      "a_bits": 8,
+      "top1": 93.75,
+      "drop_pp": 0.09999871253967285
+    },
+    {
+      "granularity": "perchannel",
+      "w_bits": 7,
+      "a_bits": 4,
+      "top1": 61.799997091293335,
+      "drop_pp": 32.05000162124634
+    },
+    {
+      "granularity": "perchannel",
+      "w_bits": 7,
+      "a_bits": 5,
+      "top1": 88.20000290870667,
+      "drop_pp": 5.649995803833008
+    },
+    {
+      "granularity": "perchannel",
+      "w_bits": 7,
+      "a_bits": 6,
+      "top1": 93.55000257492065,
+      "drop_pp": 0.29999613761901855
+    },
+    {
+      "granularity": "perchannel",
+      "w_bits": 7,
+      "a_bits": 7,
+      "top1": 93.50000023841858,
+      "drop_pp": 0.34999847412109375
+    },
+    {
+      "granularity": "perchannel",
+      "w_bits": 7,
+      "a_bits": 8,
+      "top1": 93.94999742507935,
+      "drop_pp": -0.09999871253967285
+    },
+    {
+      "granularity": "perchannel",
+      "w_bits": 8,
+      "a_bits": 4,
+      "top1": 62.59999871253967,
+      "drop_pp": 31.25
+    },
+    {
+      "granularity": "perchannel",
+      "w_bits": 8,
+      "a_bits": 5,
+      "top1": 86.69999837875366,
+      "drop_pp": 7.150000333786011
+    },
+    {
+      "granularity": "perchannel",
+      "w_bits": 8,
+      "a_bits": 6,
+      "top1": 92.35000014305115,
+      "drop_pp": 1.4999985694885254
+    },
+    {
+      "granularity": "perchannel",
+      "w_bits": 8,
+      "a_bits": 7,
+      "top1": 93.75,
+      "drop_pp": 0.09999871253967285
+    },
+    {
+      "granularity": "perchannel",
+      "w_bits": 8,
+      "a_bits": 8,
+      "top1": 93.84999871253967,
+      "drop_pp": 0.0
+    },
+    {
+      "granularity": "perchannel",
+      "w_bits": 4,
+      "a_bits": 32,
+      "top1": 92.40000247955322,
+      "drop_pp": 1.4499962329864502
+    },
+    {
+      "granularity": "perchannel",
+      "w_bits": 5,
+      "a_bits": 32,
+      "top1": 93.84999871253967,
+      "drop_pp": 0.0
+    },
+    {
+      "granularity": "perchannel",
+      "w_bits": 6,
+      "a_bits": 32,
+      "top1": 93.69999766349792,
+      "drop_pp": 0.15000104904174805
+    },
+    {
+      "granularity": "perchannel",
+      "w_bits": 7,
+      "a_bits": 32,
+      "top1": 93.84999871253967,
+      "drop_pp": 0.0
+    },
+    {
+      "granularity": "perchannel",
+      "w_bits": 8,
+      "a_bits": 32,
+      "top1": 93.94999742507935,
+      "drop_pp": -0.09999871253967285
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 32,
+      "a_bits": 4,
+      "top1": 60.350000858306885,
+      "drop_pp": 33.49999785423279
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 32,
+      "a_bits": 5,
+      "top1": 87.99999952316284,
+      "drop_pp": 5.849999189376831
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 32,
+      "a_bits": 6,
+      "top1": 93.09999942779541,
+      "drop_pp": 0.7499992847442627
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 32,
+      "a_bits": 7,
+      "top1": 93.50000023841858,
+      "drop_pp": 0.34999847412109375
+    },
+    {
+      "granularity": "pertensor",
+      "w_bits": 32,
+      "a_bits": 8,
+      "top1": 93.99999976158142,
+      "drop_pp": -0.15000104904174805
+    }
+  ],
+  "time_s": 126.15015770000173,
+  "smoke": false,
+  "provenance": {
+    "script": "bitwidth_sweep.py",
+    "argv": [
+      "--arch",
+      "mobilenet_v2",
+      "--seed",
+      "42",
+      "--act",
+      "relu"
+    ],
+    "args": {
+      "arch": "mobilenet_v2",
+      "act": "relu",
+      "seed": 42,
+      "device": "cuda",
+      "smoke": false,
+      "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+      "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results",
+      "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints",
+      "num_workers": 2,
+      "train_subset": null,
+      "val_subset": null,
+      "test_subset": null,
+      "eval_batch_size": 256,
+      "bits": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "granularities": [
+        "pertensor",
+        "perchannel"
+      ],
+      "calib_batches": 16,
+      "calib_batch_size": 32,
+      "eval_start": 2048,
+      "subset": 2000
+    },
+    "code_hash": "9ad374e64c8d5f3d",
+    "src_hash": "77b5c4f3b8008157",
+    "git_commit": "29de1f1bbfe5d882463b44f5590ed3b3bfb5605d",
+    "git_dirty": false,
+    "created": "2026-12-08T20:10:59"
+  },
+  "headline": {
+    "granularity": "pertensor",
+    "w8a8": 93.94999742507935,
+    "w7a7": 93.80000233650208,
+    "w8a8_minus_w7a7_pp": 0.1499950885772705,
+    "w4a8": 74.15000200271606,
+    "w8a4": 59.450000524520874,
+    "weights_more_sensitive_all_bits": false,
+    "weights_more_sensitive_count": 1,
+    "weight_only_lowest_bits_top1": 74.90000128746033,
+    "act_only_lowest_bits_top1": 60.350000858306885
+  }
+}

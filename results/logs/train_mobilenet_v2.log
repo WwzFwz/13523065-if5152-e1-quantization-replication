@@ -1,0 +1,70 @@
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\train_fp32.py --arch mobilenet_v2 --seed 42 --act relu
+
+================================================================================
+[train_fp32] mobilenet_v2
+  arch=mobilenet_v2  seed=42  device=cuda  smoke=False  results_dir=C:\Users\ASUS\comvis\final-project-2\results  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints
+================================================================================
+train=45000 val=5000 test=10000 amp=True
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\optim\lr_scheduler.py:227: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  warnings.warn(
+ep   1/60 loss 1.8285 train 32.51% val 45.04% (best 45.04%) 29.5s
+ep   2/60 loss 1.1663 train 58.65% val 63.78% (best 63.78%) 18.0s
+ep   3/60 loss 0.8616 train 70.01% val 67.74% (best 67.74%) 18.4s
+ep   4/60 loss 0.7443 train 74.34% val 73.78% (best 73.78%) 18.3s
+ep   5/60 loss 0.6759 train 76.71% val 76.52% (best 76.52%) 18.6s
+ep   6/60 loss 0.6338 train 78.02% val 74.60% (best 76.52%) 18.7s
+ep   7/60 loss 0.6097 train 79.20% val 76.98% (best 76.98%) 18.6s
+ep   8/60 loss 0.5842 train 79.93% val 80.30% (best 80.30%) 18.6s
+ep   9/60 loss 0.5682 train 80.54% val 79.30% (best 80.30%) 18.7s
+ep  10/60 loss 0.5593 train 81.03% val 75.54% (best 80.30%) 18.8s
+ep  11/60 loss 0.5502 train 81.15% val 79.00% (best 80.30%) 18.7s
+ep  12/60 loss 0.5454 train 81.32% val 72.58% (best 80.30%) 18.8s
+ep  13/60 loss 0.5461 train 81.28% val 80.30% (best 80.30%) 19.4s
+ep  14/60 loss 0.5360 train 81.86% val 81.64% (best 81.64%) 19.0s
+ep  15/60 loss 0.5268 train 82.05% val 79.48% (best 81.64%) 18.7s
+ep  16/60 loss 0.5245 train 82.07% val 81.72% (best 81.72%) 18.9s
+ep  17/60 loss 0.5193 train 82.31% val 76.96% (best 81.72%) 18.7s
+ep  18/60 loss 0.5090 train 82.81% val 81.38% (best 81.72%) 18.9s
+ep  19/60 loss 0.5032 train 82.83% val 83.02% (best 83.02%) 18.7s
+ep  20/60 loss 0.4954 train 82.95% val 81.96% (best 83.02%) 18.7s
+ep  21/60 loss 0.4922 train 83.18% val 83.26% (best 83.26%) 18.8s
+ep  22/60 loss 0.4783 train 83.74% val 81.18% (best 83.26%) 18.9s
+ep  23/60 loss 0.4690 train 84.14% val 81.52% (best 83.26%) 19.0s
+ep  24/60 loss 0.4680 train 83.91% val 79.80% (best 83.26%) 18.9s
+ep  25/60 loss 0.4544 train 84.40% val 83.42% (best 83.42%) 18.9s
+ep  26/60 loss 0.4479 train 84.58% val 81.74% (best 83.42%) 18.9s
+ep  27/60 loss 0.4355 train 85.09% val 84.50% (best 84.50%) 18.7s
+ep  28/60 loss 0.4307 train 85.44% val 84.26% (best 84.50%) 18.8s
+ep  29/60 loss 0.4243 train 85.37% val 82.88% (best 84.50%) 18.8s
+ep  30/60 loss 0.4049 train 86.13% val 85.16% (best 85.16%) 18.8s
+ep  31/60 loss 0.3960 train 86.38% val 82.76% (best 85.16%) 18.9s
+ep  32/60 loss 0.3914 train 86.53% val 83.24% (best 85.16%) 18.6s
+ep  33/60 loss 0.3761 train 87.09% val 81.94% (best 85.16%) 18.8s
+ep  34/60 loss 0.3654 train 87.43% val 86.34% (best 86.34%) 18.8s
+ep  35/60 loss 0.3524 train 88.06% val 85.00% (best 86.34%) 18.7s
+ep  36/60 loss 0.3411 train 88.29% val 86.20% (best 86.34%) 18.8s
+ep  37/60 loss 0.3280 train 88.78% val 86.56% (best 86.56%) 18.9s
+ep  38/60 loss 0.3097 train 89.33% val 86.90% (best 86.90%) 18.8s
+ep  39/60 loss 0.3005 train 89.58% val 88.00% (best 88.00%) 19.0s
+ep  40/60 loss 0.2922 train 90.01% val 88.08% (best 88.08%) 18.9s
+ep  41/60 loss 0.2732 train 90.67% val 88.16% (best 88.16%) 18.8s
+ep  42/60 loss 0.2558 train 91.24% val 89.64% (best 89.64%) 19.0s
+ep  43/60 loss 0.2400 train 91.82% val 88.80% (best 89.64%) 19.0s
+ep  44/60 loss 0.2246 train 92.39% val 88.98% (best 89.64%) 18.7s
+ep  45/60 loss 0.2137 train 92.70% val 90.00% (best 90.00%) 18.8s
+ep  46/60 loss 0.1922 train 93.46% val 90.44% (best 90.44%) 18.9s
+ep  47/60 loss 0.1793 train 93.83% val 90.72% (best 90.72%) 18.7s
+ep  48/60 loss 0.1578 train 94.51% val 91.30% (best 91.30%) 18.9s
+ep  49/60 loss 0.1441 train 95.10% val 91.62% (best 91.62%) 18.9s
+ep  50/60 loss 0.1247 train 95.76% val 91.76% (best 91.76%) 18.8s
+ep  51/60 loss 0.1081 train 96.29% val 92.82% (best 92.82%) 18.8s
+ep  52/60 loss 0.0954 train 96.84% val 92.66% (best 92.82%) 20.5s
+ep  53/60 loss 0.0809 train 97.33% val 92.80% (best 92.82%) 18.9s
+ep  54/60 loss 0.0724 train 97.60% val 93.06% (best 93.06%) 18.9s
+ep  55/60 loss 0.0619 train 97.98% val 93.06% (best 93.06%) 18.9s
+ep  56/60 loss 0.0535 train 98.39% val 93.28% (best 93.28%) 18.8s
+ep  57/60 loss 0.0503 train 98.38% val 93.28% (best 93.28%) 19.0s
+ep  58/60 loss 0.0434 train 98.68% val 93.44% (best 93.44%) 18.8s
+ep  59/60 loss 0.0426 train 98.69% val 93.38% (best 93.44%) 18.8s
+ep  60/60 loss 0.0422 train 98.72% val 93.44% (best 93.44%) 18.9s
+[train_fp32] best val 93.44% @ep58  test(CPU) 93.02%  total 20.2 min

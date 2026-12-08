@@ -1,0 +1,142 @@
+{
+  "arch": "resnet18",
+  "engine": "x86",
+  "eval_split": "val",
+  "eval_desc": "val[2048:5000] (2952 images; disjoint from every calibration set, which are val[0:k*32])",
+  "n_eval": 2952,
+  "calib_batch_size": 32,
+  "fp32_top1": 95.42682766914368,
+  "results": {
+    "perchannel": [
+      {
+        "calib_batches": 1,
+        "calib_images": 32,
+        "top1": 95.18970251083374,
+        "calib_time_s": 0.20760680000239518
+      },
+      {
+        "calib_batches": 4,
+        "calib_images": 128,
+        "top1": 95.0880765914917,
+        "calib_time_s": 0.7660871999978554
+      },
+      {
+        "calib_batches": 16,
+        "calib_images": 512,
+        "top1": 95.32520174980164,
+        "calib_time_s": 3.1882116999986465
+      },
+      {
+        "calib_batches": 64,
+        "calib_images": 2048,
+        "top1": 95.18970251083374,
+        "calib_time_s": 11.772286500003247
+      }
+    ],
+    "pertensor": [
+      {
+        "calib_batches": 1,
+        "calib_images": 32,
+        "top1": 95.2235758304596,
+        "calib_time_s": 0.23818000000028405
+      },
+      {
+        "calib_batches": 4,
+        "calib_images": 128,
+        "top1": 95.15582919120789,
+        "calib_time_s": 0.4858974999951897
+      },
+      {
+        "calib_batches": 16,
+        "calib_images": 512,
+        "top1": 95.0880765914917,
+        "calib_time_s": 1.6985895000034361
+      },
+      {
+        "calib_batches": 64,
+        "calib_images": 2048,
+        "top1": 95.18970251083374,
+        "calib_time_s": 6.2834338000029675
+      }
+    ],
+    "paper": [
+      {
+        "calib_batches": 1,
+        "calib_images": 32,
+        "top1": 94.5799469947815,
+        "calib_time_s": 0.15944750000198837
+      },
+      {
+        "calib_batches": 4,
+        "calib_images": 128,
+        "top1": 94.5799469947815,
+        "calib_time_s": 0.4456177000029129
+      },
+      {
+        "calib_batches": 16,
+        "calib_images": 512,
+        "top1": 94.54606771469116,
+        "calib_time_s": 1.7059908000010182
+      },
+      {
+        "calib_batches": 64,
+        "calib_images": 2048,
+        "top1": 94.5799469947815,
+        "calib_time_s": 6.426646400002937
+      }
+    ]
+  },
+  "smoke": false,
+  "provenance": {
+    "script": "ptq.py",
+    "argv": [
+      "--arch",
+      "resnet18",
+      "--seed",
+      "42",
+      "--act",
+      "relu"
+    ],
+    "args": {
+      "arch": "resnet18",
+      "act": "relu",
+      "seed": 42,
+      "device": "cuda",
+      "smoke": false,
+      "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+      "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results",
+      "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints",
+      "num_workers": 2,
+      "train_subset": null,
+      "val_subset": null,
+      "test_subset": null,
+      "eval_batch_size": 256,
+      "schemes": [
+        "perchannel",
+        "pertensor",
+        "pertensor_hist",
+        "paper"
+      ],
+      "calib_batches": 16,
+      "calib_batch_size": 32,
+      "ablation_batches": [
+        1,
+        4,
+        16,
+        64
+      ],
+      "ablation_schemes": [
+        "perchannel",
+        "pertensor",
+        "paper"
+      ],
+      "ablation_eval": "val",
+      "engine": "x86"
+    },
+    "code_hash": "bc06479311e9e941",
+    "src_hash": "77b5c4f3b8008157",
+    "git_commit": "29de1f1bbfe5d882463b44f5590ed3b3bfb5605d",
+    "git_dirty": false,
+    "created": "2026-12-08T18:09:40"
+  }
+}

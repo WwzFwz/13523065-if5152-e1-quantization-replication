@@ -1,0 +1,4270 @@
+{
+  "resnet18": {
+    "config": {
+      "bootstrap": "2000 percentile-bootstrap resamples of the per-iteration latencies (seed 42)",
+      "threads": [
+        1,
+        4
+      ],
+      "warmup": 20,
+      "iters_b1": 200,
+      "batch": 32,
+      "iters_batch": 50,
+      "engine": "x86",
+      "input": "CIFAR-10 test images, 3x32x32",
+      "timer": "time.perf_counter around one sess.run / model(x) call",
+      "smoke": false
+    },
+    "variants": {
+      "fp32": {
+        "runtime": "onnxruntime-cpu",
+        "format": "onnx",
+        "size_mb": 44.685946,
+        "top1": 94.39999999999999,
+        "executes_int8": false,
+        "int8_kernel_nodes": 0,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 9.905350001645274,
+            "p90_ms": 10.130780001054518,
+            "mean_ms": 9.929752000243752,
+            "std_ms": 0.14749750230693365,
+            "min_ms": 9.671300002082717,
+            "n": 200,
+            "median_ci95_ms": [
+              9.883750000881264,
+              9.922099998220801
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_fp32_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 277.6308499996958,
+            "p90_ms": 294.93697000143584,
+            "mean_ms": 281.71159400008037,
+            "std_ms": 9.038622296504787,
+            "min_ms": 274.36320000560954,
+            "n": 50,
+            "throughput_img_s": 115.26096613555397,
+            "median_ci95_ms": [
+              276.73930000310065,
+              279.1245499975048
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_fp32_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 3.3280999996350147,
+            "p90_ms": 3.663809999852674,
+            "mean_ms": 3.5222034998150775,
+            "std_ms": 0.6324508248399273,
+            "min_ms": 3.2213000013143755,
+            "n": 200,
+            "median_ci95_ms": [
+              3.3148412505397573,
+              3.347499998199055
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_fp32_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 93.31195000049775,
+            "p90_ms": 98.83580000387155,
+            "mean_ms": 94.68000199907692,
+            "std_ms": 3.356976307509258,
+            "min_ms": 89.69579999393318,
+            "n": 50,
+            "throughput_img_s": 342.9357118764457,
+            "median_ci95_ms": [
+              92.7878787492773,
+              94.97949999786215
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_fp32_t4_b32.npy"
+          }
+        }
+      },
+      "ptq_ort_perchannel": {
+        "runtime": "onnxruntime-cpu",
+        "format": "onnx",
+        "size_mb": 11.289909,
+        "top1": 93.41000000000001,
+        "executes_int8": true,
+        "int8_kernel_nodes": 30,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 5.171400000108406,
+            "p90_ms": 5.596530002367217,
+            "mean_ms": 5.1016724997680285,
+            "std_ms": 0.5655457841669222,
+            "min_ms": 4.1772999975364655,
+            "n": 200,
+            "median_ci95_ms": [
+              5.074349999631522,
+              5.206199999520322
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_ptq_ort_perchannel_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 139.79549999930896,
+            "p90_ms": 142.37856000108877,
+            "mean_ms": 140.4650359993684,
+            "std_ms": 1.8478558890536996,
+            "min_ms": 138.22869999421528,
+            "n": 50,
+            "throughput_img_s": 228.90579453672103,
+            "median_ci95_ms": [
+              139.65555500080882,
+              140.19315000041388
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_ptq_ort_perchannel_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 1.666849999310216,
+            "p90_ms": 2.5392499956069514,
+            "mean_ms": 1.8519949999608798,
+            "std_ms": 0.3426934269087769,
+            "min_ms": 1.5228999982355163,
+            "n": 200,
+            "median_ci95_ms": [
+              1.6552000015508384,
+              1.71050000062678
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_ptq_ort_perchannel_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 47.956949998479104,
+            "p90_ms": 50.27471999856061,
+            "mean_ms": 48.42441999964649,
+            "std_ms": 1.119286316962893,
+            "min_ms": 47.13379999884637,
+            "n": 50,
+            "throughput_img_s": 667.2651200923921,
+            "median_ci95_ms": [
+              47.827000002143905,
+              48.16795000078855
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_ptq_ort_perchannel_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 1.9154097539230446,
+            "ci95": [
+              1.90215429385888,
+              1.9546263340972616
+            ],
+            "baseline": "fp32"
+          },
+          "t1_b32": {
+            "ratio": 1.9859784470964243,
+            "ci95": [
+              1.9778220594713467,
+              1.9967584752228043
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b1": {
+            "ratio": 1.9966403701666409,
+            "ci95": [
+              1.9471418707513393,
+              2.0152120728508405
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b32": {
+            "ratio": 1.945744047598044,
+            "ci95": [
+              1.93327171503024,
+              1.9794290438185052
+            ],
+            "baseline": "fp32"
+          }
+        }
+      },
+      "ptq_ort_pertensor": {
+        "runtime": "onnxruntime-cpu",
+        "format": "onnx",
+        "size_mb": 11.226706,
+        "top1": 94.12,
+        "executes_int8": true,
+        "int8_kernel_nodes": 30,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 4.534949999651872,
+            "p90_ms": 5.483289997937391,
+            "mean_ms": 4.753880500065861,
+            "std_ms": 0.7583152709977176,
+            "min_ms": 4.272400001354981,
+            "n": 200,
+            "median_ci95_ms": [
+              4.495199998928001,
+              4.572207503133541
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_ptq_ort_pertensor_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 140.20034999703057,
+            "p90_ms": 146.12311999808298,
+            "mean_ms": 141.42121800061432,
+            "std_ms": 3.120658607449875,
+            "min_ms": 138.5948000024655,
+            "n": 50,
+            "throughput_img_s": 228.2447939728949,
+            "median_ci95_ms": [
+              139.8077000048943,
+              141.05440000275848
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_ptq_ort_pertensor_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 1.6290500025206711,
+            "p90_ms": 1.8132799981685819,
+            "mean_ms": 1.6842440001346404,
+            "std_ms": 0.1552711211184986,
+            "min_ms": 1.557299998239614,
+            "n": 200,
+            "median_ci95_ms": [
+              1.6182500039576553,
+              1.637599998502992
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_ptq_ort_pertensor_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 47.62565000055474,
+            "p90_ms": 51.478710002993466,
+            "mean_ms": 48.88397000016994,
+            "std_ms": 3.2874150043749615,
+            "min_ms": 47.035800002049655,
+            "n": 50,
+            "throughput_img_s": 671.9068401087915,
+            "median_ci95_ms": [
+              47.55355000088457,
+              47.70479999933741
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_ptq_ort_pertensor_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 2.184224743912428,
+            "ci95": [
+              2.164438564635704,
+              2.2047595787262875
+            ],
+            "baseline": "fp32"
+          },
+          "t1_b32": {
+            "ratio": 1.9802436299593829,
+            "ci95": [
+              1.9673173240108375,
+              1.993312307530879
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b1": {
+            "ratio": 2.042969825656278,
+            "ci95": [
+              2.026993977623006,
+              2.063973844163626
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b32": {
+            "ratio": 1.9592792959132495,
+            "ci95": [
+              1.947612137554379,
+              1.9942929912086413
+            ],
+            "baseline": "fp32"
+          }
+        }
+      },
+      "ptq_ort_perchannel_rr": {
+        "runtime": "onnxruntime-cpu",
+        "format": "onnx",
+        "size_mb": 11.289909,
+        "top1": 94.39999999999999,
+        "executes_int8": true,
+        "int8_kernel_nodes": 30,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 4.487250003876397,
+            "p90_ms": 4.792009997618152,
+            "mean_ms": 4.57247649996134,
+            "std_ms": 0.370323881900015,
+            "min_ms": 4.254500003298745,
+            "n": 200,
+            "median_ci95_ms": [
+              4.460649997781729,
+              4.512750001595123
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_ptq_ort_perchannel_rr_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 140.14474999930826,
+            "p90_ms": 150.248289994488,
+            "mean_ms": 143.30081799969776,
+            "std_ms": 7.705167537864822,
+            "min_ms": 138.5902000038186,
+            "n": 50,
+            "throughput_img_s": 228.33534613432147,
+            "median_ci95_ms": [
+              139.92500000313157,
+              140.50769500026945
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_ptq_ort_perchannel_rr_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 1.653349998377962,
+            "p90_ms": 1.843479996023234,
+            "mean_ms": 1.7139044997747988,
+            "std_ms": 0.17146553802364095,
+            "min_ms": 1.5481000009458512,
+            "n": 200,
+            "median_ci95_ms": [
+              1.6412974976447003,
+              1.6790587512332422
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_ptq_ort_perchannel_rr_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 47.81995000303141,
+            "p90_ms": 48.53296999790473,
+            "mean_ms": 48.030483999464195,
+            "std_ms": 0.692250931949767,
+            "min_ms": 47.31560000072932,
+            "n": 50,
+            "throughput_img_s": 669.1767765957817,
+            "median_ci95_ms": [
+              47.71267124797305,
+              47.988999998779036
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_ptq_ort_perchannel_rr_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 2.207443310064816,
+            "ci95": [
+              2.1932104114948,
+              2.220960109170879
+            ],
+            "baseline": "fp32"
+          },
+          "t1_b32": {
+            "ratio": 1.9810292572577006,
+            "ci95": [
+              1.9726039863776559,
+              1.9922775451425168
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b1": {
+            "ratio": 2.0129434196631597,
+            "ci95": [
+              1.9797091414835482,
+              2.0325559110809333
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b32": {
+            "ratio": 1.9513184349749948,
+            "ci95": [
+              1.9382021062087245,
+              1.9853922889854185
+            ],
+            "baseline": "fp32"
+          }
+        }
+      },
+      "ptq_torch_perchannel": {
+        "runtime": "onnxruntime-cpu",
+        "format": "onnx",
+        "size_mb": 11.294129,
+        "top1": 94.33,
+        "executes_int8": true,
+        "int8_kernel_nodes": 30,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 4.4549999984155875,
+            "p90_ms": 4.676899997139117,
+            "mean_ms": 4.520560500095598,
+            "std_ms": 0.2770397626815758,
+            "min_ms": 4.297699997550808,
+            "n": 200,
+            "median_ci95_ms": [
+              4.439438750159752,
+              4.468799997994211
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_ptq_torch_perchannel_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 141.27859999643988,
+            "p90_ms": 163.8575499979197,
+            "mean_ms": 146.21456399952876,
+            "std_ms": 9.737234310359723,
+            "min_ms": 139.03740000387188,
+            "n": 50,
+            "throughput_img_s": 226.50281076402496,
+            "median_ci95_ms": [
+              140.72780000424245,
+              143.29464999900665
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_ptq_torch_perchannel_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 1.701650002360111,
+            "p90_ms": 1.881570003752131,
+            "mean_ms": 1.7433209997761878,
+            "std_ms": 0.11450960591928756,
+            "min_ms": 1.6146999987540767,
+            "n": 200,
+            "median_ci95_ms": [
+              1.6868999955477193,
+              1.7254000013053883
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_ptq_torch_perchannel_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 47.908050000842195,
+            "p90_ms": 49.497459999111015,
+            "mean_ms": 48.39347600063775,
+            "std_ms": 1.2327262842055366,
+            "min_ms": 47.13210000045365,
+            "n": 50,
+            "throughput_img_s": 667.9462010964224,
+            "median_ci95_ms": [
+              47.87108124955921,
+              48.20695000307751
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_ptq_torch_perchannel_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 2.2234231212498528,
+            "ci95": [
+              2.214570352151047,
+              2.2315118716136877
+            ],
+            "baseline": "fp32"
+          },
+          "t1_b32": {
+            "ratio": 1.9651302462417655,
+            "ci95": [
+              1.9389669843986397,
+              1.9796641753965107
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b1": {
+            "ratio": 1.9558075955802259,
+            "ci95": [
+              1.9294597463310295,
+              1.9782090897550686
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b32": {
+            "ratio": 1.947730078741618,
+            "ci95": [
+              1.9334505381606195,
+              1.982461991183481
+            ],
+            "baseline": "fp32"
+          }
+        }
+      },
+      "ptq_torch_pertensor": {
+        "runtime": "onnxruntime-cpu",
+        "format": "onnx",
+        "size_mb": 11.250212,
+        "top1": 94.39,
+        "executes_int8": true,
+        "int8_kernel_nodes": 30,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 5.043099998147227,
+            "p90_ms": 5.472400000144262,
+            "mean_ms": 5.148229000369611,
+            "std_ms": 0.46031535840144716,
+            "min_ms": 4.848700002185069,
+            "n": 200,
+            "median_ci95_ms": [
+              5.017300001782132,
+              5.088400001113769
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_ptq_torch_pertensor_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 154.54824999687844,
+            "p90_ms": 161.63689000095474,
+            "mean_ms": 156.31882599947858,
+            "std_ms": 5.718826749436559,
+            "min_ms": 151.6632999991998,
+            "n": 50,
+            "throughput_img_s": 207.05507827261928,
+            "median_ci95_ms": [
+              153.80619999632472,
+              155.73173250086256
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_ptq_torch_pertensor_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 2.1450999993248843,
+            "p90_ms": 2.3491100037063006,
+            "mean_ms": 2.212468999932753,
+            "std_ms": 0.20292598438573758,
+            "min_ms": 2.0201000006636605,
+            "n": 200,
+            "median_ci95_ms": [
+              2.1368999987316784,
+              2.157551249547396
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_ptq_torch_pertensor_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 62.60029999612016,
+            "p90_ms": 65.22394999774406,
+            "mean_ms": 63.23856999981217,
+            "std_ms": 2.245826591969348,
+            "min_ms": 60.00369999674149,
+            "n": 50,
+            "throughput_img_s": 511.1796589151058,
+            "median_ci95_ms": [
+              62.330549997568596,
+              62.929299998359056
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_ptq_torch_pertensor_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 1.9641391218267292,
+            "ci95": [
+              1.9450672526096549,
+              1.9748878377103602
+            ],
+            "baseline": "fp32"
+          },
+          "t1_b32": {
+            "ratio": 1.7964024180494012,
+            "ci95": [
+              1.7814844476945313,
+              1.8112732785104908
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b1": {
+            "ratio": 1.5514894413698428,
+            "ci95": [
+              1.5392365102914545,
+              1.5620572006838802
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b32": {
+            "ratio": 1.4905990866861827,
+            "ci95": [
+              1.4791602767531136,
+              1.5145712082715208
+            ],
+            "baseline": "fp32"
+          }
+        }
+      },
+      "ptq_torch_paper": {
+        "runtime": "onnxruntime-cpu",
+        "format": "onnx",
+        "size_mb": 11.250212,
+        "top1": 94.12,
+        "executes_int8": true,
+        "int8_kernel_nodes": 30,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 4.994949998945231,
+            "p90_ms": 5.231850003474392,
+            "mean_ms": 5.037639999827661,
+            "std_ms": 0.20871756793738253,
+            "min_ms": 4.748600003949832,
+            "n": 200,
+            "median_ci95_ms": [
+              4.968099994584918,
+              5.006749997846782
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_ptq_torch_paper_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 154.12970000033965,
+            "p90_ms": 160.8690499990189,
+            "mean_ms": 156.23918000012054,
+            "std_ms": 6.961758071508319,
+            "min_ms": 151.80700000200886,
+            "n": 50,
+            "throughput_img_s": 207.617350841074,
+            "median_ci95_ms": [
+              153.51299999747425,
+              154.89939999679336
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_ptq_torch_paper_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 2.137899999070214,
+            "p90_ms": 2.2926599951460958,
+            "mean_ms": 2.2445969998079818,
+            "std_ms": 1.0683008922237163,
+            "min_ms": 1.8139000021619722,
+            "n": 200,
+            "median_ci95_ms": [
+              2.127600000676466,
+              2.1469999992405064
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_ptq_torch_paper_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 62.81845000194153,
+            "p90_ms": 65.75824999599718,
+            "mean_ms": 63.54828799958341,
+            "std_ms": 1.8233084087831328,
+            "min_ms": 61.64179999905173,
+            "n": 50,
+            "throughput_img_s": 509.40448226613324,
+            "median_ci95_ms": [
+              62.558693752998806,
+              63.874900006339885
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_ptq_torch_paper_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 1.9830729043808164,
+            "ci95": [
+              1.9762113538154562,
+              1.994273328819794
+            ],
+            "baseline": "fp32"
+          },
+          "t1_b32": {
+            "ratio": 1.8012806746466383,
+            "ci95": [
+              1.7914356133935223,
+              1.8152593035738718
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b1": {
+            "ratio": 1.556714533459201,
+            "ci95": [
+              1.5470731471813928,
+              1.5684907122758731
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b32": {
+            "ratio": 1.4854226743514645,
+            "ci95": [
+              1.4600038041720358,
+              1.5067520219215946
+            ],
+            "baseline": "fp32"
+          }
+        }
+      },
+      "qat_torch_perchannel": {
+        "runtime": "onnxruntime-cpu",
+        "format": "onnx",
+        "size_mb": 11.294129,
+        "top1": 94.39,
+        "executes_int8": true,
+        "int8_kernel_nodes": 30,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 4.512749997957144,
+            "p90_ms": 4.674710000108462,
+            "mean_ms": 4.543091999767057,
+            "std_ms": 0.17913166516537818,
+            "min_ms": 4.335099998570513,
+            "n": 200,
+            "median_ci95_ms": [
+              4.490650000661844,
+              4.53314999685972
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_qat_torch_perchannel_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 140.7980999974825,
+            "p90_ms": 150.62003000202822,
+            "mean_ms": 143.78607000006014,
+            "std_ms": 7.1638373691703165,
+            "min_ms": 138.76009999512462,
+            "n": 50,
+            "throughput_img_s": 227.27579420867303,
+            "median_ci95_ms": [
+              140.44170000124723,
+              141.99039999948582
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_qat_torch_perchannel_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 1.6259999974863604,
+            "p90_ms": 1.837869999872055,
+            "mean_ms": 1.6724035001607263,
+            "std_ms": 0.1259502117690763,
+            "min_ms": 1.5647000036551617,
+            "n": 200,
+            "median_ci95_ms": [
+              1.6201000034925528,
+              1.6343000024789944
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_qat_torch_perchannel_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 47.71470000196132,
+            "p90_ms": 49.098620001313975,
+            "mean_ms": 48.310160000110045,
+            "std_ms": 1.8380733636982018,
+            "min_ms": 47.381600001244806,
+            "n": 50,
+            "throughput_img_s": 670.6528595733523,
+            "median_ci95_ms": [
+              47.65889999907813,
+              47.79899999994086
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_qat_torch_perchannel_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 2.194969809125097,
+            "ci95": [
+              2.1835018154525327,
+              2.2058060855623425
+            ],
+            "baseline": "fp32"
+          },
+          "t1_b32": {
+            "ratio": 1.9718366228284323,
+            "ci95": [
+              1.954662084667265,
+              1.98452801902657
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b1": {
+            "ratio": 2.046801970959371,
+            "ci95": [
+              2.0326285911142037,
+              2.06299671514716
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b32": {
+            "ratio": 1.9556226906312342,
+            "ci95": [
+              1.9439524781012945,
+              1.9899879405061807
+            ],
+            "baseline": "fp32"
+          }
+        }
+      },
+      "qat_fakequant_perchannel": {
+        "runtime": "onnxruntime-cpu",
+        "format": "onnx",
+        "size_mb": 44.87424,
+        "top1": 94.25,
+        "executes_int8": false,
+        "int8_kernel_nodes": 8,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 14.770350000617327,
+            "p90_ms": 15.688769996631889,
+            "mean_ms": 15.102117499845917,
+            "std_ms": 1.1745331757133692,
+            "min_ms": 14.416300000448246,
+            "n": 200,
+            "median_ci95_ms": [
+              14.703799999551848,
+              14.818799994827714
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_qat_fakequant_perchannel_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 369.52984999879845,
+            "p90_ms": 400.95098999445327,
+            "mean_ms": 376.03230199951213,
+            "std_ms": 15.474420998081527,
+            "min_ms": 364.5459999970626,
+            "n": 50,
+            "throughput_img_s": 86.59652258161026,
+            "median_ci95_ms": [
+              368.25730000055046,
+              371.4796500025841
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_qat_fakequant_perchannel_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 9.084299999813084,
+            "p90_ms": 9.530279997852631,
+            "mean_ms": 9.215869999825372,
+            "std_ms": 0.5198582450594177,
+            "min_ms": 8.830899998429231,
+            "n": 200,
+            "median_ci95_ms": [
+              9.044300000823569,
+              9.10229999863077
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_qat_fakequant_perchannel_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 154.0157499948691,
+            "p90_ms": 160.65167000124347,
+            "mean_ms": 154.82163599852356,
+            "std_ms": 3.500707213170627,
+            "min_ms": 147.22999999503372,
+            "n": 50,
+            "throughput_img_s": 207.7709584965567,
+            "median_ci95_ms": [
+              153.31584999876213,
+              154.70880000066245
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_qat_fakequant_perchannel_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 0.6706239189478435,
+            "ci95": [
+              0.6679651917736235,
+              0.6739232320373911
+            ],
+            "baseline": "fp32"
+          },
+          "t1_b32": {
+            "ratio": 0.751308317854697,
+            "ci95": [
+              0.7467745463546682,
+              0.7563471026462957
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b1": {
+            "ratio": 0.36635734175483997,
+            "ci95": [
+              0.3646401280062777,
+              0.36917331414167315
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b32": {
+            "ratio": 0.6058597903370684,
+            "ci95": [
+              0.6016049117164559,
+              0.6160697334552314
+            ],
+            "baseline": "fp32"
+          }
+        }
+      },
+      "qat_ort_static_perchannel": {
+        "runtime": "onnxruntime-cpu",
+        "format": "onnx",
+        "size_mb": 11.293977,
+        "top1": 93.16,
+        "executes_int8": true,
+        "int8_kernel_nodes": 30,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 4.493150001508184,
+            "p90_ms": 4.684910005744314,
+            "mean_ms": 4.5274800002152915,
+            "std_ms": 0.15300334399618243,
+            "min_ms": 4.35260000085691,
+            "n": 200,
+            "median_ci95_ms": [
+              4.476246250214899,
+              4.509250000410248
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_qat_ort_static_perchannel_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 153.03914999822155,
+            "p90_ms": 179.16597000003094,
+            "mean_ms": 157.22572800004855,
+            "std_ms": 16.417487575150467,
+            "min_ms": 139.2896000033943,
+            "n": 50,
+            "throughput_img_s": 209.09682261285343,
+            "median_ci95_ms": [
+              144.47710000240477,
+              161.10130000015488
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_qat_ort_static_perchannel_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 1.658799999859184,
+            "p90_ms": 1.9368000052054413,
+            "mean_ms": 1.727600499689288,
+            "std_ms": 0.1424157574223551,
+            "min_ms": 1.5559000021312386,
+            "n": 200,
+            "median_ci95_ms": [
+              1.6479000005347189,
+              1.6760612503276207
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_qat_ort_static_perchannel_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 48.84719999972731,
+            "p90_ms": 51.24397999534267,
+            "mean_ms": 49.57658000043011,
+            "std_ms": 2.520319748462655,
+            "min_ms": 47.84040000231471,
+            "n": 50,
+            "throughput_img_s": 655.1040796643132,
+            "median_ci95_ms": [
+              48.57070000070962,
+              49.2674499982968
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_qat_ort_static_perchannel_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 2.2045446954409305,
+            "ci95": [
+              2.193764683592352,
+              2.2138647001292697
+            ],
+            "baseline": "fp32"
+          },
+          "t1_b32": {
+            "ratio": 1.8141165185700658,
+            "ci95": [
+              1.7204079161437853,
+              1.9203233745146298
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b1": {
+            "ratio": 2.0063298769698203,
+            "ci95": [
+              1.9862800596230588,
+              2.024334777978663
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b32": {
+            "ratio": 1.9102824727112027,
+            "ci95": [
+              1.8897338469046676,
+              1.9392200752027269
+            ],
+            "baseline": "fp32"
+          }
+        }
+      },
+      "qat_torch_pertensor": {
+        "runtime": "onnxruntime-cpu",
+        "format": "onnx",
+        "size_mb": 11.250212,
+        "top1": 94.32000000000001,
+        "executes_int8": true,
+        "int8_kernel_nodes": 30,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 5.072700001619523,
+            "p90_ms": 5.2997999991930556,
+            "mean_ms": 5.121146999699704,
+            "std_ms": 0.2771637109458614,
+            "min_ms": 4.781399999046698,
+            "n": 200,
+            "median_ci95_ms": [
+              5.041099997470155,
+              5.106249995151302
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_qat_torch_pertensor_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 153.76410000317264,
+            "p90_ms": 159.65198000121745,
+            "mean_ms": 155.6938839997747,
+            "std_ms": 5.800033013220386,
+            "min_ms": 151.4275000008638,
+            "n": 50,
+            "throughput_img_s": 208.11099599542246,
+            "median_ci95_ms": [
+              153.26555000137887,
+              154.7576000011759
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_qat_torch_pertensor_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 2.14725000114413,
+            "p90_ms": 2.350169997953344,
+            "mean_ms": 2.23288049990515,
+            "std_ms": 0.2398627180365155,
+            "min_ms": 2.06389999948442,
+            "n": 200,
+            "median_ci95_ms": [
+              2.1308449999196455,
+              2.1667999972123653
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_qat_torch_pertensor_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 62.96624999959022,
+            "p90_ms": 64.08535000227857,
+            "mean_ms": 63.15980000057607,
+            "std_ms": 1.344295508044028,
+            "min_ms": 61.18920000153594,
+            "n": 50,
+            "throughput_img_s": 508.20876263408184,
+            "median_ci95_ms": [
+              62.79989999893587,
+              63.08749999880092
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_qat_torch_pertensor_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 1.9526780606940815,
+            "ci95": [
+              1.9376205977310121,
+              1.964933798031921
+            ],
+            "baseline": "fp32"
+          },
+          "t1_b32": {
+            "ratio": 1.805563522265388,
+            "ci95": [
+              1.7925379887315285,
+              1.8172424638480147
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b1": {
+            "ratio": 1.5499359636100531,
+            "ci95": [
+              1.5328113827660403,
+              1.565326327830207
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b32": {
+            "ratio": 1.481935957772696,
+            "ci95": [
+              1.4730426952121167,
+              1.507762473158151
+            ],
+            "baseline": "fp32"
+          }
+        }
+      },
+      "qat_fakequant_pertensor": {
+        "runtime": "onnxruntime-cpu",
+        "format": "onnx",
+        "size_mb": 44.859663,
+        "top1": 94.37,
+        "executes_int8": false,
+        "int8_kernel_nodes": 8,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 14.73565000196686,
+            "p90_ms": 15.085479997651419,
+            "mean_ms": 14.830739499921037,
+            "std_ms": 0.49501838297487,
+            "min_ms": 14.31130000128178,
+            "n": 200,
+            "median_ci95_ms": [
+              14.694699995743576,
+              14.769599998544436
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_qat_fakequant_pertensor_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 370.8774500009895,
+            "p90_ms": 390.8714500052156,
+            "mean_ms": 375.9499060003145,
+            "std_ms": 13.381841977848516,
+            "min_ms": 364.43010000220966,
+            "n": 50,
+            "throughput_img_s": 86.28187019705464,
+            "median_ci95_ms": [
+              368.9559000049485,
+              374.00405000153114
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_qat_fakequant_pertensor_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 9.055949998582946,
+            "p90_ms": 9.496330004913034,
+            "mean_ms": 9.177066500014917,
+            "std_ms": 0.5229298096497411,
+            "min_ms": 8.581000001868233,
+            "n": 200,
+            "median_ci95_ms": [
+              9.027599997352809,
+              9.099049999349518
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_qat_fakequant_pertensor_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 152.75779999865335,
+            "p90_ms": 157.53188999806298,
+            "mean_ms": 153.32008799974574,
+            "std_ms": 3.4289793428763304,
+            "min_ms": 144.17430000321474,
+            "n": 50,
+            "throughput_img_s": 209.48193807636727,
+            "median_ci95_ms": [
+              152.29100000215112,
+              153.62859999731882
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_qat_fakequant_pertensor_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 0.6722031264534069,
+            "ci95": [
+              0.6700646973699363,
+              0.6746420025061696
+            ],
+            "baseline": "fp32"
+          },
+          "t1_b32": {
+            "ratio": 0.7485784050741157,
+            "ci95": [
+              0.7418997243910932,
+              0.7546655035504524
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b1": {
+            "ratio": 0.36750423756268397,
+            "ci95": [
+              0.3651033106776319,
+              0.370023889084805
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b32": {
+            "ratio": 0.6108490041184171,
+            "ci95": [
+              0.6067681440802666,
+              0.6214493096563403
+            ],
+            "baseline": "fp32"
+          }
+        }
+      },
+      "qat_ort_static_pertensor": {
+        "runtime": "onnxruntime-cpu",
+        "format": "onnx",
+        "size_mb": 11.230774,
+        "top1": 94.17999999999999,
+        "executes_int8": true,
+        "int8_kernel_nodes": 30,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 4.546899999695597,
+            "p90_ms": 5.238550003559794,
+            "mean_ms": 4.657504000169865,
+            "std_ms": 0.3792063169613662,
+            "min_ms": 4.302699999243487,
+            "n": 200,
+            "median_ci95_ms": [
+              4.526996254480764,
+              4.5729587479399925
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_qat_ort_static_pertensor_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 158.0749000022479,
+            "p90_ms": 160.91521999551333,
+            "mean_ms": 152.41410999980872,
+            "std_ms": 8.790564619276822,
+            "min_ms": 139.980399995693,
+            "n": 50,
+            "throughput_img_s": 202.43568080413112,
+            "median_ci95_ms": [
+              145.06930000061402,
+              158.81575000457815
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_qat_ort_static_pertensor_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 1.8659999950614292,
+            "p90_ms": 2.519099999335594,
+            "mean_ms": 2.0382660002360353,
+            "std_ms": 1.140886302916845,
+            "min_ms": 1.483299995015841,
+            "n": 200,
+            "median_ci95_ms": [
+              1.8304000041098334,
+              1.8922999988717493
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_qat_ort_static_pertensor_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 48.29280000194558,
+            "p90_ms": 50.5254200019408,
+            "mean_ms": 48.06430600088788,
+            "std_ms": 2.368061835507225,
+            "min_ms": 43.54299999977229,
+            "n": 50,
+            "throughput_img_s": 662.6246562367643,
+            "median_ci95_ms": [
+              48.05985000348301,
+              48.61035000067204
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_qat_ort_static_pertensor_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 2.1784842425187296,
+            "ci95": [
+              2.16695865594669,
+              2.1898783933097237
+            ],
+            "baseline": "fp32"
+          },
+          "t1_b32": {
+            "ratio": 1.7563246916224382,
+            "ci95": [
+              1.7455230598316234,
+              1.9188990413405023
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b1": {
+            "ratio": 1.7835477001303275,
+            "ci95": [
+              1.759243943363517,
+              1.8177620085653476
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b32": {
+            "ratio": 1.9322124622456862,
+            "ci95": [
+              1.9164996432149062,
+              1.9668425919584378
+            ],
+            "baseline": "fp32"
+          }
+        }
+      },
+      "qat_torch_paper": {
+        "runtime": "onnxruntime-cpu",
+        "format": "onnx",
+        "size_mb": 11.250212,
+        "top1": 94.25,
+        "executes_int8": true,
+        "int8_kernel_nodes": 30,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 5.088949998025782,
+            "p90_ms": 5.422769996221177,
+            "mean_ms": 5.193053999973927,
+            "std_ms": 0.4722212520214796,
+            "min_ms": 4.731799999717623,
+            "n": 200,
+            "median_ci95_ms": [
+              5.064798749663169,
+              5.11269999697106
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_qat_torch_paper_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 153.71874999982538,
+            "p90_ms": 159.11341000319226,
+            "mean_ms": 154.7025640004722,
+            "std_ms": 2.7089681857643306,
+            "min_ms": 151.14479999465402,
+            "n": 50,
+            "throughput_img_s": 208.17239276299313,
+            "median_ci95_ms": [
+              152.9624499999045,
+              154.3426999996882
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_qat_torch_paper_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 2.141649998520734,
+            "p90_ms": 2.259879999473924,
+            "mean_ms": 2.1866249999584397,
+            "std_ms": 0.14100555123548658,
+            "min_ms": 2.099500001349952,
+            "n": 200,
+            "median_ci95_ms": [
+              2.1348000009311363,
+              2.150749998691026
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_qat_torch_paper_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 62.97025000094436,
+            "p90_ms": 65.4098500024702,
+            "mean_ms": 62.68395200022496,
+            "std_ms": 2.346921961825841,
+            "min_ms": 57.2697999959928,
+            "n": 50,
+            "throughput_img_s": 508.1764801556306,
+            "median_ci95_ms": [
+              62.45647625091806,
+              63.262250001571374
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_qat_torch_paper_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 1.9464427839707554,
+            "ci95": [
+              1.9349330845717012,
+              1.956004777184774
+            ],
+            "baseline": "fp32"
+          },
+          "t1_b32": {
+            "ratio": 1.8060961984143846,
+            "ci95": [
+              1.796752848095284,
+              1.820719132019107
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b1": {
+            "ratio": 1.5539887478970782,
+            "ci95": [
+              1.5443254587764212,
+              1.565964685148067
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b32": {
+            "ratio": 1.481841822115973,
+            "ci95": [
+              1.4700739138332162,
+              1.5076340242250728
+            ],
+            "baseline": "fp32"
+          }
+        }
+      },
+      "torch_fp32": {
+        "runtime": "pytorch-eager-cpu",
+        "format": "state_dict",
+        "size_mb": 44.773438,
+        "file_size_mb": 44.776434,
+        "top1": 94.40000057220459,
+        "executes_int8": false,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 14.665799997601425,
+            "p90_ms": 15.058210001006955,
+            "mean_ms": 14.770083999937924,
+            "std_ms": 0.8500813141581876,
+            "min_ms": 14.1079000022728,
+            "n": 200,
+            "median_ci95_ms": [
+              14.599449998058844,
+              14.71759999913047
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_torch_fp32_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 334.6996499967645,
+            "p90_ms": 364.5161199980066,
+            "mean_ms": 340.79938199953176,
+            "std_ms": 14.839387471671582,
+            "min_ms": 329.97810000233585,
+            "n": 50,
+            "throughput_img_s": 95.60810715012502,
+            "median_ci95_ms": [
+              333.7712000029569,
+              337.3468487469836
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_torch_fp32_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 9.992549996240996,
+            "p90_ms": 10.965509994275633,
+            "mean_ms": 10.229350999761664,
+            "std_ms": 0.9468021200428693,
+            "min_ms": 9.193199999572244,
+            "n": 200,
+            "median_ci95_ms": [
+              9.904500002448913,
+              10.060599997814279
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_torch_fp32_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 120.81574999683653,
+            "p90_ms": 129.31970999852638,
+            "mean_ms": 122.55700799971237,
+            "std_ms": 4.5325343657816575,
+            "min_ms": 118.41920000006212,
+            "n": 50,
+            "throughput_img_s": 264.86612880222896,
+            "median_ci95_ms": [
+              120.23129999579396,
+              121.5888000006089
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_torch_fp32_t4_b32.npy"
+          }
+        }
+      },
+      "torch_ptq_perchannel": {
+        "runtime": "pytorch-eager-cpu (x86)",
+        "format": "state_dict",
+        "size_mb": 11.30517,
+        "file_size_mb": 11.308662,
+        "top1": 94.34999823570251,
+        "executes_int8": true,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 6.939350001630373,
+            "p90_ms": 7.158100001106504,
+            "mean_ms": 7.017643000217504,
+            "std_ms": 0.347048730238483,
+            "min_ms": 6.765799997083377,
+            "n": 200,
+            "median_ci95_ms": [
+              6.920700001501245,
+              6.969250003749039
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_torch_ptq_perchannel_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 170.97104999629664,
+            "p90_ms": 191.46021999622462,
+            "mean_ms": 174.99717199927545,
+            "std_ms": 9.100835426569132,
+            "min_ms": 167.51120000117226,
+            "n": 50,
+            "throughput_img_s": 187.1661898356075,
+            "median_ci95_ms": [
+              170.15495500018005,
+              172.52169999846956
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_torch_ptq_perchannel_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 3.74569999621599,
+            "p90_ms": 3.981490002479404,
+            "mean_ms": 3.8400779998119106,
+            "std_ms": 0.3207784004034415,
+            "min_ms": 3.6382999969646335,
+            "n": 200,
+            "median_ci95_ms": [
+              3.7336999957915395,
+              3.771199997572694
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_torch_ptq_perchannel_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 59.948200003418606,
+            "p90_ms": 62.6879600014945,
+            "mean_ms": 60.71907200064743,
+            "std_ms": 2.365711747477139,
+            "min_ms": 57.783000003837515,
+            "n": 50,
+            "throughput_img_s": 533.7941756078609,
+            "median_ci95_ms": [
+              59.743092498774786,
+              60.3799499986053
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_torch_ptq_perchannel_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 2.113425608184593,
+            "ci95": [
+              2.0978773874602106,
+              2.1234619815628775
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t1_b32": {
+            "ratio": 1.9576393196626816,
+            "ci95": [
+              1.9406787402955101,
+              1.9780705265994698
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t4_b1": {
+            "ratio": 2.6677390090866187,
+            "ci95": [
+              2.6385924798274587,
+              2.6876691453031434
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t4_b32": {
+            "ratio": 2.015335739687712,
+            "ci95": [
+              1.9984854855383722,
+              2.030022079127091
+            ],
+            "baseline": "torch_fp32"
+          }
+        }
+      },
+      "torch_qat_perchannel": {
+        "runtime": "pytorch-eager-cpu (x86)",
+        "format": "state_dict",
+        "size_mb": 11.30517,
+        "file_size_mb": 11.308662,
+        "top1": 94.4100022315979,
+        "executes_int8": true,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 6.874300001072697,
+            "p90_ms": 7.999569996900391,
+            "mean_ms": 7.100466499796312,
+            "std_ms": 0.7832582349530602,
+            "min_ms": 6.630399999266956,
+            "n": 200,
+            "median_ci95_ms": [
+              6.8606900030317775,
+              6.894599995575845
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_torch_qat_perchannel_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 168.4048499992059,
+            "p90_ms": 170.49619000172243,
+            "mean_ms": 168.96582000044873,
+            "std_ms": 2.340269925800497,
+            "min_ms": 166.50709999521496,
+            "n": 50,
+            "throughput_img_s": 190.01828035327304,
+            "median_ci95_ms": [
+              168.13589999946998,
+              168.86240000167163
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_torch_qat_perchannel_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 3.8846499992359895,
+            "p90_ms": 4.339929997513536,
+            "mean_ms": 3.954962000170781,
+            "std_ms": 0.3265134854973366,
+            "min_ms": 3.59549999848241,
+            "n": 200,
+            "median_ci95_ms": [
+              3.864849997626152,
+              3.9098499983083457
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_torch_qat_perchannel_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 59.55009999888716,
+            "p90_ms": 62.73526000295533,
+            "mean_ms": 60.09201999986544,
+            "std_ms": 2.976920913517465,
+            "min_ms": 54.279899995890446,
+            "n": 50,
+            "throughput_img_s": 537.362657671406,
+            "median_ci95_ms": [
+              59.168550000322284,
+              59.92688624864968
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_torch_qat_perchannel_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 2.133424493448483,
+            "ci95": [
+              2.119437601363199,
+              2.142984441682865
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t1_b32": {
+            "ratio": 1.9874703727258611,
+            "ci95": [
+              1.979074603899035,
+              2.0050435705143603
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t4_b1": {
+            "ratio": 2.5723166818648457,
+            "ci95": [
+              2.542730867390377,
+              2.594386009145371
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t4_b32": {
+            "ratio": 2.0288085158395077,
+            "ci95": [
+              2.0126390841789585,
+              2.047915190640482
+            ],
+            "baseline": "torch_fp32"
+          }
+        }
+      },
+      "torch_ptq_pertensor": {
+        "runtime": "pytorch-eager-cpu (x86)",
+        "format": "state_dict",
+        "size_mb": 11.217382,
+        "file_size_mb": 11.219886,
+        "top1": 94.27000284194946,
+        "executes_int8": true,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 6.939949998923112,
+            "p90_ms": 7.137969999166671,
+            "mean_ms": 6.985663500163355,
+            "std_ms": 0.2309110856189975,
+            "min_ms": 6.798099995648954,
+            "n": 200,
+            "median_ci95_ms": [
+              6.922900000063237,
+              6.965000000491273
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_torch_ptq_pertensor_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 170.7768499982194,
+            "p90_ms": 183.23398000429734,
+            "mean_ms": 173.50851999945007,
+            "std_ms": 7.004342929186159,
+            "min_ms": 168.18549999879906,
+            "n": 50,
+            "throughput_img_s": 187.37902707734477,
+            "median_ci95_ms": [
+              170.31860000133747,
+              171.86244999902556
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_torch_ptq_pertensor_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 3.871400000207359,
+            "p90_ms": 4.596880006283754,
+            "mean_ms": 4.045010499758064,
+            "std_ms": 0.7198891368770014,
+            "min_ms": 3.6044000007677823,
+            "n": 200,
+            "median_ci95_ms": [
+              3.8153899993631057,
+              3.9092499973776285
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_torch_ptq_pertensor_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 60.296700001345016,
+            "p90_ms": 65.88649999466725,
+            "mean_ms": 61.51491399956285,
+            "std_ms": 3.308238972983482,
+            "min_ms": 56.191100004070904,
+            "n": 50,
+            "throughput_img_s": 530.7089774280547,
+            "median_ci95_ms": [
+              59.97840000054566,
+              61.02739999550977
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_torch_ptq_pertensor_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 2.1132428907812235,
+            "ci95": [
+              2.099093676410381,
+              2.1236257887158647
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t1_b32": {
+            "ratio": 1.9598654618600484,
+            "ci95": [
+              1.9441878144609361,
+              1.9774458055681918
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t4_b1": {
+            "ratio": 2.5811205237655055,
+            "ci95": [
+              2.548014284404083,
+              2.6255441039317398
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t4_b32": {
+            "ratio": 2.0036875980632693,
+            "ci95": [
+              1.9783352983501088,
+              2.0201909525388215
+            ],
+            "baseline": "torch_fp32"
+          }
+        }
+      },
+      "torch_qat_pertensor": {
+        "runtime": "pytorch-eager-cpu (x86)",
+        "format": "state_dict",
+        "size_mb": 11.217382,
+        "file_size_mb": 11.219886,
+        "top1": 94.38999891281128,
+        "executes_int8": true,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 6.9134999976085965,
+            "p90_ms": 7.0857400009117555,
+            "mean_ms": 6.947675000265008,
+            "std_ms": 0.21873530895957688,
+            "min_ms": 6.7186999949626625,
+            "n": 200,
+            "median_ci95_ms": [
+              6.885549999424256,
+              6.930449999345001
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_torch_qat_pertensor_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 171.4879999999539,
+            "p90_ms": 175.53762999814353,
+            "mean_ms": 173.35895200027153,
+            "std_ms": 7.607529797108318,
+            "min_ms": 168.55770000256598,
+            "n": 50,
+            "throughput_img_s": 186.60197798101677,
+            "median_ci95_ms": [
+              170.44594999970286,
+              172.13250000349944
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_torch_qat_pertensor_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 3.8742499964428134,
+            "p90_ms": 4.295039997668936,
+            "mean_ms": 3.985839499582653,
+            "std_ms": 0.3980160017029715,
+            "min_ms": 3.639000002294779,
+            "n": 200,
+            "median_ci95_ms": [
+              3.845848748460412,
+              3.910505003295839
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_torch_qat_pertensor_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 59.745700000348734,
+            "p90_ms": 62.170129999140045,
+            "mean_ms": 60.50340999980108,
+            "std_ms": 2.3755591641185787,
+            "min_ms": 58.8556000002427,
+            "n": 50,
+            "throughput_img_s": 535.6033990699451,
+            "median_ci95_ms": [
+              59.64500000118278,
+              59.85490000239224
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_torch_qat_pertensor_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 2.1213278372277973,
+            "ci95": [
+              2.1097329961106053,
+              2.1324790715035133
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t1_b32": {
+            "ratio": 1.9517380224671959,
+            "ci95": [
+              1.9428802883764202,
+              1.9698402875571928
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t4_b1": {
+            "ratio": 2.5792217862594744,
+            "ci95": [
+              2.5425934502585874,
+              2.6069427155875546
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t4_b32": {
+            "ratio": 2.0221664487340734,
+            "ci95": [
+              2.012110406684175,
+              2.0355365683462794
+            ],
+            "baseline": "torch_fp32"
+          }
+        }
+      },
+      "torch_ptq_paper": {
+        "runtime": "pytorch-eager-cpu (x86)",
+        "format": "state_dict",
+        "size_mb": 11.217382,
+        "file_size_mb": 11.219462,
+        "top1": 94.16999816894531,
+        "executes_int8": true,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 6.918700000824174,
+            "p90_ms": 7.108809999044752,
+            "mean_ms": 6.963437000376871,
+            "std_ms": 0.1709464707958374,
+            "min_ms": 6.762900004105177,
+            "n": 200,
+            "median_ci95_ms": [
+              6.911000000400236,
+              6.932800002687145
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_torch_ptq_paper_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 171.83640000075684,
+            "p90_ms": 193.33886000458733,
+            "mean_ms": 176.548679999687,
+            "std_ms": 11.78072807009597,
+            "min_ms": 168.89229999651434,
+            "n": 50,
+            "throughput_img_s": 186.22364062479812,
+            "median_ci95_ms": [
+              171.41025000091759,
+              172.98570000275504
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_torch_ptq_paper_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 3.8852500001667067,
+            "p90_ms": 4.406169996946118,
+            "mean_ms": 4.02958549962932,
+            "std_ms": 0.5052169994050602,
+            "min_ms": 3.5836999959428795,
+            "n": 200,
+            "median_ci95_ms": [
+              3.859150001517264,
+              3.927499998098938
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_torch_ptq_paper_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 60.726449999492615,
+            "p90_ms": 65.51583999971626,
+            "mean_ms": 61.95685600017896,
+            "std_ms": 3.055486604092906,
+            "min_ms": 59.145200000784826,
+            "n": 50,
+            "throughput_img_s": 526.9532469009364,
+            "median_ci95_ms": [
+              60.519700000440935,
+              61.1332999978913
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_torch_ptq_paper_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 2.119733475342824,
+            "ci95": [
+              2.108372062142848,
+              2.1279362397549932
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t1_b32": {
+            "ratio": 1.9477808543200994,
+            "ci95": [
+              1.932958708684744,
+              1.9633334341122282
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t4_b1": {
+            "ratio": 2.571919437825684,
+            "ci95": [
+              2.537588749989791,
+              2.597843702451681
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t4_b32": {
+            "ratio": 1.98950786680015,
+            "ci95": [
+              1.970490008388421,
+              2.0040871572111616
+            ],
+            "baseline": "torch_fp32"
+          }
+        }
+      },
+      "torch_qat_paper": {
+        "runtime": "pytorch-eager-cpu (x86)",
+        "format": "state_dict",
+        "size_mb": 11.217382,
+        "file_size_mb": 11.219462,
+        "top1": 94.26000118255615,
+        "executes_int8": true,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 6.846899999800371,
+            "p90_ms": 7.040380002581514,
+            "mean_ms": 6.972822999887285,
+            "std_ms": 1.1269045123890653,
+            "min_ms": 6.684699998004362,
+            "n": 200,
+            "median_ci95_ms": [
+              6.833999999798834,
+              6.864256250901235
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_torch_qat_paper_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 170.3147500011255,
+            "p90_ms": 174.00853999861283,
+            "mean_ms": 171.0749140002008,
+            "std_ms": 2.439238141873147,
+            "min_ms": 168.33000000042375,
+            "n": 50,
+            "throughput_img_s": 187.8874260731295,
+            "median_ci95_ms": [
+              169.8735999998462,
+              170.99250000319444
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_torch_qat_paper_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 3.863350000756327,
+            "p90_ms": 4.207830001541879,
+            "mean_ms": 3.9696995000485913,
+            "std_ms": 0.447932549706392,
+            "min_ms": 3.612000000430271,
+            "n": 200,
+            "median_ci95_ms": [
+              3.839400000288151,
+              3.8879999992786907
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_torch_qat_paper_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 60.069400002248585,
+            "p90_ms": 62.09542000142392,
+            "mean_ms": 60.60715599989635,
+            "std_ms": 1.7921667770011132,
+            "min_ms": 59.09139999857871,
+            "n": 50,
+            "throughput_img_s": 532.7171571349496,
+            "median_ci95_ms": [
+              59.86859999757144,
+              60.22299999312963
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_torch_qat_paper_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 2.141962055533018,
+            "ci95": [
+              2.1287894111515624,
+              2.15116987014542
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t1_b32": {
+            "ratio": 1.965182992045919,
+            "ci95": [
+              1.9561070155622642,
+              1.9822046538358937
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t4_b1": {
+            "ratio": 2.5864987625466904,
+            "ci95": [
+              2.560116166566097,
+              2.6103130978119466
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t4_b32": {
+            "ratio": 2.0112694648575484,
+            "ci95": [
+              2.000199070038497,
+              2.0256825433766883
+            ],
+            "baseline": "torch_fp32"
+          }
+        }
+      }
+    },
+    "gpu_context": {
+      "available": true,
+      "onnxruntime_providers": [
+        "AzureExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "tensorrt_available": false,
+      "device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "pytorch_cuda_fp32": {
+        "b1": {
+          "median_ms": 2.9132999989087693,
+          "p90_ms": 3.1616899999789894,
+          "mean_ms": 2.9885235000620014,
+          "std_ms": 0.23142115844093655,
+          "min_ms": 2.7827000012621284,
+          "n": 200,
+          "median_ci95_ms": [
+            2.9031000012764707,
+            2.928806250474736
+          ],
+          "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_cuda_fp32_b1.npy"
+        },
+        "b32": {
+          "median_ms": 6.137650001619477,
+          "p90_ms": 6.232420005835593,
+          "mean_ms": 6.194080000423128,
+          "std_ms": 0.1997768121439878,
+          "min_ms": 6.0868000000482425,
+          "n": 50,
+          "throughput_img_s": 5213.721862855735,
+          "median_ci95_ms": [
+            6.129549998149741,
+            6.146499999886146
+          ],
+          "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_cuda_fp32_b32.npy"
+        }
+      },
+      "pytorch_cuda_fp16": {
+        "b1": {
+          "median_ms": 3.5627500001282897,
+          "p90_ms": 3.9168800016341265,
+          "mean_ms": 3.714965999861306,
+          "std_ms": 0.6307523602008341,
+          "min_ms": 3.296099996077828,
+          "n": 200,
+          "median_ci95_ms": [
+            3.539449997333577,
+            3.5898999994969927
+          ],
+          "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_cuda_fp16_b1.npy"
+        },
+        "b32": {
+          "median_ms": 3.926349996618228,
+          "p90_ms": 3.9972100013983436,
+          "mean_ms": 3.9330959996732417,
+          "std_ms": 0.06915216485413252,
+          "min_ms": 3.7722000051871873,
+          "n": 50,
+          "throughput_img_s": 8150.063042663454,
+          "median_ci95_ms": [
+            3.917999994882848,
+            3.934500004106667
+          ],
+          "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\resnet18_cuda_fp16_b32.npy"
+        }
+      },
+      "cuda_int8_probe": {
+        "returncode": 3221225477,
+        "returncode_hex": "0xc0000005",
+        "succeeded": false,
+        "crashed": true,
+        "stdout_tail": "loaded INT8 model\nmodule.to('cuda') returned without error\n",
+        "stderr_tail": "",
+        "last_stdout_line": "module.to('cuda') returned without error",
+        "interpretation": "child process killed by a native access violation (Windows 0xC0000005 / POSIX SIGSEGV) during the first quantized op on CUDA; no Python exception is raised"
+      }
+    },
+    "env_at_run": {
+      "ac_power": true,
+      "battery_percent": 100,
+      "power_plan": "Performance"
+    },
+    "provenance": {
+      "script": "benchmark.py",
+      "argv": [
+        "--arch",
+        "resnet18",
+        "--seed",
+        "42",
+        "--act",
+        "relu"
+      ],
+      "args": {
+        "arch": "resnet18",
+        "act": "relu",
+        "seed": 42,
+        "device": "cuda",
+        "smoke": false,
+        "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+        "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results",
+        "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints",
+        "num_workers": 2,
+        "train_subset": null,
+        "val_subset": null,
+        "test_subset": null,
+        "eval_batch_size": 256,
+        "threads": [
+          1,
+          4
+        ],
+        "warmup": 20,
+        "iters": 200,
+        "batch": 32,
+        "iters_batch": 50,
+        "skip_torch": false,
+        "skip_gpu": false,
+        "engine": "x86",
+        "probe_cuda_int8": false
+      },
+      "code_hash": "ed14d68fc431a7d7",
+      "src_hash": "77b5c4f3b8008157",
+      "git_commit": "29de1f1bbfe5d882463b44f5590ed3b3bfb5605d",
+      "git_dirty": false,
+      "created": "2026-12-08T18:58:29"
+    }
+  },
+  "mobilenet_v2": {
+    "config": {
+      "bootstrap": "2000 percentile-bootstrap resamples of the per-iteration latencies (seed 42)",
+      "threads": [
+        1,
+        4
+      ],
+      "warmup": 20,
+      "iters_b1": 200,
+      "batch": 32,
+      "iters_batch": 50,
+      "engine": "x86",
+      "input": "CIFAR-10 test images, 3x32x32",
+      "timer": "time.perf_counter around one sess.run / model(x) call",
+      "smoke": false
+    },
+    "variants": {
+      "fp32": {
+        "runtime": "onnxruntime-cpu",
+        "format": "onnx",
+        "size_mb": 8.904651,
+        "top1": 93.02,
+        "executes_int8": false,
+        "int8_kernel_nodes": 0,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 1.742300002661068,
+            "p90_ms": 1.9776599998294841,
+            "mean_ms": 1.796762999947532,
+            "std_ms": 0.13250072816536732,
+            "min_ms": 1.653699997405056,
+            "n": 200,
+            "median_ci95_ms": [
+              1.7154500019387342,
+              1.7902999970829114
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_fp32_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 57.824100000289036,
+            "p90_ms": 60.40102999686496,
+            "mean_ms": 58.439024000108475,
+            "std_ms": 1.54148167292197,
+            "min_ms": 57.10479999834206,
+            "n": 50,
+            "throughput_img_s": 553.4024740521694,
+            "median_ci95_ms": [
+              57.654947499941045,
+              58.064199998625554
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_fp32_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 0.7304499995370861,
+            "p90_ms": 0.7729000033577904,
+            "mean_ms": 0.7400060000873054,
+            "std_ms": 0.04005303824345033,
+            "min_ms": 0.6701000020257197,
+            "n": 200,
+            "median_ci95_ms": [
+              0.7287999978871085,
+              0.7327999992412515
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_fp32_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 22.181849999469705,
+            "p90_ms": 23.417909996351227,
+            "mean_ms": 22.806298000650713,
+            "std_ms": 2.6739625128004656,
+            "min_ms": 21.321800006262492,
+            "n": 50,
+            "throughput_img_s": 1442.6208815209288,
+            "median_ci95_ms": [
+              21.989950004353886,
+              22.445798747230583
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_fp32_t4_b32.npy"
+          }
+        }
+      },
+      "ptq_ort_perchannel": {
+        "runtime": "onnxruntime-cpu",
+        "format": "onnx",
+        "size_mb": 2.6058,
+        "top1": 92.39,
+        "executes_int8": true,
+        "int8_kernel_nodes": 64,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 1.4496500007226132,
+            "p90_ms": 1.548220003314782,
+            "mean_ms": 1.4383374998215004,
+            "std_ms": 0.12307646988266013,
+            "min_ms": 1.2094999983673915,
+            "n": 200,
+            "median_ci95_ms": [
+              1.4331999991554767,
+              1.4650000011897646
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_ptq_ort_perchannel_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 36.60644999763463,
+            "p90_ms": 37.38637000133167,
+            "mean_ms": 36.910096000210615,
+            "std_ms": 1.2882590574944415,
+            "min_ms": 36.1135999992257,
+            "n": 50,
+            "throughput_img_s": 874.1628866516071,
+            "median_ci95_ms": [
+              36.50740000011865,
+              36.7672337492877
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_ptq_ort_perchannel_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 0.6313999983831309,
+            "p90_ms": 0.6661499988695141,
+            "mean_ms": 0.6388519997926778,
+            "std_ms": 0.03441654356879104,
+            "min_ms": 0.5804000029456802,
+            "n": 200,
+            "median_ci95_ms": [
+              0.6302000001596753,
+              0.6326000002445653
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_ptq_ort_perchannel_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 12.963099998160033,
+            "p90_ms": 13.176799999200739,
+            "mean_ms": 12.992951999913203,
+            "std_ms": 0.1611318066723944,
+            "min_ms": 12.693600001512095,
+            "n": 50,
+            "throughput_img_s": 2468.545332871153,
+            "median_ci95_ms": [
+              12.934850001329323,
+              12.991200001124525
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_ptq_ort_perchannel_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 1.2018763162091377,
+            "ci95": [
+              1.1794908494850453,
+              1.2367156671216153
+            ],
+            "baseline": "fp32"
+          },
+          "t1_b32": {
+            "ratio": 1.5796150679463705,
+            "ci95": [
+              1.570362955828793,
+              1.5880894571829816
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b1": {
+            "ratio": 1.156873616420018,
+            "ci95": [
+              1.1532258112961369,
+              1.1612270109645177
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b32": {
+            "ratio": 1.7111531965824665,
+            "ci95": [
+              1.6956824863848041,
+              1.73174758561903
+            ],
+            "baseline": "fp32"
+          }
+        }
+      },
+      "ptq_ort_pertensor": {
+        "runtime": "onnxruntime-cpu",
+        "format": "onnx",
+        "size_mb": 2.382263,
+        "top1": 92.89,
+        "executes_int8": true,
+        "int8_kernel_nodes": 64,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 1.211650000186637,
+            "p90_ms": 1.2373399986245204,
+            "mean_ms": 1.2204899999051122,
+            "std_ms": 0.04626180583454519,
+            "min_ms": 1.1620999939623289,
+            "n": 200,
+            "median_ci95_ms": [
+              1.2089000010746531,
+              1.2151000046287663
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_ptq_ort_pertensor_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 36.742450000019744,
+            "p90_ms": 43.09181999997236,
+            "mean_ms": 38.57770400005393,
+            "std_ms": 4.069087110036068,
+            "min_ms": 36.015499994391575,
+            "n": 50,
+            "throughput_img_s": 870.9272245041581,
+            "median_ci95_ms": [
+              36.489699999947334,
+              37.055100001452956
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_ptq_ort_pertensor_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 0.5963499970675912,
+            "p90_ms": 0.682159998541465,
+            "mean_ms": 0.6146124999941094,
+            "std_ms": 0.041200209913785146,
+            "min_ms": 0.5758999977842905,
+            "n": 200,
+            "median_ci95_ms": [
+              0.5952499996055849,
+              0.5980999994790182
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_ptq_ort_pertensor_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 13.061999998171814,
+            "p90_ms": 13.876429998344975,
+            "mean_ms": 13.325353999971412,
+            "std_ms": 1.2401881766002207,
+            "min_ms": 12.023700001009274,
+            "n": 50,
+            "throughput_img_s": 2449.8545402295813,
+            "median_ci95_ms": [
+              12.882500006526243,
+              13.242050001281314
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_ptq_ort_pertensor_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 1.4379565075662872,
+            "ci95": [
+              1.4161837778332862,
+              1.4771192742569315
+            ],
+            "baseline": "fp32"
+          },
+          "t1_b32": {
+            "ratio": 1.5737682163344568,
+            "ci95": [
+              1.5603273080590772,
+              1.586508727409051
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b1": {
+            "ratio": 1.2248679519223606,
+            "ci95": [
+              1.2199731513022478,
+              1.2293747380632358
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b32": {
+            "ratio": 1.6981970603716372,
+            "ci95": [
+              1.6738317403308043,
+              1.731235592160304
+            ],
+            "baseline": "fp32"
+          }
+        }
+      },
+      "ptq_ort_perchannel_rr": {
+        "runtime": "onnxruntime-cpu",
+        "format": "onnx",
+        "size_mb": 2.6058,
+        "top1": 92.89,
+        "executes_int8": true,
+        "int8_kernel_nodes": 64,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 1.2249499995959923,
+            "p90_ms": 1.2590100035595242,
+            "mean_ms": 1.2390880000748439,
+            "std_ms": 0.06751959997556913,
+            "min_ms": 1.1617000054684468,
+            "n": 200,
+            "median_ci95_ms": [
+              1.2233987523359247,
+              1.2270999941392802
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_ptq_ort_perchannel_rr_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 36.317800000688294,
+            "p90_ms": 37.25187000600272,
+            "mean_ms": 36.6058520002116,
+            "std_ms": 1.3007727542671514,
+            "min_ms": 35.93120000005001,
+            "n": 50,
+            "throughput_img_s": 881.110639944973,
+            "median_ci95_ms": [
+              36.19519999847398,
+              36.426400001801085
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_ptq_ort_perchannel_rr_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 0.6246500015549827,
+            "p90_ms": 0.645569996413542,
+            "mean_ms": 0.6323875002271961,
+            "std_ms": 0.03622432212980743,
+            "min_ms": 0.6001000001560897,
+            "n": 200,
+            "median_ci95_ms": [
+              0.6231500010471791,
+              0.6254999971133657
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_ptq_ort_perchannel_rr_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 13.026350003201514,
+            "p90_ms": 16.66168000374455,
+            "mean_ms": 13.775878000451485,
+            "std_ms": 1.4371796855421273,
+            "min_ms": 12.510599997767713,
+            "n": 50,
+            "throughput_img_s": 2456.5592043922734,
+            "median_ci95_ms": [
+              12.922800000524148,
+              13.121299998601899
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_ptq_ort_perchannel_rr_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 1.4223437717749343,
+            "ci95": [
+              1.4004725837839966,
+              1.460241126720556
+            ],
+            "baseline": "fp32"
+          },
+          "t1_b32": {
+            "ratio": 1.5921696798592744,
+            "ci95": [
+              1.5856678137925189,
+              1.60179614988081
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b1": {
+            "ratio": 1.1693748462638733,
+            "ci95": [
+              1.1665067166328973,
+              1.174132560698916
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b32": {
+            "ratio": 1.702844618332689,
+            "ci95": [
+              1.682427086098728,
+              1.7312783663211344
+            ],
+            "baseline": "fp32"
+          }
+        }
+      },
+      "ptq_torch_perchannel": {
+        "runtime": "onnxruntime-cpu",
+        "format": "onnx",
+        "size_mb": 2.591109,
+        "top1": 93.10000000000001,
+        "executes_int8": true,
+        "int8_kernel_nodes": 64,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 1.2396999991324265,
+            "p90_ms": 1.2887400036561303,
+            "mean_ms": 1.2653635001333896,
+            "std_ms": 0.21561221501662742,
+            "min_ms": 1.182599997264333,
+            "n": 200,
+            "median_ci95_ms": [
+              1.234448749164585,
+              1.2452537477656733
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_ptq_torch_perchannel_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 36.66940000402974,
+            "p90_ms": 37.382819999038475,
+            "mean_ms": 36.992471999983536,
+            "std_ms": 1.279172552617262,
+            "min_ms": 36.10160000243923,
+            "n": 50,
+            "throughput_img_s": 872.6622196295385,
+            "median_ci95_ms": [
+              36.55034999974305,
+              36.81040000083158
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_ptq_torch_perchannel_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 0.6408000008377712,
+            "p90_ms": 0.6783799988625105,
+            "mean_ms": 0.6486135005980032,
+            "std_ms": 0.03152473098848596,
+            "min_ms": 0.5829000001540408,
+            "n": 200,
+            "median_ci95_ms": [
+              0.6383500003721565,
+              0.644200001261197
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_ptq_torch_perchannel_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 12.965300000360003,
+            "p90_ms": 13.204059995769057,
+            "mean_ms": 13.028381999465637,
+            "std_ms": 0.22560362555121394,
+            "min_ms": 12.678899998718407,
+            "n": 50,
+            "throughput_img_s": 2468.126460560995,
+            "median_ci95_ms": [
+              12.945149999723071,
+              13.006099998165155
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_ptq_torch_perchannel_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 1.4054206694203224,
+            "ci95": [
+              1.3832806140373175,
+              1.4432736497463845
+            ],
+            "baseline": "fp32"
+          },
+          "t1_b32": {
+            "ratio": 1.5769033579478946,
+            "ci95": [
+              1.5686026746292192,
+              1.584950473933875
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b1": {
+            "ratio": 1.1399032437298813,
+            "ci95": [
+              1.133342612276845,
+              1.1460407499168985
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b32": {
+            "ratio": 1.7108628414964397,
+            "ci95": [
+              1.6946750774634358,
+              1.7312157283857774
+            ],
+            "baseline": "fp32"
+          }
+        }
+      },
+      "ptq_torch_pertensor": {
+        "runtime": "onnxruntime-cpu",
+        "format": "onnx",
+        "size_mb": 2.435956,
+        "top1": 92.75999999999999,
+        "executes_int8": true,
+        "int8_kernel_nodes": 64,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 1.4597500012314413,
+            "p90_ms": 1.4784200007852633,
+            "mean_ms": 1.4630585000486462,
+            "std_ms": 0.03266434931848686,
+            "min_ms": 1.4204000035533682,
+            "n": 200,
+            "median_ci95_ms": [
+              1.4569999984814785,
+              1.4622999951825477
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_ptq_torch_pertensor_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 43.3661499992013,
+            "p90_ms": 44.18047000144725,
+            "mean_ms": 43.51256399953854,
+            "std_ms": 0.7740581970121598,
+            "min_ms": 42.67459999391576,
+            "n": 50,
+            "throughput_img_s": 737.9027190698129,
+            "median_ci95_ms": [
+              43.07475000314298,
+              43.48369999934221
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_ptq_torch_pertensor_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 0.7501500003854744,
+            "p90_ms": 0.8435399984591639,
+            "mean_ms": 0.7863540000107605,
+            "std_ms": 0.1530228470542226,
+            "min_ms": 0.7016999952611513,
+            "n": 200,
+            "median_ci95_ms": [
+              0.7466000024578534,
+              0.7568500004708767
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_ptq_torch_pertensor_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 19.639250003820052,
+            "p90_ms": 21.364299997367198,
+            "mean_ms": 19.98567800008459,
+            "std_ms": 0.9723434615801292,
+            "min_ms": 18.897099995228928,
+            "n": 50,
+            "throughput_img_s": 1629.3901240513585,
+            "median_ci95_ms": [
+              19.57744999890565,
+              19.736399997782428
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_ptq_torch_pertensor_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 1.1935605420046367,
+            "ci95": [
+              1.1753402438912903,
+              1.2264074012086428
+            ],
+            "baseline": "fp32"
+          },
+          "t1_b32": {
+            "ratio": 1.333392519311814,
+            "ci95": [
+              1.3283085615269319,
+              1.343923527560664
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b1": {
+            "ratio": 0.9737385844987466,
+            "ci95": [
+              0.9628758318020448,
+              0.9800722538826309
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b32": {
+            "ratio": 1.1294652288226428,
+            "ci95": [
+              1.117714291249418,
+              1.1435562432437887
+            ],
+            "baseline": "fp32"
+          }
+        }
+      },
+      "ptq_torch_paper": {
+        "runtime": "onnxruntime-cpu",
+        "format": "onnx",
+        "size_mb": 2.435956,
+        "top1": 92.85,
+        "executes_int8": true,
+        "int8_kernel_nodes": 64,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 1.4418999999179505,
+            "p90_ms": 1.472339998872485,
+            "mean_ms": 1.4506259998961468,
+            "std_ms": 0.05441238418752161,
+            "min_ms": 1.4102999994065613,
+            "n": 200,
+            "median_ci95_ms": [
+              1.437148750119377,
+              1.4452499999606516
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_ptq_torch_paper_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 43.79189999963273,
+            "p90_ms": 52.03181000179029,
+            "mean_ms": 46.183510000410024,
+            "std_ms": 4.235712742795213,
+            "min_ms": 41.761200001928955,
+            "n": 50,
+            "throughput_img_s": 730.7287420794341,
+            "median_ci95_ms": [
+              43.297500000335276,
+              46.0463500021433
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_ptq_torch_paper_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 0.7647500024177134,
+            "p90_ms": 0.8188300053006969,
+            "mean_ms": 0.7734574998903554,
+            "std_ms": 0.04333315872144414,
+            "min_ms": 0.6895000042277388,
+            "n": 200,
+            "median_ci95_ms": [
+              0.7589499982714187,
+              0.7737499981885776
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_ptq_torch_paper_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 19.31144999980461,
+            "p90_ms": 19.77784000337124,
+            "mean_ms": 19.402864000730915,
+            "std_ms": 0.4329599913595574,
+            "min_ms": 18.36100000218721,
+            "n": 50,
+            "throughput_img_s": 1657.0480207505793,
+            "median_ci95_ms": [
+              19.25939999637194,
+              19.400149998546112
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_ptq_torch_paper_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 1.2083362249533334,
+            "ci95": [
+              1.1895815182681286,
+              1.241223636332616
+            ],
+            "baseline": "fp32"
+          },
+          "t1_b32": {
+            "ratio": 1.3204291204714567,
+            "ci95": [
+              1.2584368827359225,
+              1.336577867567237
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b1": {
+            "ratio": 0.9551487377938022,
+            "ci95": [
+              0.9439554811236462,
+              0.9631264934626039
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b32": {
+            "ratio": 1.1486372074439848,
+            "ci95": [
+              1.1372320238632878,
+              1.1638352149465514
+            ],
+            "baseline": "fp32"
+          }
+        }
+      },
+      "qat_torch_perchannel": {
+        "runtime": "onnxruntime-cpu",
+        "format": "onnx",
+        "size_mb": 2.591109,
+        "top1": 92.95,
+        "executes_int8": true,
+        "int8_kernel_nodes": 64,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 1.221799997438211,
+            "p90_ms": 1.248440003109863,
+            "mean_ms": 1.2294639998435741,
+            "std_ms": 0.0345865324012511,
+            "min_ms": 1.2017999979434535,
+            "n": 200,
+            "median_ci95_ms": [
+              1.220800000737654,
+              1.2237499977345578
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_qat_torch_perchannel_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 36.42124999896623,
+            "p90_ms": 37.178880003193626,
+            "mean_ms": 36.61874000084936,
+            "std_ms": 0.7011469717141543,
+            "min_ms": 35.87590000097407,
+            "n": 50,
+            "throughput_img_s": 878.6079555454104,
+            "median_ci95_ms": [
+              36.22104999885778,
+              36.53359999952954
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_qat_torch_perchannel_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 0.6330499963951297,
+            "p90_ms": 0.654499999654945,
+            "mean_ms": 0.6426235000253655,
+            "std_ms": 0.038286194555762494,
+            "min_ms": 0.5796999976155348,
+            "n": 200,
+            "median_ci95_ms": [
+              0.6318999985523988,
+              0.635350002994528
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_qat_torch_perchannel_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 13.01939999757451,
+            "p90_ms": 13.214360002893955,
+            "mean_ms": 13.164085998869268,
+            "std_ms": 1.0641805626077847,
+            "min_ms": 12.121499996283092,
+            "n": 50,
+            "throughput_img_s": 2457.870562849405,
+            "median_ci95_ms": [
+              12.965699996129842,
+              13.0460000000312
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_qat_torch_perchannel_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 1.4260108089001529,
+            "ci95": [
+              1.4039088835702624,
+              1.4651801766055805
+            ],
+            "baseline": "fp32"
+          },
+          "t1_b32": {
+            "ratio": 1.5876473213283535,
+            "ci95": [
+              1.5807788555250173,
+              1.598935459399417
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b1": {
+            "ratio": 1.1538583108705405,
+            "ci95": [
+              1.1490221812791241,
+              1.1583025905644653
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b32": {
+            "ratio": 1.7037536294761773,
+            "ci95": [
+              1.6890047754565107,
+              1.7262238275412898
+            ],
+            "baseline": "fp32"
+          }
+        }
+      },
+      "qat_fakequant_perchannel": {
+        "runtime": "onnxruntime-cpu",
+        "format": "onnx",
+        "size_mb": 9.519673,
+        "top1": 92.94,
+        "executes_int8": false,
+        "int8_kernel_nodes": 10,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 7.329050000407733,
+            "p90_ms": 7.8309500007890165,
+            "mean_ms": 7.444820000237087,
+            "std_ms": 0.38465353655050816,
+            "min_ms": 7.02389999787556,
+            "n": 200,
+            "median_ci95_ms": [
+              7.301850000658305,
+              7.383100004517473
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_qat_fakequant_perchannel_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 229.83400000157417,
+            "p90_ms": 249.05237999992096,
+            "mean_ms": 233.4251640002185,
+            "std_ms": 9.83890477790603,
+            "min_ms": 224.51360000559362,
+            "n": 50,
+            "throughput_img_s": 139.23092318708646,
+            "median_ci95_ms": [
+              227.88269999728072,
+              231.11690000223462
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_qat_fakequant_perchannel_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 5.147849999048049,
+            "p90_ms": 5.68002999498276,
+            "mean_ms": 5.323690000004717,
+            "std_ms": 0.5526391476689487,
+            "min_ms": 4.888300005404744,
+            "n": 200,
+            "median_ci95_ms": [
+              5.103800001961645,
+              5.198750001000008
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_qat_fakequant_perchannel_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 109.89479999989271,
+            "p90_ms": 114.77804000023752,
+            "mean_ms": 110.41612400003942,
+            "std_ms": 3.66874659127388,
+            "min_ms": 100.64770000462886,
+            "n": 50,
+            "throughput_img_s": 291.1875721147064,
+            "median_ci95_ms": [
+              108.5800000000745,
+              111.20025000127498
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_qat_fakequant_perchannel_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 0.23772521712420294,
+            "ci95": [
+              0.233674145250344,
+              0.24416388060853308
+            ],
+            "baseline": "fp32"
+          },
+          "t1_b32": {
+            "ratio": 0.25159071329695776,
+            "ci95": [
+              0.24998892153524485,
+              0.254207898619059
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b1": {
+            "ratio": 0.14189418877243168,
+            "ci95": [
+              0.1404527726370765,
+              0.14314278003143655
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b32": {
+            "ratio": 0.2018462201986933,
+            "ci95": [
+              0.1986013169133297,
+              0.20547249633734674
+            ],
+            "baseline": "fp32"
+          }
+        }
+      },
+      "qat_ort_static_perchannel": {
+        "runtime": "onnxruntime-cpu",
+        "format": "onnx",
+        "size_mb": 2.623642,
+        "top1": 91.92,
+        "executes_int8": true,
+        "int8_kernel_nodes": 64,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 1.2260000003152527,
+            "p90_ms": 1.2485399965953548,
+            "mean_ms": 1.2334510000800947,
+            "std_ms": 0.06252549395422778,
+            "min_ms": 1.16639999760082,
+            "n": 200,
+            "median_ci95_ms": [
+              1.224495003316406,
+              1.2276000052224845
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_qat_ort_static_perchannel_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 36.49950000180979,
+            "p90_ms": 37.290709993976634,
+            "mean_ms": 36.7396679999365,
+            "std_ms": 0.8801654327026535,
+            "min_ms": 35.81030000350438,
+            "n": 50,
+            "throughput_img_s": 876.7243386460996,
+            "median_ci95_ms": [
+              36.36939999705646,
+              36.65559999353718
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_qat_ort_static_perchannel_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 0.6190999993123114,
+            "p90_ms": 0.6456399976741523,
+            "mean_ms": 0.6255325001984602,
+            "std_ms": 0.03635714075560192,
+            "min_ms": 0.589299997955095,
+            "n": 200,
+            "median_ci95_ms": [
+              0.617749996308703,
+              0.6204000019351952
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_qat_ort_static_perchannel_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 12.918899996293476,
+            "p90_ms": 13.235149996035034,
+            "mean_ms": 13.045946000347612,
+            "std_ms": 0.5465781722989218,
+            "min_ms": 12.640900000405964,
+            "n": 50,
+            "throughput_img_s": 2476.991075802199,
+            "median_ci95_ms": [
+              12.877399996796157,
+              12.956699996721
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_qat_ort_static_perchannel_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 1.4211256135506152,
+            "ci95": [
+              1.3992077836762735,
+              1.4602689616099827
+            ],
+            "baseline": "fp32"
+          },
+          "t1_b32": {
+            "ratio": 1.5842436197049792,
+            "ci95": [
+              1.5762155589387887,
+              1.593866196410222
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b1": {
+            "ratio": 1.1798578587440816,
+            "ci95": [
+              1.1760535115679265,
+              1.184921529691634
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b32": {
+            "ratio": 1.717007640420921,
+            "ci95": [
+              1.701487483080371,
+              1.7386817582473966
+            ],
+            "baseline": "fp32"
+          }
+        }
+      },
+      "qat_torch_pertensor": {
+        "runtime": "onnxruntime-cpu",
+        "format": "onnx",
+        "size_mb": 2.435956,
+        "top1": 93.10000000000001,
+        "executes_int8": true,
+        "int8_kernel_nodes": 64,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 1.4506000006804243,
+            "p90_ms": 1.4879000002110843,
+            "mean_ms": 1.4594864998434787,
+            "std_ms": 0.043706123491887516,
+            "min_ms": 1.4184999963617884,
+            "n": 200,
+            "median_ci95_ms": [
+              1.4465999993262812,
+              1.453899996704422
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_qat_torch_pertensor_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 43.35750000245753,
+            "p90_ms": 43.80788000198663,
+            "mean_ms": 43.319132000324316,
+            "std_ms": 0.6522632460325151,
+            "min_ms": 42.405000000144355,
+            "n": 50,
+            "throughput_img_s": 738.0499336489931,
+            "median_ci95_ms": [
+              42.98500000004424,
+              43.46619999705581
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_qat_torch_pertensor_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 0.7572000031359494,
+            "p90_ms": 0.8281600006739608,
+            "mean_ms": 0.7821384997441783,
+            "std_ms": 0.0683322117429071,
+            "min_ms": 0.719700001354795,
+            "n": 200,
+            "median_ci95_ms": [
+              0.7555999982287176,
+              0.7602012468851171
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_qat_torch_pertensor_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 19.471250001515727,
+            "p90_ms": 19.924610004090937,
+            "mean_ms": 19.71558599936543,
+            "std_ms": 1.1618411120974481,
+            "min_ms": 18.64759999443777,
+            "n": 50,
+            "throughput_img_s": 1643.4486741996009,
+            "median_ci95_ms": [
+              19.401499997911742,
+              19.538599997758865
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_qat_torch_pertensor_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 1.2010892057381894,
+            "ci95": [
+              1.1826796507061534,
+              1.2340099925986878
+            ],
+            "baseline": "fp32"
+          },
+          "t1_b32": {
+            "ratio": 1.3336585365164397,
+            "ci95": [
+              1.3285209352303806,
+              1.3468454754271773
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b1": {
+            "ratio": 0.9646724729423165,
+            "ci95": [
+              0.9600758272031685,
+              0.9682917151249865
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b32": {
+            "ratio": 1.1392103741538409,
+            "ci95": [
+              1.1282444553471345,
+              1.1543187075657937
+            ],
+            "baseline": "fp32"
+          }
+        }
+      },
+      "qat_fakequant_pertensor": {
+        "runtime": "onnxruntime-cpu",
+        "format": "onnx",
+        "size_mb": 9.460459,
+        "top1": 93.01,
+        "executes_int8": false,
+        "int8_kernel_nodes": 10,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 7.379800001217518,
+            "p90_ms": 7.84868999835453,
+            "mean_ms": 7.4731855000936775,
+            "std_ms": 0.42586230821932797,
+            "min_ms": 6.997099997533951,
+            "n": 200,
+            "median_ci95_ms": [
+              7.33820000095875,
+              7.428155001889536
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_qat_fakequant_pertensor_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 227.01459999734652,
+            "p90_ms": 243.33126999772503,
+            "mean_ms": 230.89975400042022,
+            "std_ms": 10.065535317119226,
+            "min_ms": 222.57089999766322,
+            "n": 50,
+            "throughput_img_s": 140.96009684123416,
+            "median_ci95_ms": [
+              225.7333000015933,
+              228.9938499998243
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_qat_fakequant_pertensor_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 5.41249999878346,
+            "p90_ms": 5.82314999846858,
+            "mean_ms": 5.575877499541093,
+            "std_ms": 1.2347471212721455,
+            "min_ms": 4.875400001765229,
+            "n": 200,
+            "median_ci95_ms": [
+              5.362699997931486,
+              5.477499998960411
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_qat_fakequant_pertensor_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 109.71324999991339,
+            "p90_ms": 113.77927000139607,
+            "mean_ms": 110.40610799987917,
+            "std_ms": 3.4106001956384198,
+            "min_ms": 105.85539999738103,
+            "n": 50,
+            "throughput_img_s": 291.6694200566045,
+            "median_ci95_ms": [
+              108.60739999770885,
+              110.26660000061383
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_qat_fakequant_pertensor_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 0.23609040927581015,
+            "ci95": [
+              0.23224867171206084,
+              0.24243246187552892
+            ],
+            "baseline": "fp32"
+          },
+          "t1_b32": {
+            "ratio": 0.25471533549368597,
+            "ci95": [
+              0.25249604206608656,
+              0.25648683676643713
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b1": {
+            "ratio": 0.13495612003718535,
+            "ci95": [
+              0.13344957604091534,
+              0.13628710148815548
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b32": {
+            "ratio": 0.20218022891024753,
+            "ci95": [
+              0.20005544381188534,
+              0.2051126445028211
+            ],
+            "baseline": "fp32"
+          }
+        }
+      },
+      "qat_ort_static_pertensor": {
+        "runtime": "onnxruntime-cpu",
+        "format": "onnx",
+        "size_mb": 2.400103,
+        "top1": 92.78,
+        "executes_int8": true,
+        "int8_kernel_nodes": 64,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 1.217299999552779,
+            "p90_ms": 1.2456799966457766,
+            "mean_ms": 1.2217889999010367,
+            "std_ms": 0.025643985371515916,
+            "min_ms": 1.1893999981111847,
+            "n": 200,
+            "median_ci95_ms": [
+              1.214550000440795,
+              1.218550001794938
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_qat_ort_static_pertensor_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 36.50090000155615,
+            "p90_ms": 36.950109998724656,
+            "mean_ms": 36.646072000585264,
+            "std_ms": 0.7839875510443548,
+            "min_ms": 35.98260000580922,
+            "n": 50,
+            "throughput_img_s": 876.690711698499,
+            "median_ci95_ms": [
+              36.3723625017883,
+              36.63405000406783
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_qat_ort_static_pertensor_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 0.589299997955095,
+            "p90_ms": 0.6249999998544808,
+            "mean_ms": 0.6004034998841234,
+            "std_ms": 0.042018508256812685,
+            "min_ms": 0.5677000008290634,
+            "n": 200,
+            "median_ci95_ms": [
+              0.5878000010852702,
+              0.5910999971092679
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_qat_ort_static_pertensor_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 12.924499998916872,
+            "p90_ms": 13.480099996377248,
+            "mean_ms": 13.087047999579227,
+            "std_ms": 0.7540790229841193,
+            "min_ms": 11.986800003796816,
+            "n": 50,
+            "throughput_img_s": 2475.9178306844933,
+            "median_ci95_ms": [
+              12.884749998193001,
+              12.9878000007011
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_qat_ort_static_pertensor_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 1.4312823488878401,
+            "ci95": [
+              1.4094948824698283,
+              1.4708369287924725
+            ],
+            "baseline": "fp32"
+          },
+          "t1_b32": {
+            "ratio": 1.5841828557055804,
+            "ci95": [
+              1.577190258859026,
+              1.593941808615953
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b1": {
+            "ratio": 1.2395214696619543,
+            "ci95": [
+              1.2349395249663133,
+              1.2446714364752172
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b32": {
+            "ratio": 1.716263685351746,
+            "ci95": [
+              1.6975615835457556,
+              1.7373685618936947
+            ],
+            "baseline": "fp32"
+          }
+        }
+      },
+      "qat_torch_paper": {
+        "runtime": "onnxruntime-cpu",
+        "format": "onnx",
+        "size_mb": 2.435956,
+        "top1": 92.46,
+        "executes_int8": true,
+        "int8_kernel_nodes": 64,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 1.4405999972950667,
+            "p90_ms": 1.4712399970449042,
+            "mean_ms": 1.4504395001131343,
+            "std_ms": 0.04890200805426224,
+            "min_ms": 1.4110999982221983,
+            "n": 200,
+            "median_ci95_ms": [
+              1.4385999966179952,
+              1.4442999963648617
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_qat_torch_paper_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 43.034299997088965,
+            "p90_ms": 43.95591000065906,
+            "mean_ms": 43.29144200033625,
+            "std_ms": 0.8915138916111813,
+            "min_ms": 42.393699994136114,
+            "n": 50,
+            "throughput_img_s": 743.5929015265642,
+            "median_ci95_ms": [
+              42.88330000417773,
+              43.24015000020154
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_qat_torch_paper_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 0.745099998312071,
+            "p90_ms": 0.7632199980434962,
+            "mean_ms": 0.7500990001790342,
+            "std_ms": 0.04155225492135646,
+            "min_ms": 0.6828000041423365,
+            "n": 200,
+            "median_ci95_ms": [
+              0.7436500018229708,
+              0.7468000003427733
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_qat_torch_paper_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 19.10879999923054,
+            "p90_ms": 20.67554999885033,
+            "mean_ms": 19.547535998863168,
+            "std_ms": 1.2696033114427918,
+            "min_ms": 18.165199995564763,
+            "n": 50,
+            "throughput_img_s": 1674.6211170397173,
+            "median_ci95_ms": [
+              19.0433000025223,
+              19.198259996028355
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_qat_torch_paper_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 1.209426631912041,
+            "ci95": [
+              1.1903387985326335,
+              1.2416727070934566
+            ],
+            "baseline": "fp32"
+          },
+          "t1_b32": {
+            "ratio": 1.3436746967930353,
+            "ci95": [
+              1.3357358365231595,
+              1.3519109955890232
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b1": {
+            "ratio": 0.9803382112358441,
+            "ci95": [
+              0.9770558901586508,
+              0.9838669555219093
+            ],
+            "baseline": "fp32"
+          },
+          "t4_b32": {
+            "ratio": 1.1608185757537317,
+            "ci95": [
+              1.1496578608819936,
+              1.1757034465272855
+            ],
+            "baseline": "fp32"
+          }
+        }
+      },
+      "torch_fp32": {
+        "runtime": "pytorch-eager-cpu",
+        "format": "state_dict",
+        "size_mb": 9.188222,
+        "file_size_mb": 9.196266,
+        "top1": 93.01999807357788,
+        "executes_int8": false,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 7.1905499971762765,
+            "p90_ms": 7.7413499988324475,
+            "mean_ms": 7.177583999837225,
+            "std_ms": 0.7153809992785917,
+            "min_ms": 6.2539999998989515,
+            "n": 200,
+            "median_ci95_ms": [
+              7.04319999931613,
+              7.324949998292141
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_torch_fp32_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 128.29280000005383,
+            "p90_ms": 150.7924700032163,
+            "mean_ms": 133.6221220002335,
+            "std_ms": 9.705350084880596,
+            "min_ms": 125.31090000265976,
+            "n": 50,
+            "throughput_img_s": 249.4294301783621,
+            "median_ci95_ms": [
+              127.61270000191871,
+              131.4386999947601
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_torch_fp32_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 7.3101999987557065,
+            "p90_ms": 8.084629999211757,
+            "mean_ms": 7.502173000211769,
+            "std_ms": 0.6603886442111503,
+            "min_ms": 6.823599993367679,
+            "n": 200,
+            "median_ci95_ms": [
+              7.250000006024493,
+              7.4084000007133
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_torch_fp32_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 68.01424999866867,
+            "p90_ms": 73.68697999772849,
+            "mean_ms": 69.20136400003685,
+            "std_ms": 3.3558574900447398,
+            "min_ms": 65.5590000023949,
+            "n": 50,
+            "throughput_img_s": 470.48964004787786,
+            "median_ci95_ms": [
+              67.29771749978681,
+              69.62339999881806
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_torch_fp32_t4_b32.npy"
+          }
+        }
+      },
+      "torch_ptq_perchannel": {
+        "runtime": "pytorch-eager-cpu (x86)",
+        "format": "state_dict",
+        "size_mb": 2.657006,
+        "file_size_mb": 2.66634,
+        "top1": 93.05999875068665,
+        "executes_int8": true,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 5.224549997365102,
+            "p90_ms": 5.507909998414107,
+            "mean_ms": 5.3447384996616165,
+            "std_ms": 0.8279473319816933,
+            "min_ms": 5.004099999496248,
+            "n": 200,
+            "median_ci95_ms": [
+              5.2082500005781185,
+              5.243699997663498
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_torch_ptq_perchannel_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 64.14814999880036,
+            "p90_ms": 65.39346999998088,
+            "mean_ms": 64.43378599986318,
+            "std_ms": 1.2390367312257848,
+            "min_ms": 63.321999994514044,
+            "n": 50,
+            "throughput_img_s": 498.845251197399,
+            "median_ci95_ms": [
+              63.91085000359453,
+              64.29680000292137
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_torch_ptq_perchannel_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 5.105350002850173,
+            "p90_ms": 5.694020001101308,
+            "mean_ms": 5.160084500384983,
+            "std_ms": 0.5107497215578327,
+            "min_ms": 4.577499996230472,
+            "n": 200,
+            "median_ci95_ms": [
+              4.953449999447912,
+              5.171600001631305
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_torch_ptq_perchannel_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 27.679999999236315,
+            "p90_ms": 29.01893000380369,
+            "mean_ms": 28.020884000579827,
+            "std_ms": 1.1882671267280556,
+            "min_ms": 26.938199996948242,
+            "n": 50,
+            "throughput_img_s": 1156.0693641937453,
+            "median_ci95_ms": [
+              27.46140000090236,
+              27.873300001374446
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_torch_ptq_perchannel_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 1.376300351380059,
+            "ci95": [
+              1.3451622448556901,
+              1.4031769199211053
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t1_b32": {
+            "ratio": 1.9999454388388915,
+            "ci95": [
+              1.9884713891258992,
+              2.048986603623302
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t4_b1": {
+            "ratio": 1.4318704877578674,
+            "ci95": [
+              1.4099128249426334,
+              1.4748998837801899
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t4_b32": {
+            "ratio": 2.4571622110023545,
+            "ci95": [
+              2.4255422444730232,
+              2.5153149653612266
+            ],
+            "baseline": "torch_fp32"
+          }
+        }
+      },
+      "torch_qat_perchannel": {
+        "runtime": "pytorch-eager-cpu (x86)",
+        "format": "state_dict",
+        "size_mb": 2.657006,
+        "file_size_mb": 2.66634,
+        "top1": 92.93000102043152,
+        "executes_int8": true,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 6.1208500010252465,
+            "p90_ms": 6.700939999427646,
+            "mean_ms": 6.053137499766308,
+            "std_ms": 0.6572337115373168,
+            "min_ms": 5.070300001534633,
+            "n": 200,
+            "median_ci95_ms": [
+              6.0442675002377655,
+              6.234021246837074
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_torch_qat_perchannel_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 64.29704999754904,
+            "p90_ms": 65.29748000248219,
+            "mean_ms": 64.58427999939886,
+            "std_ms": 1.372951944315998,
+            "min_ms": 63.20440000126837,
+            "n": 50,
+            "throughput_img_s": 497.6900184568315,
+            "median_ci95_ms": [
+              64.12099999579368,
+              64.62879999889992
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_torch_qat_perchannel_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 5.028049996326445,
+            "p90_ms": 5.5479400005424395,
+            "mean_ms": 5.087672999761708,
+            "std_ms": 0.33439976784562575,
+            "min_ms": 4.632800002582371,
+            "n": 200,
+            "median_ci95_ms": [
+              4.9562000058358535,
+              5.075200002465863
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_torch_qat_perchannel_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 27.7499500043632,
+            "p90_ms": 28.567089998250594,
+            "mean_ms": 27.889750000322238,
+            "std_ms": 0.7730533877891929,
+            "min_ms": 26.786800000991207,
+            "n": 50,
+            "throughput_img_s": 1153.1552307290121,
+            "median_ci95_ms": [
+              27.496499998960644,
+              27.99415000117733
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_torch_qat_perchannel_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 1.1747633083594362,
+            "ci95": [
+              1.137829631956408,
+              1.2048746106020223
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t1_b32": {
+            "ratio": 1.9953139374970432,
+            "ci95": [
+              1.9799407958762896,
+              2.042800703740625
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t4_b1": {
+            "ratio": 1.453883713188339,
+            "ci95": [
+              1.4352610007120585,
+              1.4796750785229347
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t4_b32": {
+            "ratio": 2.450968379689859,
+            "ci95": [
+              2.4197841226296974,
+              2.515934094398309
+            ],
+            "baseline": "torch_fp32"
+          }
+        }
+      },
+      "torch_ptq_pertensor": {
+        "runtime": "pytorch-eager-cpu (x86)",
+        "format": "state_dict",
+        "size_mb": 2.35661,
+        "file_size_mb": 2.363042,
+        "top1": 92.79999732971191,
+        "executes_int8": true,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 5.107900000439258,
+            "p90_ms": 5.580060002102982,
+            "mean_ms": 5.22984200000792,
+            "std_ms": 0.347981149168133,
+            "min_ms": 4.924399996525608,
+            "n": 200,
+            "median_ci95_ms": [
+              5.087350000394508,
+              5.133942501834099
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_torch_ptq_pertensor_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 62.17905000085011,
+            "p90_ms": 71.19525000161957,
+            "mean_ms": 64.804249999288,
+            "std_ms": 4.33523058787778,
+            "min_ms": 60.87599999591475,
+            "n": 50,
+            "throughput_img_s": 514.642793667039,
+            "median_ci95_ms": [
+              61.69429999863496,
+              64.73415000436944
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_torch_ptq_pertensor_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 4.872099994827295,
+            "p90_ms": 5.327759995998349,
+            "mean_ms": 4.96914650007966,
+            "std_ms": 0.5252233894711064,
+            "min_ms": 4.37919999967562,
+            "n": 200,
+            "median_ci95_ms": [
+              4.8363000023528,
+              4.8945000016829
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_torch_ptq_pertensor_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 26.897899999312358,
+            "p90_ms": 29.182509999372996,
+            "mean_ms": 27.30914000014309,
+            "std_ms": 1.6312268376000372,
+            "min_ms": 25.70980000018608,
+            "n": 50,
+            "throughput_img_s": 1189.683953052769,
+            "median_ci95_ms": [
+              26.569326252410974,
+              27.041699999244884
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_torch_ptq_pertensor_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 1.4077311608602203,
+            "ci95": [
+              1.3730074503807244,
+              1.4353603865396813
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t1_b32": {
+            "ratio": 2.063280156231075,
+            "ci95": [
+              1.9879282772980849,
+              2.1082800634061614
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t4_b1": {
+            "ratio": 1.5004207644582297,
+            "ci95": [
+              1.4842811903817466,
+              1.5206633538299672
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t4_b32": {
+            "ratio": 2.5286081813229826,
+            "ci95": [
+              2.502478349527258,
+              2.595011107993473
+            ],
+            "baseline": "torch_fp32"
+          }
+        }
+      },
+      "torch_qat_pertensor": {
+        "runtime": "pytorch-eager-cpu (x86)",
+        "format": "state_dict",
+        "size_mb": 2.35661,
+        "file_size_mb": 2.363042,
+        "top1": 93.07000041007996,
+        "executes_int8": true,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 5.14744999964023,
+            "p90_ms": 5.621079997217748,
+            "mean_ms": 5.262898499786388,
+            "std_ms": 0.306033669322989,
+            "min_ms": 4.913299999316223,
+            "n": 200,
+            "median_ci95_ms": [
+              5.118890000449028,
+              5.179400002816692
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_torch_qat_pertensor_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 62.130149995937245,
+            "p90_ms": 63.271110002096975,
+            "mean_ms": 62.85830999942846,
+            "std_ms": 3.0806767992827906,
+            "min_ms": 60.97749999753432,
+            "n": 50,
+            "throughput_img_s": 515.0478471739166,
+            "median_ci95_ms": [
+              61.923000001115724,
+              62.36679999710759
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_torch_qat_pertensor_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 4.937749999953667,
+            "p90_ms": 5.291469998337561,
+            "mean_ms": 4.968527000128233,
+            "std_ms": 0.2896896647981975,
+            "min_ms": 4.465600002731662,
+            "n": 200,
+            "median_ci95_ms": [
+              4.890600001090206,
+              4.969217502912215
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_torch_qat_pertensor_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 27.060500000516186,
+            "p90_ms": 29.40403000320657,
+            "mean_ms": 27.421976000769064,
+            "std_ms": 1.1905805660092876,
+            "min_ms": 26.029700005892664,
+            "n": 50,
+            "throughput_img_s": 1182.5354298475488,
+            "median_ci95_ms": [
+              26.849649999348912,
+              27.206312498583422
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_torch_qat_pertensor_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 1.3969149768679336,
+            "ci95": [
+              1.361752047784543,
+              1.424729337179671
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t1_b32": {
+            "ratio": 2.064904076498174,
+            "ci95": [
+              2.0515598763192293,
+              2.115492141742865
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t4_b1": {
+            "ratio": 1.480471874603676,
+            "ci95": [
+              1.4646454550534023,
+              1.5022484245535717
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t4_b32": {
+            "ratio": 2.5134143861854468,
+            "ci95": [
+              2.4827019901626284,
+              2.573737243276032
+            ],
+            "baseline": "torch_fp32"
+          }
+        }
+      },
+      "torch_ptq_paper": {
+        "runtime": "pytorch-eager-cpu (x86)",
+        "format": "state_dict",
+        "size_mb": 2.35661,
+        "file_size_mb": 2.361906,
+        "top1": 92.84999966621399,
+        "executes_int8": true,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 5.138150001585018,
+            "p90_ms": 5.38384999599657,
+            "mean_ms": 5.203366999739956,
+            "std_ms": 0.28717684867306725,
+            "min_ms": 4.943499996443279,
+            "n": 200,
+            "median_ci95_ms": [
+              5.114299994602334,
+              5.168554996635066
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_torch_ptq_paper_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 62.49385000046459,
+            "p90_ms": 66.11068000129308,
+            "mean_ms": 63.465018000861164,
+            "std_ms": 2.7990637340819733,
+            "min_ms": 61.31100000493461,
+            "n": 50,
+            "throughput_img_s": 512.0503857541519,
+            "median_ci95_ms": [
+              62.170099998184014,
+              63.001700000313576
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_torch_ptq_paper_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 5.036200000176905,
+            "p90_ms": 5.609160000312841,
+            "mean_ms": 5.163792499770352,
+            "std_ms": 0.45124826355735215,
+            "min_ms": 4.642199994123075,
+            "n": 200,
+            "median_ci95_ms": [
+              4.964399999153102,
+              5.130599998665275
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_torch_ptq_paper_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 27.17474999735714,
+            "p90_ms": 29.379739999421872,
+            "mean_ms": 27.703403999475995,
+            "std_ms": 1.4416521228387664,
+            "min_ms": 25.947300004190765,
+            "n": 50,
+            "throughput_img_s": 1177.5637311516073,
+            "median_ci95_ms": [
+              26.939199997286778,
+              27.68237250329548
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_torch_ptq_paper_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 1.3994433784451863,
+            "ci95": [
+              1.3656911260844486,
+              1.4273704881538996
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t1_b32": {
+            "ratio": 2.0528868040471195,
+            "ci95": [
+              2.0362050526060016,
+              2.1032305997639815
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t4_b1": {
+            "ratio": 1.451530915868894,
+            "ci95": [
+              1.422141569565664,
+              1.4804277211013837
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t4_b32": {
+            "ratio": 2.5028473124972024,
+            "ci95": [
+              2.4512490477170488,
+              2.5629979254418322
+            ],
+            "baseline": "torch_fp32"
+          }
+        }
+      },
+      "torch_qat_paper": {
+        "runtime": "pytorch-eager-cpu (x86)",
+        "format": "state_dict",
+        "size_mb": 2.35661,
+        "file_size_mb": 2.361906,
+        "top1": 92.57000088691711,
+        "executes_int8": true,
+        "latency": {
+          "t1_b1": {
+            "median_ms": 6.038250001438428,
+            "p90_ms": 7.075639998947736,
+            "mean_ms": 6.198955000181741,
+            "std_ms": 0.852633385893234,
+            "min_ms": 5.059399998572189,
+            "n": 200,
+            "median_ci95_ms": [
+              5.926400001044385,
+              6.226500001503155
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_torch_qat_paper_t1_b1.npy"
+          },
+          "t1_b32": {
+            "median_ms": 62.257750003482215,
+            "p90_ms": 66.83689000128652,
+            "mean_ms": 63.38381799985655,
+            "std_ms": 2.511277056577571,
+            "min_ms": 61.20760000339942,
+            "n": 50,
+            "throughput_img_s": 513.9922338698422,
+            "median_ci95_ms": [
+              62.07977499889239,
+              62.7567999981693
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_torch_qat_paper_t1_b32.npy"
+          },
+          "t4_b1": {
+            "median_ms": 5.537649998586858,
+            "p90_ms": 6.599129999813158,
+            "mean_ms": 5.69902449973597,
+            "std_ms": 0.6819482832709131,
+            "min_ms": 4.816500004380941,
+            "n": 200,
+            "median_ci95_ms": [
+              5.476133749652945,
+              5.596312497345934
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_torch_qat_paper_t4_b1.npy"
+          },
+          "t4_b32": {
+            "median_ms": 28.289149999181973,
+            "p90_ms": 31.184480003867066,
+            "mean_ms": 29.089836000202922,
+            "std_ms": 2.9064240371892707,
+            "min_ms": 26.465399998414796,
+            "n": 50,
+            "throughput_img_s": 1131.175733485288,
+            "median_ci95_ms": [
+              27.64490000117803,
+              28.75960000528721
+            ],
+            "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_torch_qat_paper_t4_b32.npy"
+          }
+        },
+        "speedup_vs_fp32": {
+          "t1_b1": {
+            "ratio": 1.190833436088825,
+            "ci95": [
+              1.1455604881900203,
+              1.2262381823999047
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t1_b32": {
+            "ratio": 2.0606719644201426,
+            "ci95": [
+              2.040803957874846,
+              2.1094531020636453
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t4_b1": {
+            "ratio": 1.3200906522841245,
+            "ci95": [
+              1.2998610780935957,
+              1.3405861145677755
+            ],
+            "baseline": "torch_fp32"
+          },
+          "t4_b32": {
+            "ratio": 2.404252160302993,
+            "ci95": [
+              2.3606084328200283,
+              2.4768750474132735
+            ],
+            "baseline": "torch_fp32"
+          }
+        }
+      }
+    },
+    "gpu_context": {
+      "available": true,
+      "onnxruntime_providers": [
+        "AzureExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "tensorrt_available": false,
+      "device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "pytorch_cuda_fp32": {
+        "b1": {
+          "median_ms": 7.113799998478498,
+          "p90_ms": 8.928579999337671,
+          "mean_ms": 7.381319000014628,
+          "std_ms": 1.159489877849449,
+          "min_ms": 6.047799994121306,
+          "n": 200,
+          "median_ci95_ms": [
+            7.028100000752602,
+            7.199949999630917
+          ],
+          "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_cuda_fp32_b1.npy"
+        },
+        "b32": {
+          "median_ms": 6.906999999046093,
+          "p90_ms": 6.9548100014799275,
+          "mean_ms": 6.674071999586886,
+          "std_ms": 0.3714626917723586,
+          "min_ms": 6.125400002929382,
+          "n": 50,
+          "throughput_img_s": 4632.981034373742,
+          "median_ci95_ms": [
+            6.726599996909499,
+            6.917299993801862
+          ],
+          "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_cuda_fp32_b32.npy"
+        }
+      },
+      "pytorch_cuda_fp16": {
+        "b1": {
+          "median_ms": 7.549549998657312,
+          "p90_ms": 8.963969998148968,
+          "mean_ms": 7.931231499933347,
+          "std_ms": 1.1251281924582583,
+          "min_ms": 7.125200005248189,
+          "n": 200,
+          "median_ci95_ms": [
+            7.47725000110222,
+            7.607799998368137
+          ],
+          "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_cuda_fp16_b1.npy"
+        },
+        "b32": {
+          "median_ms": 6.939600003533997,
+          "p90_ms": 9.914770000614228,
+          "mean_ms": 7.819756000099005,
+          "std_ms": 2.0846392301999868,
+          "min_ms": 6.724200000462588,
+          "n": 50,
+          "throughput_img_s": 4611.216782480831,
+          "median_ci95_ms": [
+            6.9014500004414,
+            7.125300006009638
+          ],
+          "raw_path": "C:\\Users\\ASUS\\comvis\\final-project-2\\results\\latency_raw\\mobilenet_v2_cuda_fp16_b32.npy"
+        }
+      },
+      "cuda_int8_probe": {
+        "returncode": 3221225477,
+        "returncode_hex": "0xc0000005",
+        "succeeded": false,
+        "crashed": true,
+        "stdout_tail": "loaded INT8 model\nmodule.to('cuda') returned without error\n",
+        "stderr_tail": "",
+        "last_stdout_line": "module.to('cuda') returned without error",
+        "interpretation": "child process killed by a native access violation (Windows 0xC0000005 / POSIX SIGSEGV) during the first quantized op on CUDA; no Python exception is raised"
+      }
+    },
+    "env_at_run": {
+      "ac_power": true,
+      "battery_percent": 100,
+      "power_plan": "Performance"
+    },
+    "provenance": {
+      "script": "benchmark.py",
+      "argv": [
+        "--arch",
+        "mobilenet_v2",
+        "--seed",
+        "42",
+        "--act",
+        "relu"
+      ],
+      "args": {
+        "arch": "mobilenet_v2",
+        "act": "relu",
+        "seed": 42,
+        "device": "cuda",
+        "smoke": false,
+        "data_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\data",
+        "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results",
+        "ckpt_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints",
+        "num_workers": 2,
+        "train_subset": null,
+        "val_subset": null,
+        "test_subset": null,
+        "eval_batch_size": 256,
+        "threads": [
+          1,
+          4
+        ],
+        "warmup": 20,
+        "iters": 200,
+        "batch": 32,
+        "iters_batch": 50,
+        "skip_torch": false,
+        "skip_gpu": false,
+        "engine": "x86",
+        "probe_cuda_int8": false
+      },
+      "code_hash": "ed14d68fc431a7d7",
+      "src_hash": "77b5c4f3b8008157",
+      "git_commit": "29de1f1bbfe5d882463b44f5590ed3b3bfb5605d",
+      "git_dirty": false,
+      "created": "2026-12-08T19:59:07"
+    }
+  }
+}

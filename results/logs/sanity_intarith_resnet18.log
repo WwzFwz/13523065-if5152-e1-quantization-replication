@@ -1,0 +1,4 @@
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sanity_check.py --results-dir C:\Users\ASUS\comvis\final-project-2\results --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints --arch resnet18 --stage intarith --strict
+
+!!! SANITY WARN [resnet18/intarith] exact_pertensor_fc: integer-only == PyTorch on 98.750% of outputs (max 1 LSB), eq7 identity True
+[sanity] PASS 8, WARN 1, FAIL 0, SKIP 0, INFO 0 (this call; stages ['intarith'], archs ['resnet18']) -> C:\Users\ASUS\comvis\final-project-2\results\sanity.json

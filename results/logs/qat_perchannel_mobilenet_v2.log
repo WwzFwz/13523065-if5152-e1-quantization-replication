@@ -1,0 +1,24 @@
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\qat.py --arch mobilenet_v2 --seed 42 --act relu --scheme perchannel --resume
+
+================================================================================
+[qat] mobilenet_v2 scheme=perchannel
+  arch=mobilenet_v2  seed=42  device=cuda  smoke=False  results_dir=C:\Users\ASUS\comvis\final-project-2\results  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints
+================================================================================
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\observer.py:229: UserWarning: Please use quant_min and quant_max to specify the range for observers.                     reduce_range will be deprecated in a future release of PyTorch.
+  warnings.warn(
+[qat] --resume: no C:\Users\ASUS\comvis\final-project-2\checkpoints\mobilenet_v2_qat_perchannel_last.pth; starting from epoch 1
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\utils.py:408: UserWarning: must run observer before calling calculate_qparams. Returning default values.
+  warnings.warn(
+ep 1/10 loss 0.0506 val(fq) 93.30% val(int8) 93.28% bn_frozen=False obs_frozen=False 74.2s
+ep 2/10 loss 0.0482 val(fq) 93.18% val(int8) 93.34% bn_frozen=False obs_frozen=False 64.2s
+ep 3/10 loss 0.0456 val(fq) 93.34% val(int8) 93.24% bn_frozen=False obs_frozen=False 64.2s
+ep 4/10 loss 0.0440 val(fq) 92.98% val(int8) 93.14% bn_frozen=False obs_frozen=False 64.4s
+ep 5/10 loss 0.0378 val(fq) 92.80% val(int8) 93.00% bn_frozen=True obs_frozen=False 63.1s
+ep 6/10 loss 0.0345 val(fq) 93.06% val(int8) 92.96% bn_frozen=True obs_frozen=False 63.1s
+ep 7/10 loss 0.0289 val(fq) 93.22% val(int8) 93.18% bn_frozen=True obs_frozen=True 63.1s
+ep 8/10 loss 0.0257 val(fq) 93.36% val(int8) 93.06% bn_frozen=True obs_frozen=True 63.4s
+ep 9/10 loss 0.0239 val(fq) 93.18% val(int8) 93.36% bn_frozen=True obs_frozen=True 63.6s
+ep 10/10 loss 0.0226 val(fq) 93.06% val(int8) 93.34% bn_frozen=True obs_frozen=True 64.6s
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\_utils.py:431: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  device=storage.device,
+[qat] mobilenet_v2/perchannel: INT8 test 92.93% (FP32 93.02%, fake-quant 92.93%, QAT weights in float 92.95%) train 11.8 min

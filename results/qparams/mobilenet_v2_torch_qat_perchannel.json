@@ -1,0 +1,4257 @@
+{
+  "arch": "mobilenet_v2",
+  "variant": "torch_qat_perchannel",
+  "scheme": "perchannel",
+  "checkpoint": "C:\\Users\\ASUS\\comvis\\final-project-2\\checkpoints\\mobilenet_v2_qat_perchannel_int8.pth",
+  "kind": "pytorch",
+  "n_layers": 71,
+  "layers": {
+    "features.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.020124109461903572,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        32,
+        3,
+        3,
+        3
+      ],
+      "weight_scale": {
+        "n": 32,
+        "min": 1.4275785815698327e-06,
+        "median": 0.0005404053372330964,
+        "max": 0.0028422900941222906
+      },
+      "weight_zero_point": {
+        "n": 32,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.42128193378448486
+    },
+    "features.1.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.03361636772751808,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        32,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": {
+        "n": 32,
+        "min": 2.47628031502245e-06,
+        "median": 0.007978982757776976,
+        "max": 0.019649449735879898
+      },
+      "weight_zero_point": {
+        "n": 32,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.8406226634979248
+    },
+    "features.1.conv.1": {
+      "type": "Conv2d",
+      "out_scale": 0.04600980505347252,
+      "out_zero_point": 56,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        16,
+        32,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 16,
+        "min": 0.0033508343622088432,
+        "median": 0.004559320863336325,
+        "max": 0.006410206202417612
+      },
+      "weight_zero_point": {
+        "n": 16,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.6656063199043274
+    },
+    "features.1.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 1.0,
+      "out_zero_point": 0
+    },
+    "features.2.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.023355338722467422,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        96,
+        16,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 96,
+        "min": 5.207455615163781e-06,
+        "median": 0.0014950886252336204,
+        "max": 0.0036153304390609264
+      },
+      "weight_zero_point": {
+        "n": 96,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.24837180972099304
+    },
+    "features.2.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.03246551752090454,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        96,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": {
+        "n": 96,
+        "min": 0.0001634506043046713,
+        "median": 0.008236206602305174,
+        "max": 0.023891018703579903
+      },
+      "weight_zero_point": {
+        "n": 96,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.5545538067817688
+    },
+    "features.2.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 0.04602427035570145,
+      "out_zero_point": 76,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        24,
+        96,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 24,
+        "min": 0.0009180122287943959,
+        "median": 0.003088010475039482,
+        "max": 0.004086161497980356
+      },
+      "weight_zero_point": {
+        "n": 24,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.5440425872802734
+    },
+    "features.2.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 1.0,
+      "out_zero_point": 0
+    },
+    "features.3.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.010202296078205109,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        144,
+        24,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 144,
+        "min": 2.2156011709739687e-06,
+        "median": 0.0008849533915054053,
+        "max": 0.0026284712366759777
+      },
+      "weight_zero_point": {
+        "n": 144,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.17522887885570526
+    },
+    "features.3.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.023269562050700188,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        144,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": {
+        "n": 144,
+        "min": 1.6001053154468536e-05,
+        "median": 0.0077406056225299835,
+        "max": 0.017672326415777206
+      },
+      "weight_zero_point": {
+        "n": 144,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.2012481540441513
+    },
+    "features.3.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 0.03837481886148453,
+      "out_zero_point": 61,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        24,
+        144,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 24,
+        "min": 0.0008513074135407805,
+        "median": 0.0036323624663054943,
+        "max": 0.007440860848873854
+      },
+      "weight_zero_point": {
+        "n": 24,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.40007075667381287
+    },
+    "features.3.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 0.05298382416367531,
+      "out_zero_point": 66
+    },
+    "features.4.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.01400850061327219,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        144,
+        24,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 144,
+        "min": 6.688249527542212e-07,
+        "median": 0.0008508450409863144,
+        "max": 0.002167424885556102
+      },
+      "weight_zero_point": {
+        "n": 144,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.25793957710266113
+    },
+    "features.4.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.023547131568193436,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        144,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": {
+        "n": 144,
+        "min": 3.041439049411565e-05,
+        "median": 0.005527885630726814,
+        "max": 0.015227305702865124
+      },
+      "weight_zero_point": {
+        "n": 144,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.8266894221305847
+    },
+    "features.4.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 0.0414833128452301,
+      "out_zero_point": 61,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        32,
+        144,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 32,
+        "min": 0.001616808120161295,
+        "median": 0.0028498591855168343,
+        "max": 0.004854442551732063
+      },
+      "weight_zero_point": {
+        "n": 32,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.6642377376556396
+    },
+    "features.4.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 1.0,
+      "out_zero_point": 0
+    },
+    "features.5.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.008055750280618668,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        192,
+        32,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 192,
+        "min": 2.0969071101717418e-07,
+        "median": 0.00044462826917879283,
+        "max": 0.0009890093933790922
+      },
+      "weight_zero_point": {
+        "n": 192,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.2073877602815628
+    },
+    "features.5.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.011377495713531971,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        192,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": {
+        "n": 192,
+        "min": 6.795758508815197e-06,
+        "median": 0.008467782754451036,
+        "max": 0.02937236800789833
+      },
+      "weight_zero_point": {
+        "n": 192,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.3231852650642395
+    },
+    "features.5.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 0.03201420232653618,
+      "out_zero_point": 66,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        32,
+        192,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 32,
+        "min": 2.825004412443377e-05,
+        "median": 0.002871846896596253,
+        "max": 0.006839398294687271
+      },
+      "weight_zero_point": {
+        "n": 32,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.33030059933662415
+    },
+    "features.5.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 0.04214189946651459,
+      "out_zero_point": 62
+    },
+    "features.6.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.008133089169859886,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        192,
+        32,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 192,
+        "min": 1.1920928955078125e-07,
+        "median": 0.00046893107355572283,
+        "max": 0.0013941485667601228
+      },
+      "weight_zero_point": {
+        "n": 192,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.16462458670139313
+    },
+    "features.6.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.01455792598426342,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        192,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": {
+        "n": 192,
+        "min": 1.4120712876319885e-05,
+        "median": 0.008364571258425713,
+        "max": 0.029753535985946655
+      },
+      "weight_zero_point": {
+        "n": 192,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.2694476544857025
+    },
+    "features.6.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 0.03136216849088669,
+      "out_zero_point": 53,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        32,
+        192,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 32,
+        "min": 0.0010499163763597608,
+        "median": 0.0036149575607851148,
+        "max": 0.0066742016933858395
+      },
+      "weight_zero_point": {
+        "n": 32,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.3013595640659332
+    },
+    "features.6.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 0.05083482712507248,
+      "out_zero_point": 57
+    },
+    "features.7.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.01688450574874878,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        192,
+        32,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 192,
+        "min": 9.112278007705754e-07,
+        "median": 0.0005875186470802873,
+        "max": 0.0019407386425882578
+      },
+      "weight_zero_point": {
+        "n": 192,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.28003156185150146
+    },
+    "features.7.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.02445378713309765,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        192,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": {
+        "n": 192,
+        "min": 5.992383648845134e-06,
+        "median": 0.005568018648773432,
+        "max": 0.06073650345206261
+      },
+      "weight_zero_point": {
+        "n": 192,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.5589091777801514
+    },
+    "features.7.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 0.03472813963890076,
+      "out_zero_point": 65,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        64,
+        192,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 64,
+        "min": 0.001443550456315279,
+        "median": 0.0024187377421185374,
+        "max": 0.0039504049345850945
+      },
+      "weight_zero_point": {
+        "n": 64,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.6221349835395813
+    },
+    "features.7.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 1.0,
+      "out_zero_point": 0
+    },
+    "features.8.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.006974583491683006,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        384,
+        64,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 384,
+        "min": 2.717473535085446e-07,
+        "median": 0.0003047810314456001,
+        "max": 0.0008296302403323352
+      },
+      "weight_zero_point": {
+        "n": 384,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.15887431800365448
+    },
+    "features.8.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.01028203684836626,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        384,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": {
+        "n": 384,
+        "min": 3.1198800570564345e-05,
+        "median": 0.007605231832712889,
+        "max": 0.03402312844991684
+      },
+      "weight_zero_point": {
+        "n": 384,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.3541552722454071
+    },
+    "features.8.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 0.02285347506403923,
+      "out_zero_point": 64,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        64,
+        384,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 64,
+        "min": 6.694126932416111e-05,
+        "median": 0.0024656907189637423,
+        "max": 0.0059644365683197975
+      },
+      "weight_zero_point": {
+        "n": 64,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.34767261147499084
+    },
+    "features.8.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 0.034943677484989166,
+      "out_zero_point": 64
+    },
+    "features.9.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.005641026422381401,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        384,
+        64,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 384,
+        "min": 1.281968025068636e-07,
+        "median": 0.00019458630413282663,
+        "max": 0.0008021738030947745
+      },
+      "weight_zero_point": {
+        "n": 384,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.13077352941036224
+    },
+    "features.9.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.010505061596632004,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        384,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": {
+        "n": 384,
+        "min": 1.1611409718170762e-05,
+        "median": 0.005613070679828525,
+        "max": 0.03866632655262947
+      },
+      "weight_zero_point": {
+        "n": 384,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.23012255132198334
+    },
+    "features.9.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 0.019004395231604576,
+      "out_zero_point": 71,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        64,
+        384,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 64,
+        "min": 0.00030015260563232005,
+        "median": 0.0024691206635907292,
+        "max": 0.006263764575123787
+      },
+      "weight_zero_point": {
+        "n": 64,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.17689436674118042
+    },
+    "features.9.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 0.036127083003520966,
+      "out_zero_point": 63
+    },
+    "features.10.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.005658056121319532,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        384,
+        64,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 384,
+        "min": 3.392786140921089e-07,
+        "median": 5.4293243010761216e-05,
+        "max": 0.0008449300075881183
+      },
+      "weight_zero_point": {
+        "n": 384,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.1859079897403717
+    },
+    "features.10.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.009626503102481365,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        384,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": {
+        "n": 384,
+        "min": 1.7003538914650562e-06,
+        "median": 0.004864104324951768,
+        "max": 0.05281193554401398
+      },
+      "weight_zero_point": {
+        "n": 384,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.28212687373161316
+    },
+    "features.10.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 0.019620748236775398,
+      "out_zero_point": 62,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        64,
+        384,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 64,
+        "min": 0.00026952053303830326,
+        "median": 0.002556819119490683,
+        "max": 0.007035933900624514
+      },
+      "weight_zero_point": {
+        "n": 64,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.3069217801094055
+    },
+    "features.10.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 0.038869887590408325,
+      "out_zero_point": 62
+    },
+    "features.11.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.019225813448429108,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        384,
+        64,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 384,
+        "min": 1.1920928955078125e-07,
+        "median": 0.0004476805333979428,
+        "max": 0.0011904555140063167
+      },
+      "weight_zero_point": {
+        "n": 384,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.24501338601112366
+    },
+    "features.11.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.02758793719112873,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        384,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": {
+        "n": 384,
+        "min": 1.249990987162164e-06,
+        "median": 0.007782025029882789,
+        "max": 0.06905928254127502
+      },
+      "weight_zero_point": {
+        "n": 384,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.5194246768951416
+    },
+    "features.11.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 0.026454348117113113,
+      "out_zero_point": 64,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        96,
+        384,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 96,
+        "min": 0.0008991230861283839,
+        "median": 0.001793396775610745,
+        "max": 0.0028214268386363983
+      },
+      "weight_zero_point": {
+        "n": 96,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.4321781098842621
+    },
+    "features.11.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 1.0,
+      "out_zero_point": 0
+    },
+    "features.12.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.007134419400244951,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        576,
+        96,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 576,
+        "min": 4.270684996754426e-07,
+        "median": 0.0002696112642297521,
+        "max": 0.0007900836644694209
+      },
+      "weight_zero_point": {
+        "n": 576,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.12365236133337021
+    },
+    "features.12.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.010913657955825329,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        576,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": {
+        "n": 576,
+        "min": 8.478328709315974e-06,
+        "median": 0.0049734876956790686,
+        "max": 0.03199788182973862
+      },
+      "weight_zero_point": {
+        "n": 576,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.2892105281352997
+    },
+    "features.12.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 0.02294071763753891,
+      "out_zero_point": 54,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        96,
+        576,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 96,
+        "min": 0.00013561594823841006,
+        "median": 0.0019218222587369382,
+        "max": 0.005018118768930435
+      },
+      "weight_zero_point": {
+        "n": 96,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.3075449466705322
+    },
+    "features.12.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 0.031135836616158485,
+      "out_zero_point": 61
+    },
+    "features.13.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.006385827902704477,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        576,
+        96,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 576,
+        "min": 1.3699938961053704e-07,
+        "median": 0.00020530929759843275,
+        "max": 0.0008619182044640183
+      },
+      "weight_zero_point": {
+        "n": 576,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.18502195179462433
+    },
+    "features.13.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.01328783668577671,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        576,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": {
+        "n": 576,
+        "min": 1.2103398148610722e-05,
+        "median": 0.004133286187425256,
+        "max": 0.02799365669488907
+      },
+      "weight_zero_point": {
+        "n": 576,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.2925639748573303
+    },
+    "features.13.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 0.026465371251106262,
+      "out_zero_point": 58,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        96,
+        576,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 96,
+        "min": 0.00030842068372294307,
+        "median": 0.0024092072853818536,
+        "max": 0.006167962681502104
+      },
+      "weight_zero_point": {
+        "n": 96,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.1895480453968048
+    },
+    "features.13.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 0.037718020379543304,
+      "out_zero_point": 58
+    },
+    "features.14.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.010178988799452782,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        576,
+        96,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 576,
+        "min": 1.1920928955078125e-07,
+        "median": 0.0001601140247657895,
+        "max": 0.0008389324066229165
+      },
+      "weight_zero_point": {
+        "n": 576,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.20512911677360535
+    },
+    "features.14.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.02131941355764866,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        576,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": {
+        "n": 576,
+        "min": 3.849512722808868e-06,
+        "median": 0.0049801478162407875,
+        "max": 0.03472064062952995
+      },
+      "weight_zero_point": {
+        "n": 576,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.3497829735279083
+    },
+    "features.14.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 0.02122691087424755,
+      "out_zero_point": 70,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        160,
+        576,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 160,
+        "min": 0.0004102482052985579,
+        "median": 0.0009641424403525889,
+        "max": 0.0023761328775435686
+      },
+      "weight_zero_point": {
+        "n": 160,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.3746855556964874
+    },
+    "features.14.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 1.0,
+      "out_zero_point": 0
+    },
+    "features.15.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.005202573258429766,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        960,
+        160,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 960,
+        "min": 1.1920928955078125e-07,
+        "median": 0.00025258216192014515,
+        "max": 0.0008327765972353518
+      },
+      "weight_zero_point": {
+        "n": 960,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.0988064557313919
+    },
+    "features.15.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.0076489560306072235,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        960,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": {
+        "n": 960,
+        "min": 1.3781981579086278e-05,
+        "median": 0.004442411474883556,
+        "max": 0.020456137135624886
+      },
+      "weight_zero_point": {
+        "n": 960,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.20914798974990845
+    },
+    "features.15.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 0.017897838726639748,
+      "out_zero_point": 64,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        160,
+        960,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 160,
+        "min": 4.994221671950072e-05,
+        "median": 0.001459163089748472,
+        "max": 0.006116079166531563
+      },
+      "weight_zero_point": {
+        "n": 160,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.43031156063079834
+    },
+    "features.15.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 0.02535957843065262,
+      "out_zero_point": 75
+    },
+    "features.16.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.004746486898511648,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        960,
+        160,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 960,
+        "min": 1.1344329777784878e-06,
+        "median": 0.00020428381685633212,
+        "max": 0.0006192544824443758
+      },
+      "weight_zero_point": {
+        "n": 960,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.11260811984539032
+    },
+    "features.16.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.007039287127554417,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        960,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": {
+        "n": 960,
+        "min": 9.041083103511482e-06,
+        "median": 0.0029281667666509748,
+        "max": 0.013792430981993675
+      },
+      "weight_zero_point": {
+        "n": 960,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.15002679824829102
+    },
+    "features.16.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 0.015528647229075432,
+      "out_zero_point": 61,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        160,
+        960,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 160,
+        "min": 2.016336475207936e-05,
+        "median": 0.0016885425429791212,
+        "max": 0.006974895019084215
+      },
+      "weight_zero_point": {
+        "n": 160,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.17970523238182068
+    },
+    "features.16.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 0.028239626437425613,
+      "out_zero_point": 70
+    },
+    "features.17.conv.0.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.006189919076859951,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        960,
+        160,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 960,
+        "min": 2.5475728193669056e-07,
+        "median": 0.0002684947394300252,
+        "max": 0.0009653617162257433
+      },
+      "weight_zero_point": {
+        "n": 960,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.13778570294380188
+    },
+    "features.17.conv.1.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.01094136480242014,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        960,
+        1,
+        3,
+        3
+      ],
+      "weight_scale": {
+        "n": 960,
+        "min": 1.9059227270190604e-05,
+        "median": 0.005491846706718206,
+        "max": 0.02468402497470379
+      },
+      "weight_zero_point": {
+        "n": 960,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.2641063332557678
+    },
+    "features.17.conv.2": {
+      "type": "Conv2d",
+      "out_scale": 0.009430857375264168,
+      "out_zero_point": 66,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        320,
+        960,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 320,
+        "min": 0.00043163527152501047,
+        "median": 0.0008323892252519727,
+        "max": 0.003175842110067606
+      },
+      "weight_zero_point": {
+        "n": 320,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.25930050015449524
+    },
+    "features.17.skip_add": {
+      "type": "QFunctional",
+      "out_scale": 1.0,
+      "out_zero_point": 0
+    },
+    "features.18.0": {
+      "type": "ConvReLU2d",
+      "out_scale": 0.012136767618358135,
+      "out_zero_point": 0,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -128,
+      "weight_int_max": 127,
+      "weight_shape": [
+        1280,
+        320,
+        1,
+        1
+      ],
+      "weight_scale": {
+        "n": 1280,
+        "min": 0.00024272508744616061,
+        "median": 0.0005764499073848128,
+        "max": 0.0010564890690147877
+      },
+      "weight_zero_point": {
+        "n": 1280,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.11131975799798965
+    },
+    "classifier.1": {
+      "type": "Linear",
+      "out_scale": 0.18877822160720825,
+      "out_zero_point": 32,
+      "weight_dtype": "torch.qint8",
+      "weight_qscheme": "torch.per_channel_affine",
+      "weight_int_min": -98,
+      "weight_int_max": 127,
+      "weight_shape": [
+        10,
+        1280
+      ],
+      "weight_scale": {
+        "n": 10,
+        "min": 0.0014106127200648189,
+        "median": 0.0015421131975017488,
+        "max": 0.0016989080468192697
+      },
+      "weight_zero_point": {
+        "n": 10,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "bias_abs_max": 0.13477937877178192
+    },
+    "quant": {
+      "type": "Quantize",
+      "out_scale": 0.03240915387868881,
+      "out_zero_point": 61,
+      "dtype": "torch.quint8"
+    }
+  },
+  "observers": {
+    "features.0.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 32,
+        "min": -0.3116215765476227,
+        "median": -0.06305509246885777,
+        "max": -0.00012293143663555384
+      },
+      "max_val": {
+        "n": 32,
+        "min": 0.00018201627244707197,
+        "median": 0.05423767492175102,
+        "max": 0.36239197850227356
+      },
+      "scale": {
+        "n": 32,
+        "min": 6.0999998822808266e-05,
+        "median": 0.0005404326075222343,
+        "max": 0.0028534801676869392
+      },
+      "zero_point": {
+        "n": 32,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.0.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 2.5557618141174316,
+      "scale": 0.020124109461903572,
+      "zero_point": 0
+    },
+    "features.1.conv.0.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 32,
+        "min": -1.571423053741455,
+        "median": -0.6334816813468933,
+        "max": -0.0002241866895928979
+      },
+      "max_val": {
+        "n": 32,
+        "min": 0.00031572574516758323,
+        "median": 0.6524499952793121,
+        "max": 2.5053048133850098
+      },
+      "scale": {
+        "n": 32,
+        "min": 6.0999998822808266e-05,
+        "median": 0.00795302726328373,
+        "max": 0.019726809114217758
+      },
+      "zero_point": {
+        "n": 32,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.1.conv.0.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 4.269278526306152,
+      "scale": 0.03361636772751808,
+      "zero_point": 0
+    },
+    "features.1.conv.1.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 16,
+        "min": -0.7435027956962585,
+        "median": -0.5260606706142426,
+        "max": -0.20784395933151245
+      },
+      "max_val": {
+        "n": 16,
+        "min": 0.24527493119239807,
+        "median": 0.47002270817756653,
+        "max": 0.8173012733459473
+      },
+      "scale": {
+        "n": 16,
+        "min": 0.00333774508908391,
+        "median": 0.004547284217551351,
+        "max": 0.006435443181544542
+      },
+      "zero_point": {
+        "n": 16,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.1.conv.1.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": -2.5941572189331055,
+      "max_val": 3.2490878105163574,
+      "scale": 0.04600980505347252,
+      "zero_point": 56
+    },
+    "features.1.skip_add.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": Infinity,
+      "max_val": -Infinity,
+      "scale": 1.0,
+      "zero_point": 0
+    },
+    "features.2.conv.0.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 96,
+        "min": -0.3897891044616699,
+        "median": -0.15901588648557663,
+        "max": -0.0006639505736529827
+      },
+      "max_val": {
+        "n": 96,
+        "min": 0.0006122221820987761,
+        "median": 0.1552305594086647,
+        "max": 0.4609546363353729
+      },
+      "scale": {
+        "n": 96,
+        "min": 6.0999998822808266e-05,
+        "median": 0.0014892484177835286,
+        "max": 0.0036295640747994184
+      },
+      "zero_point": {
+        "n": 96,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.2.conv.0.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 2.96612811088562,
+      "scale": 0.023355338722467422,
+      "zero_point": 0
+    },
+    "features.2.conv.1.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 96,
+        "min": -2.263523817062378,
+        "median": -0.7868241369724274,
+        "max": -0.020839951932430267
+      },
+      "max_val": {
+        "n": 96,
+        "min": -0.004435938782989979,
+        "median": 0.9217610955238342,
+        "max": 3.046104907989502
+      },
+      "scale": {
+        "n": 96,
+        "min": 0.00016281212447211146,
+        "median": 0.008217954076826572,
+        "max": 0.023985078558325768
+      },
+      "zero_point": {
+        "n": 96,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 127.0
+      }
+    },
+    "features.2.conv.1.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 4.1231207847595215,
+      "scale": 0.03246551752090454,
+      "zero_point": 0
+    },
+    "features.2.conv.2.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 24,
+        "min": -0.5209856033325195,
+        "median": -0.3262718617916107,
+        "max": -0.11704655736684799
+      },
+      "max_val": {
+        "n": 24,
+        "min": 0.07887615263462067,
+        "median": 0.3409125506877899,
+        "max": 0.4835353493690491
+      },
+      "scale": {
+        "n": 24,
+        "min": 0.0009144262294284999,
+        "median": 0.003087849821895361,
+        "max": 0.004070200026035309
+      },
+      "zero_point": {
+        "n": 24,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.2.conv.2.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": -3.5183589458465576,
+      "max_val": 2.326723575592041,
+      "scale": 0.04602427035570145,
+      "zero_point": 76
+    },
+    "features.2.skip_add.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": Infinity,
+      "max_val": -Infinity,
+      "scale": 1.0,
+      "zero_point": 0
+    },
+    "features.3.conv.0.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 144,
+        "min": -0.24860253930091858,
+        "median": -0.09364384785294533,
+        "max": -0.0002824891416821629
+      },
+      "max_val": {
+        "n": 144,
+        "min": 0.00026315340073779225,
+        "median": 0.09784339740872383,
+        "max": 0.33513009548187256
+      },
+      "scale": {
+        "n": 144,
+        "min": 6.0999998822808266e-05,
+        "median": 0.0008815606706775725,
+        "max": 0.0026388196274638176
+      },
+      "zero_point": {
+        "n": 144,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.3.conv.0.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 1.2956916093826294,
+      "scale": 0.010202296078205109,
+      "zero_point": 0
+    },
+    "features.3.conv.1.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 144,
+        "min": -2.2532215118408203,
+        "median": -0.870458334684372,
+        "max": 0.024980930611491203
+      },
+      "max_val": {
+        "n": 144,
+        "min": -0.009950846433639526,
+        "median": 0.8939923048019409,
+        "max": 1.9331687688827515
+      },
+      "scale": {
+        "n": 144,
+        "min": 6.0999998822808266e-05,
+        "median": 0.007748645264655352,
+        "max": 0.01760329306125641
+      },
+      "zero_point": {
+        "n": 144,
+        "min": -128.0,
+        "median": 0.0,
+        "max": 127.0
+      }
+    },
+    "features.3.conv.1.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 2.9552342891693115,
+      "scale": 0.023269562050700188,
+      "zero_point": 0
+    },
+    "features.3.conv.2.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 24,
+        "min": -0.9487097859382629,
+        "median": -0.37539827823638916,
+        "max": -0.07024209946393967
+      },
+      "max_val": {
+        "n": 24,
+        "min": 0.07114149630069733,
+        "median": 0.4150257706642151,
+        "max": 0.8402374386787415
+      },
+      "scale": {
+        "n": 24,
+        "min": 0.000854659010656178,
+        "median": 0.0036322770174592733,
+        "max": 0.007411795202642679
+      },
+      "zero_point": {
+        "n": 24,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.3.conv.2.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": -2.3556113243103027,
+      "max_val": 2.517990827560425,
+      "scale": 0.03837481886148453,
+      "zero_point": 61
+    },
+    "features.3.skip_add.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": -3.511929988861084,
+      "max_val": 3.217015504837036,
+      "scale": 0.05298382416367531,
+      "zero_point": 66
+    },
+    "features.4.conv.0.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 144,
+        "min": -0.2153327912092209,
+        "median": -0.09337780252099037,
+        "max": -7.873136200942099e-05
+      },
+      "max_val": {
+        "n": 144,
+        "min": 8.527518366463482e-05,
+        "median": 0.09702446684241295,
+        "max": 0.27634668350219727
+      },
+      "scale": {
+        "n": 144,
+        "min": 6.0999998822808266e-05,
+        "median": 0.0008508438768330961,
+        "max": 0.002175958128646016
+      },
+      "zero_point": {
+        "n": 144,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.4.conv.0.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 1.779079556465149,
+      "scale": 0.01400850061327219,
+      "zero_point": 0
+    },
+    "features.4.conv.1.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 144,
+        "min": -1.8189760446548462,
+        "median": -0.5269583761692047,
+        "max": 0.2659496068954468
+      },
+      "max_val": {
+        "n": 144,
+        "min": -0.3108212351799011,
+        "median": 0.39033496379852295,
+        "max": 1.9414814710617065
+      },
+      "scale": {
+        "n": 144,
+        "min": 6.0999998822808266e-05,
+        "median": 0.004255177220329642,
+        "max": 0.015287255868315697
+      },
+      "zero_point": {
+        "n": 144,
+        "min": -128.0,
+        "median": 0.0,
+        "max": 127.0
+      }
+    },
+    "features.4.conv.1.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 2.990485668182373,
+      "scale": 0.023547131568193436,
+      "zero_point": 0
+    },
+    "features.4.conv.2.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 32,
+        "min": -0.6189414262771606,
+        "median": -0.312608003616333,
+        "max": -0.18379852175712585
+      },
+      "max_val": {
+        "n": 32,
+        "min": 0.1945357471704483,
+        "median": 0.3522666245698929,
+        "max": 0.5712383985519409
+      },
+      "scale": {
+        "n": 32,
+        "min": 0.001610492472536862,
+        "median": 0.002849839744158089,
+        "max": 0.0048354798927903175
+      },
+      "zero_point": {
+        "n": 32,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.4.conv.2.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": -2.511687755584717,
+      "max_val": 2.756692886352539,
+      "scale": 0.0414833128452301,
+      "zero_point": 61
+    },
+    "features.4.skip_add.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": Infinity,
+      "max_val": -Infinity,
+      "scale": 1.0,
+      "zero_point": 0
+    },
+    "features.5.conv.0.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 192,
+        "min": -0.12609869241714478,
+        "median": -0.048497965559363365,
+        "max": -2.6735566279967315e-05
+      },
+      "max_val": {
+        "n": 192,
+        "min": 2.526371281419415e-05,
+        "median": 0.05075182020664215,
+        "max": 0.1250353306531906
+      },
+      "scale": {
+        "n": 192,
+        "min": 6.0999998822808266e-05,
+        "median": 0.00044443749357014894,
+        "max": 0.0009851460345089436
+      },
+      "zero_point": {
+        "n": 192,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.5.conv.0.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 1.0230802297592163,
+      "scale": 0.008055750280618668,
+      "zero_point": 0
+    },
+    "features.5.conv.1.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 192,
+        "min": -3.7449769973754883,
+        "median": -0.8565212190151215,
+        "max": 0.05706291273236275
+      },
+      "max_val": {
+        "n": 192,
+        "min": -0.2382369339466095,
+        "median": 1.0023521780967712,
+        "max": 3.322983503341675
+      },
+      "scale": {
+        "n": 192,
+        "min": 6.0999998822808266e-05,
+        "median": 0.008489942643791437,
+        "max": 0.029257632791996002
+      },
+      "zero_point": {
+        "n": 192,
+        "min": -128.0,
+        "median": 0.0,
+        "max": 127.0
+      }
+    },
+    "features.5.conv.1.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 1.4449419975280762,
+      "scale": 0.011377495713531971,
+      "zero_point": 0
+    },
+    "features.5.conv.2.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 32,
+        "min": -0.8720232844352722,
+        "median": -0.33484745025634766,
+        "max": -0.0029817766044288874
+      },
+      "max_val": {
+        "n": 32,
+        "min": 0.0036018805112689734,
+        "median": 0.329769492149353,
+        "max": 0.8171284198760986
+      },
+      "scale": {
+        "n": 32,
+        "min": 6.0999998822808266e-05,
+        "median": 0.0028726046439260244,
+        "max": 0.006812681909650564
+      },
+      "zero_point": {
+        "n": 32,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.5.conv.2.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": -2.123847484588623,
+      "max_val": 1.941955804824829,
+      "scale": 0.03201419860124588,
+      "zero_point": 66
+    },
+    "features.5.skip_add.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": -2.5980961322784424,
+      "max_val": 2.753925085067749,
+      "scale": 0.04214189946651459,
+      "zero_point": 62
+    },
+    "features.6.conv.0.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 192,
+        "min": -0.14980527758598328,
+        "median": -0.05258193239569664,
+        "max": -6.245059580578527e-07
+      },
+      "max_val": {
+        "n": 192,
+        "min": 4.452442112778954e-07,
+        "median": 0.048694880679249763,
+        "max": 0.17775394022464752
+      },
+      "scale": {
+        "n": 192,
+        "min": 6.0999998822808266e-05,
+        "median": 0.000468946440378204,
+        "max": 0.001399637316353619
+      },
+      "zero_point": {
+        "n": 192,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.6.conv.0.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 1.0329023599624634,
+      "scale": 0.008133089169859886,
+      "zero_point": 0
+    },
+    "features.6.conv.1.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 192,
+        "min": -2.141087055206299,
+        "median": -0.8467023372650146,
+        "max": 0.007736634463071823
+      },
+      "max_val": {
+        "n": 192,
+        "min": -0.15867117047309875,
+        "median": 0.9766075611114502,
+        "max": 3.7935757637023926
+      },
+      "scale": {
+        "n": 192,
+        "min": 6.0999998822808266e-05,
+        "median": 0.008311096578836441,
+        "max": 0.02987067587673664
+      },
+      "zero_point": {
+        "n": 192,
+        "min": -128.0,
+        "median": 0.0,
+        "max": 127.0
+      }
+    },
+    "features.6.conv.1.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 1.8488565683364868,
+      "scale": 0.01455792598426342,
+      "zero_point": 0
+    },
+    "features.6.conv.2.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 32,
+        "min": -0.6997777223587036,
+        "median": -0.36338967084884644,
+        "max": -0.0809851661324501
+      },
+      "max_val": {
+        "n": 32,
+        "min": 0.05259431153535843,
+        "median": 0.37899649143218994,
+        "max": 0.8509607315063477
+      },
+      "scale": {
+        "n": 32,
+        "min": 0.0010458151809871197,
+        "median": 0.0036152215907350183,
+        "max": 0.006700478028506041
+      },
+      "zero_point": {
+        "n": 32,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.6.conv.2.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": -1.6572681665420532,
+      "max_val": 2.3257274627685547,
+      "scale": 0.03136216849088669,
+      "zero_point": 53
+    },
+    "features.6.skip_add.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": -2.8917722702026367,
+      "max_val": 3.564251184463501,
+      "scale": 0.05083483085036278,
+      "zero_point": 57
+    },
+    "features.7.conv.0.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 192,
+        "min": -0.2233322560787201,
+        "median": -0.06623459607362747,
+        "max": -0.0001161815453087911
+      },
+      "max_val": {
+        "n": 192,
+        "min": 0.00011317079770378768,
+        "median": 0.06674816086888313,
+        "max": 0.24744418263435364
+      },
+      "scale": {
+        "n": 192,
+        "min": 6.0999998822808266e-05,
+        "median": 0.0005898317031096667,
+        "max": 0.0019483794458210468
+      },
+      "zero_point": {
+        "n": 192,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.7.conv.0.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 2.14433217048645,
+      "scale": 0.01688450574874878,
+      "zero_point": 0
+    },
+    "features.7.conv.1.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 192,
+        "min": -4.821635723114014,
+        "median": -0.28548988699913025,
+        "max": 0.8597309589385986
+      },
+      "max_val": {
+        "n": 192,
+        "min": -0.6818744540214539,
+        "median": 0.17266753315925598,
+        "max": 7.743904113769531
+      },
+      "scale": {
+        "n": 192,
+        "min": 6.0999998822808266e-05,
+        "median": 0.003238075994886458,
+        "max": 0.06097562238574028
+      },
+      "zero_point": {
+        "n": 192,
+        "min": -128.0,
+        "median": 0.0,
+        "max": 127.0
+      }
+    },
+    "features.7.conv.1.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 3.105630874633789,
+      "scale": 0.02445378713309765,
+      "zero_point": 0
+    },
+    "features.7.conv.2.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 64,
+        "min": -0.5030701160430908,
+        "median": -0.2831435799598694,
+        "max": -0.1329224556684494
+      },
+      "max_val": {
+        "n": 64,
+        "min": 0.16686584055423737,
+        "median": 0.28166455030441284,
+        "max": 0.5036766529083252
+      },
+      "scale": {
+        "n": 64,
+        "min": 0.0014492336194962263,
+        "median": 0.0024187732487916946,
+        "max": 0.003965958021581173
+      },
+      "zero_point": {
+        "n": 64,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.7.conv.2.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": -2.2608859539031982,
+      "max_val": 2.149588108062744,
+      "scale": 0.034728143364191055,
+      "zero_point": 65
+    },
+    "features.7.skip_add.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": Infinity,
+      "max_val": -Infinity,
+      "scale": 1.0,
+      "zero_point": 0
+    },
+    "features.8.conv.0.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 384,
+        "min": -0.10572607815265656,
+        "median": -0.0343253742903471,
+        "max": -3.322073462186381e-05
+      },
+      "max_val": {
+        "n": 384,
+        "min": 3.464778637862764e-05,
+        "median": 0.034840015694499016,
+        "max": 0.10577785223722458
+      },
+      "scale": {
+        "n": 384,
+        "min": 6.0999998822808266e-05,
+        "median": 0.00030494402744807303,
+        "max": 0.0008328964468091726
+      },
+      "zero_point": {
+        "n": 384,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.8.conv.0.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 0.8857721090316772,
+      "scale": 0.006974583491683006,
+      "zero_point": 0
+    },
+    "features.8.conv.1.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 384,
+        "min": -2.5319039821624756,
+        "median": -0.7620325982570648,
+        "max": 0.26282116770744324
+      },
+      "max_val": {
+        "n": 384,
+        "min": -0.20225511491298676,
+        "median": 0.843081921339035,
+        "max": 4.337948799133301
+      },
+      "scale": {
+        "n": 384,
+        "min": 6.0999998822808266e-05,
+        "median": 0.007541551720350981,
+        "max": 0.034157078713178635
+      },
+      "zero_point": {
+        "n": 384,
+        "min": -128.0,
+        "median": 0.0,
+        "max": 127.0
+      }
+    },
+    "features.8.conv.1.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 1.3058186769485474,
+      "scale": 0.01028203684836626,
+      "zero_point": 0
+    },
+    "features.8.conv.2.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 64,
+        "min": -0.5737818479537964,
+        "median": -0.307379812002182,
+        "max": -0.006509318482130766
+      },
+      "max_val": {
+        "n": 64,
+        "min": 0.008535011671483517,
+        "median": 0.2711797207593918,
+        "max": 0.760465681552887
+      },
+      "scale": {
+        "n": 64,
+        "min": 6.720481906086206e-05,
+        "median": 0.002456059097312391,
+        "max": 0.005987918935716152
+      },
+      "zero_point": {
+        "n": 64,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.8.conv.2.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": -1.4626550674438477,
+      "max_val": 1.4397363662719727,
+      "scale": 0.02285347506403923,
+      "zero_point": 64
+    },
+    "features.8.skip_add.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": -2.2427735328674316,
+      "max_val": 2.1950736045837402,
+      "scale": 0.034943677484989166,
+      "zero_point": 64
+    },
+    "features.9.conv.0.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 384,
+        "min": -0.10227715969085693,
+        "median": -0.021738178096711636,
+        "max": -1.632487510505598e-05
+      },
+      "max_val": {
+        "n": 384,
+        "min": 1.6345093172276393e-05,
+        "median": 0.020749377086758614,
+        "max": 0.09423109889030457
+      },
+      "scale": {
+        "n": 384,
+        "min": 6.0999998822808266e-05,
+        "median": 0.0001938261993927881,
+        "max": 0.0007990403100848198
+      },
+      "zero_point": {
+        "n": 384,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.9.conv.0.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 0.7164103388786316,
+      "scale": 0.005641026422381401,
+      "zero_point": 0
+    },
+    "features.9.conv.1.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 384,
+        "min": -2.6886582374572754,
+        "median": -0.5175520181655884,
+        "max": 0.002208342310041189
+      },
+      "max_val": {
+        "n": 384,
+        "min": -0.2866080105304718,
+        "median": 0.44463156163692474,
+        "max": 4.929956436157227
+      },
+      "scale": {
+        "n": 384,
+        "min": 6.0999998822808266e-05,
+        "median": 0.00523574510589242,
+        "max": 0.03881855309009552
+      },
+      "zero_point": {
+        "n": 384,
+        "min": -128.0,
+        "median": 0.0,
+        "max": 127.0
+      }
+    },
+    "features.9.conv.1.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 1.334142804145813,
+      "scale": 0.010505061596632004,
+      "zero_point": 0
+    },
+    "features.9.conv.2.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 64,
+        "min": -0.7986299991607666,
+        "median": -0.30041390657424927,
+        "max": -0.03826945647597313
+      },
+      "max_val": {
+        "n": 64,
+        "min": 0.03150305524468422,
+        "median": 0.2888115793466568,
+        "max": 0.6788522601127625
+      },
+      "scale": {
+        "n": 64,
+        "min": 0.00029898012871854007,
+        "median": 0.002470792504027486,
+        "max": 0.006239296868443489
+      },
+      "zero_point": {
+        "n": 64,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.9.conv.2.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": -1.343545913696289,
+      "max_val": 1.0700123310089111,
+      "scale": 0.019004395231604576,
+      "zero_point": 71
+    },
+    "features.9.skip_add.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": -2.2688519954681396,
+      "max_val": 2.3192875385284424,
+      "scale": 0.036127083003520966,
+      "zero_point": 63
+    },
+    "features.10.conv.0.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 384,
+        "min": -0.0797797366976738,
+        "median": -0.006820127833634615,
+        "max": -3.181645297445357e-05
+      },
+      "max_val": {
+        "n": 384,
+        "min": 2.8047050363966264e-05,
+        "median": 0.006479498464614153,
+        "max": 0.10772857815027237
+      },
+      "scale": {
+        "n": 384,
+        "min": 6.0999998822808266e-05,
+        "median": 6.0999998822808266e-05,
+        "max": 0.0008482565172016621
+      },
+      "zero_point": {
+        "n": 384,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.10.conv.0.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 0.7185731530189514,
+      "scale": 0.005658056121319532,
+      "zero_point": 0
+    },
+    "features.10.conv.1.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 384,
+        "min": -3.0419182777404785,
+        "median": -0.37437085807323456,
+        "max": 0.04062596336007118
+      },
+      "max_val": {
+        "n": 384,
+        "min": -0.3347413241863251,
+        "median": 0.2669896185398102,
+        "max": 6.733521938323975
+      },
+      "scale": {
+        "n": 384,
+        "min": 6.0999998822808266e-05,
+        "median": 0.0037702610716223717,
+        "max": 0.05301985889673233
+      },
+      "zero_point": {
+        "n": 384,
+        "min": -128.0,
+        "median": 0.0,
+        "max": 127.0
+      }
+    },
+    "features.10.conv.1.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 1.2225658893585205,
+      "scale": 0.009626503102481365,
+      "zero_point": 0
+    },
+    "features.10.conv.2.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 64,
+        "min": -0.7174557447433472,
+        "median": -0.28503380715847015,
+        "max": -0.02579602599143982
+      },
+      "max_val": {
+        "n": 64,
+        "min": 0.034363869577646255,
+        "median": 0.28817322850227356,
+        "max": 0.8970815539360046
+      },
+      "scale": {
+        "n": 64,
+        "min": 0.00027058165869675577,
+        "median": 0.0025468316162005067,
+        "max": 0.007063634227961302
+      },
+      "zero_point": {
+        "n": 64,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.10.conv.2.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": -1.2238657474517822,
+      "max_val": 1.2679694890975952,
+      "scale": 0.019620750099420547,
+      "zero_point": 62
+    },
+    "features.10.skip_add.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": -2.4041683673858643,
+      "max_val": 2.5323076248168945,
+      "scale": 0.038869891315698624,
+      "zero_point": 62
+    },
+    "features.11.conv.0.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 384,
+        "min": -0.15085893869400024,
+        "median": -0.047558361664414406,
+        "max": -1.1476054169179406e-05
+      },
+      "max_val": {
+        "n": 384,
+        "min": 1.0760348231997341e-05,
+        "median": 0.04918601177632809,
+        "max": 0.1517830789089203
+      },
+      "scale": {
+        "n": 384,
+        "min": 6.0999998822808266e-05,
+        "median": 0.0004476808971958235,
+        "max": 0.001195142394863069
+      },
+      "zero_point": {
+        "n": 384,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.11.conv.0.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 2.441678285598755,
+      "scale": 0.019225813448429108,
+      "zero_point": 0
+    },
+    "features.11.conv.1.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 384,
+        "min": -5.907186508178711,
+        "median": -0.6591017842292786,
+        "max": 0.06009295955300331
+      },
+      "max_val": {
+        "n": 384,
+        "min": -0.39364781975746155,
+        "median": 0.7361009120941162,
+        "max": 8.805058479309082
+      },
+      "scale": {
+        "n": 384,
+        "min": 6.0999998822808266e-05,
+        "median": 0.00772460363805294,
+        "max": 0.06933116912841797
+      },
+      "zero_point": {
+        "n": 384,
+        "min": -128.0,
+        "median": 0.0,
+        "max": 127.0
+      }
+    },
+    "features.11.conv.1.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 3.5036680698394775,
+      "scale": 0.02758793719112873,
+      "zero_point": 0
+    },
+    "features.11.conv.2.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 96,
+        "min": -0.35973191261291504,
+        "median": -0.20552482455968857,
+        "max": -0.10571922361850739
+      },
+      "max_val": {
+        "n": 96,
+        "min": 0.11463819444179535,
+        "median": 0.20899158716201782,
+        "max": 0.3580288589000702
+      },
+      "scale": {
+        "n": 96,
+        "min": 0.0009026629268191755,
+        "median": 0.0018004573648795485,
+        "max": 0.0028191248420625925
+      },
+      "zero_point": {
+        "n": 96,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.11.conv.2.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": -1.695359230041504,
+      "max_val": 1.664342999458313,
+      "scale": 0.026454348117113113,
+      "zero_point": 64
+    },
+    "features.11.skip_add.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": Infinity,
+      "max_val": -Infinity,
+      "scale": 1.0,
+      "zero_point": 0
+    },
+    "features.12.conv.0.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 576,
+        "min": -0.10073566436767578,
+        "median": -0.02931685745716095,
+        "max": -4.4806172809330747e-05
+      },
+      "max_val": {
+        "n": 576,
+        "min": 5.4451233154395595e-05,
+        "median": 0.029842393472790718,
+        "max": 0.0974729135632515
+      },
+      "scale": {
+        "n": 576,
+        "min": 6.0999998822808266e-05,
+        "median": 0.00027056364342570305,
+        "max": 0.000786997377872467
+      },
+      "zero_point": {
+        "n": 576,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.12.conv.0.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 0.9060712456703186,
+      "scale": 0.007134419400244951,
+      "zero_point": 0
+    },
+    "features.12.conv.1.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 576,
+        "min": -2.3745508193969727,
+        "median": -0.4541383683681488,
+        "max": 0.17415328323841095
+      },
+      "max_val": {
+        "n": 576,
+        "min": -0.23672132194042206,
+        "median": 0.5169704258441925,
+        "max": 4.079730033874512
+      },
+      "scale": {
+        "n": 576,
+        "min": 6.0999998822808266e-05,
+        "median": 0.0048390659503638744,
+        "max": 0.032123859971761703
+      },
+      "zero_point": {
+        "n": 576,
+        "min": -128.0,
+        "median": 0.0,
+        "max": 127.0
+      }
+    },
+    "features.12.conv.1.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 1.386034607887268,
+      "scale": 0.010913657955825329,
+      "zero_point": 0
+    },
+    "features.12.conv.2.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 96,
+        "min": -0.5495770573616028,
+        "median": -0.2240152284502983,
+        "max": -0.017291033640503883
+      },
+      "max_val": {
+        "n": 96,
+        "min": 0.01633301191031933,
+        "median": 0.23837190866470337,
+        "max": 0.6398101449012756
+      },
+      "scale": {
+        "n": 96,
+        "min": 0.0001350862003164366,
+        "median": 0.001927451288793236,
+        "max": 0.005037875380367041
+      },
+      "zero_point": {
+        "n": 96,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.12.conv.2.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": -1.2429637908935547,
+      "max_val": 1.670507550239563,
+      "scale": 0.02294071950018406,
+      "zero_point": 54
+    },
+    "features.12.skip_add.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": -1.896774411201477,
+      "max_val": 2.057476758956909,
+      "scale": 0.031135836616158485,
+      "zero_point": 61
+    },
+    "features.13.conv.0.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 576,
+        "min": -0.10989457368850708,
+        "median": -0.02378044556826353,
+        "max": -1.472268377256114e-05
+      },
+      "max_val": {
+        "n": 576,
+        "min": 1.746742236719001e-05,
+        "median": 0.022880752570927143,
+        "max": 0.1004299744963646
+      },
+      "scale": {
+        "n": 576,
+        "min": 6.0999998822808266e-05,
+        "median": 0.00020530826441245154,
+        "max": 0.0008585513569414616
+      },
+      "zero_point": {
+        "n": 576,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.13.conv.0.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 0.8110001683235168,
+      "scale": 0.006385827902704477,
+      "zero_point": 0
+    },
+    "features.13.conv.1.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 576,
+        "min": -2.2243170738220215,
+        "median": -0.32836538553237915,
+        "max": 0.17719142138957977
+      },
+      "max_val": {
+        "n": 576,
+        "min": -0.3596648573875427,
+        "median": 0.35692298412323,
+        "max": 3.5691912174224854
+      },
+      "scale": {
+        "n": 576,
+        "min": 6.0999998822808266e-05,
+        "median": 0.003328096936456859,
+        "max": 0.028103867545723915
+      },
+      "zero_point": {
+        "n": 576,
+        "min": -128.0,
+        "median": 0.0,
+        "max": 127.0
+      }
+    },
+    "features.13.conv.1.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 1.6875553131103516,
+      "scale": 0.01328783668577671,
+      "zero_point": 0
+    },
+    "features.13.conv.2.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 96,
+        "min": -0.7864152193069458,
+        "median": -0.2767868787050247,
+        "max": -0.03932363539934158
+      },
+      "max_val": {
+        "n": 96,
+        "min": 0.02363922819495201,
+        "median": 0.2803478389978409,
+        "max": 0.7791324853897095
+      },
+      "scale": {
+        "n": 96,
+        "min": 0.0003072159015573561,
+        "median": 0.0024094871478155255,
+        "max": 0.006143868900835514
+      },
+      "zero_point": {
+        "n": 96,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.13.conv.2.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": -1.5238574743270874,
+      "max_val": 1.8372446298599243,
+      "scale": 0.026465371251106262,
+      "zero_point": 58
+    },
+    "features.13.skip_add.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": -2.1936702728271484,
+      "max_val": 2.5965185165405273,
+      "scale": 0.037718020379543304,
+      "zero_point": 58
+    },
+    "features.14.conv.0.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 576,
+        "min": -0.10550288110971451,
+        "median": -0.01870268676429987,
+        "max": -3.935689164791256e-06
+      },
+      "max_val": {
+        "n": 576,
+        "min": 3.842887963401154e-06,
+        "median": 0.01818301621824503,
+        "max": 0.1069638803601265
+      },
+      "scale": {
+        "n": 576,
+        "min": 6.0999998822808266e-05,
+        "median": 0.0001594885761733167,
+        "max": 0.0008422352839261293
+      },
+      "zero_point": {
+        "n": 576,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.14.conv.0.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 1.292731523513794,
+      "scale": 0.010178988799452782,
+      "zero_point": 0
+    },
+    "features.14.conv.1.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 576,
+        "min": -2.141087770462036,
+        "median": -0.1287747025489807,
+        "max": 0.6262300610542297
+      },
+      "max_val": {
+        "n": 576,
+        "min": -0.6194922924041748,
+        "median": 0.06881438940763474,
+        "max": 4.426881790161133
+      },
+      "scale": {
+        "n": 576,
+        "min": 6.0999998822808266e-05,
+        "median": 0.0028591867303475738,
+        "max": 0.034857336431741714
+      },
+      "zero_point": {
+        "n": 576,
+        "min": -128.0,
+        "median": 0.0,
+        "max": 127.0
+      }
+    },
+    "features.14.conv.1.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 2.7075655460357666,
+      "scale": 0.02131941355764866,
+      "zero_point": 0
+    },
+    "features.14.conv.2.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 160,
+        "min": -0.3029569387435913,
+        "median": -0.11443394050002098,
+        "max": -0.04320067912340164
+      },
+      "max_val": {
+        "n": 160,
+        "min": 0.04521729052066803,
+        "median": 0.11103498190641403,
+        "max": 0.30120253562927246
+      },
+      "scale": {
+        "n": 160,
+        "min": 0.00040864566108211875,
+        "median": 0.0009603762591723353,
+        "max": 0.002371673472225666
+      },
+      "zero_point": {
+        "n": 160,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.14.conv.2.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": -1.4789447784423828,
+      "max_val": 1.2168729305267334,
+      "scale": 0.02122691087424755,
+      "zero_point": 70
+    },
+    "features.14.skip_add.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": Infinity,
+      "max_val": -Infinity,
+      "scale": 1.0,
+      "zero_point": 0
+    },
+    "features.15.conv.0.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 960,
+        "min": -0.10617901384830475,
+        "median": -0.02901281975209713,
+        "max": -8.954501936386805e-06
+      },
+      "max_val": {
+        "n": 960,
+        "min": 1.0526840924285352e-05,
+        "median": 0.029337222687900066,
+        "max": 0.09934720396995544
+      },
+      "scale": {
+        "n": 960,
+        "min": 6.0999998822808266e-05,
+        "median": 0.0002523292350815609,
+        "max": 0.0008295235456898808
+      },
+      "zero_point": {
+        "n": 960,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.15.conv.0.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 0.66072678565979,
+      "scale": 0.005202573258429766,
+      "zero_point": 0
+    },
+    "features.15.conv.1.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 960,
+        "min": -1.9013103246688843,
+        "median": -0.45483483374118805,
+        "max": 0.16931036114692688
+      },
+      "max_val": {
+        "n": 960,
+        "min": -0.2425379604101181,
+        "median": 0.48008666932582855,
+        "max": 2.6081573963165283
+      },
+      "scale": {
+        "n": 960,
+        "min": 6.0999998822808266e-05,
+        "median": 0.004437653813511133,
+        "max": 0.020536672323942184
+      },
+      "zero_point": {
+        "n": 960,
+        "min": -128.0,
+        "median": 0.0,
+        "max": 127.0
+      }
+    },
+    "features.15.conv.1.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 0.9714174270629883,
+      "scale": 0.0076489560306072235,
+      "zero_point": 0
+    },
+    "features.15.conv.2.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 160,
+        "min": -0.6534556746482849,
+        "median": -0.16870072484016418,
+        "max": -0.00578737910836935
+      },
+      "max_val": {
+        "n": 160,
+        "min": 0.006367632653564215,
+        "median": 0.16234062612056732,
+        "max": 0.7798001170158386
+      },
+      "scale": {
+        "n": 160,
+        "min": 6.0999998822808266e-05,
+        "median": 0.0014564334996975958,
+        "max": 0.006140158511698246
+      },
+      "zero_point": {
+        "n": 160,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.15.conv.2.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": -1.145737648010254,
+      "max_val": 1.127287745475769,
+      "scale": 0.0178978368639946,
+      "zero_point": 64
+    },
+    "features.15.skip_add.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": -1.8924200534820557,
+      "max_val": 1.3282462358474731,
+      "scale": 0.02535957656800747,
+      "zero_point": 75
+    },
+    "features.16.conv.0.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 960,
+        "min": -0.07895494997501373,
+        "median": -0.02374669909477234,
+        "max": -0.00013668932660948485
+      },
+      "max_val": {
+        "n": 960,
+        "min": 0.00014464020205195993,
+        "median": 0.02270029205828905,
+        "max": 0.07443757355213165
+      },
+      "scale": {
+        "n": 960,
+        "min": 6.0999998822808266e-05,
+        "median": 0.00020465222041821107,
+        "max": 0.0006168355466797948
+      },
+      "zero_point": {
+        "n": 960,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.16.conv.0.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 0.6028038263320923,
+      "scale": 0.004746486898511648,
+      "zero_point": 0
+    },
+    "features.16.conv.1.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 960,
+        "min": -1.5592464208602905,
+        "median": -0.2584504783153534,
+        "max": 0.2589723765850067
+      },
+      "max_val": {
+        "n": 960,
+        "min": -0.2996358871459961,
+        "median": 0.30613571405410767,
+        "max": 1.7585349082946777
+      },
+      "scale": {
+        "n": 960,
+        "min": 6.0999998822808266e-05,
+        "median": 0.002726377220824361,
+        "max": 0.01384673174470663
+      },
+      "zero_point": {
+        "n": 960,
+        "min": -128.0,
+        "median": 0.0,
+        "max": 127.0
+      }
+    },
+    "features.16.conv.1.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 0.8939894437789917,
+      "scale": 0.007039287127554417,
+      "zero_point": 0
+    },
+    "features.16.conv.2.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 160,
+        "min": -0.8892990946769714,
+        "median": -0.20788466185331345,
+        "max": -0.0025708291213959455
+      },
+      "max_val": {
+        "n": 160,
+        "min": 0.002447260543704033,
+        "median": 0.2015635445713997,
+        "max": 0.8229314684867859
+      },
+      "scale": {
+        "n": 160,
+        "min": 6.0999998822808266e-05,
+        "median": 0.001686561037786305,
+        "max": 0.006947649177163839
+      },
+      "zero_point": {
+        "n": 160,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.16.conv.2.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": -0.9508125185966492,
+      "max_val": 1.021325707435608,
+      "scale": 0.015528647229075432,
+      "zero_point": 61
+    },
+    "features.16.skip_add.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": -1.9631478786468506,
+      "max_val": 1.6232844591140747,
+      "scale": 0.028239624574780464,
+      "zero_point": 70
+    },
+    "features.17.conv.0.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 960,
+        "min": -0.12308362126350403,
+        "median": -0.03187232464551926,
+        "max": -3.081559043494053e-05
+      },
+      "max_val": {
+        "n": 960,
+        "min": 3.248155189794488e-05,
+        "median": 0.030297376215457916,
+        "max": 0.11220818758010864
+      },
+      "scale": {
+        "n": 960,
+        "min": 6.0999998822808266e-05,
+        "median": 0.00026801423518918455,
+        "max": 0.0009615907911211252
+      },
+      "zero_point": {
+        "n": 960,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.17.conv.0.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 0.7861196994781494,
+      "scale": 0.006189919076859951,
+      "zero_point": 0
+    },
+    "features.17.conv.1.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 960,
+        "min": -3.1472132205963135,
+        "median": -0.5333486199378967,
+        "max": 0.6533997654914856
+      },
+      "max_val": {
+        "n": 960,
+        "min": -0.6165769100189209,
+        "median": 0.5842138230800629,
+        "max": 2.7548987865448
+      },
+      "scale": {
+        "n": 960,
+        "min": 6.0999998822808266e-05,
+        "median": 0.004815088352188468,
+        "max": 0.0245876032859087
+      },
+      "zero_point": {
+        "n": 960,
+        "min": -128.0,
+        "median": 0.0,
+        "max": 127.0
+      }
+    },
+    "features.17.conv.1.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 1.3895533084869385,
+      "scale": 0.01094136480242014,
+      "zero_point": 0
+    },
+    "features.17.conv.2.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 320,
+        "min": -0.3145539164543152,
+        "median": -0.09876256436109543,
+        "max": -0.048770539462566376
+      },
+      "max_val": {
+        "n": 320,
+        "min": 0.04347416013479233,
+        "median": 0.10006484016776085,
+        "max": 0.4049198627471924
+      },
+      "scale": {
+        "n": 320,
+        "min": 0.0004299491993151605,
+        "median": 0.0008333876612596214,
+        "max": 0.0031883453484624624
+      },
+      "zero_point": {
+        "n": 320,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.17.conv.2.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": -0.6242996454238892,
+      "max_val": 0.5734191536903381,
+      "scale": 0.009430856443941593,
+      "zero_point": 66
+    },
+    "features.17.skip_add.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": Infinity,
+      "max_val": -Infinity,
+      "scale": 1.0,
+      "zero_point": 0
+    },
+    "features.18.0.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 1280,
+        "min": -0.13470235466957092,
+        "median": -0.06948241218924522,
+        "max": -0.030947448685765266
+      },
+      "max_val": {
+        "n": 1280,
+        "min": 0.028808439150452614,
+        "median": 0.06761955469846725,
+        "max": 0.13183332979679108
+      },
+      "scale": {
+        "n": 1280,
+        "min": 0.00024177694285754114,
+        "median": 0.0005773827724624425,
+        "max": 0.0010523621458560228
+      },
+      "zero_point": {
+        "n": 1280,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "features.18.0.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": 0.0,
+      "max_val": 1.5413694381713867,
+      "scale": 0.012136767618358135,
+      "zero_point": 0
+    },
+    "classifier.1.weight_fake_quant": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAveragePerChannelMinMaxObserver",
+      "dtype": "torch.qint8",
+      "qscheme": "torch.per_channel_symmetric",
+      "quant_min": -128,
+      "quant_max": 127,
+      "reduce_range": false,
+      "min_val": {
+        "n": 10,
+        "min": -0.1566639095544815,
+        "median": -0.11871345713734627,
+        "max": -0.09653183072805405
+      },
+      "max_val": {
+        "n": 10,
+        "min": 0.17985312640666962,
+        "median": 0.1966194361448288,
+        "max": 0.21661077439785004
+      },
+      "scale": {
+        "n": 10,
+        "min": 0.0014161663129925728,
+        "median": 0.001548184547573328,
+        "max": 0.0017055966891348362
+      },
+      "zero_point": {
+        "n": 10,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "classifier.1.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": -5.951119899749756,
+      "max_val": 18.023714065551758,
+      "scale": 0.18877822160720825,
+      "zero_point": 32
+    },
+    "quant.activation_post_process": {
+      "type": "FusedMovingAvgObsFakeQuantize",
+      "observer": "MovingAverageMinMaxObserver",
+      "dtype": "torch.quint8",
+      "qscheme": "torch.per_tensor_affine",
+      "quant_min": 0,
+      "quant_max": 127,
+      "reduce_range": true,
+      "min_val": -1.9894737005233765,
+      "max_val": 2.12648868560791,
+      "scale": 0.03240915387868881,
+      "zero_point": 61
+    }
+  }
+}

@@ -1,0 +1,26 @@
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\ptq.py --arch resnet18 --seed 42 --act relu
+
+================================================================================
+[ptq] resnet18
+  arch=resnet18  seed=42  device=cuda  smoke=False  results_dir=C:\Users\ASUS\comvis\final-project-2\results  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints
+================================================================================
+quantized engine: x86
+FP32 (CPU) val 95.00%  test 94.40%
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\ao\quantization\observer.py:229: UserWarning: Please use quant_min and quant_max to specify the range for observers.                     reduce_range will be deprecated in a future release of PyTorch.
+  warnings.warn(
+PTQ perchannel      test 94.35% (drop +0.05)  val 94.82%  calib 3.1s
+PTQ pertensor       test 94.27% (drop +0.13)  val 94.58%  calib 1.8s
+PTQ pertensor_hist  test 94.33% (drop +0.07)  val 94.80%  calib 2.8s
+PTQ paper           test 94.17% (drop +0.23)  val 94.32%  calib 1.6s
+  ablation perchannel   batches=  1 (32 img) -> 95.19%
+  ablation perchannel   batches=  4 (128 img) -> 95.09%
+  ablation perchannel   batches= 16 (512 img) -> 95.33%
+  ablation perchannel   batches= 64 (2048 img) -> 95.19%
+  ablation pertensor    batches=  1 (32 img) -> 95.22%
+  ablation pertensor    batches=  4 (128 img) -> 95.16%
+  ablation pertensor    batches= 16 (512 img) -> 95.09%
+  ablation pertensor    batches= 64 (2048 img) -> 95.19%
+  ablation paper        batches=  1 (32 img) -> 94.58%
+  ablation paper        batches=  4 (128 img) -> 94.58%
+  ablation paper        batches= 16 (512 img) -> 94.55%
+  ablation paper        batches= 64 (2048 img) -> 94.58%

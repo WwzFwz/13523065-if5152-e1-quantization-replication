@@ -1,0 +1,3 @@
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\manifest.py --results-dir C:\Users\ASUS\comvis\final-project-2\results --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints
+
+[manifest] 563 files checkpoint: 30 (746.3 MB), onnx: 28 (313.8 MB), result: 87 (3.4 MB), log: 56 (3.4 MB), figure: 22 (3.2 MB), array: 340 (15.7 MB) -> C:\Users\ASUS\comvis\final-project-2\results\manifest.json

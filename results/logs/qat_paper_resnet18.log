@@ -1,0 +1,20 @@
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\qat.py --arch resnet18 --seed 42 --act relu --scheme paper --resume
+
+================================================================================
+[qat] resnet18 scheme=paper
+  arch=resnet18  seed=42  device=cuda  smoke=False  results_dir=C:\Users\ASUS\comvis\final-project-2\results  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints
+================================================================================
+[qat] --resume: no C:\Users\ASUS\comvis\final-project-2\checkpoints\resnet18_qat_paper_last.pth; starting from epoch 1
+ep 1/10 loss 0.0049 val(fq) 94.86% val(int8) 94.54% bn_frozen=False obs_frozen=False 50.6s
+ep 2/10 loss 0.0046 val(fq) 94.92% val(int8) 94.50% bn_frozen=False obs_frozen=False 40.1s
+ep 3/10 loss 0.0042 val(fq) 94.72% val(int8) 94.50% bn_frozen=False obs_frozen=False 40.2s
+ep 4/10 loss 0.0048 val(fq) 94.92% val(int8) 94.56% bn_frozen=False obs_frozen=False 40.4s
+ep 5/10 loss 0.0022 val(fq) 94.82% val(int8) 94.52% bn_frozen=True obs_frozen=False 39.6s
+ep 6/10 loss 0.0019 val(fq) 94.76% val(int8) 94.58% bn_frozen=True obs_frozen=False 39.9s
+ep 7/10 loss 0.0018 val(fq) 94.78% val(int8) 94.70% bn_frozen=True obs_frozen=True 39.9s
+ep 8/10 loss 0.0017 val(fq) 94.84% val(int8) 94.58% bn_frozen=True obs_frozen=True 39.9s
+ep 9/10 loss 0.0013 val(fq) 94.82% val(int8) 94.62% bn_frozen=True obs_frozen=True 40.1s
+ep 10/10 loss 0.0012 val(fq) 94.82% val(int8) 94.62% bn_frozen=True obs_frozen=True 40.0s
+C:\Users\ASUS\AppData\Roaming\Python\Python312\site-packages\torch\_utils.py:410: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  device=storage.device,
+[qat] resnet18/paper: INT8 test 94.26% (FP32 94.40%, fake-quant 94.36%, QAT weights in float 94.32%) train 8.3 min

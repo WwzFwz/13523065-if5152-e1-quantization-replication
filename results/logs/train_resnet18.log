@@ -1,0 +1,68 @@
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\train_fp32.py --arch resnet18 --seed 42 --act relu
+
+================================================================================
+[train_fp32] resnet18
+  arch=resnet18  seed=42  device=cuda  smoke=False  results_dir=C:\Users\ASUS\comvis\final-project-2\results  ckpt_dir=C:\Users\ASUS\comvis\final-project-2\checkpoints
+================================================================================
+train=45000 val=5000 test=10000 amp=True
+ep   1/60 loss 1.6382 train 40.31% val 53.32% (best 53.32%) 28.8s
+ep   2/60 loss 0.9704 train 65.67% val 67.82% (best 67.82%) 16.4s
+ep   3/60 loss 0.7355 train 74.40% val 69.28% (best 69.28%) 17.1s
+ep   4/60 loss 0.6291 train 78.39% val 75.26% (best 75.26%) 16.6s
+ep   5/60 loss 0.5616 train 80.60% val 75.74% (best 75.74%) 16.3s
+ep   6/60 loss 0.5105 train 82.48% val 78.96% (best 78.96%) 16.8s
+ep   7/60 loss 0.4807 train 83.56% val 80.90% (best 80.90%) 16.9s
+ep   8/60 loss 0.4534 train 84.35% val 72.04% (best 80.90%) 16.9s
+ep   9/60 loss 0.4342 train 85.16% val 75.90% (best 80.90%) 17.0s
+ep  10/60 loss 0.4232 train 85.39% val 80.62% (best 80.90%) 17.0s
+ep  11/60 loss 0.4067 train 86.26% val 83.16% (best 83.16%) 17.2s
+ep  12/60 loss 0.3944 train 86.50% val 83.54% (best 83.54%) 17.0s
+ep  13/60 loss 0.3876 train 86.76% val 83.88% (best 83.88%) 17.1s
+ep  14/60 loss 0.3712 train 87.19% val 83.22% (best 83.88%) 17.1s
+ep  15/60 loss 0.3601 train 87.78% val 86.10% (best 86.10%) 17.2s
+ep  16/60 loss 0.3551 train 87.86% val 82.82% (best 86.10%) 17.2s
+ep  17/60 loss 0.3337 train 88.52% val 82.28% (best 86.10%) 17.2s
+ep  18/60 loss 0.3331 train 88.67% val 85.08% (best 86.10%) 17.2s
+ep  19/60 loss 0.3236 train 88.84% val 85.34% (best 86.10%) 17.3s
+ep  20/60 loss 0.3126 train 89.40% val 85.64% (best 86.10%) 17.3s
+ep  21/60 loss 0.3048 train 89.54% val 83.94% (best 86.10%) 17.3s
+ep  22/60 loss 0.2975 train 89.88% val 87.52% (best 87.52%) 17.4s
+ep  23/60 loss 0.2813 train 90.28% val 83.40% (best 87.52%) 17.4s
+ep  24/60 loss 0.2814 train 90.35% val 86.08% (best 87.52%) 17.3s
+ep  25/60 loss 0.2673 train 90.80% val 85.14% (best 87.52%) 17.4s
+ep  26/60 loss 0.2582 train 91.25% val 82.26% (best 87.52%) 17.4s
+ep  27/60 loss 0.2505 train 91.50% val 88.42% (best 88.42%) 17.4s
+ep  28/60 loss 0.2387 train 91.83% val 88.90% (best 88.90%) 17.4s
+ep  29/60 loss 0.2355 train 91.90% val 88.50% (best 88.90%) 17.4s
+ep  30/60 loss 0.2255 train 92.21% val 88.64% (best 88.90%) 17.4s
+ep  31/60 loss 0.2152 train 92.53% val 88.94% (best 88.94%) 17.3s
+ep  32/60 loss 0.2017 train 93.10% val 89.80% (best 89.80%) 17.3s
+ep  33/60 loss 0.1907 train 93.49% val 88.84% (best 89.80%) 17.3s
+ep  34/60 loss 0.1799 train 93.80% val 88.58% (best 89.80%) 17.2s
+ep  35/60 loss 0.1714 train 94.15% val 85.42% (best 89.80%) 17.3s
+ep  36/60 loss 0.1609 train 94.49% val 89.86% (best 89.86%) 17.3s
+ep  37/60 loss 0.1519 train 94.79% val 89.78% (best 89.86%) 17.3s
+ep  38/60 loss 0.1354 train 95.33% val 91.56% (best 91.56%) 17.3s
+ep  39/60 loss 0.1274 train 95.62% val 91.64% (best 91.64%) 17.2s
+ep  40/60 loss 0.1172 train 96.00% val 91.88% (best 91.88%) 17.3s
+ep  41/60 loss 0.1043 train 96.45% val 91.48% (best 91.88%) 17.3s
+ep  42/60 loss 0.0881 train 97.13% val 92.42% (best 92.42%) 17.3s
+ep  43/60 loss 0.0836 train 97.14% val 92.46% (best 92.46%) 17.2s
+ep  44/60 loss 0.0707 train 97.63% val 92.96% (best 92.96%) 17.3s
+ep  45/60 loss 0.0608 train 98.00% val 93.18% (best 93.18%) 17.3s
+ep  46/60 loss 0.0502 train 98.38% val 93.58% (best 93.58%) 17.3s
+ep  47/60 loss 0.0386 train 98.75% val 93.46% (best 93.58%) 17.3s
+ep  48/60 loss 0.0294 train 99.08% val 94.04% (best 94.04%) 17.2s
+ep  49/60 loss 0.0240 train 99.25% val 93.60% (best 94.04%) 17.2s
+ep  50/60 loss 0.0167 train 99.49% val 94.44% (best 94.44%) 17.2s
+ep  51/60 loss 0.0122 train 99.66% val 94.46% (best 94.46%) 17.2s
+ep  52/60 loss 0.0106 train 99.73% val 94.68% (best 94.68%) 17.2s
+ep  53/60 loss 0.0072 train 99.86% val 94.72% (best 94.72%) 17.2s
+ep  54/60 loss 0.0063 train 99.87% val 94.64% (best 94.72%) 17.2s
+ep  55/60 loss 0.0057 train 99.90% val 95.00% (best 95.00%) 17.2s
+ep  56/60 loss 0.0050 train 99.92% val 94.76% (best 95.00%) 17.3s
+ep  57/60 loss 0.0051 train 99.90% val 94.88% (best 95.00%) 17.2s
+ep  58/60 loss 0.0047 train 99.93% val 94.86% (best 95.00%) 17.2s
+ep  59/60 loss 0.0045 train 99.92% val 94.80% (best 95.00%) 17.2s
+ep  60/60 loss 0.0043 train 99.94% val 94.86% (best 95.00%) 17.2s
+[train_fp32] best val 95.00% @ep55  test(CPU) 94.40%  total 18.4 min

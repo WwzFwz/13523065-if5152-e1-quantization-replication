@@ -1,0 +1,4 @@
+C:\Python312\python.exe C:\Users\ASUS\comvis\final-project-2\src\sanity_check.py --results-dir C:\Users\ASUS\comvis\final-project-2\results --ckpt-dir C:\Users\ASUS\comvis\final-project-2\checkpoints --arch mobilenet_v2 --stage bitwidth --strict
+
+!!! SANITY WARN [mobilenet_v2/bitwidth] monotone: largest accuracy decrease when one bit width grows: 2.25 pp
+[sanity] PASS 3, WARN 1, FAIL 0, SKIP 0, INFO 0 (this call; stages ['bitwidth'], archs ['mobilenet_v2']) -> C:\Users\ASUS\comvis\final-project-2\results\sanity.json

@@ -1,0 +1,1335 @@
+{
+  "mobilenet_v2": {
+    "n_test": 10000,
+    "accuracy": {
+      "fp32": {
+        "top1": 93.02,
+        "n": 10000,
+        "n_correct": 9302,
+        "ci95_top1": [
+          92.50293778115855,
+          93.51183420971832
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "ptq_ort_perchannel": {
+        "top1": 92.39,
+        "n": 10000,
+        "n_correct": 9239,
+        "ci95_top1": [
+          91.85285495493414,
+          92.90229906123852
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "ptq_ort_perchannel_rr": {
+        "top1": 92.89,
+        "n": 10000,
+        "n_correct": 9289,
+        "ci95_top1": [
+          92.36870219230582,
+          93.38614880206944
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "ptq_ort_pertensor": {
+        "top1": 92.89,
+        "n": 10000,
+        "n_correct": 9289,
+        "ci95_top1": [
+          92.36870219230582,
+          93.38614880206944
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "ptq_torch_paper": {
+        "top1": 92.85,
+        "n": 10000,
+        "n_correct": 9285,
+        "ci95_top1": [
+          92.32740879036459,
+          93.34746649373868
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "ptq_torch_perchannel": {
+        "top1": 93.1,
+        "n": 10000,
+        "n_correct": 9310,
+        "ci95_top1": [
+          92.58556905092526,
+          93.58915427397801
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "ptq_torch_pertensor": {
+        "top1": 92.76,
+        "n": 10000,
+        "n_correct": 9276,
+        "ci95_top1": [
+          92.23451531104459,
+          93.2604145931549
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "qat_fakequant_perchannel": {
+        "top1": 92.94,
+        "n": 10000,
+        "n_correct": 9294,
+        "ci95_top1": [
+          92.42032543313647,
+          93.43449518659577
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "qat_fakequant_pertensor": {
+        "top1": 93.01,
+        "n": 10000,
+        "n_correct": 9301,
+        "ci95_top1": [
+          92.49261020903018,
+          93.50216786246182
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "qat_ort_static_perchannel": {
+        "top1": 91.92,
+        "n": 10000,
+        "n_correct": 9192,
+        "ci95_top1": [
+          91.36855846450945,
+          92.44687931734781
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "qat_ort_static_pertensor": {
+        "top1": 92.78,
+        "n": 10000,
+        "n_correct": 9278,
+        "ci95_top1": [
+          92.25515632519306,
+          93.27976144496377
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "qat_torch_paper": {
+        "top1": 92.46,
+        "n": 10000,
+        "n_correct": 9246,
+        "ci95_top1": [
+          91.92503266300065,
+          92.9700790052638
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "qat_torch_perchannel": {
+        "top1": 92.95,
+        "n": 10000,
+        "n_correct": 9295,
+        "ci95_top1": [
+          92.43065095206404,
+          93.44416359105485
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "qat_torch_pertensor": {
+        "top1": 93.1,
+        "n": 10000,
+        "n_correct": 9310,
+        "ci95_top1": [
+          92.58556905092526,
+          93.58915427397801
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_fp32": {
+        "top1": 93.02,
+        "n": 10000,
+        "n_correct": 9302,
+        "ci95_top1": [
+          92.50293778115855,
+          93.51183420971832
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_ptq_paper": {
+        "top1": 92.85,
+        "n": 10000,
+        "n_correct": 9285,
+        "ci95_top1": [
+          92.32740879036459,
+          93.34746649373868
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_ptq_perchannel": {
+        "top1": 93.06,
+        "n": 10000,
+        "n_correct": 9306,
+        "ci95_top1": [
+          92.5442510319743,
+          93.55049663062118
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_ptq_pertensor": {
+        "top1": 92.8,
+        "n": 10000,
+        "n_correct": 9280,
+        "ci95_top1": [
+          92.27579846786706,
+          93.29910716611289
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_ptq_pertensor_hist": {
+        "top1": 93.0,
+        "n": 10000,
+        "n_correct": 9300,
+        "ci95_top1": [
+          92.48228293195754,
+          93.4925012195719
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_qat_float_paper": {
+        "top1": 92.88,
+        "n": 10000,
+        "n_correct": 9288,
+        "ci95_top1": [
+          92.35837841094336,
+          93.37647865669116
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_qat_float_perchannel": {
+        "top1": 92.95,
+        "n": 10000,
+        "n_correct": 9295,
+        "ci95_top1": [
+          92.43065095206404,
+          93.44416359105485
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_qat_float_pertensor": {
+        "top1": 92.95,
+        "n": 10000,
+        "n_correct": 9295,
+        "ci95_top1": [
+          92.43065095206404,
+          93.44416359105485
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_qat_fq_paper": {
+        "top1": 92.76,
+        "n": 10000,
+        "n_correct": 9276,
+        "ci95_top1": [
+          92.23451531104459,
+          93.2604145931549
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_qat_fq_perchannel": {
+        "top1": 92.93,
+        "n": 10000,
+        "n_correct": 9293,
+        "ci95_top1": [
+          92.41000020521999,
+          93.4248264905612
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_qat_fq_pertensor": {
+        "top1": 92.98,
+        "n": 10000,
+        "n_correct": 9298,
+        "ci95_top1": [
+          92.46162926064522,
+          93.47316704923342
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_qat_paper": {
+        "top1": 92.57,
+        "n": 10000,
+        "n_correct": 9257,
+        "ci95_top1": [
+          92.0384811506537,
+          93.07656392321798
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_qat_perchannel": {
+        "top1": 92.93,
+        "n": 10000,
+        "n_correct": 9293,
+        "ci95_top1": [
+          92.41000020521999,
+          93.4248264905612
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_qat_pertensor": {
+        "top1": 93.07,
+        "n": 10000,
+        "n_correct": 9307,
+        "ci95_top1": [
+          92.55458008820972,
+          93.56016149085016
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      }
+    },
+    "mcnemar": {
+      "fp32__vs__ptq_ort_perchannel": {
+        "a": "fp32",
+        "b": "ptq_ort_perchannel",
+        "only_a_correct": 170,
+        "only_b_correct": 107,
+        "n_discordant": 277,
+        "p_value": 0.00018408054667172082,
+        "acc_diff_pp": 0.6299999999999972,
+        "significant_0.05": true
+      },
+      "fp32__vs__ptq_ort_perchannel_rr": {
+        "a": "fp32",
+        "b": "ptq_ort_perchannel_rr",
+        "only_a_correct": 49,
+        "only_b_correct": 36,
+        "n_discordant": 85,
+        "p_value": 0.19276043534156023,
+        "acc_diff_pp": 0.1300000000000079,
+        "significant_0.05": false
+      },
+      "fp32__vs__ptq_ort_pertensor": {
+        "a": "fp32",
+        "b": "ptq_ort_pertensor",
+        "only_a_correct": 49,
+        "only_b_correct": 36,
+        "n_discordant": 85,
+        "p_value": 0.19276043534156023,
+        "acc_diff_pp": 0.1300000000000079,
+        "significant_0.05": false
+      },
+      "fp32__vs__ptq_torch_paper": {
+        "a": "fp32",
+        "b": "ptq_torch_paper",
+        "only_a_correct": 89,
+        "only_b_correct": 72,
+        "n_discordant": 161,
+        "p_value": 0.20717984725925803,
+        "acc_diff_pp": 0.17000000000000348,
+        "significant_0.05": false
+      },
+      "fp32__vs__ptq_torch_perchannel": {
+        "a": "fp32",
+        "b": "ptq_torch_perchannel",
+        "only_a_correct": 49,
+        "only_b_correct": 57,
+        "n_discordant": 106,
+        "p_value": 0.49675439302901675,
+        "acc_diff_pp": -0.08000000000000229,
+        "significant_0.05": false
+      },
+      "fp32__vs__ptq_torch_pertensor": {
+        "a": "fp32",
+        "b": "ptq_torch_pertensor",
+        "only_a_correct": 100,
+        "only_b_correct": 74,
+        "n_discordant": 174,
+        "p_value": 0.05774745529643388,
+        "acc_diff_pp": 0.26000000000000467,
+        "significant_0.05": false
+      },
+      "fp32__vs__qat_fakequant_perchannel": {
+        "a": "fp32",
+        "b": "qat_fakequant_perchannel",
+        "only_a_correct": 105,
+        "only_b_correct": 97,
+        "n_discordant": 202,
+        "p_value": 0.6224628095570819,
+        "acc_diff_pp": 0.08000000000000229,
+        "significant_0.05": false
+      },
+      "fp32__vs__qat_fakequant_pertensor": {
+        "a": "fp32",
+        "b": "qat_fakequant_pertensor",
+        "only_a_correct": 102,
+        "only_b_correct": 101,
+        "n_discordant": 203,
+        "p_value": 0.9999999999997347,
+        "acc_diff_pp": 0.009999999999998899,
+        "significant_0.05": false
+      },
+      "fp32__vs__qat_ort_static_perchannel": {
+        "a": "fp32",
+        "b": "qat_ort_static_perchannel",
+        "only_a_correct": 249,
+        "only_b_correct": 139,
+        "n_discordant": 388,
+        "p_value": 2.5490487751754994e-08,
+        "acc_diff_pp": 1.100000000000001,
+        "significant_0.05": true
+      },
+      "fp32__vs__qat_ort_static_pertensor": {
+        "a": "fp32",
+        "b": "qat_ort_static_pertensor",
+        "only_a_correct": 119,
+        "only_b_correct": 95,
+        "n_discordant": 214,
+        "p_value": 0.11568423859510615,
+        "acc_diff_pp": 0.24000000000000687,
+        "significant_0.05": false
+      },
+      "fp32__vs__qat_torch_paper": {
+        "a": "fp32",
+        "b": "qat_torch_paper",
+        "only_a_correct": 153,
+        "only_b_correct": 97,
+        "n_discordant": 250,
+        "p_value": 0.00048012753673756033,
+        "acc_diff_pp": 0.5600000000000049,
+        "significant_0.05": true
+      },
+      "fp32__vs__qat_torch_perchannel": {
+        "a": "fp32",
+        "b": "qat_torch_perchannel",
+        "only_a_correct": 100,
+        "only_b_correct": 93,
+        "n_discordant": 193,
+        "p_value": 0.6659330459054574,
+        "acc_diff_pp": 0.07000000000000339,
+        "significant_0.05": false
+      },
+      "fp32__vs__qat_torch_pertensor": {
+        "a": "fp32",
+        "b": "qat_torch_pertensor",
+        "only_a_correct": 97,
+        "only_b_correct": 105,
+        "n_discordant": 202,
+        "p_value": 0.6224628095570819,
+        "acc_diff_pp": -0.08000000000000229,
+        "significant_0.05": false
+      },
+      "torch_fp32__vs__torch_ptq_paper": {
+        "a": "torch_fp32",
+        "b": "torch_ptq_paper",
+        "only_a_correct": 91,
+        "only_b_correct": 74,
+        "n_discordant": 165,
+        "p_value": 0.2127857970115501,
+        "acc_diff_pp": 0.17000000000000348,
+        "significant_0.05": false
+      },
+      "torch_fp32__vs__torch_ptq_perchannel": {
+        "a": "torch_fp32",
+        "b": "torch_ptq_perchannel",
+        "only_a_correct": 63,
+        "only_b_correct": 67,
+        "n_discordant": 130,
+        "p_value": 0.7925825227941861,
+        "acc_diff_pp": -0.039999999999995595,
+        "significant_0.05": false
+      },
+      "torch_fp32__vs__torch_ptq_pertensor": {
+        "a": "torch_fp32",
+        "b": "torch_ptq_pertensor",
+        "only_a_correct": 97,
+        "only_b_correct": 75,
+        "n_discordant": 172,
+        "p_value": 0.10905618827675788,
+        "acc_diff_pp": 0.21999999999999797,
+        "significant_0.05": false
+      },
+      "torch_fp32__vs__torch_ptq_pertensor_hist": {
+        "a": "torch_fp32",
+        "b": "torch_ptq_pertensor_hist",
+        "only_a_correct": 71,
+        "only_b_correct": 69,
+        "n_discordant": 140,
+        "p_value": 0.9326867554514502,
+        "acc_diff_pp": 0.019999999999997797,
+        "significant_0.05": false
+      },
+      "torch_fp32__vs__torch_qat_float_paper": {
+        "a": "torch_fp32",
+        "b": "torch_qat_float_paper",
+        "only_a_correct": 80,
+        "only_b_correct": 66,
+        "n_discordant": 146,
+        "p_value": 0.2819365341298957,
+        "acc_diff_pp": 0.14000000000000679,
+        "significant_0.05": false
+      },
+      "torch_fp32__vs__torch_qat_float_perchannel": {
+        "a": "torch_fp32",
+        "b": "torch_qat_float_perchannel",
+        "only_a_correct": 104,
+        "only_b_correct": 97,
+        "n_discordant": 201,
+        "p_value": 0.6722499772046528,
+        "acc_diff_pp": 0.07000000000000339,
+        "significant_0.05": false
+      },
+      "torch_fp32__vs__torch_qat_float_pertensor": {
+        "a": "torch_fp32",
+        "b": "torch_qat_float_pertensor",
+        "only_a_correct": 96,
+        "only_b_correct": 89,
+        "n_discordant": 185,
+        "p_value": 0.6592367635354772,
+        "acc_diff_pp": 0.07000000000000339,
+        "significant_0.05": false
+      },
+      "torch_fp32__vs__torch_qat_fq_paper": {
+        "a": "torch_fp32",
+        "b": "torch_qat_fq_paper",
+        "only_a_correct": 96,
+        "only_b_correct": 70,
+        "n_discordant": 166,
+        "p_value": 0.05200575499696718,
+        "acc_diff_pp": 0.26000000000000467,
+        "significant_0.05": false
+      },
+      "torch_fp32__vs__torch_qat_fq_perchannel": {
+        "a": "torch_fp32",
+        "b": "torch_qat_fq_perchannel",
+        "only_a_correct": 107,
+        "only_b_correct": 98,
+        "n_discordant": 205,
+        "p_value": 0.5764440275803296,
+        "acc_diff_pp": 0.09000000000000119,
+        "significant_0.05": false
+      },
+      "torch_fp32__vs__torch_qat_fq_pertensor": {
+        "a": "torch_fp32",
+        "b": "torch_qat_fq_pertensor",
+        "only_a_correct": 102,
+        "only_b_correct": 98,
+        "n_discordant": 200,
+        "p_value": 0.832070374437549,
+        "acc_diff_pp": 0.0400000000000067,
+        "significant_0.05": false
+      },
+      "torch_fp32__vs__torch_qat_paper": {
+        "a": "torch_fp32",
+        "b": "torch_qat_paper",
+        "only_a_correct": 147,
+        "only_b_correct": 102,
+        "n_discordant": 249,
+        "p_value": 0.005193515987958176,
+        "acc_diff_pp": 0.45000000000000595,
+        "significant_0.05": true
+      },
+      "torch_fp32__vs__torch_qat_perchannel": {
+        "a": "torch_fp32",
+        "b": "torch_qat_perchannel",
+        "only_a_correct": 104,
+        "only_b_correct": 95,
+        "n_discordant": 199,
+        "p_value": 0.570753510461933,
+        "acc_diff_pp": 0.09000000000000119,
+        "significant_0.05": false
+      },
+      "torch_fp32__vs__torch_qat_pertensor": {
+        "a": "torch_fp32",
+        "b": "torch_qat_pertensor",
+        "only_a_correct": 99,
+        "only_b_correct": 104,
+        "n_discordant": 203,
+        "p_value": 0.7789880814172022,
+        "acc_diff_pp": -0.04999999999999449,
+        "significant_0.05": false
+      },
+      "torch_ptq_perchannel__vs__torch_qat_perchannel": {
+        "a": "torch_ptq_perchannel",
+        "b": "torch_qat_perchannel",
+        "only_a_correct": 122,
+        "only_b_correct": 109,
+        "n_discordant": 231,
+        "p_value": 0.42985897776112175,
+        "acc_diff_pp": 0.12999999999999678,
+        "significant_0.05": false
+      },
+      "ptq_torch_perchannel__vs__qat_torch_perchannel": {
+        "a": "ptq_torch_perchannel",
+        "b": "qat_torch_perchannel",
+        "only_a_correct": 121,
+        "only_b_correct": 106,
+        "n_discordant": 227,
+        "p_value": 0.35280409874528335,
+        "acc_diff_pp": 0.15000000000000568,
+        "significant_0.05": false
+      },
+      "ptq_ort_perchannel__vs__qat_torch_perchannel": {
+        "a": "ptq_ort_perchannel",
+        "b": "qat_torch_perchannel",
+        "only_a_correct": 130,
+        "only_b_correct": 186,
+        "n_discordant": 316,
+        "p_value": 0.001928272820276057,
+        "acc_diff_pp": -0.5599999999999938,
+        "significant_0.05": true
+      },
+      "torch_ptq_pertensor__vs__torch_qat_pertensor": {
+        "a": "torch_ptq_pertensor",
+        "b": "torch_qat_pertensor",
+        "only_a_correct": 102,
+        "only_b_correct": 129,
+        "n_discordant": 231,
+        "p_value": 0.08692140137939589,
+        "acc_diff_pp": -0.26999999999999247,
+        "significant_0.05": false
+      },
+      "ptq_torch_pertensor__vs__qat_torch_pertensor": {
+        "a": "ptq_torch_pertensor",
+        "b": "qat_torch_pertensor",
+        "only_a_correct": 108,
+        "only_b_correct": 142,
+        "n_discordant": 250,
+        "p_value": 0.03666721346764127,
+        "acc_diff_pp": -0.34000000000000696,
+        "significant_0.05": true
+      },
+      "ptq_ort_pertensor__vs__qat_torch_pertensor": {
+        "a": "ptq_ort_pertensor",
+        "b": "qat_torch_pertensor",
+        "only_a_correct": 96,
+        "only_b_correct": 117,
+        "n_discordant": 213,
+        "p_value": 0.17042278392917345,
+        "acc_diff_pp": -0.21000000000001018,
+        "significant_0.05": false
+      },
+      "torch_ptq_paper__vs__torch_qat_paper": {
+        "a": "torch_ptq_paper",
+        "b": "torch_qat_paper",
+        "only_a_correct": 113,
+        "only_b_correct": 85,
+        "n_discordant": 198,
+        "p_value": 0.054733879352159745,
+        "acc_diff_pp": 0.28000000000000247,
+        "significant_0.05": false
+      },
+      "ptq_torch_paper__vs__qat_torch_paper": {
+        "a": "ptq_torch_paper",
+        "b": "qat_torch_paper",
+        "only_a_correct": 114,
+        "only_b_correct": 75,
+        "n_discordant": 189,
+        "p_value": 0.00556613051372184,
+        "acc_diff_pp": 0.39000000000000146,
+        "significant_0.05": true
+      },
+      "torch_ptq_pertensor__vs__torch_ptq_paper": {
+        "a": "torch_ptq_pertensor",
+        "b": "torch_ptq_paper",
+        "only_a_correct": 105,
+        "only_b_correct": 110,
+        "n_discordant": 215,
+        "p_value": 0.7850844790198475,
+        "acc_diff_pp": -0.04999999999999449,
+        "significant_0.05": false
+      },
+      "torch_qat_pertensor__vs__torch_qat_paper": {
+        "a": "torch_qat_pertensor",
+        "b": "torch_qat_paper",
+        "only_a_correct": 154,
+        "only_b_correct": 104,
+        "n_discordant": 258,
+        "p_value": 0.0022215289008700395,
+        "acc_diff_pp": 0.5000000000000004,
+        "significant_0.05": true
+      },
+      "ptq_torch_pertensor__vs__ptq_torch_paper": {
+        "a": "ptq_torch_pertensor",
+        "b": "ptq_torch_paper",
+        "only_a_correct": 102,
+        "only_b_correct": 111,
+        "n_discordant": 213,
+        "p_value": 0.5836922618266698,
+        "acc_diff_pp": -0.09000000000000119,
+        "significant_0.05": false
+      }
+    },
+    "mcnemar_note": "exact two-sided binomial test on discordant pairs (p=0.5); acc_diff_pp = a - b"
+  },
+  "resnet18": {
+    "n_test": 10000,
+    "accuracy": {
+      "fp32": {
+        "top1": 94.4,
+        "n": 10000,
+        "n_correct": 9440,
+        "ci95_top1": [
+          93.93127177131146,
+          94.84265444787299
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "ptq_ort_perchannel": {
+        "top1": 93.41,
+        "n": 10000,
+        "n_correct": 9341,
+        "ci95_top1": [
+          92.90594970148247,
+          93.88858467177961
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "ptq_ort_perchannel_rr": {
+        "top1": 94.4,
+        "n": 10000,
+        "n_correct": 9440,
+        "ci95_top1": [
+          93.93127177131146,
+          94.84265444787299
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "ptq_ort_pertensor": {
+        "top1": 94.12,
+        "n": 10000,
+        "n_correct": 9412,
+        "ci95_top1": [
+          93.6409200461514,
+          94.57317900962079
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "ptq_torch_paper": {
+        "top1": 94.12,
+        "n": 10000,
+        "n_correct": 9412,
+        "ci95_top1": [
+          93.6409200461514,
+          94.57317900962079
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "ptq_torch_perchannel": {
+        "top1": 94.33,
+        "n": 10000,
+        "n_correct": 9433,
+        "ci95_top1": [
+          93.8586551158993,
+          94.7753143822189
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "ptq_torch_pertensor": {
+        "top1": 94.39,
+        "n": 10000,
+        "n_correct": 9439,
+        "ci95_top1": [
+          93.92089676470776,
+          94.83303564014265
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "qat_fakequant_perchannel": {
+        "top1": 94.25,
+        "n": 10000,
+        "n_correct": 9425,
+        "ci95_top1": [
+          93.77568835002606,
+          94.698330551701
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "qat_fakequant_pertensor": {
+        "top1": 94.37,
+        "n": 10000,
+        "n_correct": 9437,
+        "ci95_top1": [
+          93.9001479541876,
+          94.81379681901667
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "qat_ort_static_perchannel": {
+        "top1": 93.16,
+        "n": 10000,
+        "n_correct": 9316,
+        "ci95_top1": [
+          92.64755510369882,
+          93.64713169672285
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "qat_ort_static_pertensor": {
+        "top1": 94.18,
+        "n": 10000,
+        "n_correct": 9418,
+        "ci95_top1": [
+          93.70311279379924,
+          94.63094928689411
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "qat_torch_paper": {
+        "top1": 94.25,
+        "n": 10000,
+        "n_correct": 9425,
+        "ci95_top1": [
+          93.77568835002606,
+          94.698330551701
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "qat_torch_perchannel": {
+        "top1": 94.39,
+        "n": 10000,
+        "n_correct": 9439,
+        "ci95_top1": [
+          93.92089676470776,
+          94.83303564014265
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "qat_torch_pertensor": {
+        "top1": 94.32,
+        "n": 10000,
+        "n_correct": 9432,
+        "ci95_top1": [
+          93.84828289695324,
+          94.7656927799617
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_fp32": {
+        "top1": 94.4,
+        "n": 10000,
+        "n_correct": 9440,
+        "ci95_top1": [
+          93.93127177131146,
+          94.84265444787299
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_ptq_paper": {
+        "top1": 94.17,
+        "n": 10000,
+        "n_correct": 9417,
+        "ci95_top1": [
+          93.69274638865967,
+          94.62132185679475
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_ptq_perchannel": {
+        "top1": 94.35,
+        "n": 10000,
+        "n_correct": 9435,
+        "ci95_top1": [
+          93.87940074056917,
+          94.79455639704588
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_ptq_pertensor": {
+        "top1": 94.27,
+        "n": 10000,
+        "n_correct": 9427,
+        "ci95_top1": [
+          93.79642769707175,
+          94.71757885944758
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_ptq_pertensor_hist": {
+        "top1": 94.33,
+        "n": 10000,
+        "n_correct": 9433,
+        "ci95_top1": [
+          93.8586551158993,
+          94.7753143822189
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_qat_float_paper": {
+        "top1": 94.32,
+        "n": 10000,
+        "n_correct": 9432,
+        "ci95_top1": [
+          93.84828289695324,
+          94.7656927799617
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_qat_float_perchannel": {
+        "top1": 94.31,
+        "n": 10000,
+        "n_correct": 9431,
+        "ci95_top1": [
+          93.83791107229283,
+          94.75607078245471
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_qat_float_pertensor": {
+        "top1": 94.41,
+        "n": 10000,
+        "n_correct": 9441,
+        "ci95_top1": [
+          93.94164718015578,
+          94.85227285236428
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_qat_fq_paper": {
+        "top1": 94.36,
+        "n": 10000,
+        "n_correct": 9436,
+        "ci95_top1": [
+          93.88977414826454,
+          94.80417680763593
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_qat_fq_perchannel": {
+        "top1": 94.27,
+        "n": 10000,
+        "n_correct": 9427,
+        "ci95_top1": [
+          93.79642769707175,
+          94.71757885944758
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_qat_fq_pertensor": {
+        "top1": 94.36,
+        "n": 10000,
+        "n_correct": 9436,
+        "ci95_top1": [
+          93.88977414826454,
+          94.80417680763593
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_qat_paper": {
+        "top1": 94.26,
+        "n": 10000,
+        "n_correct": 9426,
+        "ci95_top1": [
+          93.78605782929921,
+          94.70795490029356
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_qat_perchannel": {
+        "top1": 94.41,
+        "n": 10000,
+        "n_correct": 9441,
+        "ci95_top1": [
+          93.94164718015578,
+          94.85227285236428
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "torch_qat_pertensor": {
+        "top1": 94.39,
+        "n": 10000,
+        "n_correct": 9439,
+        "ci95_top1": [
+          93.92089676470776,
+          94.83303564014265
+        ],
+        "ci_method": "Clopper-Pearson exact binomial"
+      }
+    },
+    "mcnemar": {
+      "fp32__vs__ptq_ort_perchannel": {
+        "a": "fp32",
+        "b": "ptq_ort_perchannel",
+        "only_a_correct": 177,
+        "only_b_correct": 78,
+        "n_discordant": 255,
+        "p_value": 5.139937785690981e-10,
+        "acc_diff_pp": 0.9899999999999909,
+        "significant_0.05": true
+      },
+      "fp32__vs__ptq_ort_perchannel_rr": {
+        "a": "fp32",
+        "b": "ptq_ort_perchannel_rr",
+        "only_a_correct": 16,
+        "only_b_correct": 16,
+        "n_discordant": 32,
+        "p_value": 1.0,
+        "acc_diff_pp": 0.0,
+        "significant_0.05": false
+      },
+      "fp32__vs__ptq_ort_pertensor": {
+        "a": "fp32",
+        "b": "ptq_ort_pertensor",
+        "only_a_correct": 80,
+        "only_b_correct": 52,
+        "n_discordant": 132,
+        "p_value": 0.01843057167038148,
+        "acc_diff_pp": 0.27999999999999137,
+        "significant_0.05": true
+      },
+      "fp32__vs__ptq_torch_paper": {
+        "a": "fp32",
+        "b": "ptq_torch_paper",
+        "only_a_correct": 84,
+        "only_b_correct": 56,
+        "n_discordant": 140,
+        "p_value": 0.02215495598056042,
+        "acc_diff_pp": 0.27999999999999137,
+        "significant_0.05": true
+      },
+      "fp32__vs__ptq_torch_perchannel": {
+        "a": "fp32",
+        "b": "ptq_torch_perchannel",
+        "only_a_correct": 28,
+        "only_b_correct": 21,
+        "n_discordant": 49,
+        "p_value": 0.3916029105474929,
+        "acc_diff_pp": 0.06999999999999229,
+        "significant_0.05": false
+      },
+      "fp32__vs__ptq_torch_pertensor": {
+        "a": "fp32",
+        "b": "ptq_torch_pertensor",
+        "only_a_correct": 37,
+        "only_b_correct": 36,
+        "n_discordant": 73,
+        "p_value": 0.9999999999999688,
+        "acc_diff_pp": 0.009999999999998899,
+        "significant_0.05": false
+      },
+      "fp32__vs__qat_fakequant_perchannel": {
+        "a": "fp32",
+        "b": "qat_fakequant_perchannel",
+        "only_a_correct": 57,
+        "only_b_correct": 42,
+        "n_discordant": 99,
+        "p_value": 0.1590696518812529,
+        "acc_diff_pp": 0.14999999999999458,
+        "significant_0.05": false
+      },
+      "fp32__vs__qat_fakequant_pertensor": {
+        "a": "fp32",
+        "b": "qat_fakequant_pertensor",
+        "only_a_correct": 50,
+        "only_b_correct": 47,
+        "n_discordant": 97,
+        "p_value": 0.8392136618441265,
+        "acc_diff_pp": 0.029999999999996696,
+        "significant_0.05": false
+      },
+      "fp32__vs__qat_ort_static_perchannel": {
+        "a": "fp32",
+        "b": "qat_ort_static_perchannel",
+        "only_a_correct": 210,
+        "only_b_correct": 86,
+        "n_discordant": 296,
+        "p_value": 3.9580137664334355e-13,
+        "acc_diff_pp": 1.2399999999999967,
+        "significant_0.05": true
+      },
+      "fp32__vs__qat_ort_static_pertensor": {
+        "a": "fp32",
+        "b": "qat_ort_static_pertensor",
+        "only_a_correct": 82,
+        "only_b_correct": 60,
+        "n_discordant": 142,
+        "p_value": 0.07765321401762347,
+        "acc_diff_pp": 0.21999999999999797,
+        "significant_0.05": false
+      },
+      "fp32__vs__qat_torch_paper": {
+        "a": "fp32",
+        "b": "qat_torch_paper",
+        "only_a_correct": 83,
+        "only_b_correct": 68,
+        "n_discordant": 151,
+        "p_value": 0.25450029334261753,
+        "acc_diff_pp": 0.14999999999999458,
+        "significant_0.05": false
+      },
+      "fp32__vs__qat_torch_perchannel": {
+        "a": "fp32",
+        "b": "qat_torch_perchannel",
+        "only_a_correct": 51,
+        "only_b_correct": 50,
+        "n_discordant": 101,
+        "p_value": 1.0,
+        "acc_diff_pp": 0.009999999999998899,
+        "significant_0.05": false
+      },
+      "fp32__vs__qat_torch_pertensor": {
+        "a": "fp32",
+        "b": "qat_torch_pertensor",
+        "only_a_correct": 54,
+        "only_b_correct": 46,
+        "n_discordant": 100,
+        "p_value": 0.48411841360732716,
+        "acc_diff_pp": 0.07999999999999119,
+        "significant_0.05": false
+      },
+      "torch_fp32__vs__torch_ptq_paper": {
+        "a": "torch_fp32",
+        "b": "torch_ptq_paper",
+        "only_a_correct": 80,
+        "only_b_correct": 57,
+        "n_discordant": 137,
+        "p_value": 0.059767981949706034,
+        "acc_diff_pp": 0.22999999999999687,
+        "significant_0.05": false
+      },
+      "torch_fp32__vs__torch_ptq_perchannel": {
+        "a": "torch_fp32",
+        "b": "torch_ptq_perchannel",
+        "only_a_correct": 22,
+        "only_b_correct": 17,
+        "n_discordant": 39,
+        "p_value": 0.5223973804968461,
+        "acc_diff_pp": 0.04999999999999449,
+        "significant_0.05": false
+      },
+      "torch_fp32__vs__torch_ptq_pertensor": {
+        "a": "torch_fp32",
+        "b": "torch_ptq_pertensor",
+        "only_a_correct": 39,
+        "only_b_correct": 26,
+        "n_discordant": 65,
+        "p_value": 0.1360323948778925,
+        "acc_diff_pp": 0.12999999999999678,
+        "significant_0.05": false
+      },
+      "torch_fp32__vs__torch_ptq_pertensor_hist": {
+        "a": "torch_fp32",
+        "b": "torch_ptq_pertensor_hist",
+        "only_a_correct": 27,
+        "only_b_correct": 20,
+        "n_discordant": 47,
+        "p_value": 0.38169339766321636,
+        "acc_diff_pp": 0.06999999999999229,
+        "significant_0.05": false
+      },
+      "torch_fp32__vs__torch_qat_float_paper": {
+        "a": "torch_fp32",
+        "b": "torch_qat_float_paper",
+        "only_a_correct": 45,
+        "only_b_correct": 37,
+        "n_discordant": 82,
+        "p_value": 0.43970542918583655,
+        "acc_diff_pp": 0.07999999999999119,
+        "significant_0.05": false
+      },
+      "torch_fp32__vs__torch_qat_float_perchannel": {
+        "a": "torch_fp32",
+        "b": "torch_qat_float_perchannel",
+        "only_a_correct": 52,
+        "only_b_correct": 43,
+        "n_discordant": 95,
+        "p_value": 0.41191007368099064,
+        "acc_diff_pp": 0.08999999999999009,
+        "significant_0.05": false
+      },
+      "torch_fp32__vs__torch_qat_float_pertensor": {
+        "a": "torch_fp32",
+        "b": "torch_qat_float_pertensor",
+        "only_a_correct": 40,
+        "only_b_correct": 41,
+        "n_discordant": 81,
+        "p_value": 1.0,
+        "acc_diff_pp": -0.010000000000010001,
+        "significant_0.05": false
+      },
+      "torch_fp32__vs__torch_qat_fq_paper": {
+        "a": "torch_fp32",
+        "b": "torch_qat_fq_paper",
+        "only_a_correct": 49,
+        "only_b_correct": 45,
+        "n_discordant": 94,
+        "p_value": 0.7571890741424171,
+        "acc_diff_pp": 0.039999999999995595,
+        "significant_0.05": false
+      },
+      "torch_fp32__vs__torch_qat_fq_perchannel": {
+        "a": "torch_fp32",
+        "b": "torch_qat_fq_perchannel",
+        "only_a_correct": 59,
+        "only_b_correct": 46,
+        "n_discordant": 105,
+        "p_value": 0.24143171756522114,
+        "acc_diff_pp": 0.12999999999999678,
+        "significant_0.05": false
+      },
+      "torch_fp32__vs__torch_qat_fq_pertensor": {
+        "a": "torch_fp32",
+        "b": "torch_qat_fq_pertensor",
+        "only_a_correct": 49,
+        "only_b_correct": 45,
+        "n_discordant": 94,
+        "p_value": 0.7571890741424171,
+        "acc_diff_pp": 0.039999999999995595,
+        "significant_0.05": false
+      },
+      "torch_fp32__vs__torch_qat_paper": {
+        "a": "torch_fp32",
+        "b": "torch_qat_paper",
+        "only_a_correct": 81,
+        "only_b_correct": 67,
+        "n_discordant": 148,
+        "p_value": 0.2852166871813187,
+        "acc_diff_pp": 0.13999999999999568,
+        "significant_0.05": false
+      },
+      "torch_fp32__vs__torch_qat_perchannel": {
+        "a": "torch_fp32",
+        "b": "torch_qat_perchannel",
+        "only_a_correct": 48,
+        "only_b_correct": 49,
+        "n_discordant": 97,
+        "p_value": 1.0,
+        "acc_diff_pp": -0.010000000000010001,
+        "significant_0.05": false
+      },
+      "torch_fp32__vs__torch_qat_pertensor": {
+        "a": "torch_fp32",
+        "b": "torch_qat_pertensor",
+        "only_a_correct": 48,
+        "only_b_correct": 47,
+        "n_discordant": 95,
+        "p_value": 1.0,
+        "acc_diff_pp": 0.009999999999998899,
+        "significant_0.05": false
+      },
+      "torch_ptq_perchannel__vs__torch_qat_perchannel": {
+        "a": "torch_ptq_perchannel",
+        "b": "torch_qat_perchannel",
+        "only_a_correct": 45,
+        "only_b_correct": 51,
+        "n_discordant": 96,
+        "p_value": 0.6100682661052065,
+        "acc_diff_pp": -0.060000000000004494,
+        "significant_0.05": false
+      },
+      "ptq_torch_perchannel__vs__qat_torch_perchannel": {
+        "a": "ptq_torch_perchannel",
+        "b": "qat_torch_perchannel",
+        "only_a_correct": 50,
+        "only_b_correct": 56,
+        "n_discordant": 106,
+        "p_value": 0.6274309770787213,
+        "acc_diff_pp": -0.05999999999999339,
+        "significant_0.05": false
+      },
+      "ptq_ort_perchannel__vs__qat_torch_perchannel": {
+        "a": "ptq_ort_perchannel",
+        "b": "qat_torch_perchannel",
+        "only_a_correct": 93,
+        "only_b_correct": 191,
+        "n_discordant": 284,
+        "p_value": 6.151397772825878e-09,
+        "acc_diff_pp": -0.979999999999992,
+        "significant_0.05": true
+      },
+      "torch_ptq_pertensor__vs__torch_qat_pertensor": {
+        "a": "torch_ptq_pertensor",
+        "b": "torch_qat_pertensor",
+        "only_a_correct": 48,
+        "only_b_correct": 60,
+        "n_discordant": 108,
+        "p_value": 0.2897982154050978,
+        "acc_diff_pp": -0.11999999999999789,
+        "significant_0.05": false
+      },
+      "ptq_torch_pertensor__vs__qat_torch_pertensor": {
+        "a": "ptq_torch_pertensor",
+        "b": "qat_torch_pertensor",
+        "only_a_correct": 60,
+        "only_b_correct": 53,
+        "n_discordant": 113,
+        "p_value": 0.5726564757940117,
+        "acc_diff_pp": 0.06999999999999229,
+        "significant_0.05": false
+      },
+      "ptq_ort_pertensor__vs__qat_torch_pertensor": {
+        "a": "ptq_ort_pertensor",
+        "b": "qat_torch_pertensor",
+        "only_a_correct": 78,
+        "only_b_correct": 98,
+        "n_discordant": 176,
+        "p_value": 0.1518892414034668,
+        "acc_diff_pp": -0.20000000000000018,
+        "significant_0.05": false
+      },
+      "torch_ptq_paper__vs__torch_qat_paper": {
+        "a": "torch_ptq_paper",
+        "b": "torch_qat_paper",
+        "only_a_correct": 45,
+        "only_b_correct": 54,
+        "n_discordant": 99,
+        "p_value": 0.4215233436158099,
+        "acc_diff_pp": -0.09000000000000119,
+        "significant_0.05": false
+      },
+      "ptq_torch_paper__vs__qat_torch_paper": {
+        "a": "ptq_torch_paper",
+        "b": "qat_torch_paper",
+        "only_a_correct": 48,
+        "only_b_correct": 61,
+        "n_discordant": 109,
+        "p_value": 0.25028200469195233,
+        "acc_diff_pp": -0.12999999999999678,
+        "significant_0.05": false
+      },
+      "torch_ptq_pertensor__vs__torch_ptq_paper": {
+        "a": "torch_ptq_pertensor",
+        "b": "torch_ptq_paper",
+        "only_a_correct": 86,
+        "only_b_correct": 76,
+        "n_discordant": 162,
+        "p_value": 0.4796151688083599,
+        "acc_diff_pp": 0.10000000000000009,
+        "significant_0.05": false
+      },
+      "torch_qat_pertensor__vs__torch_qat_paper": {
+        "a": "torch_qat_pertensor",
+        "b": "torch_qat_paper",
+        "only_a_correct": 82,
+        "only_b_correct": 69,
+        "n_discordant": 151,
+        "p_value": 0.328808609326307,
+        "acc_diff_pp": 0.12999999999999678,
+        "significant_0.05": false
+      },
+      "ptq_torch_pertensor__vs__ptq_torch_paper": {
+        "a": "ptq_torch_pertensor",
+        "b": "ptq_torch_paper",
+        "only_a_correct": 97,
+        "only_b_correct": 70,
+        "n_discordant": 167,
+        "p_value": 0.043902385358014516,
+        "acc_diff_pp": 0.26999999999999247,
+        "significant_0.05": true
+      }
+    },
+    "mcnemar_note": "exact two-sided binomial test on discordant pairs (p=0.5); acc_diff_pp = a - b"
+  },
+  "smoke": false,
+  "provenance": {
+    "script": "stats.py",
+    "argv": [
+      "--results-dir",
+      "C:\\Users\\ASUS\\comvis\\final-project-2\\results"
+    ],
+    "args": {
+      "smoke": false,
+      "results_dir": "C:\\Users\\ASUS\\comvis\\final-project-2\\results"
+    },
+    "code_hash": "d9dee4cc61bdd9a3",
+    "src_hash": "77b5c4f3b8008157",
+    "git_commit": "29de1f1bbfe5d882463b44f5590ed3b3bfb5605d",
+    "git_dirty": false,
+    "created": "2026-12-08T20:11:24"
+  }
+}
