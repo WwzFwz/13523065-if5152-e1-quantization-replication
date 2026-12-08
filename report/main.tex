@@ -122,8 +122,8 @@ mirip simetri adalah bobot int8 dijaga di $[-127;127]$ demi optimasi NEON (Lampi
 
 \subsection{Pelatihan dengan Kuantisasi Tersimulasi}
 Simpul kuantisasi tersimulasi (\emph{fake quantization}) menerapkan
-$q(r;a,b,n)=\lfloor(\mathrm{clamp}(r;a,b)-a)/s\rceil\, s+a$ dengan $s=(b-a)/(n-1)$ dan $n=2^8$ (Pers.~(12)). Bobot
-dikuantisasi dengan rentang $[\min w,\max w]$; aktivasi dikuantisasi di titik yang sama dengan saat inferensi, dengan
+$q(r;a,b,n)=\lfloor(\mathrm{clamp}(r;a,b)-a)/s\rceil\, s+a$ ($\lfloor\cdot\rceil$: pembulatan terdekat), $s=(b-a)/(n-1)$, $n=2^8$ (Pers.~(12)). Bobot
+dikuantisasi dengan rentang $[\min w,\max w]$; aktivasi di titik yang sama dengan saat inferensi, dengan
 rentang dari \emph{exponential moving average} (EMA) yang penghalusnya hanya disebut ``mendekati 1'', dan ditunda 50
 ribu hingga 2 juta langkah. \emph{Batch normalization} (BN) di-\emph{fold} sebelum kuantisasi bobot,
 $w_\text{fold}=\gamma w/\sqrt{\mathrm{EMA}(\sigma_B^2)+\varepsilon}$ (Pers.~(14); Gambar~\ref{fig:qatgraph} di
