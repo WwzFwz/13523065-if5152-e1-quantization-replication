@@ -3,7 +3,7 @@
 **Track:** E1 "Quantization & ONNX" - IF5152 Computer Vision (ITB), final project.  
 **Mahasiswa:** Dzaky Aurelia Fawwaz (13523065).  
 **Repositori:** https://github.com/WwzFwz/13523065-if5152-e1-quantization-replication  
-**Laporan:** [`report.pdf`](report.pdf) (sumber LaTeX di `report/main.tex`)  
+**Laporan:** [`13523065_IF5152_Laporan_Kuantisasi_E1.pdf`](13523065_IF5152_Laporan_Kuantisasi_E1.pdf) (sumber LaTeX di `report/main.tex`)  
 **Paper:** B. Jacob, S. Kligys, B. Chen, M. Zhu, M. Tang, A. Howard, H. Adam, D. Kalenichenko,
 *Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference*, CVPR 2018
 ([arXiv:1712.05877](https://arxiv.org/abs/1712.05877)).
