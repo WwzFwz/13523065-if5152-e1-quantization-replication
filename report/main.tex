@@ -574,16 +574,20 @@ yang terpasang tidak menyediakan TensorRT, sehingga latensi hanya diuji di CPU (
 
 % =====================================================================================================================
 \section{Audit Penggunaan Alat Bantu AI}
-% Sumber: docs/AI_AUDIT_LOG.md butir 3 dan 22. Jangan menambah entri lain tanpa sumber. "Pencocokan manual" diisi mahasiswa.
-\emph{Alat.} Claude Code (Claude Opus 5.5), dipakai sebagai beberapa agen dengan peran terpisah di bawah arahan
-mahasiswa: analis makalah, pengembang kode, penulis laporan, dan validator. \emph{Tugas yang dipercepat.} (1) Ekstraksi angka
-makalah (Tabel~4.1--4.8), dicek silang antaragen lalu dicocokkan dengan PDF arXiv v1 (169 angka, semuanya cocok). (2) Implementasi eksperimen, termasuk uji aritmetika integer, cek
-saturasi, dan pemeriksaan kewajaran otomatis. (3) Kerangka laporan dan pengisian angka langsung dari berkas hasil.
-\emph{Kegagalan senyap yang ditemukan.} (a) Pada uji alur bertahap, QAT melanjutkan \emph{checkpoint} lama di atas
-bobot FP32 yang sudah dilatih ulang. Kini QAT memeriksa bahwa bobot FP32-nya cocok dan mulai dari awal bila tidak.
-(b) Asumsi awal bahwa graf \emph{fake-quant} otomatis menjadi graf INT8 saat ekspor ternyata salah: graf itu tetap
-menjalankan konvolusi float dan lebih lambat dari FP32. Kini setiap model diperiksa histogram operatornya. Keduanya
-tidak memunculkan galat, jadi hasil yang ``berjalan'' tetap perlu diperiksa.
+% Sumber: docs/AI_AUDIT_LOG.md butir 3, 22, R1, dan bagian "Peran mahasiswa". Jangan menambah entri lain tanpa sumber.
+% Pencocokan 169 angka makalah dikerjakan agen atas permintaan mahasiswa, bukan dicek manual.
+\emph{Alat dan peran.} Mahasiswa membaca makalah dan mengikuti lima fase alur kerja tugas. Claude Code (Claude Opus
+5.5) dipakai sebagai beberapa agen terpisah (kode, laporan, validasi isi, bahasa, logika, \emph{code review}), dan
+mahasiswa menerima atau menolak usulannya. \emph{Yang dipercepat:} ekstraksi dan pencocokan 169 angka makalah dengan
+PDF (oleh agen), implementasi eksperimen dan uji integer, serta kerangka laporan yang angkanya diisi dari berkas hasil.
+\emph{Koreksi oleh mahasiswa.} Agen semula menerima bawaan pustaka (tanpa penundaan, bobot $[-128;127]$, aktivasi
+7 bit). Mahasiswa meminta skema yang setia pada makalah, yang lalu memunculkan temuan saturasi
+(Subbagian~\ref{sec:sat}), dan menolak opsi membatalkan \emph{sweep} lebar bit. \emph{Kegagalan senyap kode agen.}
+(a) QAT yang dilanjutkan memakai \emph{checkpoint} di atas FP32 lama tanpa pesan; kini bobot FP32 dicocokkan.
+(b) \emph{Requantization} integer salah untuk $M \ge 1$ ($M = 1{,}5$, akumulator \bignum{1000} memberi 1, bukan
+\bignum{1500}); bug laten ini ditemukan agen \emph{code review} terpisah. (c) Graf \emph{fake-quant} yang diekspor tetap
+menjalankan konvolusi float; kini histogram operator diperiksa. \emph{Pelajaran:} agen cepat menulis kode yang
+berjalan, tetapi memakai bawaan pustaka dan asumsi tanpa mengukur, sehingga setiap klaim diverifikasi dengan pengukuran.
 
 % =====================================================================================================================
 \section{Kesimpulan dan Keterbatasan}

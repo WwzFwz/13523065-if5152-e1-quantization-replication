@@ -274,6 +274,27 @@ hal ini didokumentasikan di README dan docstring.
   ditambahkan `--results-only` (checkpoint hilang -> SKIP; hasilnya 0 FAIL).
 * `tools/pack_artifacts.py --smoke --results-only`: 509 file, 5,9 MB, `testzip` bersih.
 
+## Peran mahasiswa (direkonstruksi 11 Des 2026 dari transkrip sesi 6-9 Des dan riwayat git)
+
+Bagian ini ditambahkan karena log di atas hanya mencatat kerja agen. Setiap butir di bawah berasal dari pesan
+mahasiswa di transkrip sesi proyek atau dari commit yang mengikutinya. Tanggal dalam WIB (cap waktu transkrip UTC
+sudah dikonversi, sehingga cocok dengan waktu commit). Mahasiswa menyatakan membaca makalah dan mengikuti lima fase
+alur kerja tugas.
+
+* **6 Des.** Memilih track E1 dan makalah, menetapkan pembagian agen (kode, laporan, validasi isi, bahasa, logika),
+  dan meminta subagen *code review* terpisah. Subagen inilah yang kemudian menemukan R1.
+* **8 Des pagi (sebelum commit 08:02).** Menanyakan dua kali apakah ada bagian makalah yang terlewat di kode dan
+  mempertanyakan jumlah epoch training. Menolak tiga penyimpangan yang
+  semula diterima agen (tanpa penundaan kuantisasi, bobot [-128, 127], aktivasi 7 bit) dan meminta alasannya;
+  hasilnya skema `paper` (commit 8 Des "Add paper-faithful scheme...") dan analisis saturasi. Meminta semua output
+  disimpan agar analisis bisa diulang tanpa run ulang (logit, prediksi, qparams). Memeriksa ruang lingkup terhadap
+  ketentuan tugas. Menolak opsi agen untuk membatalkan ablasi lebar bit (`bitwidth_sweep.py`).
+* **8 Des sore sampai 9 Des dini hari.** Menanyakan pengaruh turbo boost pada pengukuran (dicatat sebagai keterbatasan). Me-review laporan:
+  tipografi, prosa alih-alih nama kode dan commit di badan laporan, istilah Inggris dicetak miring, Lampiran A yang
+  terlalu penuh nama berkas, dan apakah setiap perbedaan dengan makalah sudah dijelaskan alasannya (commit 9 Des
+  "state rationale for platform, schedule, seed and input differences").
+* **Pencocokan angka makalah** (169 angka) dikerjakan agen atas permintaan mahasiswa (9 Des), bukan dicek manual.
+
 ## How the assistant's output was checked
 * Every stage was run end-to-end in `--smoke` mode for both architectures (`python src/run_all.py --smoke`,
   logs in `results_smoke/logs/`), plus a 3-epoch ResNet-18 diagnostic run (scratch directory, not reported)
