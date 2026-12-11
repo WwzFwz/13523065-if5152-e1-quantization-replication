@@ -31,3 +31,13 @@ report/main.out
 report/numbers_filled.tex
 report/references.bib
 report/figures/
+
+# LaTeX source and build files of the report: kept locally, only the PDF is published
+report/main_en.*
+report/references_en.bib
+report/numbers_filled_en.tex
+report/figures_en/
+report/reviews/
+report/*.blg
+report/*.out
+report/*.bbl

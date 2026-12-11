@@ -3,8 +3,8 @@
 **Track:** E1 "Quantization & ONNX" - IF5152 Computer Vision (ITB), final project.  
 **Student:** Dzaky Aurelia Fawwaz (13523065).  
 **Repository:** https://github.com/WwzFwz/13523065-if5152-e1-quantization-replication  
-**Report:** [`13523065_IF5152_Report_Quantization_E1_EN.pdf`](13523065_IF5152_Report_Quantization_E1_EN.pdf) (LaTeX source
-`report/main_en.tex`)  
+**Report:** [`13523065_IF5152_Report_Quantization_E1_EN.pdf`](13523065_IF5152_Report_Quantization_E1_EN.pdf) (the LaTeX source is
+not part of the repository)  
 **Paper:** B. Jacob, S. Kligys, B. Chen, M. Zhu, M. Tang, A. Howard, H. Adam, D. Kalenichenko,
 *Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference*, CVPR 2018
 ([arXiv:1712.05877](https://arxiv.org/abs/1712.05877)).
@@ -50,7 +50,7 @@ python src/run_all.py --smoke
 ```
 
 The report numbers come from `python tools/fill_numbers.py --lang en` and its figures from
-`python tools/make_figures_en.py`; then compile `report/main_en.tex` (section 5.6).
+`python tools/make_figures_en.py` (section 5.6).
 
 CIFAR-10 is downloaded automatically to `data/`, and every seed is 42. Trained weights and ONNX files are not stored in
 the repository, but are available in the artifact archive
@@ -282,17 +282,17 @@ A naive export of the QAT model from `prepare_qat` is always attempted and alway
 
 ```
 .
-├── 13523065_IF5152_Report_Quantization_E1_EN.pdf   final report (copy of report/main_en.pdf)
+├── 13523065_IF5152_Report_Quantization_E1_EN.pdf   final report
 ├── README.md            this document: environment, how to run, structure
 ├── requirements.txt     package versions used
-├── .gitignore           excludes data/, checkpoints, *.onnx, *.zip, dist/, LaTeX build files
+├── .gitignore           excludes data/, checkpoints, *.onnx, *.zip, dist/, the LaTeX source and build files
 ├── src/                 experiment pipeline (one script per stage)
 ├── tools/               utilities: fill report numbers, English figures, build notebook, pack artifacts
 ├── notebooks/           notebook with saved outputs
 ├── results/             every full-run result (JSON, CSV, figures, logs, raw data)
 ├── results_smoke/       quick --smoke test results (same format, numbers not meaningful)
-├── docs/                paper notes, paper target numbers, result schema, AI audit
-└── report/              LaTeX source of the report, figures, pre-registration, reviews
+├── docs/                paper notes, paper target numbers, result schema, pre-registration, AI audit
+└── report/              map from every report number to its result file (used by tools/fill_numbers.py)
 ```
 
 The `data/`, `checkpoints/`, `checkpoints_smoke/`, and `dist/` folders are created at run time and not committed.
@@ -375,21 +375,19 @@ Every JSON key is documented in `docs/RESULTS_SCHEMA.md`.
 | `PAPER_NOTES_E1.md` | Paper reading notes: claims, setup, and unreported details. |
 | `paper_targets.json` | Every number of Tables 4.1–4.8 of the paper (matched against the arXiv v1 PDF). |
 | `RESULTS_SCHEMA.md` | Schema of every result file and its keys. |
+| `PREREG_2026-12-07.md` | Pre-registration of hypotheses H1–H4 and their criteria before the full run, with dated changes. |
 | `AI_AUDIT_LOG.md` | AI usage audit: what was assisted, bugs found, how they were checked, and the student's role. |
 
 ### 5.6 `report/`
 
 | File / folder | Content |
 |---|---|
-| `main_en.tex`, `main_en.pdf` | LaTeX source and compiled report. |
-| `numbers.tex`, `numbers_filled_en.tex` | Number macros: placeholder version and the version filled by `tools/fill_numbers.py --lang en`. |
-| `placeholders.json`, `PLACEHOLDERS.md` | Map from every number macro to its source file and key. |
-| `references_en.bib` | Bibliography. |
-| `figures_en/` | PDF figures used by the report (from `tools/make_figures_en.py`). |
-| `PREREG_2026-12-07.md` | Pre-registration of hypotheses H1–H4 and their criteria before the full run, with dated changes. |
-| `reviews/` | Content, logic, language, and final reviews, with their integration log. |
+| `placeholders.json`, `PLACEHOLDERS.md` | Map from every number in the report to its source file and key in `results/`. |
+| `numbers.tex` | One placeholder macro per report number; `tools/fill_numbers.py --lang en` fills it from `results/` into `numbers_filled_en.tex`. |
 
-Compile from the `report/` folder: `pdflatex main_en.tex`, `bibtex main_en`, then `pdflatex main_en.tex` twice.
+Only the compiled report (the PDF in the repository root) is published. The LaTeX source, bibliography, and the
+generated `numbers_filled_en.tex` and `figures_en/` stay with the author and are excluded by `.gitignore`; the numbers
+and figures can still be regenerated from `results/` with the two commands above.
 
 ## 6. Measurement honesty notes
 
