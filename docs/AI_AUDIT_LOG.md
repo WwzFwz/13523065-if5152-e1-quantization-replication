@@ -166,7 +166,7 @@ It is dead code only because the second definition overrides the first, and `ens
 
 ---
 
-## Temuan code review
+## Code review findings
 
 A separate review pass (8 Dec 2026, AI reviewer agent reading `src/`, `tools/` and the notebook builder,
 each candidate finding checked with a small script before it was accepted) found the items below.
@@ -202,98 +202,100 @@ per-tensor/per-channel as named (observer `qscheme` printed); the one-layer-FP32
 a float `nni.ConvReLU2d` between `DeQuantize`/`Quantize` after `convert()`; `srdhm` and `rounding_divide_by_pot`
 match gemmlowp, including negative values (-5, -6, -7 >> 2 -> -1, -2, -2).
 
-## Ronde 3 (8 Des 2026): skema `paper`, saturasi, sweep bit, residual add, artefak, resume, sanity check
+## Round 3 (8 Dec 2026): `paper` scheme, saturation, bit sweep, residual add, artifacts, resume, sanity check
 
-Fitur baru (disetujui mahasiswa): skema `paper` (aktivasi uint8 penuh, bobot [-127, 127]) di PTQ/QAT/ONNX/benchmark/
-sensitivitas/intarith/stats; `saturation_check.py`; `bitwidth_sweep.py`; residual add integer murni di
-`intarith_check.py`; logit float16 dan `qparams/` untuk setiap varian; checkpoint `*_last.pth` + `--resume` di
-train_fp32/qat; provenance (argv, hash kode, commit git) di setiap JSON; `run_all.py --resume/--stop-on-fail`;
-`manifest.py`, `tools/pack_artifacts.py`, `sanity_check.py`. Masalah nyata yang terjadi di ronde ini:
+New features (approved by the student): the `paper` scheme (full uint8 activations, weights in [-127, 127]) in
+PTQ/QAT/ONNX/benchmark/sensitivity/intarith/stats; `saturation_check.py`; `bitwidth_sweep.py`; pure-integer residual
+add in `intarith_check.py`; float16 logits and `qparams/` for every variant; `*_last.pth` checkpoints + `--resume` in
+train_fp32/qat; provenance (argv, code hash, git commit) in every JSON; `run_all.py --resume/--stop-on-fail`;
+`manifest.py`, `tools/pack_artifacts.py`, `sanity_check.py`. Real problems that came up in this round:
 
-### 17. [AI/ENV] Kode Python yang ditulis lewat heredoc Bash rusak pada escape `\r\n`
-* **Gejala.** `SyntaxError: unterminated string literal` di `src/common.py` baris 255 setelah menambah `_hash_files`.
-  Literal `b"\r\n"` yang ditulis lewat heredoc di tool Bash berubah menjadi karakter CR/LF asli di dalam file.
-* **Perbaikan.** Baris itu ditulis ulang dengan tool Write (file skrip kecil), lalu diperiksa dengan `sed -n`.
-  Sejak itu, kode yang mengandung backslash hanya ditulis dengan tool Write/Edit.
+### 17. [AI/ENV] Python code written through a Bash heredoc broke on the `\r\n` escape
+* **Symptom.** `SyntaxError: unterminated string literal` in `src/common.py` line 255 after adding `_hash_files`.
+  The literal `b"\r\n"` written through a heredoc in the Bash tool became real CR/LF characters in the file.
+* **Fix.** The line was rewritten with the Write tool (a small script file) and checked with `sed -n`.
+  Since then, code containing backslashes is only written with the Write/Edit tools.
 
-### 18. [AI] Output uji ditulis ke luar folder proyek
-* **Gejala.** Uji cepat `intarith_check.py --results-dir ../../scratch_e1`, dijalankan dari `src/`, membuat folder
-  `C:\Users\ASUS\comvis\scratch_e1` (di luar `final-project-2`, melanggar batas kerja).
-* **Perbaikan.** Folder itu langsung dihapus (isinya hanya hasil uji tersebut). Uji berikutnya memakai folder
-  scratchpad sesi.
+### 18. [AI] Test output written outside the project folder
+* **Symptom.** A quick test `intarith_check.py --results-dir ../../scratch_e1`, run from `src/`, created the folder
+  `C:\Users\ASUS\comvis\scratch_e1` (outside `final-project-2`, breaking the working boundary).
+* **Fix.** The folder was deleted right away (it held only that test's output). Later tests used the session
+  scratchpad.
 
-### 19. [AI] Tidak bisa memvalidasi saturasi / sweep bit pada model yang benar-benar terlatih
-* Run diagnostik 4 epoch (ResNet-18, ke scratchpad) untuk melihat angka saturasi dan sweep bit pada model
-  non-degeneratif **ditolak oleh pengaman izin** (dianggap training non-smoke, yang memang dilarang untuk agen).
-  Akibatnya `saturation_check.py` dan `bitwidth_sweep.py` hanya diuji pada model smoke (akurasi sekitar 10-25 %).
-  Logikanya sudah diuji (lihat 20), tetapi besarnya efek pada model 60 epoch baru akan terlihat di full run.
+### 19. [AI] Saturation / bit sweep could not be validated on a properly trained model
+* A 4-epoch diagnostic run (ResNet-18, to the scratchpad) meant to show saturation and bit-sweep numbers on a
+  non-degenerate model was **refused by the permission guard** (it counted as non-smoke training, which the agent was
+  not allowed to start). As a result `saturation_check.py` and `bitwidth_sweep.py` were only tested on smoke models
+  (accuracy around 10-25 %). The logic was tested (see 20), but the size of the effect on the 60-epoch models only
+  became visible in the full run.
 
-### 20. [LIB] `reduce_range` tidak sepenuhnya mencegah saturasi fbgemm (temuan, bukan bug)
-* **Gejala.** Pada smoke ResNet-18, skema `pertensor` (aktivasi 7-bit) juga punya beberapa output yang meleset
-  > 1 LSB dari referensi eksak (4 dari 21 layer, maksimum 29 LSB, sekitar 3e-7 dari semua output). Skema `paper`
-  jauh lebih sering (14/21 layer, 2,5e-4 dari output, maksimum 39 LSB, terburuk pada `conv1` dengan zero-point input 123).
-* **Penjelasan (diperiksa).** Input layer yang terdampak memuat nilai uint8 > 127 (`input_q_max = 255`).
-  `reduce_range` hanya mengecilkan rentang *kalibrasi* ke [0, 127]; nilai di atas maksimum kalibrasi tetap dikuantisasi
-  sampai 255 (clamp quint8), jadi pasangan u8 x s8 masih bisa melewati int16. Selisih > 1 LSB tidak bisa berasal dari
-  pembulatan requantization (selisih float32 vs float64 paling besar 1 LSB), dan referensi eksak cocok dengan PyTorch
-  pada > 99,99 % output, jadi formulanya benar.
-* **Tindakan.** `saturation_check.py` sekarang juga mencatat `frac_inputs_gt127` per layer, dan definisinya ada di
-  `docs/RESULTS_SCHEMA.md`, agar laporan tidak menulis bahwa `reduce_range` "menghilangkan" saturasi.
+### 20. [LIB] `reduce_range` does not fully prevent fbgemm saturation (finding, not a bug)
+* **Symptom.** On the smoke ResNet-18, the `pertensor` scheme (7-bit activations) also has some outputs that differ
+  by > 1 LSB from the exact reference (4 of 21 layers, at most 29 LSB, about 3e-7 of all outputs). The `paper` scheme
+  is affected far more often (14/21 layers, 2.5e-4 of outputs, at most 39 LSB, worst in `conv1` with input
+  zero-point 123).
+* **Explanation (checked).** The affected layer inputs contain uint8 values > 127 (`input_q_max = 255`).
+  `reduce_range` only shrinks the *calibration* range to [0, 127]; values above the calibrated maximum are still
+  quantized up to 255 (quint8 clamp), so u8 x s8 pairs can still exceed int16. A difference > 1 LSB cannot come from
+  requantization rounding (float32 vs float64 differ by at most 1 LSB), and the exact reference matches PyTorch on
+  > 99.99 % of outputs, so the formula is right.
+* **Action.** `saturation_check.py` now also records `frac_inputs_gt127` per layer, defined in
+  `docs/RESULTS_SCHEMA.md`, so the report does not claim that `reduce_range` "removes" saturation.
 
-### 21. [ENV] Folder `results_smoke/` tidak bisa dipindahkan sebelum smoke run ulang
-* `mv results_smoke ...` gagal dengan `Permission denied` (ada file yang sedang dikunci proses lain di Windows).
-  Smoke run ditulis di atas folder lama, sehingga file dengan nama sama tertimpa. File lama yang namanya tidak
-  diproduksi lagi bisa saja tersisa. `stats.py` sudah melewati file `preds/` yang panjangnya tidak cocok.
+### 21. [ENV] The `results_smoke/` folder could not be moved before the smoke rerun
+* `mv results_smoke ...` failed with `Permission denied` (a file was locked by another process on Windows).
+  The smoke run was written over the old folder, so files with the same names were overwritten. Old files whose
+  names are no longer produced may remain. `stats.py` already skips `preds/` files whose length does not match.
 
-### 22. [AI] `--resume` melanjutkan QAT dari checkpoint yang dibangun di atas FP32 lama
-* **Gejala.** Pada uji alur bertahap (langkah 1 melatih ulang FP32, langkah 2 `run_all --resume`), stage QAT
-  memang dijalankan ulang (FP32 lebih baru), tetapi `run_all` meneruskan `--resume` dan `qat.py` memuat
-  `*_qat_<scheme>_last.pth` dari run sebelumnya: "resumed ... at epoch 3". Hasil QAT itu berasal dari bobot FP32 yang
-  sudah diganti, padahal tidak ada pesan apa pun.
-* **Perbaikan.** (a) `qat.py` menyimpan sha256 checkpoint FP32 di `*_last.pth` (dan `fp32_checkpoint_sha256` di
-  `qat_<arch>_<scheme>.json`). Bila sha256 tidak cocok, state lama diabaikan dengan pesan `WARN` dan training mulai dari
-  epoch 1. (b) `run_all` tidak meneruskan `--resume` ke train/qat jika stage dijalankan ulang karena stage upstream
-  berubah. Uji bertahap diulang setelah perbaikan (lihat di bawah).
+### 22. [AI] `--resume` continued QAT from a checkpoint built on an old FP32 model
+* **Symptom.** In the staged-run test (step 1 retrains FP32, step 2 `run_all --resume`), the QAT stage was indeed
+  rerun (newer FP32), but `run_all` passed `--resume` on and `qat.py` loaded `*_qat_<scheme>_last.pth` from the
+  previous run: "resumed ... at epoch 3". That QAT result came from FP32 weights that had already been replaced, and
+  nothing warned about it.
+* **Fix.** (a) `qat.py` stores the sha256 of the FP32 checkpoint in `*_last.pth` (and `fp32_checkpoint_sha256` in
+  `qat_<arch>_<scheme>.json`). If the sha256 does not match, the old state is ignored with a `WARN` message and
+  training starts from epoch 1. (b) `run_all` does not pass `--resume` to train/qat when a stage is rerun because an
+  upstream stage changed. The staged test was repeated after the fix (see below).
 
-### Uji resume (bit-exact)
-`train_fp32.py` dan `qat.py` (skema `paper`) pada ukuran smoke dengan `--num-workers 0`, 2 epoch: run tanpa putus vs
-`--stop-after-epoch 1` lalu `--resume`. Loss per epoch dan akurasi uji identik (perbandingan `==` pada nilai float di
-JSON). Dengan `--num-workers > 0`, hasil resume tidak bit-identik karena worker augmentasi dibuat dan di-seed ulang;
-hal ini didokumentasikan di README dan docstring.
+### Resume test (bit-exact)
+`train_fp32.py` and `qat.py` (`paper` scheme) at smoke size with `--num-workers 0`, 2 epochs: an uninterrupted run vs
+`--stop-after-epoch 1` followed by `--resume`. Per-epoch loss and test accuracy are identical (`==` comparison of the
+float values in the JSON). With `--num-workers > 0`, resumed results are not bit-identical because the augmentation
+workers are recreated and reseeded; this is documented in the README and the docstrings.
 
-### Verifikasi ronde 3 (smoke, 8 Des 2026)
-* `run_all --smoke` penuh: semua tahap returncode 0 (26,8 menit; laptop lambat, waktu smoke tidak representatif).
-  Sanity akhir: PASS 155, WARN 11 (semua kesepakatan ONNX vs PyTorch 79-95 % karena logit kembar pada model smoke),
-  FAIL 0. Dry run placeholder: 368 terisi, 8 tidak (titik ablasi kalibrasi 16/64 yang tidak ada di smoke).
-* Alur bertahap setelah perbaikan item 22: (1) `--archs resnet18 --stages train_fp32 --stop-on-fail` (1,5 menit);
-  (2) `--resume --stop-on-fail`: semua tahap hilir ResNet-18 jalan ulang, `*_last.pth` QAT lama ditolak dengan
-  `WARN` (24,8 menit, karena perubahan `common.py` juga memicu MobileNetV2); (3) `--resume`: 22/22 tahap SKIPPED
-  (0,7 menit).
-* Analisis ulang tanpa checkpoint (`checkpoints_smoke/` di-rename): `make_figures`, `stats`, `fill_numbers`, dan notebook
-  (35 sel, 0 error, 11 gambar) jalan. `sanity_check` tanpa flag memberi 22 FAIL "checkpoint tidak ada", sehingga
-  ditambahkan `--results-only` (checkpoint hilang -> SKIP; hasilnya 0 FAIL).
-* `tools/pack_artifacts.py --smoke --results-only`: 509 file, 5,9 MB, `testzip` bersih.
+### Round 3 verification (smoke, 8 Dec 2026)
+* Full `run_all --smoke`: every stage returncode 0 (26.8 min; slow laptop, smoke timing is not representative).
+  Final sanity: PASS 155, WARN 11 (all ONNX vs PyTorch agreements of 79-95 %, caused by tied logits on smoke
+  models), FAIL 0. Placeholder dry run: 368 filled, 8 not (calibration-ablation points 16/64 that smoke does not have).
+* Staged run after the fix for item 22: (1) `--archs resnet18 --stages train_fp32 --stop-on-fail` (1.5 min);
+  (2) `--resume --stop-on-fail`: every downstream ResNet-18 stage reran, the old QAT `*_last.pth` was rejected with
+  `WARN` (24.8 min, because the `common.py` change also triggered MobileNetV2); (3) `--resume`: 22/22 stages SKIPPED
+  (0.7 min).
+* Re-analysis without checkpoints (`checkpoints_smoke/` renamed): `make_figures`, `stats`, `fill_numbers`, and the
+  notebook (35 cells, 0 errors, 11 figures) ran. `sanity_check` without flags gave 22 FAIL "checkpoint missing", so
+  `--results-only` was added (missing checkpoint -> SKIP; result 0 FAIL).
+* `tools/pack_artifacts.py --smoke --results-only`: 509 files, 5.9 MB, clean `testzip`.
 
-## Peran mahasiswa (direkonstruksi 11 Des 2026 dari transkrip sesi 6-9 Des dan riwayat git)
+## Student's role (reconstructed on 11 Dec 2026 from the 6-9 Dec session transcripts and the git history)
 
-Bagian ini ditambahkan karena log di atas hanya mencatat kerja agen. Setiap butir di bawah berasal dari pesan
-mahasiswa di transkrip sesi proyek atau dari commit yang mengikutinya. Tanggal dalam WIB (cap waktu transkrip UTC
-sudah dikonversi, sehingga cocok dengan waktu commit). Mahasiswa menyatakan membaca makalah dan mengikuti lima fase
-alur kerja tugas.
+This section was added because the log above only records the agents' work. Every item below comes from the
+student's messages in the project session transcripts or from the commits that followed them. Dates are in WIB
+(UTC+7; transcript timestamps are UTC and were converted, so they line up with the commit times). The student states
+that they read the paper and followed the five phases of the assignment workflow.
 
-* **6 Des.** Memilih track E1 dan makalah, menetapkan pembagian agen (kode, laporan, validasi isi, bahasa, logika),
-  dan meminta subagen *code review* terpisah. Subagen inilah yang kemudian menemukan R1.
-* **8 Des pagi (sebelum commit 08:02).** Menanyakan dua kali apakah ada bagian makalah yang terlewat di kode dan
-  mempertanyakan jumlah epoch training. Menolak tiga penyimpangan yang
-  semula diterima agen (tanpa penundaan kuantisasi, bobot [-128, 127], aktivasi 7 bit) dan meminta alasannya;
-  hasilnya skema `paper` (commit 8 Des "Add paper-faithful scheme...") dan analisis saturasi. Meminta semua output
-  disimpan agar analisis bisa diulang tanpa run ulang (logit, prediksi, qparams). Memeriksa ruang lingkup terhadap
-  ketentuan tugas. Menolak opsi agen untuk membatalkan ablasi lebar bit (`bitwidth_sweep.py`).
-* **8 Des sore sampai 9 Des dini hari.** Menanyakan pengaruh turbo boost pada pengukuran (dicatat sebagai keterbatasan). Me-review laporan:
-  tipografi, prosa alih-alih nama kode dan commit di badan laporan, istilah Inggris dicetak miring, Lampiran A yang
-  terlalu penuh nama berkas, dan apakah setiap perbedaan dengan makalah sudah dijelaskan alasannya (commit 9 Des
-  "state rationale for platform, schedule, seed and input differences").
-* **Pencocokan angka makalah** (169 angka) dikerjakan agen atas permintaan mahasiswa (9 Des), bukan dicek manual.
+* **6 Dec.** Chose track E1 and the paper, set the division of work between agents (code, report, content
+  validation, language, logic), and asked for a separate *code review* subagent. That subagent later found R1.
+* **8 Dec morning (before the 08:02 commit).** Asked twice whether any part of the paper was missing from the code
+  and questioned the number of training epochs. Rejected three deviations the agent had accepted (no quantization
+  delay, weights in [-128, 127], 7-bit activations) and asked why they were needed; this led to the `paper` scheme
+  (8 Dec commit "Add paper-faithful scheme...") and the saturation analysis. Asked for all outputs to be saved so the
+  analysis can be repeated without rerunning (logits, predictions, qparams). Checked the scope against the
+  assignment. Rejected the agent's option to drop the bit-width ablation (`bitwidth_sweep.py`).
+* **8 Dec afternoon to early 9 Dec.** Asked whether turbo boost affects the measurements (recorded as a limitation).
+  Reviewed the report: typography, prose instead of code names and commits in the report body, English terms in
+  italics, an Appendix A too full of file names, and whether every difference from the paper is justified (9 Dec
+  commit "state rationale for platform, schedule, seed and input differences").
+* **Paper-number check** (169 numbers) was done by the agent at the student's request (9 Dec), not by hand.
 
 ## How the assistant's output was checked
 * Every stage was run end-to-end in `--smoke` mode for both architectures (`python src/run_all.py --smoke`,
