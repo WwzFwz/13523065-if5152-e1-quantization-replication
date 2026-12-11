@@ -123,9 +123,12 @@ def tex_escape(s: str) -> str:
     return "".join(rep.get(c, c) for c in s)
 
 
+BOOL_WORDS = ("ya", "tidak")  # --lang en switches to ("yes", "no")
+
+
 def fmt_num(v: float, dec: int | None) -> str:
     if isinstance(v, bool):
-        return "ya" if v else "tidak"
+        return BOOL_WORDS[0] if v else BOOL_WORDS[1]
     if dec is None or (isinstance(v, int) and dec == 0):
         s = f"{int(round(v))}"
     else:
@@ -140,7 +143,7 @@ def format_value(v, unit: str) -> str:
         s = " ".join(v.split())
         return tex_escape(s[:300] + (" ..." if len(s) > 300 else ""))
     if isinstance(v, bool):
-        return "ya" if v else "tidak"
+        return BOOL_WORDS[0] if v else BOOL_WORDS[1]
     if isinstance(v, (list, dict)):
         return tex_escape(json.dumps(v)[:200])
     if isinstance(v, float) and not math.isfinite(v):
@@ -171,8 +174,15 @@ def main():
     p.add_argument("--results-dir", default=str(ROOT / "results"))
     p.add_argument("--placeholders", default=str(ROOT / "report" / "placeholders.json"))
     p.add_argument("--numbers", default=str(ROOT / "report" / "numbers.tex"))
-    p.add_argument("--out", default=str(ROOT / "report" / "numbers_filled.tex"))
+    p.add_argument("--out", default=None, help="default report/numbers_filled.tex (en: report/numbers_filled_en.tex)")
+    p.add_argument("--lang", choices=("id", "en"), default="id",
+                   help="id: decimal comma, ya/tidak (main.tex); en: decimal point, yes/no (main_en.tex)")
     args = p.parse_args()
+    global BOOL_WORDS
+    if args.lang == "en":
+        BOOL_WORDS = ("yes", "no")
+    if args.out is None:
+        args.out = str(ROOT / "report" / ("numbers_filled_en.tex" if args.lang == "en" else "numbers_filled.tex"))
     results = Path(args.results_dir)
     spec = json.loads(Path(args.placeholders).read_text(encoding="utf-8"))
     entries = {e["macro"]: e for e in spec["placeholders"]}
@@ -206,6 +216,8 @@ def main():
         if parts and parts[0] in filled:
             name, head, _, tail = parts
             line = f"{head}{filled[name]}}}{tail}"
+        if args.lang == "en" and not line.lstrip().startswith("%"):
+            line = line.replace("{,}", ".")  # decimal point, also in the hand-written "known" values
         out_lines.append(line)
     Path(args.out).write_text("\n".join(out_lines) + "\n", encoding="utf-8")
     print(f"[fill_numbers] {len(filled)} macros filled, {len(missing)} unresolved -> {args.out}"

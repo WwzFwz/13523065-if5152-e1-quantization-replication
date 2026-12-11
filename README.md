@@ -3,7 +3,9 @@
 **Track:** E1 "Quantization & ONNX" - IF5152 Computer Vision (ITB), final project.  
 **Mahasiswa:** Dzaky Aurelia Fawwaz (13523065).  
 **Repositori:** https://github.com/WwzFwz/13523065-if5152-e1-quantization-replication  
-**Laporan:** [`13523065_IF5152_Laporan_Kuantisasi_E1.pdf`](13523065_IF5152_Laporan_Kuantisasi_E1.pdf) (sumber LaTeX di `report/main.tex`)  
+**Laporan:** [`13523065_IF5152_Laporan_Kuantisasi_E1.pdf`](13523065_IF5152_Laporan_Kuantisasi_E1.pdf) (sumber LaTeX di `report/main.tex`);
+versi Inggris [`13523065_IF5152_Report_Quantization_E1_EN.pdf`](13523065_IF5152_Report_Quantization_E1_EN.pdf)
+(`report/main_en.tex`, README Inggris: [`README_EN.md`](README_EN.md))  
 **Paper:** B. Jacob, S. Kligys, B. Chen, M. Zhu, M. Tang, A. Howard, H. Adam, D. Kalenichenko,
 *Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference*, CVPR 2018
 ([arXiv:1712.05877](https://arxiv.org/abs/1712.05877)).
@@ -309,7 +311,8 @@ Folder `data/`, `checkpoints/`, `checkpoints_smoke/`, dan `dist/` dibuat saat di
 
 | File | Isi |
 |---|---|
-| `fill_numbers.py` | Membaca `report/placeholders.json` dan `results/*.json`, lalu menulis `report/numbers_filled.tex` sehingga semua angka laporan berasal langsung dari hasil. |
+| `fill_numbers.py` | Membaca `report/placeholders.json` dan `results/*.json`, lalu menulis `report/numbers_filled.tex` sehingga semua angka laporan berasal langsung dari hasil. `--lang en` menulis `report/numbers_filled_en.tex` (titik desimal) untuk laporan Inggris. |
+| `make_figures_en.py` | Menjalankan fungsi gambar laporan dari `src/make_figures.py` dengan label Inggris ke `report/figures_en/` (tanpa mengubah `src/`). |
 | `build_notebook.py` | Membuat ulang `notebooks/E1_quantization_replication.ipynb` (tidak mengeksekusinya). |
 | `pack_artifacts.py` | Mengemas `checkpoints/` dan `results/` ke `dist/E1_artifacts_<tanggal>.zip`, beserta sha256-nya. |
 
@@ -364,6 +367,7 @@ Penjelasan lengkap setiap kunci JSON ada di `docs/RESULTS_SCHEMA.md`.
 | File / folder | Isi |
 |---|---|
 | `main.tex`, `main.pdf` | Sumber LaTeX dan hasil compile laporan. |
+| `main_en.tex`, `main_en.pdf`, `numbers_filled_en.tex`, `references_en.bib`, `figures_en/` | Versi bahasa Inggris laporan beserta makro angka, daftar pustaka, dan gambarnya. |
 | `numbers.tex`, `numbers_filled.tex` | Makro angka: versi placeholder dan versi terisi dari `tools/fill_numbers.py`. |
 | `placeholders.json`, `PLACEHOLDERS.md` | Peta setiap makro angka ke file dan kunci sumbernya. |
 | `references.bib` | Daftar pustaka. |
