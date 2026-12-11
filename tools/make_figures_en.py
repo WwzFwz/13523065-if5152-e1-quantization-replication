@@ -73,6 +73,99 @@ def num_en(v: float, nd: int = 1) -> str:
     return f"{v:,.{nd}f}"
 
 
+# label offsets tried in order (points): right, left, above, below, then the diagonals, then further out
+_OFFSETS = [(5, 0, "left", "center"), (-5, 0, "right", "center"), (0, 6, "center", "bottom"),
+            (0, -6, "center", "top"), (5, 5, "left", "bottom"), (5, -5, "left", "top"), (-5, 5, "right", "bottom"),
+            (-5, -5, "right", "top"), (11, 0, "left", "center"), (-11, 0, "right", "center"),
+            (0, 12, "center", "bottom"), (0, -12, "center", "top")]
+
+
+def _label_points(fig, ax, pts):
+    """Direct labels next to scatter points, each placed where it overlaps no marker, no other label, and stays inside
+    the axes (first free candidate of _OFFSETS; otherwise the one with the least overlap)."""
+    from matplotlib.transforms import Bbox
+    fig.canvas.draw()
+    rend = fig.canvas.get_renderer()
+    ax_box = ax.get_window_extent(rend)
+    r = 4.5 * fig.dpi / 72  # marker half-size in pixels
+    marks = []
+    for x, y, _ in pts:
+        px, py = ax.transData.transform((x, y))
+        marks.append(Bbox.from_extents(px - r, py - r, px + r, py + r))
+    placed = []
+
+    def cost(bb, own):
+        c = sum(bb.overlaps(m) for i, m in enumerate(marks) if i != own) + sum(bb.overlaps(p) for p in placed)
+        inside = (bb.x0 >= ax_box.x0 and bb.x1 <= ax_box.x1 and bb.y0 >= ax_box.y0 and bb.y1 <= ax_box.y1)
+        return c + (0 if inside else 10)
+
+    for i, (x, y, text) in enumerate(pts):
+        best = None
+        for dx, dy, ha, va in _OFFSETS:
+            t = ax.annotate(text, (x, y), xytext=(dx, dy), textcoords="offset points", ha=ha, va=va, fontsize=6,
+                            color=mf.TEXT, zorder=5,
+                            bbox=dict(boxstyle="square,pad=0.1", fc="white", ec="none", alpha=0.9))
+            bb = t.get_window_extent(rend).expanded(1.04, 1.1)
+            c = cost(bb, i)
+            if best is None or c < best[0]:
+                if best is not None:
+                    best[1].remove()
+                best = (c, t, bb)
+            else:
+                t.remove()
+            if c == 0:
+                break
+        placed.append(best[2])
+
+
+def fig_accuracy_vs_latency_en(res: Path):
+    """Same figure as make_figures.fig_accuracy_vs_latency (ORT, batch 1, 1 thread, main variants), plus a direct
+    label next to every point so that overlapping markers stay readable."""
+    bench = mf.common.load_json(res / "benchmark.json", {}) or {}
+    if not bench:
+        return
+    tags = list(bench)
+    fig, axes = mf.plt.subplots(len(tags), 1, figsize=(mf.SINGLE_W, 1.75 * len(tags) + 0.55), layout="constrained",
+                                squeeze=False)
+    todo = []
+    for r, tag in enumerate(tags):
+        d, ax = bench[tag], axes[r][0]
+        V = d["variants"]
+        xs, pts = [], []
+        for key, name, scheme, method in mf.MAIN_VARIANTS:
+            v = V.get(key)
+            lat = (v or {}).get("latency", {}).get("t1_b1")
+            if not v or not lat or v.get("top1") is None:
+                continue
+            col = mf.SCHEME_COLOR[scheme]
+            hollow = scheme == "perchannel_rr"
+            ax.scatter(lat["median_ms"], v["top1"], marker=mf.METHOD_MARKER[method], s=30 if method != "qat" else 34,
+                       facecolor="none" if hollow else col, edgecolor=col if hollow else "white",
+                       linewidth=1.1 if hollow else 0.5, zorder=4 if hollow else 3)
+            xs.append(lat["median_ms"])
+            pts.append((lat["median_ms"], v["top1"], name))
+        if "fp32" in V and V["fp32"].get("top1") is not None:
+            ax.axhline(V["fp32"]["top1"], color=mf.C_FP32, lw=0.8, ls=":", zorder=1)
+        if xs:
+            ax.set_xscale("log")
+            lo, hi = min(xs) / 1.12, max(xs) * 1.12
+            ax.set_xlim(lo, hi)
+            mf._fixed_log_ticks(ax.xaxis, lo, hi)
+        ax.margins(y=0.18)
+        ax.set_ylabel("test top-1 accuracy (%)")
+        ax.set_title(mf.ARCH_NAME.get(tag, tag), loc="left")
+        todo.append((ax, pts))
+    axes[-1][0].set_xlabel("median latency (ms), ORT, batch 1, 1 thread; log scale")
+    hs = {n: mf._variant_handle(n, s, m) for _, n, s, m in mf.MAIN_VARIANTS}
+    ref = mf.Line2D([], [], color=mf.C_FP32, lw=0.8, ls=":", label="FP32 accuracy")
+    order = [hs["FP32"], ref, hs["PTQ-pc"], hs["QAT-pc"], hs["PTQ-pt"], hs["QAT-pt"], hs["PTQ-mk"], hs["QAT-mk"],
+             hs["PTQ-pc-rr"], mf._blank()]
+    fig.legend(handles=order, loc="outside lower center", ncol=5, handlelength=1.0, columnspacing=0.8)
+    for ax, pts in todo:
+        _label_points(fig, ax, pts)
+    mf._save_print(fig, res / "figures" / "accuracy_vs_latency.png")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--results-dir", default=str(ROOT / "results"))
@@ -94,7 +187,7 @@ def main():
 
     mf._save_print = save_print_en
 
-    for fn in (mf.fig_accuracy_vs_latency, mf.fig_size, mf.fig_calibration, mf.fig_training, mf.fig_saturation):
+    for fn in (fig_accuracy_vs_latency_en, mf.fig_size, mf.fig_calibration, mf.fig_training, mf.fig_saturation):
         fn(res)
     for f in sorted(res.glob("sensitivity_*.json")):
         mf.fig_sensitivity(res, f.stem.replace("sensitivity_", ""))

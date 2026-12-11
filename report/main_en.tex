@@ -1,4 +1,4 @@
-﻿\documentclass[conference,a4paper]{IEEEtran}
+\documentclass[conference,a4paper]{IEEEtran}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{graphicx}
@@ -16,8 +16,8 @@
 \usetikzlibrary{arrows.meta,positioning,calc}
 
 % ---------------------------------------------------------------------------------------------------------------------
-% English version of main.tex. Experiment numbers come from numbers_filled_en.tex (tools/fill_numbers.py --lang en,
-% decimal point) and figures from figures_en/ (tools/make_figures_en.py). The Indonesian main.tex is unchanged.
+% Experiment numbers come from numbers_filled_en.tex (tools/fill_numbers.py --lang en,
+% decimal point) and figures from figures_en/ (tools/make_figures_en.py).
 \newif\ifTBDshort \TBDshorttrue
 \newcommand{\TBD}[2][]{\textcolor{red}{\if\relax\detokenize{#1}\relax[\texttt{#2}]\else
   \ifTBDshort\texttt{\tiny #1}\else[\texttt{#2}]\fi\fi}}
@@ -117,8 +117,8 @@ later by Krishnamoorthi \cite{krishnamoorthi2018quantizing}.
 \tikzset{b/.style={draw,rounded corners=2pt,align=center,minimum height=6.5mm,inner sep=2pt,fill=#1},
   b/.default=white, a/.style={-{Stealth[length=2mm]},thick}}
 \begin{tikzpicture}[node distance=3.5mm and 4mm]
-\node[b=blue!8] (x) {input $q_1$\\uint8};
-\node[b=blue!8,below=of x] (w) {weights $q_2$\\uint8/int8};
+\node[b=blue!8] (x) {input $q_2$\\uint8};
+\node[b=blue!8,below=of x] (w) {weights $q_1$\\uint8/int8};
 \node[b=orange!12,right=7mm of $(x)!0.5!(w)$] (acc) {$\sum_j q_1q_2$ $-$ $Z_1,Z_2$ terms\\\textbf{int32} accumulation\\(Eqs.~(7)--(10))};
 \node[b=orange!12,right=of acc] (bias) {$+$ \textbf{int32} bias\\$S_1S_2$, $Z{=}0$\\(Eq.~(11))};
 \node[b=green!10,below=9mm of bias] (m0) {$\times M_0$\\fixed-point\\int32};

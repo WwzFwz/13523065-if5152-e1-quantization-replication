@@ -19,3 +19,15 @@ report/*.synctex.gz
 report/numbers_filled_smoke.tex
 dist/
 *.tmp
+
+# Indonesian version of the report and README: kept locally, not published
+README_ID.md
+13523065_IF5152_Laporan_Kuantisasi_E1.pdf
+report/main.tex
+report/main.pdf
+report/main.bbl
+report/main.blg
+report/main.out
+report/numbers_filled.tex
+report/references.bib
+report/figures/
